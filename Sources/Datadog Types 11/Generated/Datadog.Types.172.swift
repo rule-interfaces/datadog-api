@@ -1,0 +1,17 @@
+public import Datadog_Types_1
+public import Datadog_Types_3
+public import JSON
+public import JSON_Macros
+
+extension Datadog {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct FastlyAccounResponseAttributes: Hashable, Sendable, JSON.Coded {
+        public var name: String
+        public var services: [Datadog.FastlyService]?
+
+        public init(name: String, services: [Datadog.FastlyService]? = nil) {
+            self.name = name
+            self.services = services
+        }
+    }
+}

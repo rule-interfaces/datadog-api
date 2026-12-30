@@ -1,0 +1,27 @@
+public import Datadog_Contracts_6
+public import Datadog_Types_24
+
+extension Datadog.Path.V2.Cost.Commitments.Coverage {
+    public struct Scalar: Sendable {
+        package let contract: DatadogContracts.API
+    }
+}
+
+extension Datadog.Path.V2.Cost.Commitments.Coverage {
+    public var scalar: Datadog.Path.V2.Cost.Commitments.Coverage.Scalar { .init(contract: contract) }
+}
+
+extension Datadog.Path.V2.Cost.Commitments.Coverage.Scalar {
+    public func get(
+        provider: DatadogContracts6.V2.Cost.Commitments.Coverage.Scalar.Request.GetQuery.Provider,
+        start: Int64,
+        end: Int64,
+        product: String? = nil,
+        productScope: DatadogContracts6.V2.Cost.Commitments.Coverage.Scalar.Request.GetQuery.ProductScope? = nil,
+        filterBy: String? = nil
+    ) async throws(Datadog.Failure) -> Datadog.CommitmentsCoverageScalarResponse {
+        try await self.contract.v2.cost.commitments.coverage.scalar.get(
+            DatadogContracts6.V2.Cost.Commitments.Coverage.Scalar.Request.GetQuery(provider: provider, start: start, end: end, product: product, productScope: productScope, filterBy: filterBy)
+        )
+    }
+}

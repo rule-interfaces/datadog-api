@@ -1,0 +1,1378 @@
+{
+  "namespace": "Datadog",
+  "also": [
+    "Tests/Fixtures/v1.yaml"
+  ],
+  "root": "/api",
+  "moduleShare": 60,
+  "corrections": {
+    "servers": [
+      {
+        "url": "https://api.{site}",
+        "x-name": "origin",
+        "variables": {
+          "site": {
+            "default": "datadoghq.com"
+          }
+        }
+      },
+      {
+        "url": "https://{host}",
+        "x-name": "onCallOrigin",
+        "variables": {
+          "host": {
+            "default": "navy.oncall.datadoghq.com"
+          }
+        }
+      },
+      {
+        "url": "https://{host}",
+        "x-name": "browserIntakeOrigin",
+        "variables": {
+          "host": {
+            "default": "browser-intake-datadoghq.com"
+          }
+        }
+      }
+    ],
+    "paths": {
+      "/": {
+        "get": {
+          "servers": [
+            {
+              "url": "https://ip-ranges.{site}",
+              "variables": {
+                "site": {
+                  "default": "datadoghq.com"
+                }
+              }
+            }
+          ]
+        },
+        "x-place": "/api/ip-ranges"
+      },
+      "/v1/input": {
+        "post": {
+          "servers": [
+            {
+              "url": "https://http-intake.logs.{site}",
+              "variables": {
+                "site": {
+                  "default": "datadoghq.com"
+                }
+              }
+            }
+          ]
+        },
+        "x-place": "/api/v1/input"
+      },
+      "/api/v2/cilogs": {
+        "post": {
+          "servers": [
+            {
+              "url": "https://http-intake.logs.{site}",
+              "variables": {
+                "site": {
+                  "default": "datadoghq.com"
+                }
+              }
+            }
+          ]
+        }
+      },
+      "/api/v2/logs": {
+        "post": {
+          "servers": [
+            {
+              "url": "https://http-intake.logs.{site}",
+              "variables": {
+                "site": {
+                  "default": "datadoghq.com"
+                }
+              }
+            }
+          ]
+        }
+      },
+      "/api/v2/events": {
+        "post": {
+          "servers": [
+            {
+              "url": "https://event-management-intake.{site}",
+              "variables": {
+                "site": {
+                  "default": "datadoghq.com"
+                }
+              }
+            }
+          ]
+        }
+      },
+      "/api/v2/oauth2/.well-known/openid-configuration": {
+        "get": {
+          "servers": [
+            {
+              "url": "https://app.{site}",
+              "variables": {
+                "site": {
+                  "default": "datadoghq.com"
+                }
+              }
+            }
+          ]
+        }
+      },
+      "/api/v2/on-call/pages": {
+        "post": {
+          "servers": null
+        }
+      },
+      "/api/v2/on-call/pages/{page_id}/acknowledge": {
+        "post": {
+          "servers": null
+        }
+      },
+      "/api/v2/on-call/pages/{page_id}/escalate": {
+        "post": {
+          "servers": null
+        }
+      },
+      "/api/v2/on-call/pages/{page_id}/reroute": {
+        "post": {
+          "servers": null
+        }
+      },
+      "/api/v2/on-call/pages/{page_id}/resolve": {
+        "post": {
+          "servers": null
+        }
+      },
+      "/api/v2/prodlytics": {
+        "post": {
+          "servers": null
+        }
+      }
+    },
+    "components": {
+      "schemas": {
+        "EntityV3APISpecInterfaceFileRef": {
+          "required": [
+            "fileRef"
+          ]
+        },
+        "EntityV3APISpecInterfaceDefinition": {
+          "required": [
+            "definition"
+          ]
+        },
+        "ChangeEventAttributes": {
+          "required": [
+            "changed_resource"
+          ]
+        },
+        "DemInferredJourneyItem": {
+          "oneOf": [
+            {
+              "$ref": "#/components/schemas/DemInferredJourneyIgnoredData"
+            },
+            {
+              "$ref": "#/components/schemas/DemInferredJourneyCandidateData"
+            }
+          ]
+        },
+        "AWSIntegration": {
+          "required": [
+            "type"
+          ]
+        },
+        "AiGatewayBudgetAttributes": {
+          "required": [
+            "monitor_id",
+            "name",
+            "tags",
+            "capacity_microcents",
+            "window_policy",
+            "warning_threshold",
+            "enforcement",
+            "enabled",
+            "created_by",
+            "created_at",
+            "updated_at"
+          ]
+        },
+        "AiGatewayBudgetInstanceDimensionAttributes": {
+          "required": [
+            "budget_id",
+            "window_start",
+            "dim",
+            "values",
+            "truncated"
+          ]
+        },
+        "AiGatewayBudgetInstanceListResponse": {
+          "required": [
+            "data"
+          ]
+        },
+        "AiGatewayBudgetInstancesSummaryAttributes": {
+          "required": [
+            "budget_id",
+            "window_start",
+            "instance_count",
+            "total_spend_microcents",
+            "over_warning_threshold_count",
+            "exceeded_capacity_count"
+          ]
+        },
+        "AiGatewayBudgetListAttributes": {
+          "required": [
+            "monitor_id",
+            "name",
+            "tags",
+            "capacity_microcents",
+            "window_policy",
+            "warning_threshold",
+            "enforcement",
+            "enabled",
+            "created_by",
+            "created_at",
+            "updated_at",
+            "window_start",
+            "window_end",
+            "current_spend_microcents",
+            "current_period_capacity_microcents"
+          ]
+        },
+        "AiGatewayCaptureOverride": {
+          "required": [
+            "created_at",
+            "id",
+            "mode",
+            "name",
+            "revision",
+            "scope",
+            "updated_at"
+          ]
+        },
+        "AiGatewayCaptureOverrideResponseDataAttributes": {
+          "required": [
+            "mode",
+            "name",
+            "revision",
+            "scope"
+          ]
+        },
+        "AiGatewayGovernanceAttributes": {
+          "required": [
+            "data_capture_mode"
+          ]
+        },
+        "AiGatewayModelGroupAttributes": {
+          "required": [
+            "name",
+            "models",
+            "providers",
+            "routing_rules",
+            "created_at",
+            "updated_at",
+            "allow_fast_mode",
+            "max_reasoning_level"
+          ]
+        },
+        "AiGatewayPolicyTarget": {
+          "required": [
+            "priority"
+          ]
+        },
+        "AiGatewayRateLimitAttributes": {
+          "required": [
+            "name",
+            "tags",
+            "is_template",
+            "template_split_dims",
+            "mode",
+            "enabled",
+            "revision",
+            "created_by",
+            "updated_by",
+            "created_at",
+            "updated_at"
+          ]
+        },
+        "ArbitraryRuleResponseDataAttributes": {
+          "required": [
+            "costs_to_allocate",
+            "created",
+            "enabled",
+            "order_id",
+            "provider",
+            "rule_name",
+            "strategy",
+            "type",
+            "updated",
+            "version"
+          ]
+        },
+        "CloudInventorySyncConfigAttributes": {
+          "required": [
+            "aws_bucket_name",
+            "aws_account_id",
+            "aws_region"
+          ]
+        },
+        "IncidentIntegrationMetadataAttributes": {
+          "required": [
+            "integration_type"
+          ]
+        },
+        "LLMObsExperimentDataAttributesResponse": {
+          "required": [
+            "project_id",
+            "name",
+            "description",
+            "metadata",
+            "config",
+            "created_at",
+            "updated_at"
+          ]
+        },
+        "OrgConnection": {
+          "required": [
+            "id",
+            "type",
+            "attributes"
+          ]
+        },
+        "ReportScheduleListResponseData": {
+          "required": [
+            "id",
+            "type",
+            "attributes"
+          ]
+        },
+        "ReportScheduleResponseData": {
+          "required": [
+            "id",
+            "type",
+            "attributes"
+          ]
+        },
+        "RulesetRespDataAttributes": {
+          "required": [
+            "enabled",
+            "name",
+            "position",
+            "rules",
+            "version"
+          ]
+        },
+        "SBOMComponent": {
+          "required": [
+            "type",
+            "name",
+            "version"
+          ]
+        },
+        "ScannedAssetMetadataLastSuccess": {
+          "required": null
+        },
+        "AiCustomRuleItem": {
+          "required": [
+            "name",
+            "created_at",
+            "created_by"
+          ]
+        },
+        "BlueprintAttributes": {
+          "properties": {
+            "definition": {
+              "$ref": null,
+              "type": "object"
+            }
+          }
+        },
+        "APMTraceSpan": {
+          "properties": {
+            "parentID": {
+              "format": "uint64"
+            },
+            "spanID": {
+              "format": "uint64"
+            },
+            "traceID": {
+              "format": "uint64"
+            }
+          }
+        },
+        "SummarizedSpan": {
+          "properties": {
+            "parentID": {
+              "format": "uint64"
+            },
+            "spanID": {
+              "format": "uint64"
+            }
+          }
+        }
+      }
+    }
+  },
+  "values": {
+    "NumberFormatUnitCanonical": {
+      "type": [
+        "canonical_unit"
+      ]
+    },
+    "NumberFormatUnitCustom": {
+      "type": [
+        "custom_unit_label"
+      ]
+    },
+    "SunburstWidgetLegendTable": {
+      "type": [
+        "table",
+        "none"
+      ]
+    },
+    "SunburstWidgetLegendInlineAutomatic": {
+      "type": [
+        "inline",
+        "automatic"
+      ]
+    },
+    "IncidentFieldAttributesSingleValue": {
+      "type": [
+        "dropdown",
+        "textbox"
+      ]
+    },
+    "IncidentFieldAttributesMultipleValue": {
+      "type": [
+        "multiselect",
+        "textarray",
+        "metrictag",
+        "autocomplete"
+      ]
+    },
+    "EntityResponseIncludedSchema": {
+      "type": [
+        "schema"
+      ]
+    },
+    "EntityResponseIncludedRawSchema": {
+      "type": [
+        "rawSchema"
+      ]
+    },
+    "EntityResponseIncludedRelatedEntity": {
+      "type": [
+        "relatedEntity"
+      ]
+    },
+    "EntityResponseIncludedOncall": {
+      "type": [
+        "oncall"
+      ]
+    },
+    "EntityResponseIncludedIncident": {
+      "type": [
+        "incident"
+      ]
+    },
+    "SecurityMonitoringStandardRulePayload": {
+      "type": [
+        "api_security",
+        "application_security",
+        "log_detection",
+        "workload_activity",
+        "workload_security"
+      ]
+    },
+    "SecurityMonitoringSignalRulePayload": {
+      "type": [
+        "signal_correlation"
+      ]
+    },
+    "SecurityMonitoringStandardRuleCreatePayload": {
+      "type": [
+        "api_security",
+        "application_security",
+        "log_detection",
+        "workload_activity",
+        "workload_security"
+      ]
+    },
+    "SecurityMonitoringSignalRuleCreatePayload": {
+      "type": [
+        "signal_correlation"
+      ]
+    },
+    "CloudConfigurationRuleCreatePayload": {
+      "type": [
+        "cloud_configuration"
+      ]
+    },
+    "SecurityMonitoringStandardRuleResponse": {
+      "type": [
+        "log_detection",
+        "infrastructure_configuration",
+        "workload_security",
+        "cloud_configuration",
+        "application_security",
+        "api_security",
+        "workload_activity",
+        "workload_hardening"
+      ]
+    },
+    "SecurityMonitoringSignalRuleResponse": {
+      "type": [
+        "signal_correlation"
+      ]
+    },
+    "CloudConfigurationRulePayload": {
+      "type": [
+        "cloud_configuration"
+      ]
+    },
+    "TreeMapWidgetRequest": {
+      "response_format": [
+        "scalar"
+      ]
+    },
+    "TimeseriesWidgetRequest": {
+      "response_format": [
+        "timeseries"
+      ]
+    }
+  },
+  "fileCorrections": {
+    "Tests/Fixtures/v1.yaml": {
+      "components": {
+        "securitySchemes": null
+      }
+    }
+  },
+  "renames": {
+    "Tests/Fixtures/v1.yaml": {
+      "AWSEventBridgeAccountConfiguration": "V1AWSEventBridgeAccountConfiguration",
+      "AWSEventBridgeCreateRequest": "V1AWSEventBridgeCreateRequest",
+      "AWSEventBridgeCreateResponse": "V1AWSEventBridgeCreateResponse",
+      "AWSEventBridgeDeleteRequest": "V1AWSEventBridgeDeleteRequest",
+      "AWSEventBridgeDeleteResponse": "V1AWSEventBridgeDeleteResponse",
+      "AWSEventBridgeListResponse": "V1AWSEventBridgeListResponse",
+      "ApplicationKeyResponse": "V1ApplicationKeyResponse",
+      "ContentEncoding": "V1ContentEncoding",
+      "Creator": "V1Creator",
+      "DashboardType": "V1DashboardType",
+      "Event": "V1Event",
+      "EventCreateRequest": "V1EventCreateRequest",
+      "EventCreateResponse": "V1EventCreateResponse",
+      "EventPriority": "V1EventPriority",
+      "EventResponse": "V1EventResponse",
+      "EventsAggregation": "V1EventsAggregation",
+      "HTTPLog": "V1HTTPLog",
+      "HTTPLogError": "V1HTTPLogError",
+      "HTTPLogItem": "V1HTTPLogItem",
+      "IntakePayloadAccepted": "V1IntakePayloadAccepted",
+      "Log": "V1Log",
+      "LogsListRequest": "V1LogsListRequest",
+      "LogsListResponse": "V1LogsListResponse",
+      "LogsSort": "V1LogsSort",
+      "MetricContentEncoding": "V1MetricContentEncoding",
+      "MetricMetadata": "V1MetricMetadata",
+      "MonitorType": "V1MonitorType",
+      "Organization": "V1Organization",
+      "ProductAnalyticsAudienceAccountSubquery": "V1ProductAnalyticsAudienceAccountSubquery",
+      "ProductAnalyticsAudienceFilters": "V1ProductAnalyticsAudienceFilters",
+      "ProductAnalyticsAudienceSegmentSubquery": "V1ProductAnalyticsAudienceSegmentSubquery",
+      "ProductAnalyticsAudienceUserSubquery": "V1ProductAnalyticsAudienceUserSubquery",
+      "ProductAnalyticsBaseQuery": "V1ProductAnalyticsBaseQuery",
+      "ProductAnalyticsEventQuery": "V1ProductAnalyticsEventQuery",
+      "SyntheticsTestOptions": "V1SyntheticsTestOptions",
+      "User": "V1User",
+      "UserResponse": "V1UserResponse",
+      "WidgetDefinition": "V1WidgetDefinition",
+      "WidgetLiveSpan": "V1WidgetLiveSpan"
+    }
+  },
+  "paths": {
+    "/api/v2/dem/journeys/{public_journey_id}/suite": "/api/v2/dem/journeys/{journey_id}/suite",
+    "/api/v2/deployment_gates/{id}": "/api/v2/deployment_gates/{gate_id}",
+    "/api/v2/providers/{provider_id}/model": "/api/v2/providers/{id}/model",
+    "/api/v2/providers/{provider_id}/model-pricing": "/api/v2/providers/{id}/model-pricing",
+    "/api/v2/providers/{provider_id}/models": "/api/v2/providers/{id}/models",
+    "/api/v2/providers/{provider_id}/models/bulk": "/api/v2/providers/{id}/models/bulk",
+    "/api/v2/providers/{provider_id}/models/{canonical}": "/api/v2/providers/{id}/models/{canonical}",
+    "/api/v2/providers/{provider_id}/models/{canonical}/pricing": "/api/v2/providers/{id}/models/{canonical}/pricing",
+    "/api/v2/rum/applications/{app_id}/geoip_processing": "/api/v2/rum/applications/{id}/geoip_processing",
+    "/api/v2/rum/applications/{app_id}/relationships/retention_filters": "/api/v2/rum/applications/{id}/relationships/retention_filters",
+    "/api/v2/rum/applications/{app_id}/retention_filter_suggestions": "/api/v2/rum/applications/{id}/retention_filter_suggestions",
+    "/api/v2/rum/applications/{app_id}/retention_filters": "/api/v2/rum/applications/{id}/retention_filters",
+    "/api/v2/rum/applications/{app_id}/retention_filters/exclusion": "/api/v2/rum/applications/{id}/retention_filters/exclusion",
+    "/api/v2/rum/applications/{app_id}/retention_filters/exclusion/{ef_id}": "/api/v2/rum/applications/{id}/retention_filters/exclusion/{ef_id}",
+    "/api/v2/rum/applications/{app_id}/retention_filters/permanent": "/api/v2/rum/applications/{id}/retention_filters/permanent",
+    "/api/v2/rum/applications/{app_id}/retention_filters/permanent/{permanent_rf_id}": "/api/v2/rum/applications/{id}/retention_filters/permanent/{permanent_rf_id}",
+    "/api/v2/rum/applications/{app_id}/retention_filters/{rf_id}": "/api/v2/rum/applications/{id}/retention_filters/{rf_id}",
+    "/api/v2/team/{super_team_id}/member_teams": "/api/v2/team/{team_id}/member_teams",
+    "/api/v2/team/{super_team_id}/member_teams/{member_team_id}": "/api/v2/team/{team_id}/member_teams/{member_team_id}",
+    "/api/v2/users/{user_uuid}/memberships": "/api/v2/users/{user_id}/memberships"
+  },
+  "steps": {
+    "/api/unstable/fleet/agents/{agent_key}": "agent",
+    "/api/unstable/fleet/schedules/{id}": "schedule",
+    "/api/v1/dashboard/public/{token}": "share",
+    "/api/v1/logs/config/indexes/{name}": "index",
+    "/api/v1/org/{public_id}": "org",
+    "/api/v1/synthetics/private-locations/{location_id}": "privateLocation",
+    "/api/v1/synthetics/tests/{public_id}": "test",
+    "/api/v1/user/{user_handle}": "user",
+    "/api/v2/actions-datastores/{datastore_id}": "actionsDatastore",
+    "/api/v2/actions/execution-policies/{policy_id}": "executionPolicy",
+    "/api/v2/apm/config/retention-filters/{filter_id}": "retentionFilter",
+    "/api/v2/app-builder/blueprints/slugs/{slugs}": "slug",
+    "/api/v2/bits-ai/investigations/{id}": "investigation",
+    "/api/v2/budgets/{id}": "budget",
+    "/api/v2/cases/{case_id}/custom_attributes/{custom_attribute_key}": "customAttribute",
+    "/api/v2/cases/{case_id}/watchers/{user_uuid}": "watcher",
+    "/api/v2/cloud_security_management/custom_frameworks/{handle}/{version}": "customFramework",
+    "/api/v2/cloudinventoryservice/syncconfigs/{id}": "syncconfig",
+    "/api/v2/cost/account_filters/{cloud_account_id}": "accountFilter",
+    "/api/v2/cost/arbitrary_rule/{rule_id}": "arbitraryRule",
+    "/api/v2/cost/tag_descriptions/{tag_key}": "tagDescription",
+    "/api/v2/cost/tag_keys/{tag_key}": "tagKey",
+    "/api/v2/dashboard/{dashboard_id}/shared/secure-embed/{token}": "secureEmbed",
+    "/api/v2/data-capture/overrides/{id}": "override",
+    "/api/v2/deletion/requests/{id}": "request",
+    "/api/v2/deployment_gates/{gate_id}": "deploymentGate",
+    "/api/v2/deployment_gates/{gate_id}/rules/{id}": "rule",
+    "/api/v2/fleet/access_scopes/{id}": "accessScope",
+    "/api/v2/fleet/agents/{agent_key}": "agent",
+    "/api/v2/fleet/config_policies/{id}": "configPolicy",
+    "/api/v2/fleet/schedules/{id}": "schedule",
+    "/api/v2/governance/tag_rules/{rule_id}": "tagRule",
+    "/api/v2/governance/telemetry_quotas/{quota_id}": "telemetryQuota",
+    "/api/v2/identity_providers/{idp_id}": "identityProvider",
+    "/api/v2/idp/entity_integrations/{integration_id}": "entityIntegration",
+    "/api/v2/incidents/config/google-chat-configurations/{id}": "googleChatConfiguration",
+    "/api/v2/incidents/config/google-meet-configurations/{id}": "googleMeetConfiguration",
+    "/api/v2/incidents/config/impact-fields/{field_id}": "impactField",
+    "/api/v2/incidents/config/notification-rules/{id}": "notificationRule",
+    "/api/v2/incidents/config/notification-templates/{id}": "notificationTemplate",
+    "/api/v2/incidents/config/postmortem-templates/{template_id}": "postmortemTemplate",
+    "/api/v2/incidents/config/user-defined-fields/{field_id}": "userDefinedField",
+    "/api/v2/incidents/config/user-defined-roles/{role_id}": "userDefinedRole",
+    "/api/v2/incidents/{incident_id}/timestamp-overrides/{id}": "timestampOverride",
+    "/api/v2/integration/google-chat/organizations/app/named-spaces/{domain_name}/{space_display_name}": "namedSpace",
+    "/api/v2/integration/google-chat/organizations/{organization_binding_id}/organization-handles/{handle_id}": "organizationHandle",
+    "/api/v2/integration/ms-teams/configuration/tenant-based-handles/{handle_id}": "tenantBasedHandle",
+    "/api/v2/integration/ms-teams/configuration/workflows-webhook-handles/{handle_id}": "workflowsWebhookHandle",
+    "/api/v2/integration/oci/tenancies/{tenancy_ocid}": "tenancy",
+    "/api/v2/integration/servicenow/assignment_groups/{instance_id}": "assignmentGroup",
+    "/api/v2/integration/servicenow/business_services/{instance_id}": "businessService",
+    "/api/v2/integration/servicenow/users/{instance_id}": "user",
+    "/api/v2/llm-obs/v1/annotation-queues/{queue_id}": "annotationQueue",
+    "/api/v2/llm-obs/v1/annotation-queues/{queue_id}/annotated-interactions/{interaction_id}": "annotatedInteraction",
+    "/api/v2/llm-obs/v1/integrations/{integration}/{account_id}": "integrationAccount",
+    "/api/v2/llm-obs/v1/topic-discovery-configs/{config_id}": "topicDiscoveryConfig",
+    "/api/v2/llm-obs/v1/{project_id}": "project",
+    "/api/v2/llm-obs/v2/{project_id}": "projectV2",
+    "/api/v2/metrics/agent-filtering-rules/{id}": "agentFilteringRule",
+    "/api/v2/metrics/derived-metrics/{metric_name}": "derivedMetric",
+    "/api/v2/metrics/historical-metrics-configurations/{metric_name}": "historicalMetricsConfiguration",
+    "/api/v2/metrics/server-filtering-rules/{id}": "serverFilteringRule",
+    "/api/v2/metrics/tag-aggregation-rules/{id}": "tagAggregationRule",
+    "/api/v2/metrics/tag-indexing-rules/{id}": "tagIndexingRule",
+    "/api/v2/model-groups/{id}": "modelGroup",
+    "/api/v2/monitor/notification_rule/{rule_id}": "notificationRule",
+    "/api/v2/oauth2/clients/{client_uuid}": "client",
+    "/api/v2/on-call/escalation-policies/{policy_id}": "escalationPolicy",
+    "/api/v2/on-call/users/{user_id}/notification-channels/{channel_id}": "notificationChannel",
+    "/api/v2/on-call/users/{user_id}/notification-rules/{rule_id}": "notificationRule",
+    "/api/v2/org_connections/{connection_id}": "orgConnection",
+    "/api/v2/personal_access_tokens/{token_id}": "personalAccessToken",
+    "/api/v2/policies/{inbound}": "policy",
+    "/api/v2/providers/{id}": "provider",
+    "/api/v2/providers/{id}/models/{canonical}": "model",
+    "/api/v2/rate-limits/{id}": "rateLimit",
+    "/api/v2/reference-tables/tables/{id}": "table",
+    "/api/v2/reporting/schedule/{schedule_uuid}": "schedule",
+    "/api/v2/rum/applications/{id}": "application",
+    "/api/v2/rum/applications/{id}/retention_filters/exclusion/{ef_id}": "exclusion",
+    "/api/v2/rum/applications/{id}/retention_filters/permanent/{permanent_rf_id}": "permanent",
+    "/api/v2/rum/applications/{id}/retention_filters/{rf_id}": "retentionFilter",
+    "/api/v2/rum/config/retention-quota/{scope_type}/{scope_id}": "retentionQuota",
+    "/api/v2/rum/config/teams-ownership/mappings/{id}": "mapping",
+    "/api/v2/rum/operations/strong_links/{rum_operation_id}/{feature_id}": "strongLink",
+    "/api/v2/saml_configurations/{saml_config_uuid}": "samlConfiguration",
+    "/api/v2/security/application_security/data_scanners/{scanner_id}": "dataScanner",
+    "/api/v2/security/code_security/iac_custom_rules/{rule_id}": "iacCustomRule",
+    "/api/v2/security/findings/automation/default_inbox_rules/{rule_id}": "defaultInboxRule",
+    "/api/v2/security/findings/automation/due_date_rules/{rule_id}": "dueDateRule",
+    "/api/v2/security/findings/automation/inbox_rules/{rule_id}": "inboxRule",
+    "/api/v2/security/findings/automation/mute_rules/{rule_id}": "muteRule",
+    "/api/v2/security/findings/automation/severity_modifier_rules/{rule_id}": "severityModifierRule",
+    "/api/v2/security/findings/automation/ticket_creation_rules/{rule_id}": "ticketCreationRule",
+    "/api/v2/security/ownership/{resource_id}/{owner_type}": "ownership",
+    "/api/v2/security/signals/notification_rules/{id}": "notificationRule",
+    "/api/v2/security/vulnerabilities/notification_rules/{id}": "notificationRule",
+    "/api/v2/security_monitoring/security_agent/outreach_policy/allowed_domains/{domain}": "allowedDomain",
+    "/api/v2/security_monitoring/security_agent/skills/{knowledge_id}": "skill",
+    "/api/v2/security_monitoring/terraform/{resource_type}/{resource_id}": "terraform",
+    "/api/v2/service_accounts/{service_account_id}/access_tokens/{token_id}": "accessToken",
+    "/api/v2/static-analysis/ai/rulesets/{ruleset_name}/rules/{rule_name}/revisions/{id}": "revision",
+    "/api/v2/static-analysis/custom/rulesets/{ruleset_name}/rules/{rule_name}/revisions/{id}": "revision",
+    "/api/v2/statuspages/{page_id}/degradation_templates/{template_id}": "degradationTemplate",
+    "/api/v2/statuspages/{page_id}/maintenance_templates/{template_id}": "maintenanceTemplate",
+    "/api/v2/synthetics/api-multistep/subtests/{public_id}": "subtest",
+    "/api/v2/synthetics/suites/{public_id}": "suite",
+    "/api/v2/synthetics/tests/{public_id}": "test",
+    "/api/v2/team-hierarchy-links/{link_id}": "teamHierarchyLink",
+    "/api/v2/team/{team_id}/notification-rules/{rule_id}": "notificationRule",
+    "/api/v2/usage/admin/temporary-grant-requests/{request_id}": "temporaryGrantRequest",
+    "/api/v2/usage/quotas/{quota_namespace}/{id}": "quota",
+    "/api/v2/usage/temporary-grant-requests/{request_id}": "temporaryGrantRequest",
+    "/api/v2/user_invitations/{user_invitation_uuid}": "userInvitation",
+    "/api/v2/web-integrations/{integration_name}": "webIntegration",
+    "/api/v2/widgets/{experience_type}/{uuid}": "widget"
+  },
+  "operations": {
+    "GET /api/unstable/fleet/agents/{agent_key}/tracers": "list",
+    "GET /api/unstable/fleet/tracers": "list",
+    "GET /api/v1/api_key": "list",
+    "GET /api/v1/application_key": "list",
+    "GET /api/v1/dashboard": "list",
+    "GET /api/v1/dashboard/lists/manual": "list",
+    "GET /api/v1/events": "list",
+    "GET /api/v1/hosts": "list",
+    "GET /api/v1/integration/aws": "list",
+    "GET /api/v1/integration/aws/event_bridge": "list",
+    "GET /api/v1/integration/aws/filtering": "list",
+    "GET /api/v1/logs/config/indexes": "list",
+    "GET /api/v1/metrics": "list",
+    "GET /api/v1/monitor/groups/search": "callAsFunction",
+    "GET /api/v1/monitor/search": "callAsFunction",
+    "GET /api/v1/notebooks": "list",
+    "GET /api/v1/org": "list",
+    "GET /api/v1/search": "callAsFunction",
+    "GET /api/v1/slo": "list",
+    "GET /api/v1/slo/correction": "list",
+    "GET /api/v1/slo/search": "callAsFunction",
+    "GET /api/v1/slo/{slo_id}/corrections": "list",
+    "GET /api/v1/synthetics/locations": "list",
+    "GET /api/v1/synthetics/tests": "list",
+    "GET /api/v1/synthetics/tests/search": "callAsFunction",
+    "GET /api/v1/synthetics/variables": "list",
+    "GET /api/v1/tags/hosts": "list",
+    "GET /api/v1/user": "list",
+    "GET /api/v1/validate": "callAsFunction",
+    "GET /api/v2/actions-datastores": "list",
+    "GET /api/v2/actions-datastores/{datastore_id}/items": "list",
+    "GET /api/v2/actions/app_key_registrations": "list",
+    "GET /api/v2/actions/execution-policies": "list",
+    "GET /api/v2/agenthealth/hosts/{resource_id}/issues": "list",
+    "GET /api/v2/agenthealth/issues": "list",
+    "GET /api/v2/agentless_scanning/accounts/aws": "list",
+    "GET /api/v2/agentless_scanning/accounts/azure": "list",
+    "GET /api/v2/agentless_scanning/accounts/gcp": "list",
+    "GET /api/v2/agentless_scanning/ondemand/aws": "list",
+    "GET /api/v2/annotation": "list",
+    "GET /api/v2/api_keys": "list",
+    "GET /api/v2/apicatalog/api": "list",
+    "GET /api/v2/apm/config/metrics": "list",
+    "GET /api/v2/apm/config/retention-filters": "list",
+    "GET /api/v2/app-builder/apps": "list",
+    "GET /api/v2/app-builder/apps/{app_id}/versions": "list",
+    "GET /api/v2/app-builder/blueprints": "list",
+    "GET /api/v2/app-builder/tags": "list",
+    "GET /api/v2/application_keys": "list",
+    "GET /api/v2/audit/events": "list",
+    "GET /api/v2/authn_mappings": "list",
+    "GET /api/v2/bits-ai/investigations": "list",
+    "GET /api/v2/budgets": "list",
+    "GET /api/v2/budgets/{id}/instances": "list",
+    "GET /api/v2/budgets/{id}/instances/dimensions": "list",
+    "GET /api/v2/cases": "list",
+    "GET /api/v2/cases/link": "list",
+    "GET /api/v2/cases/projects": "list",
+    "GET /api/v2/cases/projects/favorites": "list",
+    "GET /api/v2/cases/projects/{project_id}/notification_rules": "list",
+    "GET /api/v2/cases/projects/{project_id}/rules": "list",
+    "GET /api/v2/cases/types": "list",
+    "GET /api/v2/cases/types/custom_attributes": "list",
+    "GET /api/v2/cases/types/{case_type_id}/custom_attributes": "list",
+    "GET /api/v2/cases/views": "list",
+    "GET /api/v2/cases/{case_id}/timelines": "list",
+    "GET /api/v2/cases/{case_id}/watchers": "list",
+    "GET /api/v2/catalog/entity": "list",
+    "GET /api/v2/catalog/kind": "list",
+    "GET /api/v2/catalog/relation": "list",
+    "GET /api/v2/ci/github/accounts": "list",
+    "GET /api/v2/ci/pipelines/events": "list",
+    "GET /api/v2/ci/tests/events": "list",
+    "GET /api/v2/cloud-integration/{integration}/accounts": "list",
+    "GET /api/v2/container_images": "list",
+    "GET /api/v2/containers": "list",
+    "GET /api/v2/cost/anomalies": "list",
+    "GET /api/v2/cost/arbitrary_rule": "list",
+    "GET /api/v2/cost/arbitrary_rule/status": "list",
+    "GET /api/v2/cost/aws_cur_config": "list",
+    "GET /api/v2/cost/azure_uc_config": "list",
+    "GET /api/v2/cost/budgets": "list",
+    "GET /api/v2/cost/cloud_accounts": "list",
+    "GET /api/v2/cost/custom_costs": "list",
+    "GET /api/v2/cost/gcp_uc_config": "list",
+    "GET /api/v2/cost/oci_config": "list",
+    "GET /api/v2/cost/tag_descriptions": "list",
+    "GET /api/v2/cost/tag_keys": "list",
+    "GET /api/v2/cost/tag_metadata": "list",
+    "GET /api/v2/cost/tag_metadata/currency": "list",
+    "GET /api/v2/cost/tag_metadata/metrics": "list",
+    "GET /api/v2/cost/tag_metadata/months": "list",
+    "GET /api/v2/cost/tag_metadata/orchestrators": "list",
+    "GET /api/v2/cost/tag_metadata/tag_sources": "list",
+    "GET /api/v2/cost/tags": "list",
+    "GET /api/v2/cost/unit_costs": "list",
+    "GET /api/v2/cost_by_tag/monthly_cost_attribution": "list",
+    "GET /api/v2/csm/onboarding/agents": "list",
+    "GET /api/v2/csm/onboarding/serverless/agents": "list",
+    "GET /api/v2/csm/settings/agentless_hosts": "list",
+    "GET /api/v2/csm/settings/agentless_hosts/facets": "list",
+    "GET /api/v2/csm/settings/hosts": "list",
+    "GET /api/v2/csm/settings/hosts/facets": "list",
+    "GET /api/v2/current_user/application_keys": "list",
+    "GET /api/v2/dashboard/lists/manual/{dashboard_list_id}/dashboards": "list",
+    "GET /api/v2/dashboard/{dashboard_id}/shared": "list",
+    "GET /api/v2/dashboards/usage": "list",
+    "GET /api/v2/datasets": "list",
+    "GET /api/v2/deletion/requests": "list",
+    "GET /api/v2/dem/journeys/inferred/search": "callAsFunction",
+    "GET /api/v2/dem/journeys/search": "callAsFunction",
+    "GET /api/v2/dem/journeys/{journey_id}/recommended-tests": "list",
+    "GET /api/v2/deployment_gates": "list",
+    "GET /api/v2/deployment_gates/evaluations": "list",
+    "GET /api/v2/deployment_gates/evaluations/rules": "list",
+    "GET /api/v2/downtime": "list",
+    "GET /api/v2/error-tracking/ingestion/skip_reasons": "list",
+    "GET /api/v2/eudm/devices": "list",
+    "GET /api/v2/events": "list",
+    "GET /api/v2/events/config/pipelines": "list",
+    "GET /api/v2/experiments": "list",
+    "GET /api/v2/experiments/bandits": "list",
+    "GET /api/v2/experiments/bandits/{bandit_id}/policies": "list",
+    "GET /api/v2/experiments/exposure-sql-models": "list",
+    "GET /api/v2/experiments/holdouts": "list",
+    "GET /api/v2/experiments/holdouts/{holdout_id}/experiments": "list",
+    "GET /api/v2/experiments/holdouts/{holdout_id}/results": "list",
+    "GET /api/v2/experiments/metric-collections": "list",
+    "GET /api/v2/experiments/metric-sql-models": "list",
+    "GET /api/v2/experiments/metrics": "list",
+    "GET /api/v2/experiments/protocols": "list",
+    "GET /api/v2/experiments/subject-types": "list",
+    "GET /api/v2/experiments/{experiment_id}/holdouts": "list",
+    "GET /api/v2/experiments/{experiment_id}/metric-groups": "list",
+    "GET /api/v2/experiments/{experiment_id}/results": "list",
+    "GET /api/v2/feature-flags": "list",
+    "GET /api/v2/feature-flags/environments": "list",
+    "GET /api/v2/feature-flags/history": "list",
+    "GET /api/v2/feature-flags/history/export": "callAsFunction",
+    "GET /api/v2/feature-flags/saved-filters": "list",
+    "GET /api/v2/fleet/access_scopes": "list",
+    "GET /api/v2/fleet/agent_versions": "list",
+    "GET /api/v2/fleet/agents": "list",
+    "GET /api/v2/fleet/config_policies": "list",
+    "GET /api/v2/fleet/deployments": "list",
+    "GET /api/v2/fleet/schedules": "list",
+    "GET /api/v2/folders": "list",
+    "GET /api/v2/folders/{folder_id}/items": "list",
+    "GET /api/v2/forms": "list",
+    "GET /api/v2/global_orgs": "list",
+    "GET /api/v2/governance/control": "list",
+    "GET /api/v2/governance/control/{detection_type}/detections": "list",
+    "GET /api/v2/governance/insights": "list",
+    "GET /api/v2/governance/tag_rules": "list",
+    "GET /api/v2/governance/telemetry_quotas": "list",
+    "GET /api/v2/gpu/benchmarks": "list",
+    "GET /api/v2/gpu/benchmarks/datasets": "list",
+    "GET /api/v2/gpu/benchmarks/{benchmark_id}/runs": "list",
+    "GET /api/v2/gpu/benchmarks/{benchmark_id}/sweeps": "list",
+    "GET /api/v2/identity_providers": "list",
+    "GET /api/v2/identity_providers/{idp_id}/users": "list",
+    "GET /api/v2/incidents": "list",
+    "GET /api/v2/incidents/config/global/incident-handles": "list",
+    "GET /api/v2/incidents/config/impact-fields": "list",
+    "GET /api/v2/incidents/config/notification-rules": "list",
+    "GET /api/v2/incidents/config/notification-templates": "list",
+    "GET /api/v2/incidents/config/postmortem-templates": "list",
+    "GET /api/v2/incidents/config/rules": "list",
+    "GET /api/v2/incidents/config/statuses": "list",
+    "GET /api/v2/incidents/config/transition-forms": "list",
+    "GET /api/v2/incidents/config/types": "list",
+    "GET /api/v2/incidents/config/types/org-settings": "list",
+    "GET /api/v2/incidents/config/user-defined-fields": "list",
+    "GET /api/v2/incidents/config/user-defined-roles": "list",
+    "GET /api/v2/incidents/search": "callAsFunction",
+    "GET /api/v2/incidents/{incident_id}/attachments": "list",
+    "GET /api/v2/incidents/{incident_id}/impacts": "list",
+    "GET /api/v2/incidents/{incident_id}/relationships/integrations": "list",
+    "GET /api/v2/incidents/{incident_id}/relationships/todos": "list",
+    "GET /api/v2/incidents/{incident_id}/responders": "list",
+    "GET /api/v2/incidents/{incident_id}/timestamp-overrides": "list",
+    "GET /api/v2/integration-interfaces/anthropic-usage-and-costs/accounts": "list",
+    "GET /api/v2/integration-interfaces/azure-openai/accounts": "list",
+    "GET /api/v2/integration-interfaces/chatgpt-enterprise/accounts": "list",
+    "GET /api/v2/integration-interfaces/claude-compliance/accounts": "list",
+    "GET /api/v2/integration-interfaces/coreweave-cloud/accounts": "list",
+    "GET /api/v2/integration-interfaces/databricks/accounts": "list",
+    "GET /api/v2/integration-interfaces/elastic-cloud/accounts": "list",
+    "GET /api/v2/integration-interfaces/github-costs/accounts": "list",
+    "GET /api/v2/integration-interfaces/nebius-cloud/accounts": "list",
+    "GET /api/v2/integration-interfaces/openai-audit-logs/accounts": "list",
+    "GET /api/v2/integration-interfaces/openai-codex/accounts": "list",
+    "GET /api/v2/integration-interfaces/openai-compliance/accounts": "list",
+    "GET /api/v2/integration-interfaces/openai-model-inference/accounts": "list",
+    "GET /api/v2/integration-interfaces/openai-usage-and-costs/accounts": "list",
+    "GET /api/v2/integration-interfaces/snowflake/accounts": "list",
+    "GET /api/v2/integration-interfaces/temporal-cloud-openmetrics/accounts": "list",
+    "GET /api/v2/integration-interfaces/twilio/accounts": "list",
+    "GET /api/v2/integration/aws/accounts": "list",
+    "GET /api/v2/integration/aws/available_namespaces": "list",
+    "GET /api/v2/integration/aws/event_bridge": "list",
+    "GET /api/v2/integration/aws/logs/services": "list",
+    "GET /api/v2/integration/gcp/accounts": "list",
+    "GET /api/v2/integration/google-chat/organizations": "list",
+    "GET /api/v2/integration/google-chat/organizations/{organization_binding_id}/organization-handles": "list",
+    "GET /api/v2/integration/google-chat/organizations/{organization_binding_id}/target-audiences": "list",
+    "GET /api/v2/integration/jira/accounts": "list",
+    "GET /api/v2/integration/jira/issue-templates": "list",
+    "GET /api/v2/integration/ms-teams/configuration/tenant-based-handles": "list",
+    "GET /api/v2/integration/ms-teams/configuration/workflows-webhook-handles": "list",
+    "GET /api/v2/integration/oci/products": "list",
+    "GET /api/v2/integration/oci/tenancies": "list",
+    "GET /api/v2/integration/opsgenie/accounts": "list",
+    "GET /api/v2/integration/opsgenie/services": "list",
+    "GET /api/v2/integration/servicenow/handles": "list",
+    "GET /api/v2/integration/servicenow/instances": "list",
+    "GET /api/v2/integration/slack/user-bindings": "list",
+    "GET /api/v2/integration/statuspage/url_settings": "list",
+    "GET /api/v2/integration/webhooks/configuration/auth-method": "list",
+    "GET /api/v2/integrations": "list",
+    "GET /api/v2/integrations/cloudflare/accounts": "list",
+    "GET /api/v2/integrations/confluent-cloud/accounts": "list",
+    "GET /api/v2/integrations/confluent-cloud/accounts/{account_id}/resources": "list",
+    "GET /api/v2/integrations/fastly/accounts": "list",
+    "GET /api/v2/integrations/fastly/accounts/{account_id}/services": "list",
+    "GET /api/v2/integrations/okta/accounts": "list",
+    "GET /api/v2/kubernetes/autoscaling/clusters/{cluster_name}/recommendations/periodic": "list",
+    "GET /api/v2/llm-obs/v1/annotation-queues": "list",
+    "GET /api/v2/llm-obs/v1/evaluators/custom": "list",
+    "GET /api/v2/llm-obs/v1/experiments": "list",
+    "GET /api/v2/llm-obs/v1/experiments/{experiment_id}/events": "list",
+    "GET /api/v2/llm-obs/v1/projects": "list",
+    "GET /api/v2/llm-obs/v1/prompts": "list",
+    "GET /api/v2/llm-obs/v1/prompts/{prompt_id}/versions": "list",
+    "GET /api/v2/llm-obs/v1/spans/events": "list",
+    "GET /api/v2/llm-obs/v1/topic-discovery-clustered-points": "list",
+    "GET /api/v2/llm-obs/v1/topic-discovery-configs": "list",
+    "GET /api/v2/llm-obs/v1/topic-discovery-runs": "list",
+    "GET /api/v2/llm-obs/v1/topic-discovery-templates": "list",
+    "GET /api/v2/llm-obs/v1/topic-discovery-topics": "list",
+    "GET /api/v2/llm-obs/v1/topic-discovery-topics/with-cluster-points": "list",
+    "GET /api/v2/llm-obs/v1/{project_id}/datasets": "list",
+    "GET /api/v2/llm-obs/v1/{project_id}/datasets/{dataset_id}/export": "callAsFunction",
+    "GET /api/v2/llm-obs/v1/{project_id}/datasets/{dataset_id}/records": "list",
+    "GET /api/v2/llm-obs/v1/{project_id}/datasets/{dataset_id}/versions": "list",
+    "GET /api/v2/llm-obs/v2/experiments/{experiment_id}/events": "list",
+    "GET /api/v2/llm-obs/v3/experiments/{experiment_id}/events": "list",
+    "GET /api/v2/logs/archive_searches": "list",
+    "GET /api/v2/logs/config/archives": "list",
+    "GET /api/v2/logs/config/archives/{archive_id}/readers": "list",
+    "GET /api/v2/logs/config/custom-destinations": "list",
+    "GET /api/v2/logs/config/metrics": "list",
+    "GET /api/v2/logs/config/restriction_queries": "list",
+    "GET /api/v2/logs/config/restriction_queries/{restriction_query_id}/roles": "list",
+    "GET /api/v2/logs/events": "list",
+    "GET /api/v2/maintenance_windows": "list",
+    "GET /api/v2/metrics": "list",
+    "GET /api/v2/metrics/agent-filtering-entries": "list",
+    "GET /api/v2/metrics/agent-filtering-rules": "list",
+    "GET /api/v2/metrics/filtering-rules": "list",
+    "GET /api/v2/metrics/list-tag-indexing-rule-exemptions": "list",
+    "GET /api/v2/metrics/metadata": "list",
+    "GET /api/v2/metrics/server-filtering-entries": "list",
+    "GET /api/v2/metrics/server-filtering-rules": "list",
+    "GET /api/v2/metrics/tag-aggregation-estimates": "list",
+    "GET /api/v2/metrics/tag-aggregation-rules": "list",
+    "GET /api/v2/metrics/tag-indexing-rules": "list",
+    "GET /api/v2/metrics/{metric_name}/active-configurations": "list",
+    "GET /api/v2/metrics/{metric_name}/all-tags": "list",
+    "GET /api/v2/metrics/{metric_name}/assets": "list",
+    "GET /api/v2/metrics/{metric_name}/tag-cardinalities": "list",
+    "GET /api/v2/metrics/{metric_name}/tag-indexing-rules": "list",
+    "GET /api/v2/metrics/{metric_name}/tags": "list",
+    "GET /api/v2/metrics/{metric_name}/volumes": "list",
+    "GET /api/v2/model-groups": "list",
+    "GET /api/v2/model-lab-api/facet-keys": "list",
+    "GET /api/v2/model-lab-api/facet-values": "list",
+    "GET /api/v2/model-lab-api/project-facet-keys": "list",
+    "GET /api/v2/model-lab-api/project-facet-values": "list",
+    "GET /api/v2/model-lab-api/projects": "list",
+    "GET /api/v2/model-lab-api/projects/{project_id}/artifacts": "list",
+    "GET /api/v2/model-lab-api/runs": "list",
+    "GET /api/v2/model-lab-api/runs/{run_id}/artifacts": "list",
+    "GET /api/v2/models": "list",
+    "GET /api/v2/monitor/notification_rule": "list",
+    "GET /api/v2/monitor/policy": "list",
+    "GET /api/v2/monitor/template": "list",
+    "GET /api/v2/monitor/{monitor_id}/downtime_matches": "list",
+    "GET /api/v2/ndm/devices": "list",
+    "GET /api/v2/ndm/interfaces": "list",
+    "GET /api/v2/network/connections/aggregate": "list",
+    "GET /api/v2/network/dns/aggregate": "list",
+    "GET /api/v2/obs-pipelines/pipelines": "list",
+    "GET /api/v2/on-call/escalation-policies": "list",
+    "GET /api/v2/on-call/pages": "list",
+    "GET /api/v2/on-call/schedules": "list",
+    "GET /api/v2/on-call/schedules/{schedule_id}/overrides": "list",
+    "GET /api/v2/on-call/teams": "list",
+    "GET /api/v2/on-call/users/{user_id}/notification-channels": "list",
+    "GET /api/v2/on-call/users/{user_id}/notification-rules": "list",
+    "GET /api/v2/org": "list",
+    "GET /api/v2/org_authorized_clients": "list",
+    "GET /api/v2/org_authorized_clients/{org_authorized_client_id}/user_authorized_clients": "list",
+    "GET /api/v2/org_configs": "list",
+    "GET /api/v2/org_connections": "list",
+    "GET /api/v2/org_group_memberships": "list",
+    "GET /api/v2/org_group_policies": "list",
+    "GET /api/v2/org_group_policy_configs": "list",
+    "GET /api/v2/org_group_policy_overrides": "list",
+    "GET /api/v2/org_group_policy_suggestions": "list",
+    "GET /api/v2/org_groups": "list",
+    "GET /api/v2/permissions": "list",
+    "GET /api/v2/personal_access_tokens": "list",
+    "GET /api/v2/policies": "list",
+    "GET /api/v2/posture_management/findings": "list",
+    "GET /api/v2/powerpacks": "list",
+    "GET /api/v2/processes": "list",
+    "GET /api/v2/product-analytics/{entity}/mapping/connections": "list",
+    "GET /api/v2/product-catalog/skus": "list",
+    "GET /api/v2/provider-models": "list",
+    "GET /api/v2/providers": "list",
+    "GET /api/v2/providers/{id}/models": "list",
+    "GET /api/v2/rate-limits": "list",
+    "GET /api/v2/rate-limits/instances/summary": "list",
+    "GET /api/v2/rate-limits/usage": "list",
+    "GET /api/v2/rate-limits/{id}/instances": "list",
+    "GET /api/v2/reference-tables/tables": "list",
+    "GET /api/v2/reference-tables/tables/{id}/rows": "get",
+    "GET /api/v2/reference-tables/tables/{id}/rows/list": "callAsFunction",
+    "GET /api/v2/remote_config/products/asm/waf/custom_rules": "list",
+    "GET /api/v2/remote_config/products/asm/waf/exclusion_filters": "list",
+    "GET /api/v2/remote_config/products/asm/waf/policies": "list",
+    "GET /api/v2/remote_config/products/cws/agent_rules": "list",
+    "GET /api/v2/remote_config/products/cws/policy": "list",
+    "GET /api/v2/remote_config/products/cws/policy/download": "callAsFunction",
+    "GET /api/v2/replay/heatmap/snapshots": "list",
+    "GET /api/v2/reporting/dataset/{dataset_id}/schedules": "list",
+    "GET /api/v2/reporting/schedule/list": "callAsFunction",
+    "GET /api/v2/roles": "list",
+    "GET /api/v2/roles/templates": "list",
+    "GET /api/v2/roles/{role_id}/permissions": "list",
+    "GET /api/v2/roles/{role_id}/users": "list",
+    "GET /api/v2/routing-rules": "list",
+    "GET /api/v2/routing-rules/get": "callAsFunction",
+    "GET /api/v2/rum/applications": "list",
+    "GET /api/v2/rum/applications/{id}/retention_filter_suggestions": "list",
+    "GET /api/v2/rum/applications/{id}/retention_filters": "list",
+    "GET /api/v2/rum/applications/{id}/retention_filters/exclusion": "list",
+    "GET /api/v2/rum/applications/{id}/retention_filters/permanent": "list",
+    "GET /api/v2/rum/config/archive": "list",
+    "GET /api/v2/rum/config/metrics": "list",
+    "GET /api/v2/rum/config/teams-ownership/mappings": "list",
+    "GET /api/v2/rum/config/teams-ownership/rules": "list",
+    "GET /api/v2/rum/events": "list",
+    "GET /api/v2/rum/operations/search": "callAsFunction",
+    "GET /api/v2/rum/operations/strong_links": "list",
+    "GET /api/v2/rum/recover/requests": "list",
+    "GET /api/v2/rum/replay/playlists": "list",
+    "GET /api/v2/rum/replay/playlists/{playlist_id}/sessions": "list",
+    "GET /api/v2/rum/replay/sessions/{session_id}/watchers": "list",
+    "GET /api/v2/rum/replay/viewership-history/sessions": "list",
+    "GET /api/v2/saml_configurations": "list",
+    "GET /api/v2/scorecard/campaigns": "list",
+    "GET /api/v2/scorecard/outcomes": "list",
+    "GET /api/v2/scorecard/rules": "list",
+    "GET /api/v2/scorecard/scorecards": "list",
+    "GET /api/v2/seats/users": "list",
+    "GET /api/v2/security-entities/risk-scores": "list",
+    "GET /api/v2/security/application_security/data_scanners": "list",
+    "GET /api/v2/security/code_security/iac_custom_rules": "list",
+    "GET /api/v2/security/code_security/iac_custom_rules/{rule_id}/revisions": "list",
+    "GET /api/v2/security/findings": "list",
+    "GET /api/v2/security/findings/automation/default_inbox_rules": "list",
+    "GET /api/v2/security/findings/automation/due_date_rules": "list",
+    "GET /api/v2/security/findings/automation/inbox_rules": "list",
+    "GET /api/v2/security/findings/automation/mute_rules": "list",
+    "GET /api/v2/security/findings/automation/severity_modifier_rules": "list",
+    "GET /api/v2/security/findings/automation/ticket_creation_rules": "list",
+    "GET /api/v2/security/findings/notification_rules": "list",
+    "GET /api/v2/security/ownership/{resource_id}/history": "list",
+    "GET /api/v2/security/ownership/{resource_id}/{owner_type}/history": "list",
+    "GET /api/v2/security/remediation_groups": "list",
+    "GET /api/v2/security/sboms": "list",
+    "GET /api/v2/security/scanned-assets-metadata": "list",
+    "GET /api/v2/security/siem/ioc-explorer": "list",
+    "GET /api/v2/security/vulnerabilities": "list",
+    "GET /api/v2/security/vulnerable-assets": "list",
+    "GET /api/v2/security_monitoring/batch-migrations": "list",
+    "GET /api/v2/security_monitoring/batch-migrations/{batch_id}/resources": "list",
+    "GET /api/v2/security_monitoring/configuration/critical_assets": "list",
+    "GET /api/v2/security_monitoring/configuration/integration_config": "list",
+    "GET /api/v2/security_monitoring/configuration/security_filters": "list",
+    "GET /api/v2/security_monitoring/configuration/security_filters/versions": "list",
+    "GET /api/v2/security_monitoring/configuration/suppressions": "list",
+    "GET /api/v2/security_monitoring/content_packs/states": "list",
+    "GET /api/v2/security_monitoring/datasets": "list",
+    "GET /api/v2/security_monitoring/entity_context": "list",
+    "GET /api/v2/security_monitoring/entity_context/recently_updated": "list",
+    "GET /api/v2/security_monitoring/events/{event_id}/matching_signals": "list",
+    "GET /api/v2/security_monitoring/rules": "list",
+    "GET /api/v2/security_monitoring/rules/health": "list",
+    "GET /api/v2/security_monitoring/sample_log_generation/subscriptions": "list",
+    "GET /api/v2/security_monitoring/security_agent/investigations": "list",
+    "GET /api/v2/security_monitoring/security_agent/situational_knowledge": "list",
+    "GET /api/v2/security_monitoring/security_agent/skills": "list",
+    "GET /api/v2/security_monitoring/signal_grouping/strategies": "list",
+    "GET /api/v2/security_monitoring/signals": "list",
+    "GET /api/v2/security_monitoring/signals/{signal_id}/investigation_queries": "list",
+    "GET /api/v2/security_monitoring/signals/{signal_id}/suggested_actions": "list",
+    "GET /api/v2/sensitive-data-scanner/config": "list",
+    "GET /api/v2/sensitive-data-scanner/config/standard-patterns": "list",
+    "GET /api/v2/sensitive-data-scanner/groups": "list",
+    "GET /api/v2/service_accounts/{service_account_id}/access_tokens": "list",
+    "GET /api/v2/service_accounts/{service_account_id}/application_keys": "list",
+    "GET /api/v2/services/definitions": "list",
+    "GET /api/v2/siem-historical-detections/histsignals": "list",
+    "GET /api/v2/siem-historical-detections/jobs": "list",
+    "GET /api/v2/siem-historical-detections/jobs/{job_id}/histsignals": "list",
+    "GET /api/v2/slo/report/{report_id}/download": "callAsFunction",
+    "GET /api/v2/sourcemaps/list": "callAsFunction",
+    "GET /api/v2/spans/events": "list",
+    "GET /api/v2/static-analysis-sca/licenses/list": "callAsFunction",
+    "GET /api/v2/static-analysis/ai/memory": "list",
+    "GET /api/v2/static-analysis/ai/prompts": "list",
+    "GET /api/v2/static-analysis/ai/rulesets": "list",
+    "GET /api/v2/static-analysis/ai/rulesets/{ruleset_name}/rules/{rule_name}/revisions": "list",
+    "GET /api/v2/static-analysis/codegen/rulesets": "list",
+    "GET /api/v2/static-analysis/custom/rulesets": "list",
+    "GET /api/v2/static-analysis/custom/rulesets/{ruleset_name}/rules/{rule_name}/revisions": "list",
+    "GET /api/v2/static-analysis/secrets/rules": "list",
+    "GET /api/v2/statuspages": "list",
+    "GET /api/v2/statuspages/degradations": "list",
+    "GET /api/v2/statuspages/maintenances": "list",
+    "GET /api/v2/statuspages/{page_id}/access_policies/email": "list",
+    "GET /api/v2/statuspages/{page_id}/components": "list",
+    "GET /api/v2/statuspages/{page_id}/degradation_templates": "list",
+    "GET /api/v2/statuspages/{page_id}/maintenance_templates": "list",
+    "GET /api/v2/synthetics/api-multistep/subtests/{public_id}/parents": "list",
+    "GET /api/v2/synthetics/downtimes": "list",
+    "GET /api/v2/synthetics/suites/search": "callAsFunction",
+    "GET /api/v2/synthetics/tests/browser/{public_id}/results": "list",
+    "GET /api/v2/synthetics/tests/poll_results": "list",
+    "GET /api/v2/synthetics/tests/{public_id}/parent-suites": "list",
+    "GET /api/v2/synthetics/tests/{public_id}/results": "list",
+    "GET /api/v2/synthetics/tests/{public_id}/version_history": "list",
+    "GET /api/v2/tags/enrichment": "list",
+    "GET /api/v2/tags/enrichment/status": "list",
+    "GET /api/v2/team": "list",
+    "GET /api/v2/team-hierarchy-links": "list",
+    "GET /api/v2/team/connections": "list",
+    "GET /api/v2/team/sync": "list",
+    "GET /api/v2/team/{team_id}/links": "list",
+    "GET /api/v2/team/{team_id}/member_teams": "list",
+    "GET /api/v2/team/{team_id}/members": "list",
+    "GET /api/v2/team/{team_id}/memberships": "list",
+    "GET /api/v2/team/{team_id}/notification-rules": "list",
+    "GET /api/v2/team/{team_id}/permission-settings": "list",
+    "GET /api/v2/usage/admin/temporary-grant-requests": "list",
+    "GET /api/v2/usage/billing_dimension_mapping": "list",
+    "GET /api/v2/usage/cost_by_org": "list",
+    "GET /api/v2/usage/estimated_cost": "list",
+    "GET /api/v2/usage/historical_cost": "list",
+    "GET /api/v2/usage/hourly_usage": "list",
+    "GET /api/v2/usage/monthly_resources": "list",
+    "GET /api/v2/usage/projected_cost": "list",
+    "GET /api/v2/usage/temporary-grant-requests": "list",
+    "GET /api/v2/user_authorized_clients": "list",
+    "GET /api/v2/users": "list",
+    "GET /api/v2/users/{user_id}/identity_providers": "list",
+    "GET /api/v2/users/{user_id}/memberships": "list",
+    "GET /api/v2/users/{user_id}/orgs": "list",
+    "GET /api/v2/users/{user_id}/permissions": "list",
+    "GET /api/v2/validate": "callAsFunction",
+    "GET /api/v2/web-integrations/{integration_name}/accounts": "list",
+    "GET /api/v2/wif/aws/intake_mapping": "list",
+    "GET /api/v2/wif/aws/persona_mapping": "list",
+    "GET /api/v2/wif/github/intake_mapping": "list",
+    "GET /api/v2/wif/github/persona_mapping": "list",
+    "GET /api/v2/wif/oidc/intake_mapping": "list",
+    "GET /api/v2/wif/oidc/persona_mapping": "list",
+    "GET /api/v2/wif/oidc/provider": "list",
+    "GET /api/v2/wif/terraform/persona_mapping": "list",
+    "GET /api/v2/workflows": "list",
+    "GET /api/v2/workflows/{workflow_id}/instances": "list",
+    "POST /api/v1/downtime/cancel/by_scope": "callAsFunction",
+    "POST /api/v1/integration/aws/logs/check_async": "callAsFunction",
+    "POST /api/v1/logs-queries/list": "callAsFunction",
+    "POST /api/v1/monitor/validate": "callAsFunction",
+    "POST /api/v1/slo/bulk_delete": "callAsFunction",
+    "POST /api/v1/synthetics/tests/delete": "callAsFunction",
+    "POST /api/v1/synthetics/tests/trigger": "callAsFunction",
+    "POST /api/v2/ai-guard/evaluate": "callAsFunction",
+    "POST /api/v2/audit/events/search": "callAsFunction",
+    "POST /api/v2/budgets/{id}/instances/reset": "callAsFunction",
+    "POST /api/v2/cases/aggregate": "callAsFunction",
+    "POST /api/v2/catalog/entity/preview": "callAsFunction",
+    "POST /api/v2/ci/pipelines/analytics/aggregate": "callAsFunction",
+    "POST /api/v2/ci/pipelines/events/search": "callAsFunction",
+    "POST /api/v2/ci/tests/analytics/aggregate": "callAsFunction",
+    "POST /api/v2/ci/tests/events/search": "callAsFunction",
+    "POST /api/v2/cost/arbitrary_rule/reorder": "callAsFunction",
+    "POST /api/v2/cost/budget/csv/validate": "callAsFunction",
+    "POST /api/v2/cost/budget/validate": "callAsFunction",
+    "POST /api/v2/cost/recommendations/aggregate": "callAsFunction",
+    "POST /api/v2/ddsql/query/tabular": "callAsFunction",
+    "POST /api/v2/ddsql/query/tabular/fetch": "callAsFunction",
+    "POST /api/v2/error-tracking/issues/search": "callAsFunction",
+    "POST /api/v2/events/search": "callAsFunction",
+    "POST /api/v2/experiments/holdouts/{holdout_id}/results/refresh": "callAsFunction",
+    "POST /api/v2/experiments/holdouts/{holdout_id}/runs/cancel": "callAsFunction",
+    "POST /api/v2/experiments/results/refresh": "callAsFunction",
+    "POST /api/v2/experiments/{experiment_id}/results/refresh": "callAsFunction",
+    "POST /api/v2/fleet/deployments/configure": "callAsFunction",
+    "POST /api/v2/fleet/deployments/upgrade": "callAsFunction",
+    "POST /api/v2/forms/create_and_publish": "callAsFunction",
+    "POST /api/v2/forms/{form_id}/versions/upsert_and_publish": "callAsFunction",
+    "POST /api/v2/governance/detections/mitigate": "callAsFunction",
+    "POST /api/v2/gpu/benchmarks/test-connection": "callAsFunction",
+    "POST /api/v2/gpu/benchmarks/{benchmark_id}/runs/import": "callAsFunction",
+    "POST /api/v2/incidents/import": "callAsFunction",
+    "POST /api/v2/integration/aws/generate_new_external_id": "callAsFunction",
+    "POST /api/v2/integration/aws/validate_ccm_config": "callAsFunction",
+    "POST /api/v2/integration/aws/validate_managed_policy": "callAsFunction",
+    "POST /api/v2/llm-obs/v1/annotation-queues/{queue_id}/annotations/delete": "callAsFunction",
+    "POST /api/v2/llm-obs/v1/annotation-queues/{queue_id}/interactions/delete": "callAsFunction",
+    "POST /api/v2/llm-obs/v1/experimentation/search": "callAsFunction",
+    "POST /api/v2/llm-obs/v1/experimentation/simple-search": "callAsFunction",
+    "POST /api/v2/llm-obs/v1/experiments/delete": "callAsFunction",
+    "POST /api/v2/llm-obs/v1/projects/delete": "callAsFunction",
+    "POST /api/v2/llm-obs/v1/spans/events/search": "callAsFunction",
+    "POST /api/v2/llm-obs/v1/{project_id}/datasets/delete": "callAsFunction",
+    "POST /api/v2/llm-obs/v1/{project_id}/datasets/{dataset_id}/records/delete": "callAsFunction",
+    "POST /api/v2/llm-obs/v2/{project_id}/datasets/{dataset_id}/records/upload": "callAsFunction",
+    "POST /api/v2/logs#Content-Type=application/logplex-1": "createLogplex",
+    "POST /api/v2/logs#Content-Type=text/plain": "createText",
+    "POST /api/v2/logs/analytics/aggregate": "callAsFunction",
+    "POST /api/v2/logs/events/search": "callAsFunction",
+    "POST /api/v2/model-lab-api/projects/{project_id}/star": "callAsFunction",
+    "POST /api/v2/model-lab-api/runs/{run_id}/pin": "callAsFunction",
+    "POST /api/v2/monitor/template/validate": "callAsFunction",
+    "POST /api/v2/oauth2/register": "callAsFunction",
+    "POST /api/v2/obs-pipelines/pipelines/validate": "callAsFunction",
+    "POST /api/v2/org/disable": "callAsFunction",
+    "POST /api/v2/org_group_memberships/bulk_delete": "callAsFunction",
+    "POST /api/v2/product-analytics/accounts/query": "callAsFunction",
+    "POST /api/v2/product-analytics/analytics/list": "callAsFunction",
+    "POST /api/v2/product-analytics/analytics/scalar": "callAsFunction",
+    "POST /api/v2/product-analytics/analytics/timeseries": "callAsFunction",
+    "POST /api/v2/product-analytics/journey/funnel": "callAsFunction",
+    "POST /api/v2/product-analytics/journey/list": "callAsFunction",
+    "POST /api/v2/product-analytics/journey/scalar": "callAsFunction",
+    "POST /api/v2/product-analytics/journey/timeseries": "callAsFunction",
+    "POST /api/v2/product-analytics/retention/grid": "callAsFunction",
+    "POST /api/v2/product-analytics/retention/list": "callAsFunction",
+    "POST /api/v2/product-analytics/retention/scalar": "callAsFunction",
+    "POST /api/v2/product-analytics/retention/timeseries": "callAsFunction",
+    "POST /api/v2/product-analytics/sankey": "callAsFunction",
+    "POST /api/v2/product-analytics/users/event_filtered_query": "callAsFunction",
+    "POST /api/v2/product-analytics/users/query": "callAsFunction",
+    "POST /api/v2/query/scalar": "callAsFunction",
+    "POST /api/v2/query/timeseries": "callAsFunction",
+    "POST /api/v2/reporting/print": "callAsFunction",
+    "POST /api/v2/rum/analytics/aggregate": "callAsFunction",
+    "POST /api/v2/rum/events/search": "callAsFunction",
+    "POST /api/v2/security/code_security/iac_custom_rules/validate": "callAsFunction",
+    "POST /api/v2/security/findings/automation/due_date_rules/reorder": "callAsFunction",
+    "POST /api/v2/security/findings/automation/inbox_rules/reorder": "callAsFunction",
+    "POST /api/v2/security/findings/automation/mute_rules/reorder": "callAsFunction",
+    "POST /api/v2/security/findings/automation/severity_modifier_rules/reorder": "callAsFunction",
+    "POST /api/v2/security/findings/automation/ticket_creation_rules/reorder": "callAsFunction",
+    "POST /api/v2/security/findings/notification_rules/preview": "callAsFunction",
+    "POST /api/v2/security/findings/search": "callAsFunction",
+    "POST /api/v2/security/siem/ioc-explorer/triage": "callAsFunction",
+    "POST /api/v2/security_monitoring/cloud_workload_security/agent_events/search": "callAsFunction",
+    "POST /api/v2/security_monitoring/configuration/integration_config/validate": "callAsFunction",
+    "POST /api/v2/security_monitoring/configuration/notification_rules/send_notification_preview": "callAsFunction",
+    "POST /api/v2/security_monitoring/rules/bulk_export": "callAsFunction",
+    "POST /api/v2/security_monitoring/rules/convert": "callAsFunction",
+    "POST /api/v2/security_monitoring/rules/test": "callAsFunction",
+    "POST /api/v2/security_monitoring/signals/search": "callAsFunction",
+    "POST /api/v2/siem-historical-detections/histsignals/search": "callAsFunction",
+    "POST /api/v2/siem-historical-detections/jobs/signal_convert": "callAsFunction",
+    "POST /api/v2/spans/analytics/aggregate": "callAsFunction",
+    "POST /api/v2/spans/events/search": "callAsFunction",
+    "POST /api/v2/static-analysis-sca/vulnerabilities/resolve-vulnerable-symbols": "callAsFunction",
+    "POST /api/v2/static-analysis/custom/rulesets/{ruleset_name}/rules/{rule_name}/revisions/revert": "callAsFunction",
+    "POST /api/v2/static-analysis/static-analysis-server/analyze": "callAsFunction",
+    "POST /api/v2/static-analysis/static-analysis-server/get-ast": "callAsFunction",
+    "POST /api/v2/statuspages/{page_id}/degradations/backfill": "callAsFunction",
+    "POST /api/v2/statuspages/{page_id}/maintenances/backfill": "callAsFunction",
+    "POST /api/v2/stegadography/get-widgets": "callAsFunction",
+    "POST /api/v2/synthetics/suites/bulk-delete": "callAsFunction",
+    "POST /api/v2/synthetics/tests/bulk-delete": "callAsFunction",
+    "POST /api/v2/synthetics/tests/{public_id}/files/download": "callAsFunction",
+    "POST /api/v2/synthetics/tests/{public_id}/files/multipart-upload-abort": "callAsFunction",
+    "POST /api/v2/synthetics/tests/{public_id}/files/multipart-upload-complete": "callAsFunction",
+    "POST /api/v2/tags/enrichment/reorder": "callAsFunction",
+    "POST /api/v2/tags/enrichment/validate-query": "callAsFunction",
+    "POST /api/v2/team/sync": "callAsFunction",
+    "POST /v1/input#Content-Type=application/logplex-1": "createLogplex",
+    "POST /v1/input#Content-Type=text/plain": "createText",
+    "PUT /api/v1/api_key/{key}": "update",
+    "PUT /api/v1/application_key/{key}": "update",
+    "PUT /api/v1/dashboard/public/{token}": "update",
+    "PUT /api/v1/downtime/{downtime_id}": "update",
+    "PUT /api/v1/integration/aws": "update",
+    "PUT /api/v1/integration/aws/generate_new_external_id": "update",
+    "PUT /api/v1/integration/azure": "update",
+    "PUT /api/v1/integration/gcp": "update",
+    "PUT /api/v1/integration/webhooks/configuration/custom-variables/{custom_variable_name}": "update",
+    "PUT /api/v1/integration/webhooks/configuration/webhooks/{webhook_name}": "update",
+    "PUT /api/v1/metrics/{metric_name}": "update",
+    "PUT /api/v1/monitor/{monitor_id}": "update",
+    "PUT /api/v1/org/{public_id}": "update",
+    "PUT /api/v1/synthetics/tests/{public_id}/status": "update",
+    "PUT /api/v1/synthetics/variables/{variable_id}": "update",
+    "PUT /api/v1/user/{user_handle}": "update",
+    "PUT /api/v2/cases/projects/{project_id}/notification_rules/{notification_rule_id}": "update",
+    "PUT /api/v2/cases/types/{case_type_id}/custom_attributes/{custom_attribute_id}": "update",
+    "PUT /api/v2/cases/views/{view_id}": "update",
+    "PUT /api/v2/cloudinventoryservice/syncconfigs": "update",
+    "PUT /api/v2/cost/budget": "update",
+    "PUT /api/v2/dashboard/lists/manual/{dashboard_list_id}/dashboards": "update",
+    "PUT /api/v2/feature-flags/environments/{environment_id}": "update",
+    "PUT /api/v2/feature-flags/{feature_flag_id}": "update",
+    "PUT /api/v2/feature-flags/{feature_flag_id}/variants/{variant_id}": "update",
+    "PUT /api/v2/governance/control/{detection_type}/notification_settings": "update",
+    "PUT /api/v2/maintenance_windows/{maintenance_window_id}": "update",
+    "PUT /api/v2/metrics/tag-indexing-rules/{id}": "update",
+    "PUT /api/v2/on-call/teams/{team_id}/routing-rules": "update",
+    "PUT /api/v2/on-call/users/{user_id}/notification-rules/{rule_id}": "update",
+    "PUT /api/v2/product-analytics/{entity}/mapping/connection": "update",
+    "PUT /api/v2/routing-rules": "update",
+    "PUT /api/v2/scorecard/rules/{rule_id}": "update",
+    "PUT /api/v2/security_monitoring/rules/{rule_id}": "update",
+    "PUT /api/v2/static-analysis/custom/rulesets/{ruleset_name}/rules": "update",
+    "PUT /api/v2/team/{team_id}/notification-rules/{rule_id}": "update",
+    "PUT /api/v2/team/{team_id}/permission-settings/{action}": "update"
+  }
+}

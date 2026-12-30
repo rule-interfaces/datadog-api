@@ -1,0 +1,35 @@
+public import Datadog_Types_1
+public import Datadog_Types_7
+public import JSON
+public import JSON_Macros
+
+extension Datadog {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct SignalEntitiesData: Hashable, Sendable, JSON.Coded {
+        public var attributes: Datadog.SignalEntitiesAttributes
+        public var id: String
+        public let type: Datadog.SignalEntitiesData.TypeValue
+
+        public init(attributes: Datadog.SignalEntitiesAttributes, id: String) {
+            self.attributes = attributes
+            self.id = id
+            self.type = .entities
+        }
+
+        private init(attributes: Datadog.SignalEntitiesAttributes, id: String, type: Datadog.SignalEntitiesData.TypeValue) {
+            self.attributes = attributes
+            self.id = id
+            self.type = type
+        }
+    }
+}
+
+extension Datadog.SignalEntitiesData.TypeValue {
+    public var description: String { rawValue }
+}
+
+extension Datadog.SignalEntitiesData {
+    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
+        case entities
+    }
+}

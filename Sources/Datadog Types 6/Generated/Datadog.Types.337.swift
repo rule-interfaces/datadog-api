@@ -1,0 +1,16 @@
+public import Datadog_Types_1
+public import JSON
+public import JSON_Macros
+
+extension Datadog {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct ProductAnalyticsJourneyAudienceAccountQuery: Hashable, Sendable, JSON.Coded {
+        public var name: String
+        public var query: String?
+
+        public init(name: String, query: String? = nil) {
+            self.name = name
+            self.query = query
+        }
+    }
+}
