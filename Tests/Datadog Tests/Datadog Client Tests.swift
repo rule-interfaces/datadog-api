@@ -41,9 +41,13 @@
                 over: network
             )
 
-            _ = try await Datadog.Path(Datadog.API(over: client)).v2.logs.create(.init(), .init(), [
-                .init(message: "Hello", ddsource: "nginx", ddtags: "env:staging", hostname: "i-012345678", service: "payment")
-            ])
+            _ = try await Datadog.Path(Datadog.API(over: client)).v2.logs.create(
+                .init(),
+                .init(),
+                [
+                    .init(message: "Hello", ddsource: "nginx", ddtags: "env:staging", hostname: "i-012345678", service: "payment")
+                ]
+            )
 
             #expect(asked.withLock { $0.count } == 1)
             let request = try #require(asked.withLock { $0.first })

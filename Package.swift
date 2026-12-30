@@ -1897,13 +1897,13 @@ let package = Package(
         .target(
             name: "Datadog Test Support",
             dependencies: [
-                .target(name: "Datadog"),
+                .target(name: "Datadog")
             ]
         ),
         .executableTarget(
             name: "Datadog Generator",
             dependencies: [
-                .product(name: "OpenAPI Interface Command", package: "openapi", condition: .when(traits: ["Generator"])),
+                .product(name: "OpenAPI Interface Command", package: "openapi", condition: .when(traits: ["Generator"]))
             ]
         ),
         .testTarget(
