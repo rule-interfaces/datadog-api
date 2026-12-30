@@ -25,10 +25,11 @@ extension `Datadog Example Tests` {
     @Test
     func `the example of a trace is read and written, with span numbers above those of a signed integer`() async throws {
         let example =
-            #"{"data":{"attributes":{"is_truncated":false,"spans":[{"service":"web-store","name":"web.request","resource":"GET /products","#
-            + #""traceID":12376211733897805824,"spanID":9876543210987654321,"parentID":0,"startTime":1716800000000000000,"#
-            + #""endTime":1716800000500000000,"duration":500000000,"error":0,"type":"web","meta":{"env":"production"},"#
-            + #""metrics":{},"traceIDFull":"0000000000000000abc1230000000000"}]},"id":"12376211733897805824","type":"trace"}}"#
+            #"{"data":{"attributes":{"is_truncated":false,"spans":[{"duration":500000000,"endTime":1716800000500000000,"error":0,"#
+            + #""meta":{"env":"production"},"metrics":{},"name":"web.request","parentID":0,"resource":"GET /products","#
+            + #""service":"web-store","spanID":9876543210987654321,"startTime":1716800000000000000,"#
+            + #""traceID":12376211733897805824,"traceIDFull":"0000000000000000abc1230000000000","type":"web"}]},"#
+            + #""id":"12376211733897805824","type":"trace"}}"#
 
         let reply = try await Self.answering(example).v2.trace("12376211733897805824").get()
 
