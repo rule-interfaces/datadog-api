@@ -4,7 +4,7 @@
     "Tests/Fixtures/v1.yaml"
   ],
   "root": "/api",
-  "moduleShare": 60,
+  "typesShare": 60,
   "corrections": {
     "servers": [
       {

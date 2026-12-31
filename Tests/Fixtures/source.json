@@ -1,0 +1,20 @@
+[
+  {
+    "url": "https://raw.githubusercontent.com/DataDog/datadog-api-client-python/master/.generator/schemas/v1/openapi.yaml",
+    "file": "Tests/Fixtures/v1.yaml"
+  },
+  {
+    "url": "https://raw.githubusercontent.com/DataDog/datadog-api-client-python/master/.generator/schemas/v2/openapi.yaml",
+    "file": "Tests/Fixtures/v2.yaml"
+  },
+  {
+    "url": "https://raw.githubusercontent.com/DataDog/datadog-api-client-python/master/LICENSE",
+    "file": "Tests/Fixtures/LICENSE",
+    "unchanged": true
+  },
+  {
+    "url": "https://raw.githubusercontent.com/DataDog/datadog-api-client-python/master/NOTICE",
+    "file": "Tests/Fixtures/NOTICE",
+    "unchanged": true
+  }
+]
