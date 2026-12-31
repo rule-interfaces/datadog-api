@@ -38,6 +38,7 @@ let package = Package(
         .package(url: "https://github.com/rule-codes/ietf-rfc-9562", branch: "main"),
         .package(url: "https://github.com/rule-codes/interface", branch: "main"),
         .package(url: "https://github.com/rule-codes/json", branch: "main", traits: ["IETF_RFC_3339", "IETF_RFC_9562", "Macros"]),
+        .package(url: "https://github.com/rule-codes/product", branch: "main", traits: ["Macro"]),
         .package(
             url: "https://github.com/rule-codes/openapi",
             branch: "main",
@@ -616,6 +617,7 @@ let package = Package(
                 .product(name: "JSON IETF RFC 3339", package: "json"),
                 .product(name: "JSON IETF RFC 9562", package: "json"),
                 .product(name: "JSON Macros", package: "json"),
+                .product(name: "Product Macro", package: "product"),
             ]
         ),
         .target(
