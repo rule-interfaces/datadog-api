@@ -1,11 +1,13 @@
 # Notice
 
-`v1.yaml` and `v2.yaml` in this folder are Datadog's own descriptions of its API, copied on 30 December 2026 from
-https://github.com/DataDog/datadog-api-client-python at commit `ecf7493ffb30269cb699f794e539300ae9d4619d`, where they
-are `.generator/schemas/v1/openapi.yaml` and `.generator/schemas/v2/openapi.yaml`. They are unchanged.
+`v1.yaml` and `v2.yaml` in this folder are Datadog's own descriptions of its API, copied unchanged from
+https://github.com/DataDog/datadog-api-client-python, where they are `.generator/schemas/v1/openapi.yaml` and
+`.generator/schemas/v2/openapi.yaml` on `master`. The weekly update (`.github/workflows/update.yml`) copies them again, from the
+addresses in `source.json`, so the history of each file says when its copy was made.
 
 They are Copyright 2020-Present Datadog, Inc. and licensed under the Apache License 2.0. Its text is in `LICENSE` and
-Datadog's own notice is in `NOTICE`, both unchanged from that commit. This package is not affiliated with Datadog.
+Datadog's own notice is in `NOTICE`, both unchanged from there; the update stops when either changes. This package is
+not affiliated with Datadog.
 
 ## One namespace
 
