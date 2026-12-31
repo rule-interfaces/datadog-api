@@ -1,6 +1,7 @@
 #if (os(macOS) || os(Linux)) && !DEBUG
     import Benchmark
     import Coder
+    import Datadog_Types_1
     import Datadog_Types_8
     import IETF_RFC_3339
     import Testing
