@@ -4,28 +4,15 @@ public import JSON_Macros
 
 extension Datadog {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct RelationshipToOrganizationData: Hashable, Sendable, JSON.Coded {
-        public var id: String
-        public let type: Datadog.RelationshipToOrganizationData.TypeValue
+    public struct RuleBasedViewRuleStats: Hashable, Sendable, JSON.Coded {
+        public var fail: Int64
+        public var muted: Int64
+        public var pass: Int64
 
-        public init(id: String) {
-            self.id = id
-            self.type = .orgs
+        public init(fail: Int64, muted: Int64, pass: Int64) {
+            self.fail = fail
+            self.muted = muted
+            self.pass = pass
         }
-
-        private init(id: String, type: Datadog.RelationshipToOrganizationData.TypeValue) {
-            self.id = id
-            self.type = type
-        }
-    }
-}
-
-extension Datadog.RelationshipToOrganizationData.TypeValue {
-    public var description: String { rawValue }
-}
-
-extension Datadog.RelationshipToOrganizationData {
-    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case orgs
     }
 }

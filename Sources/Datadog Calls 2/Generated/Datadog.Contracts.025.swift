@@ -1,27 +1,22 @@
-public import Coder
 public import Datadog_Calls_1
-import Datadog_Contracts_9
-public import Datadog_Types_15
-public import Datadog_Types_16
-public import IETF_RFC_9562
+import Datadog_Contracts_5
+public import Datadog_Types_23
+public import Datadog_Types_24
 
-extension Datadog.Path.V2.FeatureFlags {
-    public struct Environment: Sendable {
+extension Datadog.Path.V2.IntegrationInterfaces.NebiusCloud {
+    public struct Accounts: Sendable {
         package let contract: DatadogContracts.API
-        package let environmentId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>
     }
 }
 
-extension Datadog.Path.V2.FeatureFlags {
-    public func environment(_ environmentId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>) -> Datadog.Path.V2.FeatureFlags.Environment { .init(contract: contract, environmentId: environmentId) }
+extension Datadog.Path.V2.IntegrationInterfaces.NebiusCloud {
+    public var accounts: Datadog.Path.V2.IntegrationInterfaces.NebiusCloud.Accounts { .init(contract: contract) }
 }
 
-extension Datadog.Path.V2.FeatureFlags.Environment {
-    public func get() async throws(Datadog.Failure) -> Datadog.EnvironmentResponse { try await self.contract.v2.featureFlags.environments.get(environmentId: self.environmentId) }
+extension Datadog.Path.V2.IntegrationInterfaces.NebiusCloud.Accounts {
+    public func list() async throws(Datadog.Failure) -> Datadog.NebiusCloudIntegrationAccountsResponse { try await self.contract.v2.integrationInterfaces.nebiusCloud.accounts.list() }
 
-    public func update(data: Datadog.UpdateEnvironmentData) async throws(Datadog.Failure) -> Datadog.EnvironmentResponse {
-        try await self.contract.v2.featureFlags.environments.update(environmentId: self.environmentId, DatadogContracts9.V2.FeatureFlags.Environments.Request.Update(data: data))
+    public func create(data: Datadog.NebiusCloudIntegrationAccountCreateData) async throws(Datadog.Failure) -> Datadog.NebiusCloudIntegrationAccountResponse {
+        try await self.contract.v2.integrationInterfaces.nebiusCloud.accounts.create(DatadogContracts5.V2.IntegrationInterfaces.NebiusCloud.Accounts.Request.Create(data: data))
     }
-
-    public func delete() async throws(Datadog.Failure) { try await self.contract.v2.featureFlags.environments.delete(environmentId: self.environmentId) }
 }

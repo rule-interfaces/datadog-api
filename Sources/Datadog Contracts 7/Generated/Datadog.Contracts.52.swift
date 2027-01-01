@@ -1,6 +1,5 @@
 import Coder_Macros
 public import Datadog_Types
-public import Datadog_Types_23
 public import Form
 public import Form_Macros
 public import HTTP
@@ -11,54 +10,43 @@ import IETF_RFC_9110
 public import Interface
 import JSON
 
-extension DatadogContracts7.V2.ErrorTracking.Ingestion {
+extension DatadogContracts7.V2.LlmObs.V3.Experiments {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct SkipReasons: SkipReasons.Interface, Sendable {
+    public struct Events: Events.Interface, Sendable {
         public protocol Interface {
-            func list(_ query: DatadogContracts7.V2.ErrorTracking.Ingestion.SkipReasons.Request.ListQuery) async throws(Datadog.Failure) -> Datadog.ErrorTrackingSkipReasonsResponse
+            func list(experimentId: String, _ query: DatadogContracts7.V2.LlmObs.V3.Experiments.Events.Request.ListQuery) async throws(Datadog.Failure) -> Datadog.LLMObsExperimentEventsV2Response
         }
     }
 }
 
-extension DatadogContracts7.V2.ErrorTracking.Ingestion.SkipReasons: HTTP.Interface {}
+extension DatadogContracts7.V2.LlmObs.V3.Experiments.Events: HTTP.Interface {}
 
-extension DatadogContracts7.V2.ErrorTracking.Ingestion.SkipReasons.List: HTTP.Operation {
+extension DatadogContracts7.V2.LlmObs.V3.Experiments.Events.List: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
-        "api/v2/error-tracking/ingestion/skip_reasons"
-        HTTP.Query.form(DatadogContracts7.V2.ErrorTracking.Ingestion.SkipReasons.Request.ListQuery.self)
+        "api/v2/llm-obs/v3/experiments"
+        \.experimentId
+        "events"
+        HTTP.Query.form(DatadogContracts7.V2.LlmObs.V3.Experiments.Events.Request.ListQuery.self)
     }
 }
 
-extension DatadogContracts7.V2.ErrorTracking.Ingestion.SkipReasons {
+extension DatadogContracts7.V2.LlmObs.V3.Experiments.Events {
     public enum Request {}
 }
 
-extension DatadogContracts7.V2.ErrorTracking.Ingestion.SkipReasons.Request {
+extension DatadogContracts7.V2.LlmObs.V3.Experiments.Events.Request {
     @Form_Macros::Form(keys: .snake, arrays: .repeated)
     public struct ListQuery: Hashable, Sendable, Form::Form.Coded {
-        @Named("filter[id]")
-        public var filterId: Datadog.Joined<String>?
-        @Named("filter[source]")
-        public var filterSource: Datadog.Joined<DatadogContracts7.V2.ErrorTracking.Ingestion.SkipReasons.Request.ListQuery.FilterSource>?
+        @Named("page[limit]")
+        public var pageLimit: Int64?
+        @Named("page[cursor]")
+        public var pageCursor: String?
 
-        public init(filterId: Datadog.Joined<String>? = nil, filterSource: Datadog.Joined<DatadogContracts7.V2.ErrorTracking.Ingestion.SkipReasons.Request.ListQuery.FilterSource>? = nil) {
-            self.filterId = filterId
-            self.filterSource = filterSource
+        public init(pageLimit: Int64? = nil, pageCursor: String? = nil) {
+            self.pageLimit = pageLimit
+            self.pageCursor = pageCursor
         }
-    }
-}
-
-extension DatadogContracts7.V2.ErrorTracking.Ingestion.SkipReasons.Request.ListQuery.FilterSource {
-    public var description: String { rawValue }
-}
-
-extension DatadogContracts7.V2.ErrorTracking.Ingestion.SkipReasons.Request.ListQuery {
-    public enum FilterSource: String, Hashable, Sendable, Form::Form.Coded, CustomStringConvertible {
-        case apm
-        case logs
-        case rum
-        case llmobs
     }
 }

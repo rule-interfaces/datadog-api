@@ -1,22 +1,41 @@
-import Datadog_Contracts_6
+import Datadog_Contracts_2
 public import Datadog_Types
-public import Datadog_Types_13
-public import Datadog_Types_18
+public import Datadog_Types_10
+public import Datadog_Types_16
+public import Datadog_Types_2
 
-extension Datadog.Path.V2.Csm.Ownership {
-    public struct Settings: Sendable {
+extension Datadog.Path.V2.Dashboard.Lists.DashboardList {
+    public struct Dashboards: Sendable {
         package let contract: DatadogContracts.API
+        package let dashboardListId: Int64
     }
 }
 
-extension Datadog.Path.V2.Csm.Ownership {
-    public var settings: Datadog.Path.V2.Csm.Ownership.Settings { .init(contract: contract) }
+extension Datadog.Path.V2.Dashboard.Lists.DashboardList {
+    public var dashboards: Datadog.Path.V2.Dashboard.Lists.DashboardList.Dashboards { .init(contract: contract, dashboardListId: dashboardListId) }
 }
 
-extension Datadog.Path.V2.Csm.Ownership.Settings {
-    public func get() async throws(Datadog.Failure) -> Datadog.OwnershipSettingsResponse { try await self.contract.v2.csm.ownership.settings.get() }
+extension Datadog.Path.V2.Dashboard.Lists.DashboardList.Dashboards {
+    public func list() async throws(Datadog.Failure) -> Datadog.DashboardListItems { try await self.contract.v2.dashboard.lists.manual.dashboards.list(dashboardListId: self.dashboardListId) }
 
-    public func create(data: Datadog.OwnershipSettingsRequestData) async throws(Datadog.Failure) -> Datadog.OwnershipSettingsResponse {
-        try await self.contract.v2.csm.ownership.settings.create(DatadogContracts6.V2.Csm.Ownership.Settings.Request.Create(data: data))
+    public func create(dashboards: [Datadog.DashboardListItemRequest]? = nil) async throws(Datadog.Failure) -> Datadog.DashboardListAddItemsResponse {
+        try await self.contract.v2.dashboard.lists.manual.dashboards.create(
+            dashboardListId: self.dashboardListId,
+            DatadogContracts2.V2.Dashboard.Lists.Manual.Dashboards.Request.Create(dashboards: dashboards)
+        )
+    }
+
+    public func update(dashboards: [Datadog.DashboardListItemRequest]? = nil) async throws(Datadog.Failure) -> Datadog.DashboardListUpdateItemsResponse {
+        try await self.contract.v2.dashboard.lists.manual.dashboards.update(
+            dashboardListId: self.dashboardListId,
+            DatadogContracts2.V2.Dashboard.Lists.Manual.Dashboards.Request.Update(dashboards: dashboards)
+        )
+    }
+
+    public func delete(dashboards: [Datadog.DashboardListItemRequest]? = nil) async throws(Datadog.Failure) -> Datadog.DashboardListDeleteItemsResponse {
+        try await self.contract.v2.dashboard.lists.manual.dashboards.delete(
+            dashboardListId: self.dashboardListId,
+            DatadogContracts2.V2.Dashboard.Lists.Manual.Dashboards.Request.Delete(dashboards: dashboards)
+        )
     }
 }

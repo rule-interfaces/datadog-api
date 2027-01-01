@@ -1,30 +1,22 @@
 public import Datadog_Calls_1
-import Datadog_Contracts_12
-public import Datadog_Types_12
+import Datadog_Contracts_7
 public import Datadog_Types_18
+public import Datadog_Types_21
 
-extension Datadog.Path.V2.Integration.MsTeams.Configuration {
-    public struct WorkflowsWebhookHandle: Sendable {
+extension Datadog.Path.V2.Logs.Config {
+    public struct Metrics: Sendable {
         package let contract: DatadogContracts.API
-        package let handleId: String
     }
 }
 
-extension Datadog.Path.V2.Integration.MsTeams.Configuration {
-    public func workflowsWebhookHandle(_ handleId: String) -> Datadog.Path.V2.Integration.MsTeams.Configuration.WorkflowsWebhookHandle { .init(contract: contract, handleId: handleId) }
+extension Datadog.Path.V2.Logs.Config {
+    public var metrics: Datadog.Path.V2.Logs.Config.Metrics { .init(contract: contract) }
 }
 
-extension Datadog.Path.V2.Integration.MsTeams.Configuration.WorkflowsWebhookHandle {
-    public func get() async throws(Datadog.Failure) -> Datadog.MicrosoftTeamsWorkflowsWebhookHandleResponse {
-        try await self.contract.v2.integration.msTeams.configuration.workflowsWebhookHandles.get(handleId: self.handleId)
-    }
+extension Datadog.Path.V2.Logs.Config.Metrics {
+    public func list() async throws(Datadog.Failure) -> Datadog.LogsMetricsResponse { try await self.contract.v2.logs.config.metrics.list() }
 
-    public func update(data: Datadog.MicrosoftTeamsUpdateWorkflowsWebhookHandleRequestData) async throws(Datadog.Failure) -> Datadog.MicrosoftTeamsWorkflowsWebhookHandleResponse {
-        try await self.contract.v2.integration.msTeams.configuration.workflowsWebhookHandles.update(
-            handleId: self.handleId,
-            DatadogContracts12.V2.Integration.MsTeams.Configuration.WorkflowsWebhookHandles.Request.Update(data: data)
-        )
+    public func create(data: Datadog.LogsMetricCreateData) async throws(Datadog.Failure) -> Datadog.LogsMetricResponse {
+        try await self.contract.v2.logs.config.metrics.create(DatadogContracts7.V2.Logs.Config.Metrics.Request.Create(data: data))
     }
-
-    public func delete() async throws(Datadog.Failure) { try await self.contract.v2.integration.msTeams.configuration.workflowsWebhookHandles.delete(handleId: self.handleId) }
 }

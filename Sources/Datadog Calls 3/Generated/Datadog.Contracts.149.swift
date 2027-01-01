@@ -1,19 +1,19 @@
 public import Datadog_Calls_1
-import Datadog_Contracts_15
-public import Datadog_Types_18
+import Datadog_Contracts_11
+public import Datadog_Types_22
 
-extension Datadog.Path.V2.Monitor.Template {
-    public struct Validate: Sendable {
+extension Datadog.Path.V2.SecurityMonitoring.Configuration.IntegrationConfig.AwsIdentityCenter {
+    public struct AwsAccounts: Sendable {
         package let contract: DatadogContracts.API
     }
 }
 
-extension Datadog.Path.V2.Monitor.Template {
-    public var validate: Datadog.Path.V2.Monitor.Template.Validate { .init(contract: contract) }
+extension Datadog.Path.V2.SecurityMonitoring.Configuration.IntegrationConfig.AwsIdentityCenter {
+    public var awsAccounts: Datadog.Path.V2.SecurityMonitoring.Configuration.IntegrationConfig.AwsIdentityCenter.AwsAccounts { .init(contract: contract) }
 }
 
-extension Datadog.Path.V2.Monitor.Template.Validate {
-    public func callAsFunction(data: Datadog.MonitorUserTemplateCreateData) async throws(Datadog.Failure) {
-        try await self.contract.v2.monitor.template.validate(DatadogContracts15.V2.Monitor.Template.Validate.RequestValues.CallAsFunction(data: data))
+extension Datadog.Path.V2.SecurityMonitoring.Configuration.IntegrationConfig.AwsIdentityCenter.AwsAccounts {
+    public func get() async throws(Datadog.Failure) -> Datadog.SecurityMonitoringAWSIdentityCenterAWSAccountsResponse {
+        try await self.contract.v2.securityMonitoring.configuration.integrationConfig.awsIdentityCenter.awsAccounts.get()
     }
 }

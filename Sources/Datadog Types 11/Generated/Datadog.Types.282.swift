@@ -2,14 +2,14 @@ public import Datadog_Types_1
 public import JSON
 
 extension Datadog {
-    public enum HTTPTokenResponseValue: Hashable, Sendable, JSON.Coded {
+    public enum GithubPersonalAccessTokenHostname: Hashable, Sendable, JSON.Coded {
         indirect case text(String)
         indirect case actionConnectionAwsSecretsManagerReference(Datadog.ActionConnectionAWSSecretsManagerReference)
         case other(JSON)
     }
 }
 
-extension Datadog.HTTPTokenResponseValue {
+extension Datadog.GithubPersonalAccessTokenHostname {
     public static var coder: Datadog.Alternatives<Self> {
         .init(
             read: { (json: JSON) throws(JSON.Error) in

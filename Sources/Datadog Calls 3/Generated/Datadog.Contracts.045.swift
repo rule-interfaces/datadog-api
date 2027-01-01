@@ -1,23 +1,19 @@
 public import Datadog_Calls_1
-import Datadog_Contracts_13
-public import Datadog_Types_24
+public import Datadog_Calls_2
+import Datadog_Contracts_10
+public import Datadog_Types_18
 
-extension Datadog.Path.V2.LlmObs.V1.Experiment {
-    public struct Events: Sendable {
+extension Datadog.Path.V2.Rum.Application {
+    public struct RetentionFilterSuggestions: Sendable {
         package let contract: DatadogContracts.API
-        package let experimentId: String
+        package let id: String
     }
 }
 
-extension Datadog.Path.V2.LlmObs.V1.Experiment {
-    public var events: Datadog.Path.V2.LlmObs.V1.Experiment.Events { .init(contract: contract, experimentId: experimentId) }
+extension Datadog.Path.V2.Rum.Application {
+    public var retentionFilterSuggestions: Datadog.Path.V2.Rum.Application.RetentionFilterSuggestions { .init(contract: contract, id: id) }
 }
 
-extension Datadog.Path.V2.LlmObs.V1.Experiment.Events {
-    @available(*, deprecated, message: "The description marks this call as deprecated.")
-    public func list() async throws(Datadog.Failure) -> Datadog.LLMObsExperimentSpansResponse { try await self.contract.v2.llmObs.v1.experiments.events.list(experimentId: self.experimentId) }
-
-    public func create(data: Datadog.LLMObsExperimentEventsDataRequest) async throws(Datadog.Failure) {
-        try await self.contract.v2.llmObs.v1.experiments.events.create(experimentId: self.experimentId, DatadogContracts13.V2.LlmObs.V1.Experiments.Events.Request.Create(data: data))
-    }
+extension Datadog.Path.V2.Rum.Application.RetentionFilterSuggestions {
+    public func list() async throws(Datadog.Failure) -> Datadog.RUMRetentionFilterSuggestionsResponse { try await self.contract.v2.rum.applications.retentionFilterSuggestions.list(id: self.id) }
 }

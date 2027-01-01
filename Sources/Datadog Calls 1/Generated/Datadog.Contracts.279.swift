@@ -1,17 +1,23 @@
-import Datadog_Contracts_7
+import Datadog_Contracts_3
 public import Datadog_Types
+public import Datadog_Types_16
+public import Datadog_Types_20
 
-extension Datadog.Path.V2.Dem.Journeys.Inferred {
-    public struct Journey: Sendable {
+extension Datadog.Path.V2.Dora.Deployments {
+    public struct Item: Sendable {
         package let contract: DatadogContracts.API
-        package let journeyId: String
+        package let deploymentId: String
     }
 }
 
-extension Datadog.Path.V2.Dem.Journeys.Inferred {
-    public func journey(_ journeyId: String) -> Datadog.Path.V2.Dem.Journeys.Inferred.Journey { .init(contract: contract, journeyId: journeyId) }
+extension Datadog.Path.V2.Dora.Deployments {
+    public func callAsFunction(_ deploymentId: String) -> Datadog.Path.V2.Dora.Deployments.Item { .init(contract: contract, deploymentId: deploymentId) }
 }
 
-extension Datadog.Path.V2.Dem.Journeys.Inferred.Journey {
-    public func delete() async throws(Datadog.Failure) { try await self.contract.v2.dem.journeys.inferred.ignored.delete(journeyId: self.journeyId) }
+extension Datadog.Path.V2.Dora.Deployments.Item {
+    public func get() async throws(Datadog.Failure) -> Datadog.DORADeploymentFetchResponse { try await self.contract.v2.dora.deployments.get(deploymentId: self.deploymentId) }
+
+    public func update(data: Datadog.DORADeploymentPatchRequestData) async throws(Datadog.Failure) {
+        try await self.contract.v2.dora.deployments.update(deploymentId: self.deploymentId, DatadogContracts3.V2.Dora.Deployments.Request.UpdateDeploymentId(data: data))
+    }
 }

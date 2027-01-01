@@ -1,55 +1,65 @@
 public import Datadog_Types
-public import Datadog_Types_15
-public import Datadog_Types_24
+public import Form
+public import Form_Macros
 public import HTTP
+import HTTP_Router_Form
 public import HTTP_Router_Interface
 public import HTTP_Router_JSON
 import IETF_RFC_9110
 public import Interface
-public import JSON
-public import JSON_Macros
+import JSON
 
-extension DatadogContracts7.V2 {
+extension DatadogContracts7.V2.LlmObs.V1.AnnotationQueues {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct CurrentUser: CurrentUser.Interface, Sendable {
+    public struct AnnotatedInteractions: AnnotatedInteractions.Interface, Sendable {
         public protocol Interface {
-            var applicationKeys: DatadogContracts7.V2.CurrentUser.ApplicationKeys { get }
-            func get() async throws(Datadog.Failure) -> Datadog.UserResponse
-            func update(_ request: DatadogContracts7.V2.CurrentUser.Request.Update) async throws(Datadog.Failure) -> Datadog.UserResponse
+            func get(queueId: String) async throws(Datadog.Failure) -> Datadog.LLMObsAnnotatedInteractionsResponse
+            func get(
+                queueId: String,
+                interactionId: String,
+                _ query: DatadogContracts7.V2.LlmObs.V1.AnnotationQueues.AnnotatedInteractions.Request.GetQueueIdInteractionIdQuery
+            ) async throws(Datadog.Failure) -> Datadog.LLMObsAnnotatedInteractionResponse
         }
     }
 }
 
-extension DatadogContracts7.V2.CurrentUser: HTTP.Interface {}
+extension DatadogContracts7.V2.LlmObs.V1.AnnotationQueues.AnnotatedInteractions: HTTP.Interface {}
 
-extension DatadogContracts7.V2.CurrentUser.Get: HTTP.Operation {
+extension DatadogContracts7.V2.LlmObs.V1.AnnotationQueues.AnnotatedInteractions.GetQueueId: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
-        "api/v2/current_user"
+        "api/v2/llm-obs/v1/annotation-queues"
+        \.queueId
+        "annotated-interactions"
     }
 }
 
-extension DatadogContracts7.V2.CurrentUser.Update: HTTP.Operation {
+extension DatadogContracts7.V2.LlmObs.V1.AnnotationQueues.AnnotatedInteractions.GetQueueIdInteractionId: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
-        .patch
-        "api/v2/current_user"
-        HTTP.Body.json(DatadogContracts7.V2.CurrentUser.Request.Update.self)
+        .get
+        "api/v2/llm-obs/v1/annotation-queues"
+        \.queueId
+        "annotated-interactions"
+        \.interactionId
+        HTTP.Query.form(DatadogContracts7.V2.LlmObs.V1.AnnotationQueues.AnnotatedInteractions.Request.GetQueueIdInteractionIdQuery.self)
     }
 }
 
-extension DatadogContracts7.V2.CurrentUser {
+extension DatadogContracts7.V2.LlmObs.V1.AnnotationQueues.AnnotatedInteractions {
     public enum Request {}
 }
 
-extension DatadogContracts7.V2.CurrentUser.Request {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Update: Hashable, Sendable, JSON.Coded {
-        public var data: Datadog.UserUpdateData
+extension DatadogContracts7.V2.LlmObs.V1.AnnotationQueues.AnnotatedInteractions.Request {
+    @Form_Macros::Form(keys: .snake, arrays: .repeated)
+    public struct GetQueueIdInteractionIdQuery: Hashable, Sendable, Form::Form.Coded {
+        public var limit: Int32?
+        public var cursor: String?
 
-        public init(data: Datadog.UserUpdateData) {
-            self.data = data
+        public init(limit: Int32? = nil, cursor: String? = nil) {
+            self.limit = limit
+            self.cursor = cursor
         }
     }
 }

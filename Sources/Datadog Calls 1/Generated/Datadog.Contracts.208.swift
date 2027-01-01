@@ -1,22 +1,17 @@
-import Datadog_Contracts_6
+import Datadog_Contracts_2
 public import Datadog_Types
-public import Datadog_Types_22
+public import Datadog_Types_20
 
-extension Datadog.Path.V2.Cost {
-    public struct BudgetStep: Sendable {
+extension Datadog.Path.V2.Csm.Onboarding.CoverageAnalysis {
+    public struct HostsAndContainers: Sendable {
         package let contract: DatadogContracts.API
-        package let budgetId: String
     }
 }
 
-extension Datadog.Path.V2.Cost {
-    public func budget(_ budgetId: String) -> Datadog.Path.V2.Cost.BudgetStep { .init(contract: contract, budgetId: budgetId) }
+extension Datadog.Path.V2.Csm.Onboarding.CoverageAnalysis {
+    public var hostsAndContainers: Datadog.Path.V2.Csm.Onboarding.CoverageAnalysis.HostsAndContainers { .init(contract: contract) }
 }
 
-extension Datadog.Path.V2.Cost.BudgetStep {
-    public func get(actual: Bool? = nil, forecast: Bool? = nil, start: Int64? = nil, end: Int64? = nil) async throws(Datadog.Failure) -> Datadog.BudgetWithEntries {
-        try await self.contract.v2.cost.budget.get(budgetId: self.budgetId, DatadogContracts6.V2.Cost.Budget.Request.GetQuery(actual: actual, forecast: forecast, start: start, end: end))
-    }
-
-    public func delete() async throws(Datadog.Failure) { try await self.contract.v2.cost.budget.delete(budgetId: self.budgetId) }
+extension Datadog.Path.V2.Csm.Onboarding.CoverageAnalysis.HostsAndContainers {
+    public func get() async throws(Datadog.Failure) -> Datadog.CsmHostsAndContainersCoverageAnalysisResponse { try await self.contract.v2.csm.onboarding.coverageAnalysis.hostsAndContainers.get() }
 }

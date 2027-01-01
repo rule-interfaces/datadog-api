@@ -1,20 +1,20 @@
-import Datadog_Contracts_3
+public import Coder
+import Datadog_Contracts_1
 public import Datadog_Types
-public import Datadog_Types_21
+public import IETF_RFC_9562
 
-extension Datadog.Path.V2.Annotation {
-    public struct PageStep: Sendable {
+extension Datadog.Path.V2.Apicatalog.Api {
+    public struct Item: Sendable {
         package let contract: DatadogContracts.API
-        package let pageId: String
+        package let id: Coder::Coder.Text<IETF.RFC.`9562`.UUID>
     }
 }
 
-extension Datadog.Path.V2.Annotation {
-    public func page(_ pageId: String) -> Datadog.Path.V2.Annotation.PageStep { .init(contract: contract, pageId: pageId) }
+extension Datadog.Path.V2.Apicatalog.Api {
+    public func callAsFunction(_ id: Coder::Coder.Text<IETF.RFC.`9562`.UUID>) -> Datadog.Path.V2.Apicatalog.Api.Item { .init(contract: contract, id: id) }
 }
 
-extension Datadog.Path.V2.Annotation.PageStep {
-    public func get(startTime: Int64, endTime: Int64) async throws(Datadog.Failure) -> Datadog.PageAnnotationsResponse {
-        try await self.contract.v2.annotation.page.get(pageId: self.pageId, DatadogContracts3.V2.Annotation.Page.Request.GetQuery(startTime: startTime, endTime: endTime))
-    }
+extension Datadog.Path.V2.Apicatalog.Api.Item {
+    @available(*, deprecated, message: "The description marks this call as deprecated.")
+    public func delete() async throws(Datadog.Failure) { try await self.contract.v2.apicatalog.api.delete(id: self.id) }
 }

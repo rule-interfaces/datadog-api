@@ -1,21 +1,22 @@
+public import Coder
 public import Datadog_Calls_1
-import Datadog_Contracts_15
-public import Datadog_Types_23
+import Datadog_Contracts_11
+public import Datadog_Types_22
+public import IETF_RFC_9562
 
-extension Datadog.Path.V2.OnCall.Schedule {
-    public struct OnCall: Sendable {
+extension Datadog.Path.V2.SecurityMonitoring.Rules {
+    public struct Proposal: Sendable {
         package let contract: DatadogContracts.API
-        package let scheduleId: String
+        package let proposalId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>
     }
 }
 
-extension Datadog.Path.V2.OnCall.Schedule {
-    public var onCall: Datadog.Path.V2.OnCall.Schedule.OnCall { .init(contract: contract, scheduleId: scheduleId) }
+extension Datadog.Path.V2.SecurityMonitoring.Rules {
+    public func proposal(_ proposalId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>) -> Datadog.Path.V2.SecurityMonitoring.Rules.Proposal { .init(contract: contract, proposalId: proposalId) }
 }
 
-extension Datadog.Path.V2.OnCall.Schedule.OnCall {
-    @available(*, deprecated, message: "The description marks this call as deprecated.")
-    public func get(include: String? = nil, filterAtTs: String? = nil) async throws(Datadog.Failure) -> Datadog.Shift {
-        try await self.contract.v2.onCall.schedules.onCall.get(scheduleId: self.scheduleId, DatadogContracts15.V2.OnCall.Schedules.OnCall.Request.GetQuery(include: include, filterAtTs: filterAtTs))
+extension Datadog.Path.V2.SecurityMonitoring.Rules.Proposal {
+    public func get() async throws(Datadog.Failure) -> Datadog.SecurityMonitoringRuleProposalResponse {
+        try await self.contract.v2.securityMonitoring.rules.proposals.get(proposalId: self.proposalId)
     }
 }

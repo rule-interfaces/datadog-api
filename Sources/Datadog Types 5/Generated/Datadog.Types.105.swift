@@ -4,25 +4,17 @@ public import JSON_Macros
 
 extension Datadog {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct NotificationRuleRouting: Hashable, Sendable, JSON.Coded {
-        public let mode: Datadog.NotificationRuleRouting.Mode
+    public struct MatchingSignalAttributes: Hashable, Sendable, JSON.Coded {
+        public var eventTrackerId: String
+        public var severity: String
+        public var title: String
+        public var triggerTimeMs: Int64
 
-        public init() {
-            self.mode = .manual
+        public init(eventTrackerId: String, severity: String, title: String, triggerTimeMs: Int64) {
+            self.eventTrackerId = eventTrackerId
+            self.severity = severity
+            self.title = title
+            self.triggerTimeMs = triggerTimeMs
         }
-
-        private init(mode: Datadog.NotificationRuleRouting.Mode) {
-            self.mode = mode
-        }
-    }
-}
-
-extension Datadog.NotificationRuleRouting.Mode {
-    public var description: String { rawValue }
-}
-
-extension Datadog.NotificationRuleRouting {
-    public enum Mode: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case manual
     }
 }

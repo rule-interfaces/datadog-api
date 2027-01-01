@@ -1,8 +1,10 @@
 public import Coder
+import Coder_Macros
 public import Datadog_Types
-public import Datadog_Types_17
-public import Datadog_Types_20
+public import Datadog_Types_21
+public import Form
 import Form_IETF_RFC_4122
+public import Form_Macros
 public import HTTP
 import HTTP_Router_Form
 public import HTTP_Router_Interface
@@ -10,57 +12,74 @@ public import HTTP_Router_JSON
 import IETF_RFC_9110
 public import IETF_RFC_9562
 public import Interface
-public import JSON
+import JSON
 import JSON_IETF_RFC_9562
-public import JSON_Macros
 
-extension DatadogContracts8.V2.Experiments.Holdouts {
+extension DatadogContracts8.V2.ModelLabApi {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct AnalysisPlan: AnalysisPlan.Interface, Sendable {
+    public struct Projects: Projects.Interface, Sendable {
         public protocol Interface {
-            func get(holdoutId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>) async throws(Datadog.Failure) -> Datadog.ExperimentsHoldoutAnalysisPlanV2Response
-            func update(
-                holdoutId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>,
-                _ request: DatadogContracts8.V2.Experiments.Holdouts.AnalysisPlan.Request.Update
-            ) async throws(Datadog.Failure) -> Datadog.ExperimentsHoldoutAnalysisPlanV2MutationResponse
+            var artifacts: DatadogContracts8.V2.ModelLabApi.Projects.Artifacts { get }
+            var owners: DatadogContracts8.V2.ModelLabApi.Projects.Owners { get }
+            var star: DatadogContracts8.V2.ModelLabApi.Projects.Star { get }
+            func list(_ query: DatadogContracts8.V2.ModelLabApi.Projects.Request.ListQuery) async throws(Datadog.Failure) -> Datadog.ModelLabProjectsResponse
+            func get(projectId: Int64) async throws(Datadog.Failure) -> Datadog.ModelLabProjectResponse
         }
     }
 }
 
-extension DatadogContracts8.V2.Experiments.Holdouts.AnalysisPlan: HTTP.Interface {}
+extension DatadogContracts8.V2.ModelLabApi.Projects: HTTP.Interface {}
 
-extension DatadogContracts8.V2.Experiments.Holdouts.AnalysisPlan.Get: HTTP.Operation {
+extension DatadogContracts8.V2.ModelLabApi.Projects.List: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
-        "api/v2/experiments/holdouts"
-        HTTP.Segment.form(Coder::Coder.Text<IETF.RFC.`9562`.UUID>.self)
-        "analysis-plan"
+        "api/v2/model-lab-api/projects"
+        HTTP.Query.form(DatadogContracts8.V2.ModelLabApi.Projects.Request.ListQuery.self)
     }
 }
 
-extension DatadogContracts8.V2.Experiments.Holdouts.AnalysisPlan.Update: HTTP.Operation {
+extension DatadogContracts8.V2.ModelLabApi.Projects.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
-        .patch
-        "api/v2/experiments/holdouts"
-        HTTP.Segment.form(Coder::Coder.Text<IETF.RFC.`9562`.UUID>.self)
-        "analysis-plan"
-        HTTP.Body.json(DatadogContracts8.V2.Experiments.Holdouts.AnalysisPlan.Request.Update.self)
+        .get
+        "api/v2/model-lab-api/projects"
+        \.projectId
     }
 }
 
-extension DatadogContracts8.V2.Experiments.Holdouts.AnalysisPlan {
+extension DatadogContracts8.V2.ModelLabApi.Projects {
     public enum Request {}
 }
 
-extension DatadogContracts8.V2.Experiments.Holdouts.AnalysisPlan.Request {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Update: Hashable, Sendable, JSON.Coded {
-        public var data: Datadog.ExperimentsHoldoutAnalysisPlanV2RequestData
+extension DatadogContracts8.V2.ModelLabApi.Projects.Request {
+    @Form_Macros::Form(keys: .snake, arrays: .repeated)
+    public struct ListQuery: Hashable, Sendable, Form::Form.Coded {
+        public var filter: String?
+        @Named("filter[owner_id]")
+        public var filterOwnerId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
+        @Named("filter[tags]")
+        public var filterTags: String?
+        public var sort: String?
+        @Named("page[size]")
+        public var pageSize: Int64?
+        @Named("page[number]")
+        public var pageNumber: Int64?
 
-        public init(data: Datadog.ExperimentsHoldoutAnalysisPlanV2RequestData) {
-            self.data = data
+        public init(
+            filter: String? = nil,
+            filterOwnerId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil,
+            filterTags: String? = nil,
+            sort: String? = nil,
+            pageSize: Int64? = nil,
+            pageNumber: Int64? = nil
+        ) {
+            self.filter = filter
+            self.filterOwnerId = filterOwnerId
+            self.filterTags = filterTags
+            self.sort = sort
+            self.pageSize = pageSize
+            self.pageNumber = pageNumber
         }
     }
 }

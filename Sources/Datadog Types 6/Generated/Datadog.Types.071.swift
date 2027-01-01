@@ -4,19 +4,13 @@ public import JSON_Macros
 
 extension Datadog {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct OutcomesResponseLinks: Hashable, Sendable, JSON.Coded {
-        public var first: String?
-        public var last: String?
-        public var next: String?
-        public var previous: String?
-        public var `self`: String?
+    public struct OutcomesBatchResponseMeta: Hashable, Sendable, JSON.Coded {
+        public var totalReceived: Int64?
+        public var totalUpdated: Int64?
 
-        public init(first: String? = nil, last: String? = nil, next: String? = nil, previous: String? = nil, self _self: String? = nil) {
-            self.first = first
-            self.last = last
-            self.next = next
-            self.previous = previous
-            self.`self` = _self
+        public init(totalReceived: Int64? = nil, totalUpdated: Int64? = nil) {
+            self.totalReceived = totalReceived
+            self.totalUpdated = totalUpdated
         }
     }
 }

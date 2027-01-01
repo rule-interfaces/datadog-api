@@ -4,13 +4,13 @@ public import JSON_Macros
 
 extension Datadog {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct SplitVectorEntryItem: Hashable, Sendable, JSON.Coded {
-        public var tagKey: String
-        public var tagValues: [String]
+    public struct SearchSLOResponseDataAttributesFacetsObjectString: Hashable, Sendable, JSON.Coded {
+        public var count: Int64?
+        public var name: String?
 
-        public init(tagKey: String, tagValues: [String]) {
-            self.tagKey = tagKey
-            self.tagValues = tagValues
+        public init(count: Int64? = nil, name: String? = nil) {
+            self.count = count
+            self.name = name
         }
     }
 }

@@ -1,11 +1,22 @@
 public import Datadog_Calls_1
+import Datadog_Contracts_10
+public import Datadog_Types_14
+public import Datadog_Types_7
 
-extension Datadog.Path.V2.Logs.Config.RestrictionQueries {
-    public struct Role: Sendable {
+extension Datadog.Path.V2.Security.Findings.Automation.SeverityModifierRules {
+    public struct Reorder: Sendable {
         package let contract: DatadogContracts.API
     }
 }
 
-extension Datadog.Path.V2.Logs.Config.RestrictionQueries {
-    public var role: Datadog.Path.V2.Logs.Config.RestrictionQueries.Role { .init(contract: contract) }
+extension Datadog.Path.V2.Security.Findings.Automation.SeverityModifierRules {
+    public var reorder: Datadog.Path.V2.Security.Findings.Automation.SeverityModifierRules.Reorder { .init(contract: contract) }
+}
+
+extension Datadog.Path.V2.Security.Findings.Automation.SeverityModifierRules.Reorder {
+    public func callAsFunction(data: [Datadog.SeverityModifierRuleReorderItem]) async throws(Datadog.Failure) -> Datadog.SeverityModifierRuleReorderResponse {
+        try await self.contract.v2.security.findings.automation.severityModifierRules.reorder(
+            DatadogContracts10.V2.Security.Findings.Automation.SeverityModifierRules.Reorder.RequestValues.CallAsFunction(data: data)
+        )
+    }
 }

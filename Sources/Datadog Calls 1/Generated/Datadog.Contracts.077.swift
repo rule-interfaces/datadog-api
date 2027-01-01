@@ -1,22 +1,39 @@
-public import Coder
-import Datadog_Contracts_4
+import Datadog_Contracts_1
 public import Datadog_Types
-public import Datadog_Types_15
-public import IETF_RFC_9562
+public import Datadog_Types_24
 
-extension Datadog.Path.V2.AppBuilder.App {
-    public struct ProtectionLevel: Sendable {
+extension Datadog.Path.V2 {
+    public struct ApplicationKeys: Sendable {
         package let contract: DatadogContracts.API
-        package let appId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>
     }
 }
 
-extension Datadog.Path.V2.AppBuilder.App {
-    public var protectionLevel: Datadog.Path.V2.AppBuilder.App.ProtectionLevel { .init(contract: contract, appId: appId) }
+extension Datadog.Path.V2 {
+    public var applicationKeys: Datadog.Path.V2.ApplicationKeys { .init(contract: contract) }
 }
 
-extension Datadog.Path.V2.AppBuilder.App.ProtectionLevel {
-    public func update(data: Datadog.UpdateAppProtectionLevelRequestData? = nil) async throws(Datadog.Failure) -> Datadog.UpdateAppResponse {
-        try await self.contract.v2.appBuilder.apps.protectionLevel.update(appId: self.appId, DatadogContracts4.V2.AppBuilder.Apps.ProtectionLevel.Request.Update(data: data))
+extension Datadog.Path.V2.ApplicationKeys {
+    public func list(
+        pageSize: Int64? = nil,
+        pageNumber: Int64? = nil,
+        sort: String? = nil,
+        filter: String? = nil,
+        filterCreatedAtStart: String? = nil,
+        filterCreatedAtEnd: String? = nil,
+        filterOwnedBy: String? = nil,
+        include: String? = nil
+    ) async throws(Datadog.Failure) -> Datadog.ListApplicationKeysResponse {
+        try await self.contract.v2.applicationKeys.list(
+            DatadogContracts1.V2.ApplicationKeys.Request.ListQuery(
+                pageSize: pageSize,
+                pageNumber: pageNumber,
+                sort: sort,
+                filter: filter,
+                filterCreatedAtStart: filterCreatedAtStart,
+                filterCreatedAtEnd: filterCreatedAtEnd,
+                filterOwnedBy: filterOwnedBy,
+                include: include
+            )
+        )
     }
 }

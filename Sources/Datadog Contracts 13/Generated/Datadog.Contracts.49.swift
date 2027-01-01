@@ -1,11 +1,7 @@
 public import Datadog_Types
-public import Datadog_Types_12
-public import Datadog_Types_17
-public import Datadog_Types_23
-public import Form
-public import Form_Macros
+public import Datadog_Types_15
+public import Datadog_Types_9
 public import HTTP
-import HTTP_Router_Form
 public import HTTP_Router_Interface
 public import HTTP_Router_JSON
 import IETF_RFC_9110
@@ -13,58 +9,87 @@ public import Interface
 public import JSON
 public import JSON_Macros
 
-extension DatadogContracts13.V2.LlmObs.V1 {
+extension DatadogContracts13.V2.Wif.Aws {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct TopicDiscoveryRuns: TopicDiscoveryRuns.Interface, Sendable {
+    public struct IntakeMapping: IntakeMapping.Interface, Sendable {
         public protocol Interface {
-            var status: DatadogContracts13.V2.LlmObs.V1.TopicDiscoveryRuns.Status { get }
-            func list(_ query: DatadogContracts13.V2.LlmObs.V1.TopicDiscoveryRuns.Request.ListQuery) async throws(Datadog.Failure) -> Datadog.LLMObsPatternsRunsResponse
-            func create(_ request: DatadogContracts13.V2.LlmObs.V1.TopicDiscoveryRuns.Request.Create) async throws(Datadog.Failure) -> Datadog.LLMObsPatternsTriggerResponse
+            func list() async throws(Datadog.Failure) -> Datadog.AWSCloudAuthIntakeMappingsResponse
+            func create(_ request: DatadogContracts13.V2.Wif.Aws.IntakeMapping.Request.Create) async throws(Datadog.Failure) -> Datadog.AWSCloudAuthIntakeMappingResponse
+            func get(intakeMappingId: String) async throws(Datadog.Failure) -> Datadog.AWSCloudAuthIntakeMappingResponse
+            func update(intakeMappingId: String, _ request: DatadogContracts13.V2.Wif.Aws.IntakeMapping.Request.Update) async throws(Datadog.Failure) -> Datadog.AWSCloudAuthIntakeMappingResponse
+            func delete(intakeMappingId: String) async throws(Datadog.Failure)
         }
     }
 }
 
-extension DatadogContracts13.V2.LlmObs.V1.TopicDiscoveryRuns: HTTP.Interface {}
+extension DatadogContracts13.V2.Wif.Aws.IntakeMapping: HTTP.Interface {}
 
-extension DatadogContracts13.V2.LlmObs.V1.TopicDiscoveryRuns.List: HTTP.Operation {
+extension DatadogContracts13.V2.Wif.Aws.IntakeMapping.List: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
-        "api/v2/llm-obs/v1/topic-discovery-runs"
-        HTTP.Query.form(DatadogContracts13.V2.LlmObs.V1.TopicDiscoveryRuns.Request.ListQuery.self)
+        "api/v2/wif/aws/intake_mapping"
     }
 }
 
-extension DatadogContracts13.V2.LlmObs.V1.TopicDiscoveryRuns.Create: HTTP.Operation {
+extension DatadogContracts13.V2.Wif.Aws.IntakeMapping.Create: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .post
-        "api/v2/llm-obs/v1/topic-discovery-runs"
-        HTTP.Body.json(DatadogContracts13.V2.LlmObs.V1.TopicDiscoveryRuns.Request.Create.self)
+        "api/v2/wif/aws/intake_mapping"
+        HTTP.Body.json(DatadogContracts13.V2.Wif.Aws.IntakeMapping.Request.Create.self)
     }
 }
 
-extension DatadogContracts13.V2.LlmObs.V1.TopicDiscoveryRuns {
+extension DatadogContracts13.V2.Wif.Aws.IntakeMapping.Get: HTTP.Operation {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .get
+        "api/v2/wif/aws/intake_mapping"
+        \.intakeMappingId
+    }
+}
+
+extension DatadogContracts13.V2.Wif.Aws.IntakeMapping.Update: HTTP.Operation {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .patch
+        "api/v2/wif/aws/intake_mapping"
+        \.intakeMappingId
+        HTTP.Body.json(DatadogContracts13.V2.Wif.Aws.IntakeMapping.Request.Update.self)
+    }
+}
+
+extension DatadogContracts13.V2.Wif.Aws.IntakeMapping.Delete: HTTP.Acknowledged {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .delete
+        "api/v2/wif/aws/intake_mapping"
+        \.intakeMappingId
+    }
+}
+
+extension DatadogContracts13.V2.Wif.Aws.IntakeMapping {
     public enum Request {}
 }
 
-extension DatadogContracts13.V2.LlmObs.V1.TopicDiscoveryRuns.Request {
-    @Form_Macros::Form(keys: .snake, arrays: .repeated)
-    public struct ListQuery: Hashable, Sendable, Form::Form.Coded {
-        public var configId: String
+extension DatadogContracts13.V2.Wif.Aws.IntakeMapping.Request {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct Create: Hashable, Sendable, JSON.Coded {
+        public var data: Datadog.AWSCloudAuthIntakeMappingCreateData
 
-        public init(configId: String) {
-            self.configId = configId
+        public init(data: Datadog.AWSCloudAuthIntakeMappingCreateData) {
+            self.data = data
         }
     }
 }
 
-extension DatadogContracts13.V2.LlmObs.V1.TopicDiscoveryRuns.Request {
+extension DatadogContracts13.V2.Wif.Aws.IntakeMapping.Request {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct Create: Hashable, Sendable, JSON.Coded {
-        public var data: Datadog.LLMObsPatternsTriggerRequestData
+    public struct Update: Hashable, Sendable, JSON.Coded {
+        public var data: Datadog.AWSCloudAuthIntakeMappingUpdateData
 
-        public init(data: Datadog.LLMObsPatternsTriggerRequestData) {
+        public init(data: Datadog.AWSCloudAuthIntakeMappingUpdateData) {
             self.data = data
         }
     }

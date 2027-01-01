@@ -4,11 +4,13 @@ public import JSON_Macros
 
 extension Datadog {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ServiceDefinitionV1Integrations: Hashable, Sendable, JSON.Coded {
-        public var pagerduty: String?
+    public struct ServiceDefinitionV1Org: Hashable, Sendable, JSON.Coded {
+        public var application: String?
+        public var team: String?
 
-        public init(pagerduty: String? = nil) {
-            self.pagerduty = pagerduty
+        public init(application: String? = nil, team: String? = nil) {
+            self.application = application
+            self.team = team
         }
     }
 }

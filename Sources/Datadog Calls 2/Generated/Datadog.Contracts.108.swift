@@ -1,31 +1,27 @@
 public import Coder
 public import Datadog_Calls_1
-import Datadog_Contracts_10
-public import Datadog_Types_21
-public import Datadog_Types_24
+import Datadog_Contracts_6
+public import Datadog_Types_14
+public import Datadog_Types_19
 public import IETF_RFC_9562
 
-extension Datadog.Path.V2.Incidents.Config {
-    public struct UserDefinedRoles: Sendable {
+extension Datadog.Path.V2.Integration.Servicenow {
+    public struct Template: Sendable {
         package let contract: DatadogContracts.API
+        package let templateId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>
     }
 }
 
-extension Datadog.Path.V2.Incidents.Config {
-    public var userDefinedRoles: Datadog.Path.V2.Incidents.Config.UserDefinedRoles { .init(contract: contract) }
+extension Datadog.Path.V2.Integration.Servicenow {
+    public func template(_ templateId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>) -> Datadog.Path.V2.Integration.Servicenow.Template { .init(contract: contract, templateId: templateId) }
 }
 
-extension Datadog.Path.V2.Incidents.Config.UserDefinedRoles {
-    public func list(filterIncidentType: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil, include: String? = nil) async throws(Datadog.Failure) -> Datadog.IncidentUserDefinedRolesResponse {
-        try await self.contract.v2.incidents.config.userDefinedRoles.list(
-            DatadogContracts10.V2.Incidents.Config.UserDefinedRoles.Request.ListQuery(filterIncidentType: filterIncidentType, include: include)
-        )
+extension Datadog.Path.V2.Integration.Servicenow.Template {
+    public func get() async throws(Datadog.Failure) -> Datadog.ServiceNowTemplateResponse { try await self.contract.v2.integration.servicenow.handles.get(templateId: self.templateId) }
+
+    public func replace(data: Datadog.ServiceNowTemplateUpdateRequestData) async throws(Datadog.Failure) -> Datadog.ServiceNowTemplateResponse {
+        try await self.contract.v2.integration.servicenow.handles.replace(templateId: self.templateId, DatadogContracts6.V2.Integration.Servicenow.Handles.Request.Replace(data: data))
     }
 
-    public func create(data: Datadog.IncidentUserDefinedRoleDataRequest, include: String? = nil) async throws(Datadog.Failure) -> Datadog.IncidentUserDefinedRoleResponse {
-        try await self.contract.v2.incidents.config.userDefinedRoles.create(
-            DatadogContracts10.V2.Incidents.Config.UserDefinedRoles.Request.CreateQuery(include: include),
-            DatadogContracts10.V2.Incidents.Config.UserDefinedRoles.Request.Create(data: data)
-        )
-    }
+    public func delete() async throws(Datadog.Failure) { try await self.contract.v2.integration.servicenow.handles.delete(templateId: self.templateId) }
 }

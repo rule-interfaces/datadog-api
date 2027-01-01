@@ -1,19 +1,18 @@
-import Datadog_Contracts_3
+import Datadog_Contracts_1
 public import Datadog_Types
-public import Datadog_Types_12
 
 extension Datadog.Path.V2.Actions {
-    public struct AppKeyRegistrations: Sendable {
+    public struct Connections: Sendable {
         package let contract: DatadogContracts.API
     }
 }
 
 extension Datadog.Path.V2.Actions {
-    public var appKeyRegistrations: Datadog.Path.V2.Actions.AppKeyRegistrations { .init(contract: contract) }
+    public var connections: Datadog.Path.V2.Actions.Connections { .init(contract: contract) }
 }
 
-extension Datadog.Path.V2.Actions.AppKeyRegistrations {
-    public func list(pageSize: Int64? = nil, pageNumber: Int64? = nil) async throws(Datadog.Failure) -> Datadog.ListAppKeyRegistrationsResponse {
-        try await self.contract.v2.actions.appKeyRegistrations.list(DatadogContracts3.V2.Actions.AppKeyRegistrations.Request.ListQuery(pageSize: pageSize, pageNumber: pageNumber))
+extension Datadog.Path.V2.Actions.Connections {
+    public func create(data: Datadog.ActionConnectionData) async throws(Datadog.Failure) -> Datadog.CreateActionConnectionResponse {
+        try await self.contract.v2.actions.connections.create(DatadogContracts1.V2.Actions.Connections.Request.Create(data: data))
     }
 }

@@ -1,19 +1,21 @@
 public import Datadog_Calls_1
-import Datadog_Contracts_14
-public import Datadog_Types_18
 
-extension Datadog.Path.V2.Metrics {
-    public struct TagAggregationEstimates: Sendable {
+extension Datadog.Path.V2.Security {
+    public struct Siem: Sendable {
         package let contract: DatadogContracts.API
     }
 }
 
-extension Datadog.Path.V2.Metrics {
-    public var tagAggregationEstimates: Datadog.Path.V2.Metrics.TagAggregationEstimates { .init(contract: contract) }
+extension Datadog.Path.V2.Security {
+    public var siem: Datadog.Path.V2.Security.Siem { .init(contract: contract) }
 }
 
-extension Datadog.Path.V2.Metrics.TagAggregationEstimates {
-    public func list(filterMetricName: String) async throws(Datadog.Failure) -> Datadog.MetricTagAggregationEstimateListResponse {
-        try await self.contract.v2.metrics.tagAggregationEstimates.list(DatadogContracts14.V2.Metrics.TagAggregationEstimates.Request.ListQuery(filterMetricName: filterMetricName))
+extension Datadog.Path.V2.Security.Siem {
+    public struct EntityRisks: Sendable {
+        package let contract: DatadogContracts.API
     }
+}
+
+extension Datadog.Path.V2.Security.Siem {
+    public var entityRisks: Datadog.Path.V2.Security.Siem.EntityRisks { .init(contract: contract) }
 }

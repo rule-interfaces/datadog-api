@@ -5,62 +5,72 @@ public import JSON_Macros
 
 extension Datadog {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct SyntheticsBasicAuthOauthClient: Hashable, Sendable, JSON.Coded {
+    public struct SyntheticsBasicAuthOauthROP: Hashable, Sendable, JSON.Coded {
         @Named("accessTokenUrl")
         public var accessTokenUrl: String
-        @Named("clientId")
-        public var clientId: String
-        @Named("clientSecret")
-        public var clientSecret: String
+        public var password: String
         @Named("tokenApiAuthentication")
-        public var tokenApiAuthentication: Datadog.SyntheticsBasicAuthOauthClient.TokenApiAuthentication
-        public let type: Datadog.SyntheticsBasicAuthOauthClient.TypeValue
+        public var tokenApiAuthentication: Datadog.SyntheticsBasicAuthOauthROP.TokenApiAuthentication
+        public let type: Datadog.SyntheticsBasicAuthOauthROP.TypeValue
+        public var username: String
         public var audience: String?
+        @Named("clientId")
+        public var clientId: String?
+        @Named("clientSecret")
+        public var clientSecret: String?
         public var resource: String?
         public var scope: String?
 
         public init(
             accessTokenUrl: String,
-            clientId: String,
-            clientSecret: String,
-            tokenApiAuthentication: Datadog.SyntheticsBasicAuthOauthClient.TokenApiAuthentication,
+            password: String,
+            tokenApiAuthentication: Datadog.SyntheticsBasicAuthOauthROP.TokenApiAuthentication,
+            username: String,
             audience: String? = nil,
+            clientId: String? = nil,
+            clientSecret: String? = nil,
             resource: String? = nil,
             scope: String? = nil
         ) {
             self.accessTokenUrl = accessTokenUrl
+            self.password = password
+            self.tokenApiAuthentication = tokenApiAuthentication
+            self.username = username
+            self.audience = audience
             self.clientId = clientId
             self.clientSecret = clientSecret
-            self.tokenApiAuthentication = tokenApiAuthentication
-            self.audience = audience
             self.resource = resource
             self.scope = scope
-            self.type = .oauthClient
+            self.type = .oauthRop
         }
 
         private init(
             accessTokenUrl: String,
-            clientId: String,
-            clientSecret: String,
-            tokenApiAuthentication: Datadog.SyntheticsBasicAuthOauthClient.TokenApiAuthentication,
-            type: Datadog.SyntheticsBasicAuthOauthClient.TypeValue,
+            password: String,
+            tokenApiAuthentication: Datadog.SyntheticsBasicAuthOauthROP.TokenApiAuthentication,
+            type: Datadog.SyntheticsBasicAuthOauthROP.TypeValue,
+            username: String,
             audience: String?,
+            clientId: String?,
+            clientSecret: String?,
             resource: String?,
             scope: String?
         ) {
             self.accessTokenUrl = accessTokenUrl
-            self.clientId = clientId
-            self.clientSecret = clientSecret
+            self.password = password
             self.tokenApiAuthentication = tokenApiAuthentication
             self.type = type
+            self.username = username
             self.audience = audience
+            self.clientId = clientId
+            self.clientSecret = clientSecret
             self.resource = resource
             self.scope = scope
         }
     }
 }
 
-extension Datadog.SyntheticsBasicAuthOauthClient.TokenApiAuthentication {
+extension Datadog.SyntheticsBasicAuthOauthROP.TokenApiAuthentication {
     public init(rawValue: String) {
         self =
             switch rawValue {
@@ -81,11 +91,11 @@ extension Datadog.SyntheticsBasicAuthOauthClient.TokenApiAuthentication {
     }
 }
 
-extension Datadog.SyntheticsBasicAuthOauthClient.TypeValue {
+extension Datadog.SyntheticsBasicAuthOauthROP.TypeValue {
     public var description: String { rawValue }
 }
 
-extension Datadog.SyntheticsBasicAuthOauthClient {
+extension Datadog.SyntheticsBasicAuthOauthROP {
     public enum TokenApiAuthentication: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
         case header
         case body
@@ -93,8 +103,8 @@ extension Datadog.SyntheticsBasicAuthOauthClient {
     }
 }
 
-extension Datadog.SyntheticsBasicAuthOauthClient {
+extension Datadog.SyntheticsBasicAuthOauthROP {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case oauthClient = "oauth-client"
+        case oauthRop = "oauth-rop"
     }
 }

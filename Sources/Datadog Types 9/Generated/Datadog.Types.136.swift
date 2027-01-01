@@ -4,18 +4,18 @@ public import JSON_Macros
 
 extension Datadog {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct AWSCloudAuthIntakeMappingDataResponse: Hashable, Sendable, JSON.Coded {
-        public var attributes: Datadog.AWSCloudAuthIntakeMappingAttributesResponse
+    public struct AWSCloudAuthPersonaMappingDataResponse: Hashable, Sendable, JSON.Coded {
+        public var attributes: Datadog.AWSCloudAuthPersonaMappingAttributesResponse
         public var id: String
-        public let type: Datadog.AWSCloudAuthIntakeMappingDataResponse.TypeValue
+        public let type: Datadog.AWSCloudAuthPersonaMappingDataResponse.TypeValue
 
-        public init(attributes: Datadog.AWSCloudAuthIntakeMappingAttributesResponse, id: String) {
+        public init(attributes: Datadog.AWSCloudAuthPersonaMappingAttributesResponse, id: String) {
             self.attributes = attributes
             self.id = id
-            self.type = .awsCloudAuthIntakeMapping
+            self.type = .awsCloudAuthConfig
         }
 
-        private init(attributes: Datadog.AWSCloudAuthIntakeMappingAttributesResponse, id: String, type: Datadog.AWSCloudAuthIntakeMappingDataResponse.TypeValue) {
+        private init(attributes: Datadog.AWSCloudAuthPersonaMappingAttributesResponse, id: String, type: Datadog.AWSCloudAuthPersonaMappingDataResponse.TypeValue) {
             self.attributes = attributes
             self.id = id
             self.type = type
@@ -23,12 +23,12 @@ extension Datadog {
     }
 }
 
-extension Datadog.AWSCloudAuthIntakeMappingDataResponse.TypeValue {
+extension Datadog.AWSCloudAuthPersonaMappingDataResponse.TypeValue {
     public var description: String { rawValue }
 }
 
-extension Datadog.AWSCloudAuthIntakeMappingDataResponse {
+extension Datadog.AWSCloudAuthPersonaMappingDataResponse {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case awsCloudAuthIntakeMapping = "aws_cloud_auth_intake_mapping"
+        case awsCloudAuthConfig = "aws_cloud_auth_config"
     }
 }

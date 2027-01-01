@@ -4,11 +4,17 @@ public import JSON_Macros
 
 extension Datadog {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct IncidentUserDefinedRolePolicy: Hashable, Sendable, JSON.Coded {
-        public var isSingle: Bool
+    public struct IncidentUserDefinedFieldValidValue: Hashable, Sendable, JSON.Coded {
+        public var displayName: String
+        public var value: String
+        public var description: String?
+        public var shortDescription: String?
 
-        public init(isSingle: Bool) {
-            self.isSingle = isSingle
+        public init(displayName: String, value: String, description: String? = nil, shortDescription: String? = nil) {
+            self.displayName = displayName
+            self.value = value
+            self.description = description
+            self.shortDescription = shortDescription
         }
     }
 }

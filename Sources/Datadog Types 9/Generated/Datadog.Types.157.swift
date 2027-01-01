@@ -4,12 +4,14 @@ public import JSON_Macros
 
 extension Datadog {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct AzureUCConfigPairAttributes: Hashable, Sendable, JSON.Coded {
-        public var configs: [Datadog.AzureUCConfig]
+    public struct ValidationErrorMeta: Hashable, Sendable, JSON.Coded {
+        public var message: String
+        public var field: String?
         public var id: String?
 
-        public init(configs: [Datadog.AzureUCConfig], id: String? = nil) {
-            self.configs = configs
+        public init(message: String, field: String? = nil, id: String? = nil) {
+            self.message = message
+            self.field = field
             self.id = id
         }
     }

@@ -4,37 +4,37 @@ public import JSON_Macros
 
 extension Datadog {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct RUMApplicationUpdateAttributes: Hashable, Sendable, JSON.Coded {
+    public struct RUMApplicationCreateAttributes: Hashable, Sendable, JSON.Coded {
+        public var name: String
         public var apmRumFlatSamplingReplayEnabled: Bool?
         public var apmRumFlatSamplingReplaySampleRate: Double?
+        public var createDefaultRetentionFilters: Bool?
         public var errorTrackingExclusionFilterEnabled: Bool?
-        public var name: String?
         public var productAnalyticsReplaySampleRate: Int32?
-        public var productAnalyticsRetentionState: Datadog.RUMApplicationUpdateAttributes.ProductAnalyticsRetentionState?
-        public var remoteConfigId: String?
-        public var rumEventProcessingState: Datadog.RUMApplicationUpdateAttributes.RumEventProcessingState?
+        public var productAnalyticsRetentionState: Datadog.RUMApplicationCreateAttributes.ProductAnalyticsRetentionState?
+        public var rumEventProcessingState: Datadog.RUMApplicationCreateAttributes.RumEventProcessingState?
         public var tags: [String]?
-        public var type: Datadog.RUMApplicationUpdateAttributes.TypeValue?
+        public var type: Datadog.RUMApplicationCreateAttributes.TypeValue?
 
         public init(
+            name: String,
             apmRumFlatSamplingReplayEnabled: Bool? = nil,
             apmRumFlatSamplingReplaySampleRate: Double? = nil,
+            createDefaultRetentionFilters: Bool? = nil,
             errorTrackingExclusionFilterEnabled: Bool? = nil,
-            name: String? = nil,
             productAnalyticsReplaySampleRate: Int32? = nil,
-            productAnalyticsRetentionState: Datadog.RUMApplicationUpdateAttributes.ProductAnalyticsRetentionState? = nil,
-            remoteConfigId: String? = nil,
-            rumEventProcessingState: Datadog.RUMApplicationUpdateAttributes.RumEventProcessingState? = nil,
+            productAnalyticsRetentionState: Datadog.RUMApplicationCreateAttributes.ProductAnalyticsRetentionState? = nil,
+            rumEventProcessingState: Datadog.RUMApplicationCreateAttributes.RumEventProcessingState? = nil,
             tags: [String]? = nil,
-            type: Datadog.RUMApplicationUpdateAttributes.TypeValue? = nil
+            type: Datadog.RUMApplicationCreateAttributes.TypeValue? = nil
         ) {
+            self.name = name
             self.apmRumFlatSamplingReplayEnabled = apmRumFlatSamplingReplayEnabled
             self.apmRumFlatSamplingReplaySampleRate = apmRumFlatSamplingReplaySampleRate
+            self.createDefaultRetentionFilters = createDefaultRetentionFilters
             self.errorTrackingExclusionFilterEnabled = errorTrackingExclusionFilterEnabled
-            self.name = name
             self.productAnalyticsReplaySampleRate = productAnalyticsReplaySampleRate
             self.productAnalyticsRetentionState = productAnalyticsRetentionState
-            self.remoteConfigId = remoteConfigId
             self.rumEventProcessingState = rumEventProcessingState
             self.tags = tags
             self.type = type
@@ -42,7 +42,7 @@ extension Datadog {
     }
 }
 
-extension Datadog.RUMApplicationUpdateAttributes.ProductAnalyticsRetentionState {
+extension Datadog.RUMApplicationCreateAttributes.ProductAnalyticsRetentionState {
     public init(rawValue: String) {
         self =
             switch rawValue {
@@ -65,7 +65,7 @@ extension Datadog.RUMApplicationUpdateAttributes.ProductAnalyticsRetentionState 
     }
 }
 
-extension Datadog.RUMApplicationUpdateAttributes.RumEventProcessingState {
+extension Datadog.RUMApplicationCreateAttributes.RumEventProcessingState {
     public init(rawValue: String) {
         self =
             switch rawValue {
@@ -88,7 +88,7 @@ extension Datadog.RUMApplicationUpdateAttributes.RumEventProcessingState {
     }
 }
 
-extension Datadog.RUMApplicationUpdateAttributes.TypeValue {
+extension Datadog.RUMApplicationCreateAttributes.TypeValue {
     public init(rawValue: String) {
         self =
             switch rawValue {
@@ -145,7 +145,7 @@ extension Datadog.RUMApplicationUpdateAttributes.TypeValue {
     }
 }
 
-extension Datadog.RUMApplicationUpdateAttributes {
+extension Datadog.RUMApplicationCreateAttributes {
     public enum ProductAnalyticsRetentionState: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
         case max
         case none
@@ -154,7 +154,7 @@ extension Datadog.RUMApplicationUpdateAttributes {
     }
 }
 
-extension Datadog.RUMApplicationUpdateAttributes {
+extension Datadog.RUMApplicationCreateAttributes {
     public enum RumEventProcessingState: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
         case all
         case errorFocusedMode
@@ -163,7 +163,7 @@ extension Datadog.RUMApplicationUpdateAttributes {
     }
 }
 
-extension Datadog.RUMApplicationUpdateAttributes {
+extension Datadog.RUMApplicationCreateAttributes {
     public enum TypeValue: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
         case browser
         case ios

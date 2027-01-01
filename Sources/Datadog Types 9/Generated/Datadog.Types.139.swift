@@ -4,7 +4,7 @@ public import JSON_Macros
 
 extension Datadog {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct WorkflowInstanceListItem: Hashable, Sendable, JSON.Coded {
+    public struct WorkflowInstanceCreateResponseData: Hashable, Sendable, JSON.Coded {
         public var id: String?
         @Rest
         public var additional: [String: JSON]

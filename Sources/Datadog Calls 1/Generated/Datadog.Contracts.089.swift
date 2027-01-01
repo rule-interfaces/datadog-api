@@ -1,27 +1,19 @@
-import Datadog_Contracts_4
+import Datadog_Contracts_1
 public import Datadog_Types
-public import Datadog_Types_17
-public import Datadog_Types_19
-public import Datadog_Types_24
+public import Datadog_Types_22
 
-extension Datadog.Path.V2.BitsAi {
-    public struct Investigations: Sendable {
+extension Datadog.Path.V2.Cases {
+    public struct Count: Sendable {
         package let contract: DatadogContracts.API
     }
 }
 
-extension Datadog.Path.V2.BitsAi {
-    public var investigations: Datadog.Path.V2.BitsAi.Investigations { .init(contract: contract) }
+extension Datadog.Path.V2.Cases {
+    public var count: Datadog.Path.V2.Cases.Count { .init(contract: contract) }
 }
 
-extension Datadog.Path.V2.BitsAi.Investigations {
-    public func list(pageOffset: Int64? = nil, pageLimit: Int64? = nil, filterMonitorId: Int64? = nil) async throws(Datadog.Failure) -> Datadog.ListInvestigationsResponse {
-        try await self.contract.v2.bitsAi.investigations.list(
-            DatadogContracts4.V2.BitsAi.Investigations.Request.ListQuery(pageOffset: pageOffset, pageLimit: pageLimit, filterMonitorId: filterMonitorId)
-        )
-    }
-
-    public func create(data: Datadog.TriggerInvestigationRequestData) async throws(Datadog.Failure) -> Datadog.TriggerInvestigationResponse {
-        try await self.contract.v2.bitsAi.investigations.create(DatadogContracts4.V2.BitsAi.Investigations.Request.Create(data: data))
+extension Datadog.Path.V2.Cases.Count {
+    public func get(queryFilter: String? = nil, groupBys: String? = nil, limit: Int64? = nil) async throws(Datadog.Failure) -> Datadog.CaseCountResponse {
+        try await self.contract.v2.casesValue.count.get(DatadogContracts1.V2.CasesValue.Count.Request.GetQuery(queryFilter: queryFilter, groupBys: groupBys, limit: limit))
     }
 }

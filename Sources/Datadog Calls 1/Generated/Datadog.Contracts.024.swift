@@ -1,23 +1,23 @@
-import Datadog_Contracts_3
+import Datadog_Contracts_1
 public import Datadog_Types
-public import Datadog_Types_11
-public import Datadog_Types_13
 
 extension Datadog.Path.V2.Actions {
-    public struct AppKey: Sendable {
+    public struct Connection: Sendable {
         package let contract: DatadogContracts.API
-        package let appKeyId: String
+        package let connectionId: String
     }
 }
 
 extension Datadog.Path.V2.Actions {
-    public func appKey(_ appKeyId: String) -> Datadog.Path.V2.Actions.AppKey { .init(contract: contract, appKeyId: appKeyId) }
+    public func connection(_ connectionId: String) -> Datadog.Path.V2.Actions.Connection { .init(contract: contract, connectionId: connectionId) }
 }
 
-extension Datadog.Path.V2.Actions.AppKey {
-    public func get() async throws(Datadog.Failure) -> Datadog.GetAppKeyRegistrationResponse { try await self.contract.v2.actions.appKeyRegistrations.get(appKeyId: self.appKeyId) }
+extension Datadog.Path.V2.Actions.Connection {
+    public func get() async throws(Datadog.Failure) -> Datadog.GetActionConnectionResponse { try await self.contract.v2.actions.connections.get(connectionId: self.connectionId) }
 
-    public func replace() async throws(Datadog.Failure) -> Datadog.RegisterAppKeyResponse { try await self.contract.v2.actions.appKeyRegistrations.replace(appKeyId: self.appKeyId) }
+    public func update(data: Datadog.ActionConnectionDataUpdate) async throws(Datadog.Failure) -> Datadog.UpdateActionConnectionResponse {
+        try await self.contract.v2.actions.connections.update(connectionId: self.connectionId, DatadogContracts1.V2.Actions.Connections.Request.Update(data: data))
+    }
 
-    public func delete() async throws(Datadog.Failure) { try await self.contract.v2.actions.appKeyRegistrations.delete(appKeyId: self.appKeyId) }
+    public func delete() async throws(Datadog.Failure) { try await self.contract.v2.actions.connections.delete(connectionId: self.connectionId) }
 }

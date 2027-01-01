@@ -5,13 +5,13 @@ public import JSON_Macros
 
 extension Datadog {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct EntityV3Integrations: Hashable, Sendable, JSON.Coded {
-        public var opsgenie: Datadog.EntityV3DatadogIntegrationOpsgenie?
-        public var pagerduty: Datadog.EntityV3DatadogIntegrationPagerduty?
+    public struct EntityResponseIncludedRelatedOncallAttributes: Hashable, Sendable, JSON.Coded {
+        public var escalations: [Datadog.EntityResponseIncludedRelatedOncallEscalationItem]?
+        public var provider: String?
 
-        public init(opsgenie: Datadog.EntityV3DatadogIntegrationOpsgenie? = nil, pagerduty: Datadog.EntityV3DatadogIntegrationPagerduty? = nil) {
-            self.opsgenie = opsgenie
-            self.pagerduty = pagerduty
+        public init(escalations: [Datadog.EntityResponseIncludedRelatedOncallEscalationItem]? = nil, provider: String? = nil) {
+            self.escalations = escalations
+            self.provider = provider
         }
     }
 }

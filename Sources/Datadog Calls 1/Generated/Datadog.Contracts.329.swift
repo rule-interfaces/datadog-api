@@ -1,25 +1,14 @@
-import Datadog_Contracts_8
+public import Coder
 public import Datadog_Types
-public import Datadog_Types_23
-public import Datadog_Types_3
+public import IETF_RFC_9562
 
-extension Datadog.Path.V2.Events {
-    public struct Search: Sendable {
+extension Datadog.Path.V2.Experiments.Holdout {
+    public struct Runs: Sendable {
         package let contract: DatadogContracts.API
+        package let holdoutId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>
     }
 }
 
-extension Datadog.Path.V2.Events {
-    public var search: Datadog.Path.V2.Events.Search { .init(contract: contract) }
-}
-
-extension Datadog.Path.V2.Events.Search {
-    public func callAsFunction(
-        filter: Datadog.EventsQueryFilter? = nil,
-        options: Datadog.EventsQueryOptions? = nil,
-        page: Datadog.EventsRequestPage? = nil,
-        sort: String? = nil
-    ) async throws(Datadog.Failure) -> Datadog.EventsListResponse {
-        try await self.contract.v2.events.search(DatadogContracts8.V2.Events.Search.RequestValues.CallAsFunction(filter: filter, options: options, page: page, sort: sort))
-    }
+extension Datadog.Path.V2.Experiments.Holdout {
+    public var runs: Datadog.Path.V2.Experiments.Holdout.Runs { .init(contract: contract, holdoutId: holdoutId) }
 }

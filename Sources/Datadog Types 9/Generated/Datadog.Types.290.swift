@@ -3,32 +3,29 @@ public import JSON
 public import JSON_Macros
 
 extension Datadog {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct WidgetFormulaSort: Hashable, Sendable, JSON.Coded {
-        public var index: Int64
-        public var order: Datadog.WidgetFormulaSort.Order
-        public let type: Datadog.WidgetFormulaSort.TypeValue
+    @Coded(keys: .snake)
+    public struct AnalysisEdit: Hashable, Sendable, JSON.Coded {
+        public var editType: Datadog.AnalysisEdit.EditType
+        public var end: Datadog.AnalysisPosition
+        public var start: Datadog.AnalysisPosition
+        public var content: String?
 
-        public init(index: Int64, order: Datadog.WidgetFormulaSort.Order) {
-            self.index = index
-            self.order = order
-            self.type = .formula
-        }
-
-        private init(index: Int64, order: Datadog.WidgetFormulaSort.Order, type: Datadog.WidgetFormulaSort.TypeValue) {
-            self.index = index
-            self.order = order
-            self.type = type
+        public init(editType: Datadog.AnalysisEdit.EditType, end: Datadog.AnalysisPosition, start: Datadog.AnalysisPosition, content: String? = nil) {
+            self.editType = editType
+            self.end = end
+            self.start = start
+            self.content = content
         }
     }
 }
 
-extension Datadog.WidgetFormulaSort.Order {
+extension Datadog.AnalysisEdit.EditType {
     public init(rawValue: String) {
         self =
             switch rawValue {
-            case "asc": .asc
-            case "desc": .desc
+            case "ADD": .add
+            case "UPDATE": .update
+            case "REMOVE": .remove
             default: .other(rawValue)
             }
     }
@@ -37,27 +34,19 @@ extension Datadog.WidgetFormulaSort.Order {
 
     public var description: String {
         switch self {
-        case .asc: "asc"
-        case .desc: "desc"
+        case .add: "ADD"
+        case .update: "UPDATE"
+        case .remove: "REMOVE"
         case .other(let value): value
         }
     }
 }
 
-extension Datadog.WidgetFormulaSort.TypeValue {
-    public var description: String { rawValue }
-}
-
-extension Datadog.WidgetFormulaSort {
-    public enum Order: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case asc
-        case desc
+extension Datadog.AnalysisEdit {
+    public enum EditType: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case add
+        case update
+        case remove
         case other(String)
-    }
-}
-
-extension Datadog.WidgetFormulaSort {
-    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case formula
     }
 }

@@ -1,30 +1,23 @@
 public import Datadog_Calls_1
-import Datadog_Contracts_11
-public import Datadog_Types_23
-public import Datadog_Types_24
+import Datadog_Contracts_6
+public import Datadog_Types_22
 
-extension Datadog.Path.V2.IntegrationInterfaces.Databricks {
-    public struct Account: Sendable {
+extension Datadog.Path.V2.Kubernetes.Autoscaling.Cluster.Recommendations {
+    public struct Periodic: Sendable {
         package let contract: DatadogContracts.API
-        package let accountId: String
+        package let clusterName: String
     }
 }
 
-extension Datadog.Path.V2.IntegrationInterfaces.Databricks {
-    public func account(_ accountId: String) -> Datadog.Path.V2.IntegrationInterfaces.Databricks.Account { .init(contract: contract, accountId: accountId) }
+extension Datadog.Path.V2.Kubernetes.Autoscaling.Cluster.Recommendations {
+    public var periodic: Datadog.Path.V2.Kubernetes.Autoscaling.Cluster.Recommendations.Periodic { .init(contract: contract, clusterName: clusterName) }
 }
 
-extension Datadog.Path.V2.IntegrationInterfaces.Databricks.Account {
-    public func get() async throws(Datadog.Failure) -> Datadog.DatabricksIntegrationAccountResponse {
-        try await self.contract.v2.integrationInterfaces.databricks.accounts.get(accountId: self.accountId)
-    }
-
-    public func update(data: Datadog.DatabricksIntegrationAccountUpdateData) async throws(Datadog.Failure) -> Datadog.DatabricksIntegrationAccountResponse {
-        try await self.contract.v2.integrationInterfaces.databricks.accounts.update(
-            accountId: self.accountId,
-            DatadogContracts11.V2.IntegrationInterfaces.Databricks.Accounts.Request.Update(data: data)
+extension Datadog.Path.V2.Kubernetes.Autoscaling.Cluster.Recommendations.Periodic {
+    public func list(filterClusterId: String? = nil) async throws(Datadog.Failure) -> Datadog.ClusterAutoscalingRecommendationsResponse {
+        try await self.contract.v2.kubernetes.autoscaling.clusters.recommendations.periodic.list(
+            clusterName: self.clusterName,
+            DatadogContracts6.V2.Kubernetes.Autoscaling.Clusters.Recommendations.Periodic.Request.ListQuery(filterClusterId: filterClusterId)
         )
     }
-
-    public func delete() async throws(Datadog.Failure) { try await self.contract.v2.integrationInterfaces.databricks.accounts.delete(accountId: self.accountId) }
 }

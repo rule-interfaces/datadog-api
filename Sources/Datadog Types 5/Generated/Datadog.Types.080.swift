@@ -1,28 +1,56 @@
+public import Coder
 public import Datadog_Types_1
+public import IETF_RFC_3339
 public import JSON
+import JSON_IETF_RFC_3339
 public import JSON_Macros
 
 extension Datadog {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct MetricServerFilteringEntryInput: Hashable, Sendable, JSON.Coded {
-        public var type: Datadog.MetricServerFilteringEntryInput.TypeValue
-        public var value: String
+    public struct MetricTagAggregationEstimateAttributes: Hashable, Sendable, JSON.Coded {
+        public var excludeTagsMode: Bool
+        public var status: Datadog.MetricTagAggregationEstimateAttributes.Status
+        public var tags: [String]
+        public var currentIngestedCardinality: Int64?
+        public var estimatedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
+        public var estimatedIngestedCardinality: Int64?
+        public var estimatedReductionRatio: Double?
+        public var metricType: String?
 
-        public init(type: Datadog.MetricServerFilteringEntryInput.TypeValue, value: String) {
-            self.type = type
-            self.value = value
+        public init(
+            excludeTagsMode: Bool,
+            status: Datadog.MetricTagAggregationEstimateAttributes.Status,
+            tags: [String],
+            currentIngestedCardinality: Int64? = nil,
+            estimatedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
+            estimatedIngestedCardinality: Int64? = nil,
+            estimatedReductionRatio: Double? = nil,
+            metricType: String? = nil
+        ) {
+            self.excludeTagsMode = excludeTagsMode
+            self.status = status
+            self.tags = tags
+            self.currentIngestedCardinality = currentIngestedCardinality
+            self.estimatedAt = estimatedAt
+            self.estimatedIngestedCardinality = estimatedIngestedCardinality
+            self.estimatedReductionRatio = estimatedReductionRatio
+            self.metricType = metricType
         }
     }
 }
 
-extension Datadog.MetricServerFilteringEntryInput.TypeValue {
+extension Datadog.MetricTagAggregationEstimateAttributes.Status {
     public init(rawValue: String) {
         self =
             switch rawValue {
-            case "metric_server_filtering_metric_names": .metricServerFilteringMetricNames
-            case "metric_server_filtering_prefixes": .metricServerFilteringPrefixes
-            case "metric_server_filtering_except_prefixes": .metricServerFilteringExceptPrefixes
-            case "metric_server_filtering_except_metric_names": .metricServerFilteringExceptMetricNames
+            case "ok": .ok
+            case "unsupported_metric_type": .unsupportedMetricType
+            case "no_tag_configuration": .noTagConfiguration
+            case "recently_configured": .recentlyConfigured
+            case "no_ingested_volume": .noIngestedVolume
+            case "no_cardinality_data": .noCardinalityData
+            case "metric_not_found": .metricNotFound
+            case "error": .error
             default: .other(rawValue)
             }
     }
@@ -31,21 +59,29 @@ extension Datadog.MetricServerFilteringEntryInput.TypeValue {
 
     public var description: String {
         switch self {
-        case .metricServerFilteringMetricNames: "metric_server_filtering_metric_names"
-        case .metricServerFilteringPrefixes: "metric_server_filtering_prefixes"
-        case .metricServerFilteringExceptPrefixes: "metric_server_filtering_except_prefixes"
-        case .metricServerFilteringExceptMetricNames: "metric_server_filtering_except_metric_names"
+        case .ok: "ok"
+        case .unsupportedMetricType: "unsupported_metric_type"
+        case .noTagConfiguration: "no_tag_configuration"
+        case .recentlyConfigured: "recently_configured"
+        case .noIngestedVolume: "no_ingested_volume"
+        case .noCardinalityData: "no_cardinality_data"
+        case .metricNotFound: "metric_not_found"
+        case .error: "error"
         case .other(let value): value
         }
     }
 }
 
-extension Datadog.MetricServerFilteringEntryInput {
-    public enum TypeValue: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case metricServerFilteringMetricNames
-        case metricServerFilteringPrefixes
-        case metricServerFilteringExceptPrefixes
-        case metricServerFilteringExceptMetricNames
+extension Datadog.MetricTagAggregationEstimateAttributes {
+    public enum Status: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case ok
+        case unsupportedMetricType
+        case noTagConfiguration
+        case recentlyConfigured
+        case noIngestedVolume
+        case noCardinalityData
+        case metricNotFound
+        case error
         case other(String)
     }
 }

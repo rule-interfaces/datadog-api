@@ -1,39 +1,27 @@
-import Datadog_Contracts_4
+import Datadog_Contracts_1
 public import Datadog_Types
+public import Datadog_Types_17
+public import Datadog_Types_19
 public import Datadog_Types_24
 
-extension Datadog.Path.V2 {
-    public struct ApplicationKeys: Sendable {
+extension Datadog.Path.V2.BitsAi {
+    public struct Investigations: Sendable {
         package let contract: DatadogContracts.API
     }
 }
 
-extension Datadog.Path.V2 {
-    public var applicationKeys: Datadog.Path.V2.ApplicationKeys { .init(contract: contract) }
+extension Datadog.Path.V2.BitsAi {
+    public var investigations: Datadog.Path.V2.BitsAi.Investigations { .init(contract: contract) }
 }
 
-extension Datadog.Path.V2.ApplicationKeys {
-    public func list(
-        pageSize: Int64? = nil,
-        pageNumber: Int64? = nil,
-        sort: String? = nil,
-        filter: String? = nil,
-        filterCreatedAtStart: String? = nil,
-        filterCreatedAtEnd: String? = nil,
-        filterOwnedBy: String? = nil,
-        include: String? = nil
-    ) async throws(Datadog.Failure) -> Datadog.ListApplicationKeysResponse {
-        try await self.contract.v2.applicationKeys.list(
-            DatadogContracts4.V2.ApplicationKeys.Request.ListQuery(
-                pageSize: pageSize,
-                pageNumber: pageNumber,
-                sort: sort,
-                filter: filter,
-                filterCreatedAtStart: filterCreatedAtStart,
-                filterCreatedAtEnd: filterCreatedAtEnd,
-                filterOwnedBy: filterOwnedBy,
-                include: include
-            )
+extension Datadog.Path.V2.BitsAi.Investigations {
+    public func list(pageOffset: Int64? = nil, pageLimit: Int64? = nil, filterMonitorId: Int64? = nil) async throws(Datadog.Failure) -> Datadog.ListInvestigationsResponse {
+        try await self.contract.v2.bitsAi.investigations.list(
+            DatadogContracts1.V2.BitsAi.Investigations.Request.ListQuery(pageOffset: pageOffset, pageLimit: pageLimit, filterMonitorId: filterMonitorId)
         )
+    }
+
+    public func create(data: Datadog.TriggerInvestigationRequestData) async throws(Datadog.Failure) -> Datadog.TriggerInvestigationResponse {
+        try await self.contract.v2.bitsAi.investigations.create(DatadogContracts1.V2.BitsAi.Investigations.Request.Create(data: data))
     }
 }

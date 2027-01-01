@@ -1,5 +1,7 @@
 import Coder_Macros
 public import Datadog_Types
+public import Datadog_Types_15
+public import Datadog_Types_22
 public import Datadog_Types_24
 public import Form
 public import Form_Macros
@@ -9,85 +11,140 @@ public import HTTP_Router_Interface
 public import HTTP_Router_JSON
 import IETF_RFC_9110
 public import Interface
-import JSON
+public import JSON
+public import JSON_Macros
 
-extension DatadogContracts13.V2.LlmObs.V1.Spans {
+extension DatadogContracts13.V2 {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Events: Events.Interface, Sendable {
+    public struct Users: Users.Interface, Sendable {
         public protocol Interface {
-            var search: DatadogContracts13.V2.LlmObs.V1.Spans.Events.Search { get }
-            func list(_ query: DatadogContracts13.V2.LlmObs.V1.Spans.Events.Request.ListQuery) async throws(Datadog.Failure) -> Datadog.LLMObsSpansResponse
+            var identityProviders: DatadogContracts13.V2.Users.IdentityProviders { get }
+            var invitations: DatadogContracts13.V2.Users.Invitations { get }
+            var orgs: DatadogContracts13.V2.Users.Orgs { get }
+            var permissions: DatadogContracts13.V2.Users.Permissions { get }
+            var relationships: DatadogContracts13.V2.Users.Relationships { get }
+            var memberships: DatadogContracts13.V2.Users.Memberships { get }
+            func list(_ query: DatadogContracts13.V2.Users.Request.ListQuery) async throws(Datadog.Failure) -> Datadog.UsersResponse
+            func create(_ request: DatadogContracts13.V2.Users.Request.Create) async throws(Datadog.Failure) -> Datadog.UserResponse
+            func get(userId: String) async throws(Datadog.Failure) -> Datadog.UserResponse
+            func update(userId: String, _ request: DatadogContracts13.V2.Users.Request.Update) async throws(Datadog.Failure) -> Datadog.UserResponse
+            func delete(userId: String) async throws(Datadog.Failure)
         }
     }
 }
 
-extension DatadogContracts13.V2.LlmObs.V1.Spans.Events: HTTP.Interface {}
+extension DatadogContracts13.V2.Users: HTTP.Interface {}
 
-extension DatadogContracts13.V2.LlmObs.V1.Spans.Events.List: HTTP.Operation {
+extension DatadogContracts13.V2.Users.List: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
-        "api/v2/llm-obs/v1/spans/events"
-        HTTP.Query.form(DatadogContracts13.V2.LlmObs.V1.Spans.Events.Request.ListQuery.self)
+        "api/v2/users"
+        HTTP.Query.form(DatadogContracts13.V2.Users.Request.ListQuery.self)
     }
 }
 
-extension DatadogContracts13.V2.LlmObs.V1.Spans.Events {
+extension DatadogContracts13.V2.Users.Create: HTTP.Operation {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .post
+        "api/v2/users"
+        HTTP.Body.json(DatadogContracts13.V2.Users.Request.Create.self)
+    }
+}
+
+extension DatadogContracts13.V2.Users.Get: HTTP.Operation {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .get
+        "api/v2/users"
+        \.userId
+    }
+}
+
+extension DatadogContracts13.V2.Users.Update: HTTP.Operation {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .patch
+        "api/v2/users"
+        \.userId
+        HTTP.Body.json(DatadogContracts13.V2.Users.Request.Update.self)
+    }
+}
+
+extension DatadogContracts13.V2.Users.Delete: HTTP.Acknowledged {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .delete
+        "api/v2/users"
+        \.userId
+    }
+}
+
+extension DatadogContracts13.V2.Users {
     public enum Request {}
 }
 
-extension DatadogContracts13.V2.LlmObs.V1.Spans.Events.Request {
+extension DatadogContracts13.V2.Users.Request {
     @Form_Macros::Form(keys: .snake, arrays: .repeated)
     public struct ListQuery: Hashable, Sendable, Form::Form.Coded {
-        @Named("filter[from]")
-        public var filterFrom: String?
-        @Named("filter[to]")
-        public var filterTo: String?
-        @Named("filter[query]")
-        public var filterQuery: String?
-        @Named("filter[span_id]")
-        public var filterSpanId: String?
-        @Named("filter[trace_id]")
-        public var filterTraceId: String?
-        @Named("filter[span_kind]")
-        public var filterSpanKind: String?
-        @Named("filter[span_name]")
-        public var filterSpanName: String?
-        @Named("filter[ml_app]")
-        public var filterMlApp: String?
-        @Named("page[limit]")
-        public var pageLimit: Int64?
-        @Named("page[cursor]")
-        public var pageCursor: String?
+        @Named("page[size]")
+        public var pageSize: Int64?
+        @Named("page[number]")
+        public var pageNumber: Int64?
         public var sort: String?
-        public var includeAttachments: Bool?
+        public var sortDir: DatadogContracts13.V2.Users.Request.ListQuery.SortDir?
+        public var filter: String?
+        @Named("filter[status]")
+        public var filterStatus: String?
 
         public init(
-            filterFrom: String? = nil,
-            filterTo: String? = nil,
-            filterQuery: String? = nil,
-            filterSpanId: String? = nil,
-            filterTraceId: String? = nil,
-            filterSpanKind: String? = nil,
-            filterSpanName: String? = nil,
-            filterMlApp: String? = nil,
-            pageLimit: Int64? = nil,
-            pageCursor: String? = nil,
+            pageSize: Int64? = nil,
+            pageNumber: Int64? = nil,
             sort: String? = nil,
-            includeAttachments: Bool? = nil
+            sortDir: DatadogContracts13.V2.Users.Request.ListQuery.SortDir? = nil,
+            filter: String? = nil,
+            filterStatus: String? = nil
         ) {
-            self.filterFrom = filterFrom
-            self.filterTo = filterTo
-            self.filterQuery = filterQuery
-            self.filterSpanId = filterSpanId
-            self.filterTraceId = filterTraceId
-            self.filterSpanKind = filterSpanKind
-            self.filterSpanName = filterSpanName
-            self.filterMlApp = filterMlApp
-            self.pageLimit = pageLimit
-            self.pageCursor = pageCursor
+            self.pageSize = pageSize
+            self.pageNumber = pageNumber
             self.sort = sort
-            self.includeAttachments = includeAttachments
+            self.sortDir = sortDir
+            self.filter = filter
+            self.filterStatus = filterStatus
         }
+    }
+}
+
+extension DatadogContracts13.V2.Users.Request {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct Create: Hashable, Sendable, JSON.Coded {
+        public var data: Datadog.UserCreateData
+
+        public init(data: Datadog.UserCreateData) {
+            self.data = data
+        }
+    }
+}
+
+extension DatadogContracts13.V2.Users.Request {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct Update: Hashable, Sendable, JSON.Coded {
+        public var data: Datadog.UserUpdateData
+
+        public init(data: Datadog.UserUpdateData) {
+            self.data = data
+        }
+    }
+}
+
+extension DatadogContracts13.V2.Users.Request.ListQuery.SortDir {
+    public var description: String { rawValue }
+}
+
+extension DatadogContracts13.V2.Users.Request.ListQuery {
+    public enum SortDir: String, Hashable, Sendable, Form::Form.Coded, CustomStringConvertible {
+        case asc
+        case desc
     }
 }

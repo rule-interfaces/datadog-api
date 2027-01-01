@@ -1,28 +1,17 @@
-import Datadog_Contracts_5
+import Datadog_Contracts_2
 public import Datadog_Types
-public import Datadog_Types_1
-public import Datadog_Types_22
-public import Datadog_Types_9
 
-extension Datadog.Path.V2.Ci.Tests.Analytics {
-    public struct Aggregate: Sendable {
+extension Datadog.Path.V2.Cloudinventoryservice {
+    public struct Syncconfig: Sendable {
         package let contract: DatadogContracts.API
+        package let id: String
     }
 }
 
-extension Datadog.Path.V2.Ci.Tests.Analytics {
-    public var aggregate: Datadog.Path.V2.Ci.Tests.Analytics.Aggregate { .init(contract: contract) }
+extension Datadog.Path.V2.Cloudinventoryservice {
+    public func syncconfig(_ id: String) -> Datadog.Path.V2.Cloudinventoryservice.Syncconfig { .init(contract: contract, id: id) }
 }
 
-extension Datadog.Path.V2.Ci.Tests.Analytics.Aggregate {
-    public func callAsFunction(
-        compute: [Datadog.CIAppCompute]? = nil,
-        filter: Datadog.CIAppTestsQueryFilter? = nil,
-        groupBy: [Datadog.CIAppTestsGroupBy]? = nil,
-        options: Datadog.CIAppQueryOptions? = nil
-    ) async throws(Datadog.Failure) -> Datadog.CIAppTestsAnalyticsAggregateResponse {
-        try await self.contract.v2.ci.tests.analytics.aggregate(
-            DatadogContracts5.V2.Ci.Tests.Analytics.Aggregate.RequestValues.CallAsFunction(compute: compute, filter: filter, groupBy: groupBy, options: options)
-        )
-    }
+extension Datadog.Path.V2.Cloudinventoryservice.Syncconfig {
+    public func delete() async throws(Datadog.Failure) { try await self.contract.v2.cloudinventoryservice.syncconfigs.delete(id: self.id) }
 }

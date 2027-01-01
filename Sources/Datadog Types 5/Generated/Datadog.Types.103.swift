@@ -4,29 +4,34 @@ public import JSON_Macros
 
 extension Datadog {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct MuteRuleAction: Hashable, Sendable, JSON.Coded {
-        public var reason: Datadog.MuteRuleAction.Reason
+    public struct MuteFindingsMuteAttributes: Hashable, Sendable, JSON.Coded {
+        public var isMuted: Bool
+        public var reason: Datadog.MuteFindingsMuteAttributes.Reason
+        public var description: String?
         public var expireAt: Int64?
-        public var reasonDescription: String?
 
-        public init(reason: Datadog.MuteRuleAction.Reason, expireAt: Int64? = nil, reasonDescription: String? = nil) {
+        public init(isMuted: Bool, reason: Datadog.MuteFindingsMuteAttributes.Reason, description: String? = nil, expireAt: Int64? = nil) {
+            self.isMuted = isMuted
             self.reason = reason
+            self.description = description
             self.expireAt = expireAt
-            self.reasonDescription = reasonDescription
         }
     }
 }
 
-extension Datadog.MuteRuleAction.Reason {
+extension Datadog.MuteFindingsMuteAttributes.Reason {
     public init(rawValue: String) {
         self =
             switch rawValue {
-            case "duplicate": .duplicate
-            case "false_positive": .falsePositive
-            case "no_fix": .noFix
-            case "other": .other
-            case "pending_fix": .pendingFix
-            case "risk_accepted": .riskAccepted
+            case "PENDING_FIX": .pendingFix
+            case "FALSE_POSITIVE": .falsePositive
+            case "OTHER": .other
+            case "NO_FIX": .noFix
+            case "DUPLICATE": .duplicate
+            case "RISK_ACCEPTED": .riskAccepted
+            case "NO_PENDING_FIX": .noPendingFix
+            case "HUMAN_ERROR": .humanError
+            case "NO_LONGER_ACCEPTED_RISK": .noLongerAcceptedRisk
             default: .otherValue(rawValue)
             }
     }
@@ -35,25 +40,31 @@ extension Datadog.MuteRuleAction.Reason {
 
     public var description: String {
         switch self {
-        case .duplicate: "duplicate"
-        case .falsePositive: "false_positive"
-        case .noFix: "no_fix"
-        case .other: "other"
-        case .pendingFix: "pending_fix"
-        case .riskAccepted: "risk_accepted"
+        case .pendingFix: "PENDING_FIX"
+        case .falsePositive: "FALSE_POSITIVE"
+        case .other: "OTHER"
+        case .noFix: "NO_FIX"
+        case .duplicate: "DUPLICATE"
+        case .riskAccepted: "RISK_ACCEPTED"
+        case .noPendingFix: "NO_PENDING_FIX"
+        case .humanError: "HUMAN_ERROR"
+        case .noLongerAcceptedRisk: "NO_LONGER_ACCEPTED_RISK"
         case .otherValue(let value): value
         }
     }
 }
 
-extension Datadog.MuteRuleAction {
+extension Datadog.MuteFindingsMuteAttributes {
     public enum Reason: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case duplicate
-        case falsePositive
-        case noFix
-        case other
         case pendingFix
+        case falsePositive
+        case other
+        case noFix
+        case duplicate
         case riskAccepted
+        case noPendingFix
+        case humanError
+        case noLongerAcceptedRisk
         case otherValue(String)
     }
 }

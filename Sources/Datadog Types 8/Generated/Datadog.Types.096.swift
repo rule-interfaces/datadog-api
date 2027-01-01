@@ -1,31 +1,43 @@
+public import Coder
 public import Datadog_Types_1
+import Form_IETF_RFC_4122
+public import IETF_RFC_9562
 public import JSON
+import JSON_IETF_RFC_9562
 public import JSON_Macros
 
 extension Datadog {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct UpdateOutcomesAsyncRequestItem: Hashable, Sendable, JSON.Coded {
-        public var entityReference: String
-        public var ruleId: String
-        public var state: Datadog.UpdateOutcomesAsyncRequestItem.State
-        public var remarks: String?
+    public struct TicketCreationRuleAction: Hashable, Sendable, JSON.Coded {
+        public var maxTicketsPerDay: Int64
+        public var projectId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>
+        public var target: Datadog.TicketCreationRuleAction.Target
+        public var assigneeId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
+        public var fields: JSON?
 
-        public init(entityReference: String, ruleId: String, state: Datadog.UpdateOutcomesAsyncRequestItem.State, remarks: String? = nil) {
-            self.entityReference = entityReference
-            self.ruleId = ruleId
-            self.state = state
-            self.remarks = remarks
+        public init(
+            maxTicketsPerDay: Int64,
+            projectId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>,
+            target: Datadog.TicketCreationRuleAction.Target,
+            assigneeId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil,
+            fields: JSON? = nil
+        ) {
+            self.maxTicketsPerDay = maxTicketsPerDay
+            self.projectId = projectId
+            self.target = target
+            self.assigneeId = assigneeId
+            self.fields = fields
         }
     }
 }
 
-extension Datadog.UpdateOutcomesAsyncRequestItem.State {
+extension Datadog.TicketCreationRuleAction.Target {
     public init(rawValue: String) {
         self =
             switch rawValue {
-            case "pass": .pass
-            case "fail": .fail
-            case "skip": .skip
+            case "jira": .jira
+            case "case_management": .caseManagement
+            case "linear": .linear
             default: .other(rawValue)
             }
     }
@@ -34,19 +46,19 @@ extension Datadog.UpdateOutcomesAsyncRequestItem.State {
 
     public var description: String {
         switch self {
-        case .pass: "pass"
-        case .fail: "fail"
-        case .skip: "skip"
+        case .jira: "jira"
+        case .caseManagement: "case_management"
+        case .linear: "linear"
         case .other(let value): value
         }
     }
 }
 
-extension Datadog.UpdateOutcomesAsyncRequestItem {
-    public enum State: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case pass
-        case fail
-        case skip
+extension Datadog.TicketCreationRuleAction {
+    public enum Target: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case jira
+        case caseManagement
+        case linear
         case other(String)
     }
 }

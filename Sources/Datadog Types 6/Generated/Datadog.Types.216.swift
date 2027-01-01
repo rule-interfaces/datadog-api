@@ -4,23 +4,23 @@ public import JSON_Macros
 
 extension Datadog {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ProductAnalyticsRetentionCompute: Hashable, Sendable, JSON.Coded {
-        public var aggregation: String
-        public var metric: Datadog.ProductAnalyticsRetentionCompute.Metric
+    public struct ProductAnalyticsJourneyListSort: Hashable, Sendable, JSON.Coded {
+        public var facet: String?
+        public var order: Datadog.ProductAnalyticsJourneyListSort.Order?
 
-        public init(aggregation: String, metric: Datadog.ProductAnalyticsRetentionCompute.Metric) {
-            self.aggregation = aggregation
-            self.metric = metric
+        public init(facet: String? = nil, order: Datadog.ProductAnalyticsJourneyListSort.Order? = nil) {
+            self.facet = facet
+            self.order = order
         }
     }
 }
 
-extension Datadog.ProductAnalyticsRetentionCompute.Metric {
+extension Datadog.ProductAnalyticsJourneyListSort.Order {
     public init(rawValue: String) {
         self =
             switch rawValue {
-            case "__dd.retention": .ddRetention
-            case "__dd.retention_rate": .ddRetentionRate
+            case "asc": .asc
+            case "desc": .desc
             default: .other(rawValue)
             }
     }
@@ -29,17 +29,17 @@ extension Datadog.ProductAnalyticsRetentionCompute.Metric {
 
     public var description: String {
         switch self {
-        case .ddRetention: "__dd.retention"
-        case .ddRetentionRate: "__dd.retention_rate"
+        case .asc: "asc"
+        case .desc: "desc"
         case .other(let value): value
         }
     }
 }
 
-extension Datadog.ProductAnalyticsRetentionCompute {
-    public enum Metric: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case ddRetention
-        case ddRetentionRate
+extension Datadog.ProductAnalyticsJourneyListSort {
+    public enum Order: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case asc
+        case desc
         case other(String)
     }
 }

@@ -1,20 +1,21 @@
+public import Coder
 public import Datadog_Types_1
+public import IETF_RFC_3339
 public import JSON
+import JSON_IETF_RFC_3339
 public import JSON_Macros
 
 extension Datadog {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct JiraIssueTemplateDataAttributes: Hashable, Sendable, JSON.Coded {
-        public var fields: JSON
-        public var issueTypeId: String
-        public var name: String
-        public var projectId: String
+    public struct JiraAccountAttributes: Hashable, Sendable, JSON.Coded {
+        public var consumerKey: String
+        public var instanceUrl: String
+        public var lastWebhookTimestamp: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
 
-        public init(fields: JSON, issueTypeId: String, name: String, projectId: String) {
-            self.fields = fields
-            self.issueTypeId = issueTypeId
-            self.name = name
-            self.projectId = projectId
+        public init(consumerKey: String, instanceUrl: String, lastWebhookTimestamp: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil) {
+            self.consumerKey = consumerKey
+            self.instanceUrl = instanceUrl
+            self.lastWebhookTimestamp = lastWebhookTimestamp
         }
     }
 }

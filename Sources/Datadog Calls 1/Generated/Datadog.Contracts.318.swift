@@ -1,20 +1,32 @@
-import Datadog_Contracts_7
+import Datadog_Contracts_3
 public import Datadog_Types
-public import Datadog_Types_12
+public import Datadog_Types_11
+public import Datadog_Types_17
 
-extension Datadog.Path.V2.ErrorTracking.Issue {
-    public struct State: Sendable {
+extension Datadog.Path.V2.Experiments {
+    public struct SubjectTypes: Sendable {
         package let contract: DatadogContracts.API
-        package let issueId: String
     }
 }
 
-extension Datadog.Path.V2.ErrorTracking.Issue {
-    public var state: Datadog.Path.V2.ErrorTracking.Issue.State { .init(contract: contract, issueId: issueId) }
+extension Datadog.Path.V2.Experiments {
+    public var subjectTypes: Datadog.Path.V2.Experiments.SubjectTypes { .init(contract: contract) }
 }
 
-extension Datadog.Path.V2.ErrorTracking.Issue.State {
-    public func replace(data: Datadog.IssueUpdateStateRequestData) async throws(Datadog.Failure) -> Datadog.IssueResponse {
-        try await self.contract.v2.errorTracking.issues.state.replace(issueId: self.issueId, DatadogContracts7.V2.ErrorTracking.Issues.State.Request.Replace(data: data))
+extension Datadog.Path.V2.Experiments.SubjectTypes {
+    public func list(
+        include: String? = nil,
+        pageLimit: Int64? = nil,
+        pageOffset: Int64? = nil,
+        search: String? = nil,
+        sort: String? = nil
+    ) async throws(Datadog.Failure) -> Datadog.ExperimentsSubjectTypeV2DTOArray {
+        try await self.contract.v2.experiments.subjectTypes.list(
+            DatadogContracts3.V2.Experiments.SubjectTypes.Request.ListQuery(include: include, pageLimit: pageLimit, pageOffset: pageOffset, search: search, sort: sort)
+        )
+    }
+
+    public func create(data: Datadog.ExperimentsCreateSubjectTypeV2RequestData) async throws(Datadog.Failure) -> Datadog.ExperimentsSubjectTypeV2DTO {
+        try await self.contract.v2.experiments.subjectTypes.create(DatadogContracts3.V2.Experiments.SubjectTypes.Request.Create(data: data))
     }
 }

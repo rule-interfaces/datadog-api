@@ -1,24 +1,18 @@
 public import Datadog_Calls_1
-import Datadog_Contracts_12
-public import Datadog_Types_23
+import Datadog_Contracts_7
 
-extension Datadog.Path.V2.Integration.GoogleChat {
-    public struct OrganizationBinding: Sendable {
+extension Datadog.Path.V2.LlmObs.Project.Dataset.DraftState {
+    public struct Unlock: Sendable {
         package let contract: DatadogContracts.API
-        package let organizationBindingId: String
+        package let projectId: String
+        package let datasetId: String
     }
 }
 
-extension Datadog.Path.V2.Integration.GoogleChat {
-    public func organizationBinding(_ organizationBindingId: String) -> Datadog.Path.V2.Integration.GoogleChat.OrganizationBinding {
-        .init(contract: contract, organizationBindingId: organizationBindingId)
-    }
+extension Datadog.Path.V2.LlmObs.Project.Dataset.DraftState {
+    public var unlock: Datadog.Path.V2.LlmObs.Project.Dataset.DraftState.Unlock { .init(contract: contract, projectId: projectId, datasetId: datasetId) }
 }
 
-extension Datadog.Path.V2.Integration.GoogleChat.OrganizationBinding {
-    public func get() async throws(Datadog.Failure) -> Datadog.GoogleChatOrganizationResponse {
-        try await self.contract.v2.integration.googleChat.organizations.get(organizationBindingId: self.organizationBindingId)
-    }
-
-    public func delete() async throws(Datadog.Failure) { try await self.contract.v2.integration.googleChat.organizations.delete(organizationBindingId: self.organizationBindingId) }
+extension Datadog.Path.V2.LlmObs.Project.Dataset.DraftState.Unlock {
+    public func update() async throws(Datadog.Failure) { try await self.contract.v2.llmObs.v1.datasets.draftState.unlock.update(projectId: self.projectId, datasetId: self.datasetId) }
 }

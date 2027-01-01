@@ -1,34 +1,48 @@
-import Datadog_Contracts_5
-public import Datadog_Types
-public import Datadog_Types_20
-public import Datadog_Types_22
+public import Datadog_Contracts_2
+public import Datadog_Types_24
 
-extension Datadog.Path.V2.Cases.Project {
-    public struct Rule: Sendable {
+extension Datadog.Path.V2.Catalog {
+    public struct Entity: Sendable {
         package let contract: DatadogContracts.API
-        package let projectId: String
-        package let ruleId: String
     }
 }
 
-extension Datadog.Path.V2.Cases.Project {
-    public func rule(_ ruleId: String) -> Datadog.Path.V2.Cases.Project.Rule { .init(contract: contract, projectId: projectId, ruleId: ruleId) }
+extension Datadog.Path.V2.Catalog {
+    public var entity: Datadog.Path.V2.Catalog.Entity { .init(contract: contract) }
 }
 
-extension Datadog.Path.V2.Cases.Project.Rule {
-    public func get() async throws(Datadog.Failure) -> Datadog.AutomationRuleResponse { try await self.contract.v2.casesValue.projects.rules.get(projectId: self.projectId, ruleId: self.ruleId) }
-
-    public func replace(data: Datadog.AutomationRuleUpdate) async throws(Datadog.Failure) -> Datadog.AutomationRuleResponse {
-        try await self.contract.v2.casesValue.projects.rules.replace(projectId: self.projectId, ruleId: self.ruleId, DatadogContracts5.V2.CasesValue.Projects.Rules.Request.Replace(data: data))
+extension Datadog.Path.V2.Catalog.Entity {
+    public func list(
+        pageOffset: Int64? = nil,
+        pageLimit: Int64? = nil,
+        filterId: String? = nil,
+        filterRef: String? = nil,
+        filterName: String? = nil,
+        filterKind: String? = nil,
+        filterOwner: String? = nil,
+        filterRelationType: DatadogContracts2.V2.Catalog.Entity.Request.ListQuery.FilterRelationType? = nil,
+        filterExcludeSnapshot: String? = nil,
+        include: DatadogContracts2.V2.Catalog.Entity.Request.ListQuery.Include? = nil,
+        includeDiscovered: Bool? = nil
+    ) async throws(Datadog.Failure) -> Datadog.ListEntityCatalogResponse {
+        try await self.contract.v2.catalog.entity.list(
+            DatadogContracts2.V2.Catalog.Entity.Request.ListQuery(
+                pageOffset: pageOffset,
+                pageLimit: pageLimit,
+                filterId: filterId,
+                filterRef: filterRef,
+                filterName: filterName,
+                filterKind: filterKind,
+                filterOwner: filterOwner,
+                filterRelationType: filterRelationType,
+                filterExcludeSnapshot: filterExcludeSnapshot,
+                include: include,
+                includeDiscovered: includeDiscovered
+            )
+        )
     }
 
-    public func delete() async throws(Datadog.Failure) { try await self.contract.v2.casesValue.projects.rules.delete(projectId: self.projectId, ruleId: self.ruleId) }
-
-    public func disable() async throws(Datadog.Failure) -> Datadog.AutomationRuleResponse {
-        try await self.contract.v2.casesValue.projects.rules.disable(projectId: self.projectId, ruleId: self.ruleId)
-    }
-
-    public func enable() async throws(Datadog.Failure) -> Datadog.AutomationRuleResponse {
-        try await self.contract.v2.casesValue.projects.rules.enable(projectId: self.projectId, ruleId: self.ruleId)
+    public func create(_ request: Datadog.UpsertCatalogEntityRequest) async throws(Datadog.Failure) -> Datadog.UpsertCatalogEntityResponse {
+        try await self.contract.v2.catalog.entity.create(request)
     }
 }

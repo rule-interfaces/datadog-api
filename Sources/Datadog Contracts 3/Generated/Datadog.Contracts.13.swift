@@ -1,6 +1,5 @@
 public import Datadog_Types
-public import Datadog_Types_16
-public import Datadog_Types_9
+public import Datadog_Types_10
 public import HTTP
 public import HTTP_Router_Interface
 public import HTTP_Router_JSON
@@ -9,87 +8,36 @@ public import Interface
 public import JSON
 public import JSON_Macros
 
-extension DatadogContracts3.V2.AgentlessScanning.Accounts {
+extension DatadogContracts3.V2.Dem.Journeys.Suites {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Azure: Azure.Interface, Sendable {
+    public struct Batch: Batch.Interface, Sendable {
         public protocol Interface {
-            func list() async throws(Datadog.Failure) -> Datadog.AzureScanOptionsArray
-            func create(_ request: DatadogContracts3.V2.AgentlessScanning.Accounts.Azure.Request.Create) async throws(Datadog.Failure) -> Datadog.AzureScanOptions
-            func get(subscriptionId: String) async throws(Datadog.Failure) -> Datadog.AzureScanOptions
-            func update(subscriptionId: String, _ request: DatadogContracts3.V2.AgentlessScanning.Accounts.Azure.Request.Update) async throws(Datadog.Failure) -> Datadog.AzureScanOptions
-            func delete(subscriptionId: String) async throws(Datadog.Failure)
+            func create(_ request: DatadogContracts3.V2.Dem.Journeys.Suites.Batch.Request.Create) async throws(Datadog.Failure) -> Datadog.DemJourneysListResponse
         }
     }
 }
 
-extension DatadogContracts3.V2.AgentlessScanning.Accounts.Azure: HTTP.Interface {}
+extension DatadogContracts3.V2.Dem.Journeys.Suites.Batch: HTTP.Interface {}
 
-extension DatadogContracts3.V2.AgentlessScanning.Accounts.Azure.List: HTTP.Operation {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .get
-        "api/v2/agentless_scanning/accounts/azure"
-    }
-}
-
-extension DatadogContracts3.V2.AgentlessScanning.Accounts.Azure.Create: HTTP.Operation {
+extension DatadogContracts3.V2.Dem.Journeys.Suites.Batch.Create: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .post
-        "api/v2/agentless_scanning/accounts/azure"
-        HTTP.Body.json(DatadogContracts3.V2.AgentlessScanning.Accounts.Azure.Request.Create.self)
+        "api/v2/dem/journeys/suites/batch"
+        HTTP.Body.json(DatadogContracts3.V2.Dem.Journeys.Suites.Batch.Request.Create.self)
     }
 }
 
-extension DatadogContracts3.V2.AgentlessScanning.Accounts.Azure.Get: HTTP.Operation {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .get
-        "api/v2/agentless_scanning/accounts/azure"
-        \.subscriptionId
-    }
-}
-
-extension DatadogContracts3.V2.AgentlessScanning.Accounts.Azure.Update: HTTP.Operation {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .patch
-        "api/v2/agentless_scanning/accounts/azure"
-        \.subscriptionId
-        HTTP.Body.json(DatadogContracts3.V2.AgentlessScanning.Accounts.Azure.Request.Update.self)
-    }
-}
-
-extension DatadogContracts3.V2.AgentlessScanning.Accounts.Azure.Delete: HTTP.Acknowledged {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .delete
-        "api/v2/agentless_scanning/accounts/azure"
-        \.subscriptionId
-    }
-}
-
-extension DatadogContracts3.V2.AgentlessScanning.Accounts.Azure {
+extension DatadogContracts3.V2.Dem.Journeys.Suites.Batch {
     public enum Request {}
 }
 
-extension DatadogContracts3.V2.AgentlessScanning.Accounts.Azure.Request {
+extension DatadogContracts3.V2.Dem.Journeys.Suites.Batch.Request {
     @Coded(keys: .snake, nulls: .omitted)
     public struct Create: Hashable, Sendable, JSON.Coded {
-        public var data: Datadog.AzureScanOptionsData?
+        public var data: Datadog.DemBatchGetJourneysData
 
-        public init(data: Datadog.AzureScanOptionsData? = nil) {
-            self.data = data
-        }
-    }
-}
-
-extension DatadogContracts3.V2.AgentlessScanning.Accounts.Azure.Request {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Update: Hashable, Sendable, JSON.Coded {
-        public var data: Datadog.AzureScanOptionsInputUpdateData?
-
-        public init(data: Datadog.AzureScanOptionsInputUpdateData? = nil) {
+        public init(data: Datadog.DemBatchGetJourneysData) {
             self.data = data
         }
     }

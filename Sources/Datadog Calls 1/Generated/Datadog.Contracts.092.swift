@@ -1,31 +1,17 @@
-public import Datadog_Contracts_5
-public import Datadog_Types_20
-public import Datadog_Types_22
+import Datadog_Contracts_1
+public import Datadog_Types
+public import Datadog_Types_13
 
-extension Datadog.Path.V2 {
-    public struct Cases: Sendable {
+extension Datadog.Path.V2.Cases.Projects {
+    public struct Favorites: Sendable {
         package let contract: DatadogContracts.API
     }
 }
 
-extension Datadog.Path.V2 {
-    public var cases: Datadog.Path.V2.Cases { .init(contract: contract) }
+extension Datadog.Path.V2.Cases.Projects {
+    public var favorites: Datadog.Path.V2.Cases.Projects.Favorites { .init(contract: contract) }
 }
 
-extension Datadog.Path.V2.Cases {
-    public func list(
-        pageSize: Int64? = nil,
-        pageNumber: Int64? = nil,
-        sortField: DatadogContracts5.V2.CasesValue.Request.ListQuery.SortField? = nil,
-        filter: String? = nil,
-        sortAsc: Bool? = nil
-    ) async throws(Datadog.Failure) -> Datadog.CasesResponse {
-        try await self.contract.v2.casesValue.list(
-            DatadogContracts5.V2.CasesValue.Request.ListQuery(pageSize: pageSize, pageNumber: pageNumber, sortField: sortField, filter: filter, sortAsc: sortAsc)
-        )
-    }
-
-    public func create(data: Datadog.CaseCreate) async throws(Datadog.Failure) -> Datadog.CaseResponse {
-        try await self.contract.v2.casesValue.create(DatadogContracts5.V2.CasesValue.Request.Create(data: data))
-    }
+extension Datadog.Path.V2.Cases.Projects.Favorites {
+    public func list() async throws(Datadog.Failure) -> Datadog.ProjectFavoritesResponse { try await self.contract.v2.casesValue.projects.favorites.list() }
 }

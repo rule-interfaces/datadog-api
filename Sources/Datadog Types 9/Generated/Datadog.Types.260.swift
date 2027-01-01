@@ -4,28 +4,15 @@ public import JSON_Macros
 
 extension Datadog {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct VulnerabilityRelationshipsAffectsData: Hashable, Sendable, JSON.Coded {
-        public var id: String
-        public let type: Datadog.VulnerabilityRelationshipsAffectsData.TypeValue
+    public struct AiGatewayModelPricingTier: Hashable, Sendable, JSON.Coded {
+        public var rates: Datadog.AiGatewayModelPricingRates
+        public var contextMinTokens: Int64?
+        public var serviceTier: String?
 
-        public init(id: String) {
-            self.id = id
-            self.type = .assets
+        public init(rates: Datadog.AiGatewayModelPricingRates, contextMinTokens: Int64? = nil, serviceTier: String? = nil) {
+            self.rates = rates
+            self.contextMinTokens = contextMinTokens
+            self.serviceTier = serviceTier
         }
-
-        private init(id: String, type: Datadog.VulnerabilityRelationshipsAffectsData.TypeValue) {
-            self.id = id
-            self.type = type
-        }
-    }
-}
-
-extension Datadog.VulnerabilityRelationshipsAffectsData.TypeValue {
-    public var description: String { rawValue }
-}
-
-extension Datadog.VulnerabilityRelationshipsAffectsData {
-    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case assets
     }
 }

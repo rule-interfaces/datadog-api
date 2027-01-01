@@ -1,19 +1,18 @@
 public import Datadog_Calls_1
-import Datadog_Contracts_17
-public import Datadog_Types_24
+import Datadog_Contracts_11
+public import Datadog_Types_23
 
-extension Datadog.Path.V2.Query {
-    public struct Timeseries: Sendable {
+extension Datadog.Path.V2.SensitiveDataScanner {
+    public struct Group: Sendable {
         package let contract: DatadogContracts.API
+        package let groupId: String
     }
 }
 
-extension Datadog.Path.V2.Query {
-    public var timeseries: Datadog.Path.V2.Query.Timeseries { .init(contract: contract) }
+extension Datadog.Path.V2.SensitiveDataScanner {
+    public func group(_ groupId: String) -> Datadog.Path.V2.SensitiveDataScanner.Group { .init(contract: contract, groupId: groupId) }
 }
 
-extension Datadog.Path.V2.Query.Timeseries {
-    public func callAsFunction(data: Datadog.TimeseriesFormulaRequest) async throws(Datadog.Failure) -> Datadog.TimeseriesFormulaQueryResponse {
-        try await self.contract.v2.query.timeseries(DatadogContracts17.V2.Query.Timeseries.RequestValues.CallAsFunction(data: data))
-    }
+extension Datadog.Path.V2.SensitiveDataScanner.Group {
+    public func get() async throws(Datadog.Failure) -> Datadog.SensitiveDataScannerTargetGroupResponse { try await self.contract.v2.sensitiveDataScanner.groups.get(groupId: self.groupId) }
 }

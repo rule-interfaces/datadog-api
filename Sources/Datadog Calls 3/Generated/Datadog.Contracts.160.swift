@@ -1,23 +1,20 @@
 public import Datadog_Calls_1
-import Datadog_Contracts_15
-public import Datadog_Types_17
-public import Datadog_Types_21
+import Datadog_Contracts_11
+public import Datadog_Types_22
 
-extension Datadog.Path.V2.Ndm.Tags {
-    public struct Interface: Sendable {
+extension Datadog.Path.V2.SecurityMonitoring.Configuration.Suppressions {
+    public struct Rule: Sendable {
         package let contract: DatadogContracts.API
-        package let interfaceId: String
+        package let ruleId: String
     }
 }
 
-extension Datadog.Path.V2.Ndm.Tags {
-    public func interface(_ interfaceId: String) -> Datadog.Path.V2.Ndm.Tags.Interface { .init(contract: contract, interfaceId: interfaceId) }
+extension Datadog.Path.V2.SecurityMonitoring.Configuration.Suppressions {
+    public func rule(_ ruleId: String) -> Datadog.Path.V2.SecurityMonitoring.Configuration.Suppressions.Rule { .init(contract: contract, ruleId: ruleId) }
 }
 
-extension Datadog.Path.V2.Ndm.Tags.Interface {
-    public func get() async throws(Datadog.Failure) -> Datadog.ListInterfaceTagsResponse { try await self.contract.v2.ndm.tags.interfaces.get(interfaceId: self.interfaceId) }
-
-    public func update(data: Datadog.ListInterfaceTagsResponseData? = nil) async throws(Datadog.Failure) -> Datadog.ListInterfaceTagsResponse {
-        try await self.contract.v2.ndm.tags.interfaces.update(interfaceId: self.interfaceId, DatadogContracts15.V2.Ndm.Tags.Interfaces.Request.Update(data: data))
+extension Datadog.Path.V2.SecurityMonitoring.Configuration.Suppressions.Rule {
+    public func get() async throws(Datadog.Failure) -> Datadog.SecurityMonitoringSuppressionsResponse {
+        try await self.contract.v2.securityMonitoring.configuration.suppressions.rules.get(ruleId: self.ruleId)
     }
 }

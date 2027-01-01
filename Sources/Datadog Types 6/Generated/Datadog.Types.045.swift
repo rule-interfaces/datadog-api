@@ -4,40 +4,19 @@ public import JSON_Macros
 
 extension Datadog {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ReportScheduleToggleRequestAttributes: Hashable, Sendable, JSON.Coded {
-        public var status: Datadog.ReportScheduleToggleRequestAttributes.Status
+    public struct ReportScheduleListResponseLinks: Hashable, Sendable, JSON.Coded {
+        public var first: String?
+        public var last: String?
+        public var next: String?
+        public var prev: String?
+        public var `self`: String?
 
-        public init(status: Datadog.ReportScheduleToggleRequestAttributes.Status) {
-            self.status = status
+        public init(first: String? = nil, last: String? = nil, next: String? = nil, prev: String? = nil, self _self: String? = nil) {
+            self.first = first
+            self.last = last
+            self.next = next
+            self.prev = prev
+            self.`self` = _self
         }
-    }
-}
-
-extension Datadog.ReportScheduleToggleRequestAttributes.Status {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "active": .active
-            case "inactive": .inactive
-            default: .other(rawValue)
-            }
-    }
-
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .active: "active"
-        case .inactive: "inactive"
-        case .other(let value): value
-        }
-    }
-}
-
-extension Datadog.ReportScheduleToggleRequestAttributes {
-    public enum Status: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case active
-        case inactive
-        case other(String)
     }
 }

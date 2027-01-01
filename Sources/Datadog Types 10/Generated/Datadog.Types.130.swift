@@ -5,13 +5,13 @@ public import JSON_Macros
 
 extension Datadog {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct EntityContextResponseMeta: Hashable, Sendable, JSON.Coded {
-        public var page: Datadog.EntityContextPage
-        public var totalCount: Int32
+    public struct CycloneDXVulnerabilityReference: Hashable, Sendable, JSON.Coded {
+        public var id: String?
+        public var source: Datadog.CycloneDXVulnerabilityReferenceSource?
 
-        public init(page: Datadog.EntityContextPage, totalCount: Int32) {
-            self.page = page
-            self.totalCount = totalCount
+        public init(id: String? = nil, source: Datadog.CycloneDXVulnerabilityReferenceSource? = nil) {
+            self.id = id
+            self.source = source
         }
     }
 }

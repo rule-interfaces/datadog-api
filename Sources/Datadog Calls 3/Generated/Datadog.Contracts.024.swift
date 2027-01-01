@@ -1,23 +1,39 @@
+public import Coder
 public import Datadog_Calls_1
-import Datadog_Contracts_13
-public import Datadog_Types_21
+public import Datadog_Calls_2
+public import Datadog_Contracts_10
+public import Datadog_Types_18
+import Form_IETF_RFC_4122
+public import IETF_RFC_9562
 
-extension Datadog.Path.V2.LlmObs.V1 {
-    public struct Prompts: Sendable {
+extension Datadog.Path.V2.Rum.Query.Timeseries {
+    public struct Aggregate: Sendable {
         package let contract: DatadogContracts.API
     }
 }
 
-extension Datadog.Path.V2.LlmObs.V1 {
-    public var prompts: Datadog.Path.V2.LlmObs.V1.Prompts { .init(contract: contract) }
+extension Datadog.Path.V2.Rum.Query.Timeseries {
+    public var aggregate: Datadog.Path.V2.Rum.Query.Timeseries.Aggregate { .init(contract: contract) }
 }
 
-extension Datadog.Path.V2.LlmObs.V1.Prompts {
-    public func list(filterPromptId: String? = nil) async throws(Datadog.Failure) -> Datadog.LLMObsPromptsResponse {
-        try await self.contract.v2.llmObs.v1.prompts.list(DatadogContracts13.V2.LlmObs.V1.Prompts.Request.ListQuery(filterPromptId: filterPromptId))
-    }
-
-    public func create(data: Datadog.LLMObsCreatePromptData) async throws(Datadog.Failure) -> Datadog.LLMObsCreatePromptResponse {
-        try await self.contract.v2.llmObs.v1.prompts.create(DatadogContracts13.V2.LlmObs.V1.Prompts.Request.Create(data: data))
+extension Datadog.Path.V2.Rum.Query.Timeseries.Aggregate {
+    public func get(
+        sessionId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>,
+        applicationId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>,
+        timeseriesName: DatadogContracts10.V2.Rum.Query.Timeseries.Aggregate.Request.GetQuery.TimeseriesName,
+        from: Int64,
+        to: Int64,
+        aggregations: Datadog.Joined<DatadogContracts10.V2.Rum.Query.Timeseries.Aggregate.Request.GetQuery.Aggregations>
+    ) async throws(Datadog.Failure) -> Datadog.RUMTimeseriesAggregateResponse {
+        try await self.contract.v2.rum.query.timeseries.aggregate.get(
+            DatadogContracts10.V2.Rum.Query.Timeseries.Aggregate.Request.GetQuery(
+                sessionId: sessionId,
+                applicationId: applicationId,
+                timeseriesName: timeseriesName,
+                from: from,
+                to: to,
+                aggregations: aggregations
+            )
+        )
     }
 }

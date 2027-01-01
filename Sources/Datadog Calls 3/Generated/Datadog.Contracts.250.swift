@@ -1,22 +1,24 @@
 public import Datadog_Calls_1
-import Datadog_Contracts_16
-public import Datadog_Types_16
+import Datadog_Contracts_11
 public import Datadog_Types_22
+public import Datadog_Types_23
+public import Datadog_Types_7
 
-extension Datadog.Path.V2 {
-    public struct Providers: Sendable {
+extension Datadog.Path.V2.SensitiveDataScanner.Config {
+    public struct Rules: Sendable {
         package let contract: DatadogContracts.API
     }
 }
 
-extension Datadog.Path.V2 {
-    public var providers: Datadog.Path.V2.Providers { .init(contract: contract) }
+extension Datadog.Path.V2.SensitiveDataScanner.Config {
+    public var rules: Datadog.Path.V2.SensitiveDataScanner.Config.Rules { .init(contract: contract) }
 }
 
-extension Datadog.Path.V2.Providers {
-    public func list() async throws(Datadog.Failure) -> Datadog.AiGatewayProviderListResponse { try await self.contract.v2.providers.list() }
-
-    public func create(data: Datadog.AiGatewayProviderCreateData) async throws(Datadog.Failure) -> Datadog.AiGatewayProviderResponse {
-        try await self.contract.v2.providers.create(DatadogContracts16.V2.Providers.Request.Create(data: data))
+extension Datadog.Path.V2.SensitiveDataScanner.Config.Rules {
+    public func create(
+        data: Datadog.SensitiveDataScannerRuleCreate,
+        meta: Datadog.SensitiveDataScannerMetaVersionOnly
+    ) async throws(Datadog.Failure) -> Datadog.SensitiveDataScannerCreateRuleResponse {
+        try await self.contract.v2.sensitiveDataScanner.config.rules.create(DatadogContracts11.V2.SensitiveDataScanner.Config.Rules.Request.Create(data: data, meta: meta))
     }
 }

@@ -4,13 +4,13 @@ public import JSON_Macros
 
 extension Datadog {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct IncidentNotificationTemplateUpdateAttributes: Hashable, Sendable, JSON.Coded {
-        public var category: String?
-        public var content: String?
-        public var name: String?
-        public var subject: String?
+    public struct IncidentNotificationTemplateCreateAttributes: Hashable, Sendable, JSON.Coded {
+        public var category: String
+        public var content: String
+        public var name: String
+        public var subject: String
 
-        public init(category: String? = nil, content: String? = nil, name: String? = nil, subject: String? = nil) {
+        public init(category: String, content: String, name: String, subject: String) {
             self.category = category
             self.content = content
             self.name = name

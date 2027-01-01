@@ -4,13 +4,13 @@ public import JSON_Macros
 
 extension Datadog {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct LLMObsProjectUpdateDataAttributesRequest: Hashable, Sendable, JSON.Coded {
+    public struct LLMObsProjectDataAttributesRequest: Hashable, Sendable, JSON.Coded {
+        public var name: String
         public var description: String?
-        public var name: String?
 
-        public init(description: String? = nil, name: String? = nil) {
-            self.description = description
+        public init(name: String, description: String? = nil) {
             self.name = name
+            self.description = description
         }
     }
 }

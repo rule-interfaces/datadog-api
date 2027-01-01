@@ -1,20 +1,20 @@
 public import Datadog_Calls_1
-import Datadog_Contracts_16
-public import Datadog_Types_18
-public import Datadog_Types_21
+import Datadog_Contracts_11
+public import Datadog_Types_19
 
-extension Datadog.Path.V2.ProductAnalytics.Users {
-    public struct EventFilteredQuery: Sendable {
+extension Datadog.Path.V2.SecurityMonitoring.Signal {
+    public struct SuggestedActions: Sendable {
         package let contract: DatadogContracts.API
+        package let signalId: String
     }
 }
 
-extension Datadog.Path.V2.ProductAnalytics.Users {
-    public var eventFilteredQuery: Datadog.Path.V2.ProductAnalytics.Users.EventFilteredQuery { .init(contract: contract) }
+extension Datadog.Path.V2.SecurityMonitoring.Signal {
+    public var suggestedActions: Datadog.Path.V2.SecurityMonitoring.Signal.SuggestedActions { .init(contract: contract, signalId: signalId) }
 }
 
-extension Datadog.Path.V2.ProductAnalytics.Users.EventFilteredQuery {
-    public func callAsFunction(data: Datadog.QueryEventFilteredUsersRequestData? = nil) async throws(Datadog.Failure) -> Datadog.QueryResponse {
-        try await self.contract.v2.productAnalytics.users.eventFilteredQuery(DatadogContracts16.V2.ProductAnalytics.Users.EventFilteredQuery.RequestValues.CallAsFunction(data: data))
+extension Datadog.Path.V2.SecurityMonitoring.Signal.SuggestedActions {
+    public func list() async throws(Datadog.Failure) -> Datadog.SecurityMonitoringSignalSuggestedActionsResponse {
+        try await self.contract.v2.securityMonitoring.signals.suggestedActions.list(signalId: self.signalId)
     }
 }

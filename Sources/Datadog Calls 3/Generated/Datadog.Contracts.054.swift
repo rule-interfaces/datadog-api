@@ -1,17 +1,21 @@
 public import Datadog_Calls_1
-import Datadog_Contracts_13
+import Datadog_Contracts_10
+public import HTTP
+public import HTTP_Router
+public import HTTP_Router_Multipart
 
-extension Datadog.Path.V2.LlmObs.V1 {
-    public struct TopicDiscoveryConfig: Sendable {
+extension Datadog.Path.V2.SamlConfigurations {
+    public struct IdpMetadata: Sendable {
         package let contract: DatadogContracts.API
-        package let configId: String
     }
 }
 
-extension Datadog.Path.V2.LlmObs.V1 {
-    public func topicDiscoveryConfig(_ configId: String) -> Datadog.Path.V2.LlmObs.V1.TopicDiscoveryConfig { .init(contract: contract, configId: configId) }
+extension Datadog.Path.V2.SamlConfigurations {
+    public var idpMetadata: Datadog.Path.V2.SamlConfigurations.IdpMetadata { .init(contract: contract) }
 }
 
-extension Datadog.Path.V2.LlmObs.V1.TopicDiscoveryConfig {
-    public func delete() async throws(Datadog.Failure) { try await self.contract.v2.llmObs.v1.topicDiscoveryConfigs.delete(configId: self.configId) }
+extension Datadog.Path.V2.SamlConfigurations.IdpMetadata {
+    public func create(idpFile: HTTP.Body.Multipart.File? = nil) async throws(Datadog.Failure) {
+        try await self.contract.v2.samlConfigurations.idpMetadata.create(DatadogContracts10.V2.SamlConfigurations.IdpMetadata.Request.Create(idpFile: idpFile))
+    }
 }

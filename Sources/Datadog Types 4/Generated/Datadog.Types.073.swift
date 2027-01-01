@@ -4,13 +4,13 @@ public import JSON_Macros
 
 extension Datadog {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct IPPrefixesAgents: Hashable, Sendable, JSON.Coded {
-        public var prefixesIpv4: [String]?
-        public var prefixesIpv6: [String]?
+    public struct JobCreateResponseData: Hashable, Sendable, JSON.Coded {
+        public var id: String?
+        public var type: String?
 
-        public init(prefixesIpv4: [String]? = nil, prefixesIpv6: [String]? = nil) {
-            self.prefixesIpv4 = prefixesIpv4
-            self.prefixesIpv6 = prefixesIpv6
+        public init(id: String? = nil, type: String? = nil) {
+            self.id = id
+            self.type = type
         }
     }
 }

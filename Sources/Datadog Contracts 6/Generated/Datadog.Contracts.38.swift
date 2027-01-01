@@ -1,89 +1,96 @@
-import Coder_Macros
 public import Datadog_Types
-public import Datadog_Types_24
-public import Form
-public import Form_Macros
+public import Datadog_Types_13
+public import Datadog_Types_18
 public import HTTP
-import HTTP_Router_Form
 public import HTTP_Router_Interface
 public import HTTP_Router_JSON
 import IETF_RFC_9110
 public import Interface
-import JSON
+public import JSON
+public import JSON_Macros
 
-extension DatadogContracts6.V2.Cost.Commitments.Savings {
+extension DatadogContracts6.V2.Integration.Opsgenie {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Scalar: Scalar.Interface, Sendable {
+    public struct Services: Services.Interface, Sendable {
         public protocol Interface {
-            func get(_ query: DatadogContracts6.V2.Cost.Commitments.Savings.Scalar.Request.GetQuery) async throws(Datadog.Failure) -> Datadog.CommitmentsSavingsScalarResponse
+            func list() async throws(Datadog.Failure) -> Datadog.OpsgenieServicesResponse
+            func create(_ request: DatadogContracts6.V2.Integration.Opsgenie.Services.Request.Create) async throws(Datadog.Failure) -> Datadog.OpsgenieServiceResponse
+            func get(integrationServiceId: String) async throws(Datadog.Failure) -> Datadog.OpsgenieServiceResponse
+            func update(integrationServiceId: String, _ request: DatadogContracts6.V2.Integration.Opsgenie.Services.Request.Update) async throws(Datadog.Failure) -> Datadog.OpsgenieServiceResponse
+            func delete(integrationServiceId: String) async throws(Datadog.Failure)
         }
     }
 }
 
-extension DatadogContracts6.V2.Cost.Commitments.Savings.Scalar: HTTP.Interface {}
+extension DatadogContracts6.V2.Integration.Opsgenie.Services: HTTP.Interface {}
 
-extension DatadogContracts6.V2.Cost.Commitments.Savings.Scalar.Get: HTTP.Operation {
+extension DatadogContracts6.V2.Integration.Opsgenie.Services.List: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
-        "api/v2/cost/commitments/savings/scalar"
-        HTTP.Query.form(DatadogContracts6.V2.Cost.Commitments.Savings.Scalar.Request.GetQuery.self)
+        "api/v2/integration/opsgenie/services"
     }
 }
 
-extension DatadogContracts6.V2.Cost.Commitments.Savings.Scalar {
+extension DatadogContracts6.V2.Integration.Opsgenie.Services.Create: HTTP.Operation {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .post
+        "api/v2/integration/opsgenie/services"
+        HTTP.Body.json(DatadogContracts6.V2.Integration.Opsgenie.Services.Request.Create.self)
+    }
+}
+
+extension DatadogContracts6.V2.Integration.Opsgenie.Services.Get: HTTP.Operation {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .get
+        "api/v2/integration/opsgenie/services"
+        \.integrationServiceId
+    }
+}
+
+extension DatadogContracts6.V2.Integration.Opsgenie.Services.Update: HTTP.Operation {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .patch
+        "api/v2/integration/opsgenie/services"
+        \.integrationServiceId
+        HTTP.Body.json(DatadogContracts6.V2.Integration.Opsgenie.Services.Request.Update.self)
+    }
+}
+
+extension DatadogContracts6.V2.Integration.Opsgenie.Services.Delete: HTTP.Acknowledged {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .delete
+        "api/v2/integration/opsgenie/services"
+        \.integrationServiceId
+    }
+}
+
+extension DatadogContracts6.V2.Integration.Opsgenie.Services {
     public enum Request {}
 }
 
-extension DatadogContracts6.V2.Cost.Commitments.Savings.Scalar.Request {
-    @Form_Macros::Form(keys: .snake, arrays: .repeated)
-    public struct GetQuery: Hashable, Sendable, Form::Form.Coded {
-        public var provider: DatadogContracts6.V2.Cost.Commitments.Savings.Scalar.Request.GetQuery.Provider
-        public var start: Int64
-        public var end: Int64
-        public var product: String?
-        @Named("productScope")
-        public var productScope: DatadogContracts6.V2.Cost.Commitments.Savings.Scalar.Request.GetQuery.ProductScope?
-        @Named("filterBy")
-        public var filterBy: String?
+extension DatadogContracts6.V2.Integration.Opsgenie.Services.Request {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct Create: Hashable, Sendable, JSON.Coded {
+        public var data: Datadog.OpsgenieServiceCreateData
 
-        public init(
-            provider: DatadogContracts6.V2.Cost.Commitments.Savings.Scalar.Request.GetQuery.Provider,
-            start: Int64,
-            end: Int64,
-            product: String? = nil,
-            productScope: DatadogContracts6.V2.Cost.Commitments.Savings.Scalar.Request.GetQuery.ProductScope? = nil,
-            filterBy: String? = nil
-        ) {
-            self.provider = provider
-            self.start = start
-            self.end = end
-            self.product = product
-            self.productScope = productScope
-            self.filterBy = filterBy
+        public init(data: Datadog.OpsgenieServiceCreateData) {
+            self.data = data
         }
     }
 }
 
-extension DatadogContracts6.V2.Cost.Commitments.Savings.Scalar.Request.GetQuery.Provider {
-    public var description: String { rawValue }
-}
+extension DatadogContracts6.V2.Integration.Opsgenie.Services.Request {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct Update: Hashable, Sendable, JSON.Coded {
+        public var data: Datadog.OpsgenieServiceUpdateData
 
-extension DatadogContracts6.V2.Cost.Commitments.Savings.Scalar.Request.GetQuery.ProductScope {
-    public var description: String { rawValue }
-}
-
-extension DatadogContracts6.V2.Cost.Commitments.Savings.Scalar.Request.GetQuery {
-    public enum Provider: String, Hashable, Sendable, Form::Form.Coded, CustomStringConvertible {
-        case aws
-        case azure
-        case gcp
-    }
-}
-
-extension DatadogContracts6.V2.Cost.Commitments.Savings.Scalar.Request.GetQuery {
-    public enum ProductScope: String, Hashable, Sendable, Form::Form.Coded, CustomStringConvertible {
-        case single
-        case all
+        public init(data: Datadog.OpsgenieServiceUpdateData) {
+            self.data = data
+        }
     }
 }

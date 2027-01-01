@@ -1,5 +1,5 @@
 public enum DatadogContracts15 {}
 
 extension DatadogContracts15 {
-    public enum V2 {}
+    public enum V1 {}
 }

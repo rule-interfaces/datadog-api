@@ -1,25 +1,27 @@
-import Datadog_Contracts_6
-public import Datadog_Types
-public import Datadog_Types_16
-public import Datadog_Types_20
+public import Datadog_Contracts_2
+public import Datadog_Types_22
 
-extension Datadog.Path.V2.Cost.AwsCurConfig {
-    public struct Item: Sendable {
+extension Datadog.Path.V2.Cost.Commitments.Coverage {
+    public struct Timeseries: Sendable {
         package let contract: DatadogContracts.API
-        package let cloudAccountId: Int64
     }
 }
 
-extension Datadog.Path.V2.Cost.AwsCurConfig {
-    public func callAsFunction(_ cloudAccountId: Int64) -> Datadog.Path.V2.Cost.AwsCurConfig.Item { .init(contract: contract, cloudAccountId: cloudAccountId) }
+extension Datadog.Path.V2.Cost.Commitments.Coverage {
+    public var timeseries: Datadog.Path.V2.Cost.Commitments.Coverage.Timeseries { .init(contract: contract) }
 }
 
-extension Datadog.Path.V2.Cost.AwsCurConfig.Item {
-    public func get() async throws(Datadog.Failure) -> Datadog.AwsCurConfigResponse { try await self.contract.v2.cost.awsCurConfig.get(cloudAccountId: self.cloudAccountId) }
-
-    public func update(data: Datadog.AwsCURConfigPatchData) async throws(Datadog.Failure) -> Datadog.AwsCURConfigsResponse {
-        try await self.contract.v2.cost.awsCurConfig.update(cloudAccountId: self.cloudAccountId, DatadogContracts6.V2.Cost.AwsCurConfig.Request.Update(data: data))
+extension Datadog.Path.V2.Cost.Commitments.Coverage.Timeseries {
+    public func get(
+        provider: DatadogContracts2.V2.Cost.Commitments.Coverage.Timeseries.Request.GetQuery.Provider,
+        start: Int64,
+        end: Int64,
+        product: String? = nil,
+        productScope: DatadogContracts2.V2.Cost.Commitments.Coverage.Timeseries.Request.GetQuery.ProductScope? = nil,
+        filterBy: String? = nil
+    ) async throws(Datadog.Failure) -> Datadog.CommitmentsCoverageTimeseriesResponse {
+        try await self.contract.v2.cost.commitments.coverage.timeseries.get(
+            DatadogContracts2.V2.Cost.Commitments.Coverage.Timeseries.Request.GetQuery(provider: provider, start: start, end: end, product: product, productScope: productScope, filterBy: filterBy)
+        )
     }
-
-    public func delete() async throws(Datadog.Failure) { try await self.contract.v2.cost.awsCurConfig.delete(cloudAccountId: self.cloudAccountId) }
 }

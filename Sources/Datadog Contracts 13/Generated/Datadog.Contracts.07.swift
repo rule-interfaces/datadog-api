@@ -1,7 +1,6 @@
 public import Datadog_Types
-public import Datadog_Types_11
-public import Datadog_Types_17
-public import Datadog_Types_20
+public import Datadog_Types_15
+public import Datadog_Types_19
 public import HTTP
 public import HTTP_Router_Interface
 public import HTTP_Router_JSON
@@ -10,88 +9,50 @@ public import Interface
 public import JSON
 public import JSON_Macros
 
-extension DatadogContracts13.V2.Integrations.Fastly {
+extension DatadogContracts13.V2.Team {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Accounts: Accounts.Interface, Sendable {
+    public struct PermissionSettings: PermissionSettings.Interface, Sendable {
         public protocol Interface {
-            var services: DatadogContracts13.V2.Integrations.Fastly.Accounts.Services { get }
-            func list() async throws(Datadog.Failure) -> Datadog.FastlyAccountsResponse
-            func create(_ request: DatadogContracts13.V2.Integrations.Fastly.Accounts.Request.Create) async throws(Datadog.Failure) -> Datadog.FastlyAccountResponse
-            func get(accountId: String) async throws(Datadog.Failure) -> Datadog.FastlyAccountResponse
-            func update(accountId: String, _ request: DatadogContracts13.V2.Integrations.Fastly.Accounts.Request.Update) async throws(Datadog.Failure) -> Datadog.FastlyAccountResponse
-            func delete(accountId: String) async throws(Datadog.Failure)
+            func list(teamId: String) async throws(Datadog.Failure) -> Datadog.TeamPermissionSettingsResponse
+            func update(teamId: String, action: String, _ request: DatadogContracts13.V2.Team.PermissionSettings.Request.Update) async throws(Datadog.Failure) -> Datadog.TeamPermissionSettingResponse
         }
     }
 }
 
-extension DatadogContracts13.V2.Integrations.Fastly.Accounts: HTTP.Interface {}
+extension DatadogContracts13.V2.Team.PermissionSettings: HTTP.Interface {}
 
-extension DatadogContracts13.V2.Integrations.Fastly.Accounts.List: HTTP.Operation {
+extension DatadogContracts13.V2.Team.PermissionSettings.List: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
-        "api/v2/integrations/fastly/accounts"
+        "api/v2/team"
+        \.teamId
+        "permission-settings"
     }
 }
 
-extension DatadogContracts13.V2.Integrations.Fastly.Accounts.Create: HTTP.Operation {
+extension DatadogContracts13.V2.Team.PermissionSettings.Update: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
-        .post
-        "api/v2/integrations/fastly/accounts"
-        HTTP.Body.json(DatadogContracts13.V2.Integrations.Fastly.Accounts.Request.Create.self)
+        .put
+        "api/v2/team"
+        \.teamId
+        "permission-settings"
+        \.action
+        HTTP.Body.json(DatadogContracts13.V2.Team.PermissionSettings.Request.Update.self)
     }
 }
 
-extension DatadogContracts13.V2.Integrations.Fastly.Accounts.Get: HTTP.Operation {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .get
-        "api/v2/integrations/fastly/accounts"
-        \.accountId
-    }
-}
-
-extension DatadogContracts13.V2.Integrations.Fastly.Accounts.Update: HTTP.Operation {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .patch
-        "api/v2/integrations/fastly/accounts"
-        \.accountId
-        HTTP.Body.json(DatadogContracts13.V2.Integrations.Fastly.Accounts.Request.Update.self)
-    }
-}
-
-extension DatadogContracts13.V2.Integrations.Fastly.Accounts.Delete: HTTP.Acknowledged {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .delete
-        "api/v2/integrations/fastly/accounts"
-        \.accountId
-    }
-}
-
-extension DatadogContracts13.V2.Integrations.Fastly.Accounts {
+extension DatadogContracts13.V2.Team.PermissionSettings {
     public enum Request {}
 }
 
-extension DatadogContracts13.V2.Integrations.Fastly.Accounts.Request {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Create: Hashable, Sendable, JSON.Coded {
-        public var data: Datadog.FastlyAccountCreateRequestData
-
-        public init(data: Datadog.FastlyAccountCreateRequestData) {
-            self.data = data
-        }
-    }
-}
-
-extension DatadogContracts13.V2.Integrations.Fastly.Accounts.Request {
+extension DatadogContracts13.V2.Team.PermissionSettings.Request {
     @Coded(keys: .snake, nulls: .omitted)
     public struct Update: Hashable, Sendable, JSON.Coded {
-        public var data: Datadog.FastlyAccountUpdateRequestData
+        public var data: Datadog.TeamPermissionSettingUpdate
 
-        public init(data: Datadog.FastlyAccountUpdateRequestData) {
+        public init(data: Datadog.TeamPermissionSettingUpdate) {
             self.data = data
         }
     }

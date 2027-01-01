@@ -1,25 +1,30 @@
 public import Datadog_Calls_1
-import Datadog_Contracts_10
-public import Datadog_Types_10
-public import Datadog_Types_16
+import Datadog_Contracts_6
+public import Datadog_Types_12
+public import Datadog_Types_18
 
-extension Datadog.Path.V2.Idp {
-    public struct EntityIntegration: Sendable {
+extension Datadog.Path.V2.Integration.MsTeams.Configuration {
+    public struct TenantBasedHandle: Sendable {
         package let contract: DatadogContracts.API
-        package let integrationId: String
+        package let handleId: String
     }
 }
 
-extension Datadog.Path.V2.Idp {
-    public func entityIntegration(_ integrationId: String) -> Datadog.Path.V2.Idp.EntityIntegration { .init(contract: contract, integrationId: integrationId) }
+extension Datadog.Path.V2.Integration.MsTeams.Configuration {
+    public func tenantBasedHandle(_ handleId: String) -> Datadog.Path.V2.Integration.MsTeams.Configuration.TenantBasedHandle { .init(contract: contract, handleId: handleId) }
 }
 
-extension Datadog.Path.V2.Idp.EntityIntegration {
-    public func get() async throws(Datadog.Failure) -> Datadog.EntityIntegrationConfigResponse { try await self.contract.v2.idp.entityIntegrations.get(integrationId: self.integrationId) }
-
-    public func replace(data: Datadog.EntityIntegrationConfigRequestData) async throws(Datadog.Failure) -> Datadog.EntityIntegrationConfigResponse {
-        try await self.contract.v2.idp.entityIntegrations.replace(integrationId: self.integrationId, DatadogContracts10.V2.Idp.EntityIntegrations.Request.Replace(data: data))
+extension Datadog.Path.V2.Integration.MsTeams.Configuration.TenantBasedHandle {
+    public func get() async throws(Datadog.Failure) -> Datadog.MicrosoftTeamsTenantBasedHandleResponse {
+        try await self.contract.v2.integration.msTeams.configuration.tenantBasedHandles.get(handleId: self.handleId)
     }
 
-    public func delete() async throws(Datadog.Failure) { try await self.contract.v2.idp.entityIntegrations.delete(integrationId: self.integrationId) }
+    public func update(data: Datadog.MicrosoftTeamsUpdateTenantBasedHandleRequestData) async throws(Datadog.Failure) -> Datadog.MicrosoftTeamsTenantBasedHandleResponse {
+        try await self.contract.v2.integration.msTeams.configuration.tenantBasedHandles.update(
+            handleId: self.handleId,
+            DatadogContracts6.V2.Integration.MsTeams.Configuration.TenantBasedHandles.Request.Update(data: data)
+        )
+    }
+
+    public func delete() async throws(Datadog.Failure) { try await self.contract.v2.integration.msTeams.configuration.tenantBasedHandles.delete(handleId: self.handleId) }
 }

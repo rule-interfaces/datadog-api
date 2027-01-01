@@ -4,17 +4,42 @@ public import JSON_Macros
 
 extension Datadog {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct LLMObsExperimentationSimpleSearchMetaPage: Hashable, Sendable, JSON.Coded {
-        public var current: Int32?
-        public var limit: Int32?
-        public var totalCount: Int32?
-        public var totalPages: Int32?
+    public struct LLMObsExperimentationSortField: Hashable, Sendable, JSON.Coded {
+        public var field: String
+        public var direction: Datadog.LLMObsExperimentationSortField.Direction?
 
-        public init(current: Int32? = nil, limit: Int32? = nil, totalCount: Int32? = nil, totalPages: Int32? = nil) {
-            self.current = current
-            self.limit = limit
-            self.totalCount = totalCount
-            self.totalPages = totalPages
+        public init(field: String, direction: Datadog.LLMObsExperimentationSortField.Direction? = nil) {
+            self.field = field
+            self.direction = direction
         }
+    }
+}
+
+extension Datadog.LLMObsExperimentationSortField.Direction {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "asc": .asc
+            case "desc": .desc
+            default: .other(rawValue)
+            }
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .asc: "asc"
+        case .desc: "desc"
+        case .other(let value): value
+        }
+    }
+}
+
+extension Datadog.LLMObsExperimentationSortField {
+    public enum Direction: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case asc
+        case desc
+        case other(String)
     }
 }

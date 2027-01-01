@@ -4,13 +4,11 @@ public import JSON_Macros
 
 extension Datadog {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct RUMGeoIPProcessingAttributes: Hashable, Sendable, JSON.Coded {
-        public var removeGeo: Bool
-        public var removeIp: Bool
+    public struct RUMResponsePage: Hashable, Sendable, JSON.Coded {
+        public var after: String?
 
-        public init(removeGeo: Bool, removeIp: Bool) {
-            self.removeGeo = removeGeo
-            self.removeIp = removeIp
+        public init(after: String? = nil) {
+            self.after = after
         }
     }
 }

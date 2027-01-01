@@ -1,19 +1,17 @@
 public import Datadog_Calls_1
-import Datadog_Contracts_9
-public import Datadog_Types_23
+import Datadog_Contracts_6
+public import Datadog_Types_15
 
-extension Datadog.Path.V2.Governance {
-    public struct Insights: Sendable {
+extension Datadog.Path.V2.Integration.Aws {
+    public struct IamPermissions: Sendable {
         package let contract: DatadogContracts.API
     }
 }
 
-extension Datadog.Path.V2.Governance {
-    public var insights: Datadog.Path.V2.Governance.Insights { .init(contract: contract) }
+extension Datadog.Path.V2.Integration.Aws {
+    public var iamPermissions: Datadog.Path.V2.Integration.Aws.IamPermissions { .init(contract: contract) }
 }
 
-extension Datadog.Path.V2.Governance.Insights {
-    public func list(filterProduct: [String]? = nil) async throws(Datadog.Failure) -> Datadog.GovernanceInsightsResponse {
-        try await self.contract.v2.governance.insights.list(DatadogContracts9.V2.Governance.Insights.Request.ListQuery(filterProduct: filterProduct))
-    }
+extension Datadog.Path.V2.Integration.Aws.IamPermissions {
+    public func get() async throws(Datadog.Failure) -> Datadog.AWSIntegrationIamPermissionsResponse { try await self.contract.v2.integration.aws.iamPermissions.get() }
 }

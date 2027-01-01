@@ -1,26 +1,17 @@
 public import Datadog_Calls_1
-import Datadog_Contracts_16
-public import Datadog_Types_18
+import Datadog_Contracts_11
 
-extension Datadog.Path.V2 {
-    public struct Processes: Sendable {
+extension Datadog.Path.V2.SecurityMonitoring.ContentPack {
+    public struct Activate: Sendable {
         package let contract: DatadogContracts.API
+        package let contentPackId: String
     }
 }
 
-extension Datadog.Path.V2 {
-    public var processes: Datadog.Path.V2.Processes { .init(contract: contract) }
+extension Datadog.Path.V2.SecurityMonitoring.ContentPack {
+    public var activate: Datadog.Path.V2.SecurityMonitoring.ContentPack.Activate { .init(contract: contract, contentPackId: contentPackId) }
 }
 
-extension Datadog.Path.V2.Processes {
-    public func list(
-        search: String? = nil,
-        tags: String? = nil,
-        from: Int64? = nil,
-        to: Int64? = nil,
-        pageLimit: Int32? = nil,
-        pageCursor: String? = nil
-    ) async throws(Datadog.Failure) -> Datadog.ProcessSummariesResponse {
-        try await self.contract.v2.processes.list(DatadogContracts16.V2.Processes.Request.ListQuery(search: search, tags: tags, from: from, to: to, pageLimit: pageLimit, pageCursor: pageCursor))
-    }
+extension Datadog.Path.V2.SecurityMonitoring.ContentPack.Activate {
+    public func replace() async throws(Datadog.Failure) { try await self.contract.v2.securityMonitoring.contentPacks.activate.replace(contentPackId: self.contentPackId) }
 }

@@ -1,19 +1,20 @@
 public import Datadog_Calls_1
-import Datadog_Contracts_16
-public import Datadog_Types_23
+import Datadog_Contracts_11
+public import Datadog_Types_22
 
-extension Datadog.Path.V2 {
-    public struct Org: Sendable {
+extension Datadog.Path.V2.SecurityMonitoring.SecurityAgent.OutreachPolicy {
+    public struct AllowedDomain: Sendable {
         package let contract: DatadogContracts.API
+        package let domain: String
     }
 }
 
-extension Datadog.Path.V2 {
-    public var org: Datadog.Path.V2.Org { .init(contract: contract) }
+extension Datadog.Path.V2.SecurityMonitoring.SecurityAgent.OutreachPolicy {
+    public func allowedDomain(_ domain: String) -> Datadog.Path.V2.SecurityMonitoring.SecurityAgent.OutreachPolicy.AllowedDomain { .init(contract: contract, domain: domain) }
 }
 
-extension Datadog.Path.V2.Org {
-    public func list(filterName: String? = nil) async throws(Datadog.Failure) -> Datadog.ManagedOrgsResponse {
-        try await self.contract.v2.org.list(DatadogContracts16.V2.Org.Request.ListQuery(filterName: filterName))
+extension Datadog.Path.V2.SecurityMonitoring.SecurityAgent.OutreachPolicy.AllowedDomain {
+    public func delete() async throws(Datadog.Failure) -> Datadog.SecurityAgentOutreachPolicyResponse {
+        try await self.contract.v2.securityMonitoring.securityAgent.outreachPolicy.allowedDomains.delete(domain: self.domain)
     }
 }

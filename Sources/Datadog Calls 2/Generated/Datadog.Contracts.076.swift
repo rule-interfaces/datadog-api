@@ -1,21 +1,28 @@
-public import Coder
 public import Datadog_Calls_1
-import Datadog_Contracts_10
-public import IETF_RFC_9562
+import Datadog_Contracts_6
+public import Datadog_Types_11
+public import Datadog_Types_17
 
-extension Datadog.Path.V2.Gpu.Benchmarks {
-    public struct Run: Sendable {
+extension Datadog.Path.V2.Integration.GoogleChat.OrganizationBinding {
+    public struct TargetAudiences: Sendable {
         package let contract: DatadogContracts.API
-        package let runId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>
+        package let organizationBindingId: String
     }
 }
 
-extension Datadog.Path.V2.Gpu.Benchmarks {
-    public func run(_ runId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>) -> Datadog.Path.V2.Gpu.Benchmarks.Run { .init(contract: contract, runId: runId) }
+extension Datadog.Path.V2.Integration.GoogleChat.OrganizationBinding {
+    public var targetAudiences: Datadog.Path.V2.Integration.GoogleChat.OrganizationBinding.TargetAudiences { .init(contract: contract, organizationBindingId: organizationBindingId) }
 }
 
-extension Datadog.Path.V2.Gpu.Benchmarks.Run {
-    public func get() async throws(Datadog.Failure) -> Datadog.GpuBenchmarkRunResponse { try await self.contract.v2.gpu.benchmarks.runs.get(runId: self.runId) }
+extension Datadog.Path.V2.Integration.GoogleChat.OrganizationBinding.TargetAudiences {
+    public func list() async throws(Datadog.Failure) -> Datadog.GoogleChatTargetAudiencesResponse {
+        try await self.contract.v2.integration.googleChat.organizations.targetAudiences.list(organizationBindingId: self.organizationBindingId)
+    }
 
-    public func cancel() async throws(Datadog.Failure) -> Datadog.GpuBenchmarkRunResponse { try await self.contract.v2.gpu.benchmarks.runs.cancel(runId: self.runId) }
+    public func create(data: Datadog.GoogleChatTargetAudienceCreateRequestData) async throws(Datadog.Failure) -> Datadog.GoogleChatTargetAudienceResponse {
+        try await self.contract.v2.integration.googleChat.organizations.targetAudiences.create(
+            organizationBindingId: self.organizationBindingId,
+            DatadogContracts6.V2.Integration.GoogleChat.Organizations.TargetAudiences.Request.Create(data: data)
+        )
+    }
 }

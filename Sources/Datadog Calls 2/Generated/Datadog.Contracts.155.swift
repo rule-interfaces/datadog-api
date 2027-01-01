@@ -1,11 +1,11 @@
 public import Datadog_Calls_1
 
-extension Datadog.Path.V2.IntegrationInterfaces {
-    public struct OpenaiCodex: Sendable {
+extension Datadog.Path.V2.LlmObs.V1 {
+    public struct Integrations: Sendable {
         package let contract: DatadogContracts.API
     }
 }
 
-extension Datadog.Path.V2.IntegrationInterfaces {
-    public var openaiCodex: Datadog.Path.V2.IntegrationInterfaces.OpenaiCodex { .init(contract: contract) }
+extension Datadog.Path.V2.LlmObs.V1 {
+    public var integrations: Datadog.Path.V2.LlmObs.V1.Integrations { .init(contract: contract) }
 }

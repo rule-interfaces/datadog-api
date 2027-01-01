@@ -1,8 +1,11 @@
 public import Datadog_Types
-public import Datadog_Types_16
-public import Datadog_Types_22
+public import Datadog_Types_17
+public import Datadog_Types_23
+public import Form
+public import Form_Macros
 public import HTTP
 import HTTP_Router
+import HTTP_Router_Form
 public import HTTP_Router_Interface
 public import HTTP_Router_JSON
 import IETF_RFC_9110
@@ -10,63 +13,101 @@ public import Interface
 public import JSON
 public import JSON_Macros
 
-extension DatadogContracts5.V2.CasesValue {
+extension DatadogContracts5.V2.Incidents.Config {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Insights: Insights.Interface, Sendable {
+    public struct Types: Types.Interface, Sendable {
         public protocol Interface {
-            func replace(caseId: String, _ request: DatadogContracts5.V2.CasesValue.Insights.Request.Replace) async throws(Datadog.Failure) -> Datadog.CaseResponse
-            func delete(caseId: String, _ request: DatadogContracts5.V2.CasesValue.Insights.Request.Delete) async throws(Datadog.Failure) -> Datadog.CaseResponse
+            var orgSettings: DatadogContracts5.V2.Incidents.Config.Types.OrgSettings { get }
+            func list(_ query: DatadogContracts5.V2.Incidents.Config.Types.Request.ListQuery) async throws(Datadog.Failure) -> Datadog.IncidentTypeListResponse
+            func create(_ request: DatadogContracts5.V2.Incidents.Config.Types.Request.Create) async throws(Datadog.Failure) -> Datadog.IncidentTypeResponse
+            func get(incidentTypeId: String) async throws(Datadog.Failure) -> Datadog.IncidentTypeResponse
+            func update(incidentTypeId: String, _ request: DatadogContracts5.V2.Incidents.Config.Types.Request.Update) async throws(Datadog.Failure) -> Datadog.IncidentTypeResponse
+            func delete(incidentTypeId: String) async throws(Datadog.Failure)
         }
     }
 }
 
-extension DatadogContracts5.V2.CasesValue.Insights: HTTP.Interface {}
+extension DatadogContracts5.V2.Incidents.Config.Types: HTTP.Interface {}
 
-extension DatadogContracts5.V2.CasesValue.Insights.Replace: HTTP.Operation {
+extension DatadogContracts5.V2.Incidents.Config.Types.List: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
-        .put
-        HTTP.Segments.Except("api/v2/cases/types/{}", "api/v2/cases/views/{}")
-        "api/v2/cases"
-        \.caseId
-        "insights"
-        HTTP.Body.json(DatadogContracts5.V2.CasesValue.Insights.Request.Replace.self)
+        .get
+        "api/v2/incidents/config/types"
+        HTTP.Query.form(DatadogContracts5.V2.Incidents.Config.Types.Request.ListQuery.self)
     }
 }
 
-extension DatadogContracts5.V2.CasesValue.Insights.Delete: HTTP.Operation {
+extension DatadogContracts5.V2.Incidents.Config.Types.Create: HTTP.Operation {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .post
+        "api/v2/incidents/config/types"
+        HTTP.Body.json(DatadogContracts5.V2.Incidents.Config.Types.Request.Create.self)
+    }
+}
+
+extension DatadogContracts5.V2.Incidents.Config.Types.Get: HTTP.Operation {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .get
+        HTTP.Segments.Except("api/v2/incidents/config/types/org-settings")
+        "api/v2/incidents/config/types"
+        \.incidentTypeId
+    }
+}
+
+extension DatadogContracts5.V2.Incidents.Config.Types.Update: HTTP.Operation {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .patch
+        "api/v2/incidents/config/types"
+        \.incidentTypeId
+        HTTP.Body.json(DatadogContracts5.V2.Incidents.Config.Types.Request.Update.self)
+    }
+}
+
+extension DatadogContracts5.V2.Incidents.Config.Types.Delete: HTTP.Acknowledged {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .delete
-        HTTP.Segments.Except("api/v2/cases/link/{}", "api/v2/cases/projects/{}", "api/v2/cases/types/{}", "api/v2/cases/views/{}")
-        "api/v2/cases"
-        \.caseId
-        "insights"
-        HTTP.Body.json(DatadogContracts5.V2.CasesValue.Insights.Request.Delete.self)
+        "api/v2/incidents/config/types"
+        \.incidentTypeId
     }
 }
 
-extension DatadogContracts5.V2.CasesValue.Insights {
+extension DatadogContracts5.V2.Incidents.Config.Types {
     public enum Request {}
 }
 
-extension DatadogContracts5.V2.CasesValue.Insights.Request {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Replace: Hashable, Sendable, JSON.Coded {
-        public var data: Datadog.CaseInsightsData
+extension DatadogContracts5.V2.Incidents.Config.Types.Request {
+    @Form_Macros::Form(keys: .snake, arrays: .repeated)
+    public struct ListQuery: Hashable, Sendable, Form::Form.Coded {
+        public var includeDeleted: Bool?
 
-        public init(data: Datadog.CaseInsightsData) {
+        public init(includeDeleted: Bool? = nil) {
+            self.includeDeleted = includeDeleted
+        }
+    }
+}
+
+extension DatadogContracts5.V2.Incidents.Config.Types.Request {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct Create: Hashable, Sendable, JSON.Coded {
+        public var data: Datadog.IncidentTypeCreateData
+
+        public init(data: Datadog.IncidentTypeCreateData) {
             self.data = data
         }
     }
 }
 
-extension DatadogContracts5.V2.CasesValue.Insights.Request {
+extension DatadogContracts5.V2.Incidents.Config.Types.Request {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct Delete: Hashable, Sendable, JSON.Coded {
-        public var data: Datadog.CaseInsightsData
+    public struct Update: Hashable, Sendable, JSON.Coded {
+        public var data: Datadog.IncidentTypePatchData
 
-        public init(data: Datadog.CaseInsightsData) {
+        public init(data: Datadog.IncidentTypePatchData) {
             self.data = data
         }
     }

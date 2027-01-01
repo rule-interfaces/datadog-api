@@ -1,27 +1,47 @@
 public import Datadog_Types
-public import Datadog_Types_23
+public import Datadog_Types_12
+public import Datadog_Types_17
 public import HTTP
 public import HTTP_Router_Interface
 public import HTTP_Router_JSON
 import IETF_RFC_9110
 public import Interface
-import JSON
+public import JSON
+public import JSON_Macros
 
-extension DatadogContracts5.V2.Catalog.Entity {
+extension DatadogContracts5.V2.Incidents.CasesValue {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Preview: Preview.Interface, Sendable {
+    public struct Page: Page.Interface, Sendable {
         public protocol Interface {
-            func callAsFunction() async throws(Datadog.Failure) -> Datadog.EntityResponseArray
+            func create(incidentId: String, _ request: DatadogContracts5.V2.Incidents.CasesValue.Page.Request.Create) async throws(Datadog.Failure) -> Datadog.IncidentPageUUIDResponse
         }
     }
 }
 
-extension DatadogContracts5.V2.Catalog.Entity.Preview: HTTP.Interface {}
+extension DatadogContracts5.V2.Incidents.CasesValue.Page: HTTP.Interface {}
 
-extension DatadogContracts5.V2.Catalog.Entity.Preview.Run: HTTP.Operation {
+extension DatadogContracts5.V2.Incidents.CasesValue.Page.Create: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .post
-        "api/v2/catalog/entity/preview"
+        "api/v2/incidents"
+        \.incidentId
+        "cases/page"
+        HTTP.Body.json(DatadogContracts5.V2.Incidents.CasesValue.Page.Request.Create.self)
+    }
+}
+
+extension DatadogContracts5.V2.Incidents.CasesValue.Page {
+    public enum Request {}
+}
+
+extension DatadogContracts5.V2.Incidents.CasesValue.Page.Request {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct Create: Hashable, Sendable, JSON.Coded {
+        public var data: Datadog.IncidentCreatePageFromIncidentDataRequest
+
+        public init(data: Datadog.IncidentCreatePageFromIncidentDataRequest) {
+            self.data = data
+        }
     }
 }

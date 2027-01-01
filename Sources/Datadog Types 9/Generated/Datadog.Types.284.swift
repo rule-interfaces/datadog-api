@@ -4,23 +4,24 @@ public import JSON_Macros
 
 extension Datadog {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct WidgetFormulaLimit: Hashable, Sendable, JSON.Coded {
-        public var count: Int64?
-        public var order: Datadog.WidgetFormulaLimit.Order?
+    public struct WidgetFormulaCellDisplayModeOptions: Hashable, Sendable, JSON.Coded {
+        public var trendType: Datadog.WidgetFormulaCellDisplayModeOptions.TrendType?
+        public var yScale: Datadog.WidgetFormulaCellDisplayModeOptions.YScale?
 
-        public init(count: Int64? = nil, order: Datadog.WidgetFormulaLimit.Order? = nil) {
-            self.count = count
-            self.order = order
+        public init(trendType: Datadog.WidgetFormulaCellDisplayModeOptions.TrendType? = nil, yScale: Datadog.WidgetFormulaCellDisplayModeOptions.YScale? = nil) {
+            self.trendType = trendType
+            self.yScale = yScale
         }
     }
 }
 
-extension Datadog.WidgetFormulaLimit.Order {
+extension Datadog.WidgetFormulaCellDisplayModeOptions.TrendType {
     public init(rawValue: String) {
         self =
             switch rawValue {
-            case "asc": .asc
-            case "desc": .desc
+            case "area": .area
+            case "line": .line
+            case "bars": .bars
             default: .other(rawValue)
             }
     }
@@ -29,17 +30,48 @@ extension Datadog.WidgetFormulaLimit.Order {
 
     public var description: String {
         switch self {
-        case .asc: "asc"
-        case .desc: "desc"
+        case .area: "area"
+        case .line: "line"
+        case .bars: "bars"
         case .other(let value): value
         }
     }
 }
 
-extension Datadog.WidgetFormulaLimit {
-    public enum Order: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case asc
-        case desc
+extension Datadog.WidgetFormulaCellDisplayModeOptions.YScale {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "shared": .shared
+            case "independent": .independent
+            default: .other(rawValue)
+            }
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .shared: "shared"
+        case .independent: "independent"
+        case .other(let value): value
+        }
+    }
+}
+
+extension Datadog.WidgetFormulaCellDisplayModeOptions {
+    public enum TrendType: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case area
+        case line
+        case bars
+        case other(String)
+    }
+}
+
+extension Datadog.WidgetFormulaCellDisplayModeOptions {
+    public enum YScale: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case shared
+        case independent
         case other(String)
     }
 }

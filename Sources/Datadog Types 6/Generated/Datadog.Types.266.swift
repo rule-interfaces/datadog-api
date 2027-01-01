@@ -4,15 +4,21 @@ public import JSON_Macros
 
 extension Datadog {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct RuleBasedViewRuleStats: Hashable, Sendable, JSON.Coded {
-        public var fail: Int64
-        public var muted: Int64
-        public var pass: Int64
+    public struct RuleBasedViewComplianceFramework: Hashable, Sendable, JSON.Coded {
+        public var control: String?
+        public var framework: String?
+        public var isDefault: Bool?
+        public var message: String?
+        public var requirement: String?
+        public var version: String?
 
-        public init(fail: Int64, muted: Int64, pass: Int64) {
-            self.fail = fail
-            self.muted = muted
-            self.pass = pass
+        public init(control: String? = nil, framework: String? = nil, isDefault: Bool? = nil, message: String? = nil, requirement: String? = nil, version: String? = nil) {
+            self.control = control
+            self.framework = framework
+            self.isDefault = isDefault
+            self.message = message
+            self.requirement = requirement
+            self.version = version
         }
     }
 }

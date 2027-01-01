@@ -1,55 +1,48 @@
-public import Coder
+import Coder_Macros
 public import Datadog_Types
-public import Datadog_Types_15
-public import Datadog_Types_9
-import Form_IETF_RFC_4122
+public import Datadog_Types_23
+public import Form
+public import Form_Macros
 public import HTTP
 import HTTP_Router_Form
 public import HTTP_Router_Interface
 public import HTTP_Router_JSON
 import IETF_RFC_9110
-public import IETF_RFC_9562
 public import Interface
-public import JSON
-import JSON_IETF_RFC_9562
-public import JSON_Macros
+import JSON
 
-extension DatadogContracts4.V2.Budgets.Instances {
+extension DatadogContracts4.V2.Governance {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Reset: Reset.Interface, Sendable {
+    public struct Insights: Insights.Interface, Sendable {
         public protocol Interface {
-            func callAsFunction(
-                id: Coder::Coder.Text<IETF.RFC.`9562`.UUID>,
-                _ request: DatadogContracts4.V2.Budgets.Instances.Reset.RequestValues.CallAsFunction
-            ) async throws(Datadog.Failure) -> Datadog.AiGatewayBudgetInstanceResponse
+            func list(_ query: DatadogContracts4.V2.Governance.Insights.Request.ListQuery) async throws(Datadog.Failure) -> Datadog.GovernanceInsightsResponse
         }
     }
 }
 
-extension DatadogContracts4.V2.Budgets.Instances.Reset: HTTP.Interface {}
+extension DatadogContracts4.V2.Governance.Insights: HTTP.Interface {}
 
-extension DatadogContracts4.V2.Budgets.Instances.Reset.Run: HTTP.Operation {
+extension DatadogContracts4.V2.Governance.Insights.List: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
-        .post
-        "api/v2/budgets"
-        HTTP.Segment.form(Coder::Coder.Text<IETF.RFC.`9562`.UUID>.self)
-        "instances/reset"
-        HTTP.Body.json(DatadogContracts4.V2.Budgets.Instances.Reset.RequestValues.CallAsFunction.self)
+        .get
+        "api/v2/governance/insights"
+        HTTP.Query.form(DatadogContracts4.V2.Governance.Insights.Request.ListQuery.self)
     }
 }
 
-extension DatadogContracts4.V2.Budgets.Instances.Reset {
-    public enum RequestValues {}
+extension DatadogContracts4.V2.Governance.Insights {
+    public enum Request {}
 }
 
-extension DatadogContracts4.V2.Budgets.Instances.Reset.RequestValues {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct CallAsFunction: Hashable, Sendable, JSON.Coded {
-        public var data: Datadog.AiGatewayBudgetInstanceResetData
+extension DatadogContracts4.V2.Governance.Insights.Request {
+    @Form_Macros::Form(keys: .snake, arrays: .repeated)
+    public struct ListQuery: Hashable, Sendable, Form::Form.Coded {
+        @Named("filter[product]")
+        public var filterProduct: [String]?
 
-        public init(data: Datadog.AiGatewayBudgetInstanceResetData) {
-            self.data = data
+        public init(filterProduct: [String]? = nil) {
+            self.filterProduct = filterProduct
         }
     }
 }

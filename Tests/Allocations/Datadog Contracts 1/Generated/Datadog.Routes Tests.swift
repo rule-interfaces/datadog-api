@@ -6,234 +6,231 @@
     extension Allocations {
         @Test
         func `Routes 1`() {
-            Self.record("DatadogContracts1.V2.Security.ApplicationSecurity.DataScanners.List.route", expected: 3) {
-                Benchmark.consume(DatadogContracts1.V2.Security.ApplicationSecurity.DataScanners.List.route)
-            }
-            Self.record("DatadogContracts1.V2.Security.ApplicationSecurity.DataScanners.Create.route", expected: 3) {
-                Benchmark.consume(DatadogContracts1.V2.Security.ApplicationSecurity.DataScanners.Create.route)
-            }
-            Self.record("DatadogContracts1.V2.Security.ApplicationSecurity.DataScanners.Get.route", expected: 3) {
-                Benchmark.consume(DatadogContracts1.V2.Security.ApplicationSecurity.DataScanners.Get.route)
-            }
-            Self.record("DatadogContracts1.V2.Security.ApplicationSecurity.DataScanners.Replace.route", expected: 3) {
-                Benchmark.consume(DatadogContracts1.V2.Security.ApplicationSecurity.DataScanners.Replace.route)
-            }
-            Self.record("DatadogContracts1.V2.Security.ApplicationSecurity.DataScanners.Delete.route", expected: 3) {
-                Benchmark.consume(DatadogContracts1.V2.Security.ApplicationSecurity.DataScanners.Delete.route)
-            }
-            Self.record("DatadogContracts1.V2.Security.Asm.Services.Get.route", expected: 2) { Benchmark.consume(DatadogContracts1.V2.Security.Asm.Services.Get.route) }
-            Self.record("DatadogContracts1.V2.Security.CodeSecurity.IacCustomRules.Validate.Run.route", expected: 3) {
-                Benchmark.consume(DatadogContracts1.V2.Security.CodeSecurity.IacCustomRules.Validate.Run.route)
-            }
-            Self.record("DatadogContracts1.V2.Security.CodeSecurity.IacCustomRules.Publish.Update.route", expected: 4) {
-                Benchmark.consume(DatadogContracts1.V2.Security.CodeSecurity.IacCustomRules.Publish.Update.route)
-            }
-            Self.record("DatadogContracts1.V2.Security.CodeSecurity.IacCustomRules.Revisions.List.route", expected: 4) {
-                Benchmark.consume(DatadogContracts1.V2.Security.CodeSecurity.IacCustomRules.Revisions.List.route)
-            }
-            Self.record("DatadogContracts1.V2.Security.CodeSecurity.IacCustomRules.List.route", expected: 3) {
-                Benchmark.consume(DatadogContracts1.V2.Security.CodeSecurity.IacCustomRules.List.route)
-            }
-            Self.record("DatadogContracts1.V2.Security.CodeSecurity.IacCustomRules.Create.route", expected: 3) {
-                Benchmark.consume(DatadogContracts1.V2.Security.CodeSecurity.IacCustomRules.Create.route)
-            }
-            Self.record("DatadogContracts1.V2.Security.CodeSecurity.IacCustomRules.Get.route", expected: 3) { Benchmark.consume(DatadogContracts1.V2.Security.CodeSecurity.IacCustomRules.Get.route) }
-            Self.record("DatadogContracts1.V2.Security.CodeSecurity.IacCustomRules.Update.route", expected: 3) {
-                Benchmark.consume(DatadogContracts1.V2.Security.CodeSecurity.IacCustomRules.Update.route)
-            }
-            Self.record("DatadogContracts1.V2.Security.CodeSecurity.IacCustomRules.Delete.route", expected: 3) {
-                Benchmark.consume(DatadogContracts1.V2.Security.CodeSecurity.IacCustomRules.Delete.route)
-            }
-            Self.record("DatadogContracts1.V2.Security.Findings.Assignee.Update.route", expected: 2) { Benchmark.consume(DatadogContracts1.V2.Security.Findings.Assignee.Update.route) }
-            Self.record("DatadogContracts1.V2.Security.Findings.Automation.DefaultInboxRules.List.route", expected: 3) {
-                Benchmark.consume(DatadogContracts1.V2.Security.Findings.Automation.DefaultInboxRules.List.route)
-            }
-            Self.record("DatadogContracts1.V2.Security.Findings.Automation.DefaultInboxRules.Get.route", expected: 3) {
-                Benchmark.consume(DatadogContracts1.V2.Security.Findings.Automation.DefaultInboxRules.Get.route)
-            }
-            Self.record("DatadogContracts1.V2.Security.Findings.Automation.DefaultInboxRules.Disable.route", expected: 4) {
-                Benchmark.consume(DatadogContracts1.V2.Security.Findings.Automation.DefaultInboxRules.Disable.route)
-            }
-            Self.record("DatadogContracts1.V2.Security.Findings.Automation.DefaultInboxRules.Enable.route", expected: 4) {
-                Benchmark.consume(DatadogContracts1.V2.Security.Findings.Automation.DefaultInboxRules.Enable.route)
-            }
-            Self.record("DatadogContracts1.V2.Security.Findings.Automation.DueDateRules.Reorder.Run.route", expected: 2) {
-                Benchmark.consume(DatadogContracts1.V2.Security.Findings.Automation.DueDateRules.Reorder.Run.route)
-            }
-            Self.record("DatadogContracts1.V2.Security.Findings.Automation.DueDateRules.List.route", expected: 2) {
-                Benchmark.consume(DatadogContracts1.V2.Security.Findings.Automation.DueDateRules.List.route)
-            }
-            Self.record("DatadogContracts1.V2.Security.Findings.Automation.DueDateRules.Create.route", expected: 2) {
-                Benchmark.consume(DatadogContracts1.V2.Security.Findings.Automation.DueDateRules.Create.route)
-            }
-            Self.record("DatadogContracts1.V2.Security.Findings.Automation.DueDateRules.Get.route", expected: 2) {
-                Benchmark.consume(DatadogContracts1.V2.Security.Findings.Automation.DueDateRules.Get.route)
-            }
-            Self.record("DatadogContracts1.V2.Security.Findings.Automation.DueDateRules.Replace.route", expected: 2) {
-                Benchmark.consume(DatadogContracts1.V2.Security.Findings.Automation.DueDateRules.Replace.route)
-            }
-            Self.record("DatadogContracts1.V2.Security.Findings.Automation.DueDateRules.Delete.route", expected: 2) {
-                Benchmark.consume(DatadogContracts1.V2.Security.Findings.Automation.DueDateRules.Delete.route)
-            }
-            Self.record("DatadogContracts1.V2.Security.Findings.Automation.InboxRules.Reorder.Run.route", expected: 2) {
-                Benchmark.consume(DatadogContracts1.V2.Security.Findings.Automation.InboxRules.Reorder.Run.route)
-            }
-            Self.record("DatadogContracts1.V2.Security.Findings.Automation.InboxRules.List.route", expected: 2) {
-                Benchmark.consume(DatadogContracts1.V2.Security.Findings.Automation.InboxRules.List.route)
-            }
-            Self.record("DatadogContracts1.V2.Security.Findings.Automation.InboxRules.Create.route", expected: 2) {
-                Benchmark.consume(DatadogContracts1.V2.Security.Findings.Automation.InboxRules.Create.route)
-            }
-            Self.record("DatadogContracts1.V2.Security.Findings.Automation.InboxRules.Get.route", expected: 2) {
-                Benchmark.consume(DatadogContracts1.V2.Security.Findings.Automation.InboxRules.Get.route)
-            }
-            Self.record("DatadogContracts1.V2.Security.Findings.Automation.InboxRules.Replace.route", expected: 2) {
-                Benchmark.consume(DatadogContracts1.V2.Security.Findings.Automation.InboxRules.Replace.route)
-            }
-            Self.record("DatadogContracts1.V2.Security.Findings.Automation.InboxRules.Delete.route", expected: 2) {
-                Benchmark.consume(DatadogContracts1.V2.Security.Findings.Automation.InboxRules.Delete.route)
-            }
-            Self.record("DatadogContracts1.V2.Security.Findings.Automation.MuteRules.Reorder.Run.route", expected: 2) {
-                Benchmark.consume(DatadogContracts1.V2.Security.Findings.Automation.MuteRules.Reorder.Run.route)
-            }
-            Self.record("DatadogContracts1.V2.Security.Findings.Automation.MuteRules.List.route", expected: 2) {
-                Benchmark.consume(DatadogContracts1.V2.Security.Findings.Automation.MuteRules.List.route)
-            }
-            Self.record("DatadogContracts1.V2.Security.Findings.Automation.MuteRules.Create.route", expected: 2) {
-                Benchmark.consume(DatadogContracts1.V2.Security.Findings.Automation.MuteRules.Create.route)
-            }
-            Self.record("DatadogContracts1.V2.Security.Findings.Automation.MuteRules.Get.route", expected: 2) {
-                Benchmark.consume(DatadogContracts1.V2.Security.Findings.Automation.MuteRules.Get.route)
-            }
-            Self.record("DatadogContracts1.V2.Security.Findings.Automation.MuteRules.Replace.route", expected: 2) {
-                Benchmark.consume(DatadogContracts1.V2.Security.Findings.Automation.MuteRules.Replace.route)
-            }
-            Self.record("DatadogContracts1.V2.Security.Findings.Automation.MuteRules.Delete.route", expected: 2) {
-                Benchmark.consume(DatadogContracts1.V2.Security.Findings.Automation.MuteRules.Delete.route)
-            }
-            Self.record("DatadogContracts1.V2.Security.Findings.Automation.SeverityModifierRules.Reorder.Run.route", expected: 3) {
-                Benchmark.consume(DatadogContracts1.V2.Security.Findings.Automation.SeverityModifierRules.Reorder.Run.route)
-            }
-            Self.record("DatadogContracts1.V2.Security.Findings.Automation.SeverityModifierRules.List.route", expected: 3) {
-                Benchmark.consume(DatadogContracts1.V2.Security.Findings.Automation.SeverityModifierRules.List.route)
-            }
-            Self.record("DatadogContracts1.V2.Security.Findings.Automation.SeverityModifierRules.Create.route", expected: 3) {
-                Benchmark.consume(DatadogContracts1.V2.Security.Findings.Automation.SeverityModifierRules.Create.route)
-            }
-            Self.record("DatadogContracts1.V2.Security.Findings.Automation.SeverityModifierRules.Get.route", expected: 3) {
-                Benchmark.consume(DatadogContracts1.V2.Security.Findings.Automation.SeverityModifierRules.Get.route)
-            }
-            Self.record("DatadogContracts1.V2.Security.Findings.Automation.SeverityModifierRules.Replace.route", expected: 3) {
-                Benchmark.consume(DatadogContracts1.V2.Security.Findings.Automation.SeverityModifierRules.Replace.route)
-            }
-            Self.record("DatadogContracts1.V2.Security.Findings.Automation.SeverityModifierRules.Delete.route", expected: 3) {
-                Benchmark.consume(DatadogContracts1.V2.Security.Findings.Automation.SeverityModifierRules.Delete.route)
-            }
-            Self.record("DatadogContracts1.V2.Security.Findings.Automation.TicketCreationRules.Reorder.Run.route", expected: 3) {
-                Benchmark.consume(DatadogContracts1.V2.Security.Findings.Automation.TicketCreationRules.Reorder.Run.route)
-            }
-            Self.record("DatadogContracts1.V2.Security.Findings.Automation.TicketCreationRules.List.route", expected: 3) {
-                Benchmark.consume(DatadogContracts1.V2.Security.Findings.Automation.TicketCreationRules.List.route)
-            }
-            Self.record("DatadogContracts1.V2.Security.Findings.Automation.TicketCreationRules.Create.route", expected: 3) {
-                Benchmark.consume(DatadogContracts1.V2.Security.Findings.Automation.TicketCreationRules.Create.route)
-            }
-            Self.record("DatadogContracts1.V2.Security.Findings.Automation.TicketCreationRules.Get.route", expected: 3) {
-                Benchmark.consume(DatadogContracts1.V2.Security.Findings.Automation.TicketCreationRules.Get.route)
-            }
-            Self.record("DatadogContracts1.V2.Security.Findings.Automation.TicketCreationRules.Replace.route", expected: 3) {
-                Benchmark.consume(DatadogContracts1.V2.Security.Findings.Automation.TicketCreationRules.Replace.route)
-            }
-            Self.record("DatadogContracts1.V2.Security.Findings.Automation.TicketCreationRules.Delete.route", expected: 3) {
-                Benchmark.consume(DatadogContracts1.V2.Security.Findings.Automation.TicketCreationRules.Delete.route)
-            }
-            Self.record("DatadogContracts1.V2.Security.Findings.CasesValue.Create.route", expected: 2) { Benchmark.consume(DatadogContracts1.V2.Security.Findings.CasesValue.Create.route) }
+            Self.record("DatadogContracts1.V2.ActionsDatastores.Items.Bulk.Create.route", expected: 4) { Benchmark.consume(DatadogContracts1.V2.ActionsDatastores.Items.Bulk.Create.route) }
+            Self.record("DatadogContracts1.V2.ActionsDatastores.Items.Bulk.Delete.route", expected: 4) { Benchmark.consume(DatadogContracts1.V2.ActionsDatastores.Items.Bulk.Delete.route) }
+            Self.record("DatadogContracts1.V2.ActionsDatastores.Items.List.route", expected: 4) { Benchmark.consume(DatadogContracts1.V2.ActionsDatastores.Items.List.route) }
+            Self.record("DatadogContracts1.V2.ActionsDatastores.Items.Update.route", expected: 4) { Benchmark.consume(DatadogContracts1.V2.ActionsDatastores.Items.Update.route) }
+            Self.record("DatadogContracts1.V2.ActionsDatastores.Items.Delete.route", expected: 4) { Benchmark.consume(DatadogContracts1.V2.ActionsDatastores.Items.Delete.route) }
+            Self.record("DatadogContracts1.V2.ActionsDatastores.List.route", expected: 3) { Benchmark.consume(DatadogContracts1.V2.ActionsDatastores.List.route) }
+            Self.record("DatadogContracts1.V2.ActionsDatastores.Create.route", expected: 3) { Benchmark.consume(DatadogContracts1.V2.ActionsDatastores.Create.route) }
+            Self.record("DatadogContracts1.V2.ActionsDatastores.Get.route", expected: 3) { Benchmark.consume(DatadogContracts1.V2.ActionsDatastores.Get.route) }
+            Self.record("DatadogContracts1.V2.ActionsDatastores.Update.route", expected: 3) { Benchmark.consume(DatadogContracts1.V2.ActionsDatastores.Update.route) }
+            Self.record("DatadogContracts1.V2.ActionsDatastores.Delete.route", expected: 3) { Benchmark.consume(DatadogContracts1.V2.ActionsDatastores.Delete.route) }
+            Self.record("DatadogContracts1.V2.Actions.AppKeyRegistrations.List.route", expected: 3) { Benchmark.consume(DatadogContracts1.V2.Actions.AppKeyRegistrations.List.route) }
+            Self.record("DatadogContracts1.V2.Actions.AppKeyRegistrations.Get.route", expected: 3) { Benchmark.consume(DatadogContracts1.V2.Actions.AppKeyRegistrations.Get.route) }
+            Self.record("DatadogContracts1.V2.Actions.AppKeyRegistrations.Replace.route", expected: 3) { Benchmark.consume(DatadogContracts1.V2.Actions.AppKeyRegistrations.Replace.route) }
+            Self.record("DatadogContracts1.V2.Actions.AppKeyRegistrations.Delete.route", expected: 3) { Benchmark.consume(DatadogContracts1.V2.Actions.AppKeyRegistrations.Delete.route) }
+            Self.record("DatadogContracts1.V2.Actions.Connections.Create.route", expected: 2) { Benchmark.consume(DatadogContracts1.V2.Actions.Connections.Create.route) }
+            Self.record("DatadogContracts1.V2.Actions.Connections.Get.route", expected: 2) { Benchmark.consume(DatadogContracts1.V2.Actions.Connections.Get.route) }
+            Self.record("DatadogContracts1.V2.Actions.Connections.Update.route", expected: 2) { Benchmark.consume(DatadogContracts1.V2.Actions.Connections.Update.route) }
+            Self.record("DatadogContracts1.V2.Actions.Connections.Delete.route", expected: 2) { Benchmark.consume(DatadogContracts1.V2.Actions.Connections.Delete.route) }
+            Self.record("DatadogContracts1.V2.Actions.ExecutionPolicies.List.route", expected: 3) { Benchmark.consume(DatadogContracts1.V2.Actions.ExecutionPolicies.List.route) }
+            Self.record("DatadogContracts1.V2.Actions.ExecutionPolicies.Create.route", expected: 3) { Benchmark.consume(DatadogContracts1.V2.Actions.ExecutionPolicies.Create.route) }
+            Self.record("DatadogContracts1.V2.Actions.ExecutionPolicies.Get.route", expected: 3) { Benchmark.consume(DatadogContracts1.V2.Actions.ExecutionPolicies.Get.route) }
+            Self.record("DatadogContracts1.V2.Actions.ExecutionPolicies.Replace.route", expected: 3) { Benchmark.consume(DatadogContracts1.V2.Actions.ExecutionPolicies.Replace.route) }
+            Self.record("DatadogContracts1.V2.Actions.ExecutionPolicies.Delete.route", expected: 3) { Benchmark.consume(DatadogContracts1.V2.Actions.ExecutionPolicies.Delete.route) }
+            Self.record("DatadogContracts1.V2.Agenthealth.Hosts.Issues.List.route", expected: 3) { Benchmark.consume(DatadogContracts1.V2.Agenthealth.Hosts.Issues.List.route) }
+            Self.record("DatadogContracts1.V2.Agenthealth.Issues.List.route", expected: 2) { Benchmark.consume(DatadogContracts1.V2.Agenthealth.Issues.List.route) }
+            Self.record("DatadogContracts1.V2.Agenthealth.Issues.Get.route", expected: 2) { Benchmark.consume(DatadogContracts1.V2.Agenthealth.Issues.Get.route) }
+            Self.record("DatadogContracts1.V2.AgentlessScanning.Accounts.Aws.List.route", expected: 3) { Benchmark.consume(DatadogContracts1.V2.AgentlessScanning.Accounts.Aws.List.route) }
+            Self.record("DatadogContracts1.V2.AgentlessScanning.Accounts.Aws.Create.route", expected: 3) { Benchmark.consume(DatadogContracts1.V2.AgentlessScanning.Accounts.Aws.Create.route) }
+            Self.record("DatadogContracts1.V2.AgentlessScanning.Accounts.Aws.Get.route", expected: 3) { Benchmark.consume(DatadogContracts1.V2.AgentlessScanning.Accounts.Aws.Get.route) }
+            Self.record("DatadogContracts1.V2.AgentlessScanning.Accounts.Aws.Update.route", expected: 3) { Benchmark.consume(DatadogContracts1.V2.AgentlessScanning.Accounts.Aws.Update.route) }
+            Self.record("DatadogContracts1.V2.AgentlessScanning.Accounts.Aws.Delete.route", expected: 3) { Benchmark.consume(DatadogContracts1.V2.AgentlessScanning.Accounts.Aws.Delete.route) }
+            Self.record("DatadogContracts1.V2.AgentlessScanning.Accounts.Azure.List.route", expected: 3) { Benchmark.consume(DatadogContracts1.V2.AgentlessScanning.Accounts.Azure.List.route) }
+            Self.record("DatadogContracts1.V2.AgentlessScanning.Accounts.Azure.Create.route", expected: 3) { Benchmark.consume(DatadogContracts1.V2.AgentlessScanning.Accounts.Azure.Create.route) }
+            Self.record("DatadogContracts1.V2.AgentlessScanning.Accounts.Azure.Get.route", expected: 3) { Benchmark.consume(DatadogContracts1.V2.AgentlessScanning.Accounts.Azure.Get.route) }
+            Self.record("DatadogContracts1.V2.AgentlessScanning.Accounts.Azure.Update.route", expected: 3) { Benchmark.consume(DatadogContracts1.V2.AgentlessScanning.Accounts.Azure.Update.route) }
+            Self.record("DatadogContracts1.V2.AgentlessScanning.Accounts.Azure.Delete.route", expected: 3) { Benchmark.consume(DatadogContracts1.V2.AgentlessScanning.Accounts.Azure.Delete.route) }
+            Self.record("DatadogContracts1.V2.AgentlessScanning.Accounts.Gcp.List.route", expected: 3) { Benchmark.consume(DatadogContracts1.V2.AgentlessScanning.Accounts.Gcp.List.route) }
+            Self.record("DatadogContracts1.V2.AgentlessScanning.Accounts.Gcp.Create.route", expected: 3) { Benchmark.consume(DatadogContracts1.V2.AgentlessScanning.Accounts.Gcp.Create.route) }
+            Self.record("DatadogContracts1.V2.AgentlessScanning.Accounts.Gcp.Get.route", expected: 3) { Benchmark.consume(DatadogContracts1.V2.AgentlessScanning.Accounts.Gcp.Get.route) }
+            Self.record("DatadogContracts1.V2.AgentlessScanning.Accounts.Gcp.Update.route", expected: 3) { Benchmark.consume(DatadogContracts1.V2.AgentlessScanning.Accounts.Gcp.Update.route) }
+            Self.record("DatadogContracts1.V2.AgentlessScanning.Accounts.Gcp.Delete.route", expected: 3) { Benchmark.consume(DatadogContracts1.V2.AgentlessScanning.Accounts.Gcp.Delete.route) }
+            Self.record("DatadogContracts1.V2.AgentlessScanning.Ondemand.Aws.List.route", expected: 3) { Benchmark.consume(DatadogContracts1.V2.AgentlessScanning.Ondemand.Aws.List.route) }
+            Self.record("DatadogContracts1.V2.AgentlessScanning.Ondemand.Aws.Create.route", expected: 3) { Benchmark.consume(DatadogContracts1.V2.AgentlessScanning.Ondemand.Aws.Create.route) }
+            Self.record("DatadogContracts1.V2.AgentlessScanning.Ondemand.Aws.Get.route", expected: 3) { Benchmark.consume(DatadogContracts1.V2.AgentlessScanning.Ondemand.Aws.Get.route) }
+            Self.record("DatadogContracts1.V2.AiGuard.Evaluate.Run.route", expected: 2) { Benchmark.consume(DatadogContracts1.V2.AiGuard.Evaluate.Run.route) }
+            Self.record("DatadogContracts1.V2.AiImpact.UserActivity.Create.route", expected: 2) { Benchmark.consume(DatadogContracts1.V2.AiImpact.UserActivity.Create.route) }
+            Self.record("DatadogContracts1.V2.Annotation.Page.Get.route", expected: 2) { Benchmark.consume(DatadogContracts1.V2.Annotation.Page.Get.route) }
+            Self.record("DatadogContracts1.V2.Annotation.List.route", expected: 2) { Benchmark.consume(DatadogContracts1.V2.Annotation.List.route) }
+            Self.record("DatadogContracts1.V2.Annotation.Create.route", expected: 2) { Benchmark.consume(DatadogContracts1.V2.Annotation.Create.route) }
+            Self.record("DatadogContracts1.V2.Annotation.Replace.route", expected: 2) { Benchmark.consume(DatadogContracts1.V2.Annotation.Replace.route) }
         }
 
         @Test
         func `Routes 2`() {
-            Self.record("DatadogContracts1.V2.Security.Findings.CasesValue.Delete.route", expected: 2) { Benchmark.consume(DatadogContracts1.V2.Security.Findings.CasesValue.Delete.route) }
-            Self.record("DatadogContracts1.V2.Security.Findings.CasesValue.Update.route", expected: 2) { Benchmark.consume(DatadogContracts1.V2.Security.Findings.CasesValue.Update.route) }
-            Self.record("DatadogContracts1.V2.Security.Findings.JiraIssues.Create.route", expected: 2) { Benchmark.consume(DatadogContracts1.V2.Security.Findings.JiraIssues.Create.route) }
-            Self.record("DatadogContracts1.V2.Security.Findings.JiraIssues.Update.route", expected: 2) { Benchmark.consume(DatadogContracts1.V2.Security.Findings.JiraIssues.Update.route) }
-            Self.record("DatadogContracts1.V2.Security.Findings.LinearIssues.Create.route", expected: 2) { Benchmark.consume(DatadogContracts1.V2.Security.Findings.LinearIssues.Create.route) }
-            Self.record("DatadogContracts1.V2.Security.Findings.LinearIssues.Update.route", expected: 2) { Benchmark.consume(DatadogContracts1.V2.Security.Findings.LinearIssues.Update.route) }
-            Self.record("DatadogContracts1.V2.Security.Findings.Mute.Update.route", expected: 2) { Benchmark.consume(DatadogContracts1.V2.Security.Findings.Mute.Update.route) }
-            Self.record("DatadogContracts1.V2.Security.Findings.NotificationRules.Preview.Run.route", expected: 3) {
-                Benchmark.consume(DatadogContracts1.V2.Security.Findings.NotificationRules.Preview.Run.route)
+            Self.record("DatadogContracts1.V2.Annotation.Delete.route", expected: 2) { Benchmark.consume(DatadogContracts1.V2.Annotation.Delete.route) }
+            Self.record("DatadogContracts1.V2.AnonymizeUsers.Replace.route", expected: 2) { Benchmark.consume(DatadogContracts1.V2.AnonymizeUsers.Replace.route) }
+            Self.record("DatadogContracts1.V2.ApiKeys.List.route", expected: 2) { Benchmark.consume(DatadogContracts1.V2.ApiKeys.List.route) }
+            Self.record("DatadogContracts1.V2.ApiKeys.Create.route", expected: 2) { Benchmark.consume(DatadogContracts1.V2.ApiKeys.Create.route) }
+            Self.record("DatadogContracts1.V2.ApiKeys.Get.route", expected: 2) { Benchmark.consume(DatadogContracts1.V2.ApiKeys.Get.route) }
+            Self.record("DatadogContracts1.V2.ApiKeys.Update.route", expected: 2) { Benchmark.consume(DatadogContracts1.V2.ApiKeys.Update.route) }
+            Self.record("DatadogContracts1.V2.ApiKeys.Delete.route", expected: 2) { Benchmark.consume(DatadogContracts1.V2.ApiKeys.Delete.route) }
+            Self.record("DatadogContracts1.V2.Apicatalog.Api.Openapi.Get.route", expected: 3) { Benchmark.consume(DatadogContracts1.V2.Apicatalog.Api.Openapi.Get.route) }
+            Self.record("DatadogContracts1.V2.Apicatalog.Api.Openapi.Replace.route", expected: 3) { Benchmark.consume(DatadogContracts1.V2.Apicatalog.Api.Openapi.Replace.route) }
+            Self.record("DatadogContracts1.V2.Apicatalog.Api.List.route", expected: 2) { Benchmark.consume(DatadogContracts1.V2.Apicatalog.Api.List.route) }
+            Self.record("DatadogContracts1.V2.Apicatalog.Api.Delete.route", expected: 2) { Benchmark.consume(DatadogContracts1.V2.Apicatalog.Api.Delete.route) }
+            Self.record("DatadogContracts1.V2.Apicatalog.Openapi.Create.route", expected: 2) { Benchmark.consume(DatadogContracts1.V2.Apicatalog.Openapi.Create.route) }
+            Self.record("DatadogContracts1.V2.Apm.Config.Metrics.List.route", expected: 2) { Benchmark.consume(DatadogContracts1.V2.Apm.Config.Metrics.List.route) }
+            Self.record("DatadogContracts1.V2.Apm.Config.Metrics.Create.route", expected: 2) { Benchmark.consume(DatadogContracts1.V2.Apm.Config.Metrics.Create.route) }
+            Self.record("DatadogContracts1.V2.Apm.Config.Metrics.Get.route", expected: 2) { Benchmark.consume(DatadogContracts1.V2.Apm.Config.Metrics.Get.route) }
+            Self.record("DatadogContracts1.V2.Apm.Config.Metrics.Update.route", expected: 2) { Benchmark.consume(DatadogContracts1.V2.Apm.Config.Metrics.Update.route) }
+            Self.record("DatadogContracts1.V2.Apm.Config.Metrics.Delete.route", expected: 2) { Benchmark.consume(DatadogContracts1.V2.Apm.Config.Metrics.Delete.route) }
+            Self.record("DatadogContracts1.V2.Apm.Config.RetentionFilters.List.route", expected: 3) { Benchmark.consume(DatadogContracts1.V2.Apm.Config.RetentionFilters.List.route) }
+            Self.record("DatadogContracts1.V2.Apm.Config.RetentionFilters.Create.route", expected: 3) { Benchmark.consume(DatadogContracts1.V2.Apm.Config.RetentionFilters.Create.route) }
+            Self.record("DatadogContracts1.V2.Apm.Config.RetentionFilters.Get.route", expected: 3) { Benchmark.consume(DatadogContracts1.V2.Apm.Config.RetentionFilters.Get.route) }
+            Self.record("DatadogContracts1.V2.Apm.Config.RetentionFilters.Replace.route", expected: 3) { Benchmark.consume(DatadogContracts1.V2.Apm.Config.RetentionFilters.Replace.route) }
+            Self.record("DatadogContracts1.V2.Apm.Config.RetentionFilters.Delete.route", expected: 3) { Benchmark.consume(DatadogContracts1.V2.Apm.Config.RetentionFilters.Delete.route) }
+            Self.record("DatadogContracts1.V2.Apm.Config.RetentionFiltersExecutionOrder.Replace.route", expected: 3) {
+                Benchmark.consume(DatadogContracts1.V2.Apm.Config.RetentionFiltersExecutionOrder.Replace.route)
             }
-            Self.record("DatadogContracts1.V2.Security.Findings.NotificationRules.List.route", expected: 3) { Benchmark.consume(DatadogContracts1.V2.Security.Findings.NotificationRules.List.route) }
-            Self.record("DatadogContracts1.V2.Security.Findings.NotificationRules.Create.route", expected: 3) {
-                Benchmark.consume(DatadogContracts1.V2.Security.Findings.NotificationRules.Create.route)
+            Self.record("DatadogContracts1.V2.Apm.Services.Get.route", expected: 2) { Benchmark.consume(DatadogContracts1.V2.Apm.Services.Get.route) }
+            Self.record("DatadogContracts1.V2.AppBuilder.Apps.Deployment.Create.route", expected: 3) { Benchmark.consume(DatadogContracts1.V2.AppBuilder.Apps.Deployment.Create.route) }
+            Self.record("DatadogContracts1.V2.AppBuilder.Apps.Deployment.Delete.route", expected: 3) { Benchmark.consume(DatadogContracts1.V2.AppBuilder.Apps.Deployment.Delete.route) }
+            Self.record("DatadogContracts1.V2.AppBuilder.Apps.Favorite.Update.route", expected: 3) { Benchmark.consume(DatadogContracts1.V2.AppBuilder.Apps.Favorite.Update.route) }
+            Self.record("DatadogContracts1.V2.AppBuilder.Apps.ProtectionLevel.Update.route", expected: 3) { Benchmark.consume(DatadogContracts1.V2.AppBuilder.Apps.ProtectionLevel.Update.route) }
+            Self.record("DatadogContracts1.V2.AppBuilder.Apps.SelfService.Update.route", expected: 3) { Benchmark.consume(DatadogContracts1.V2.AppBuilder.Apps.SelfService.Update.route) }
+            Self.record("DatadogContracts1.V2.AppBuilder.Apps.Tags.Update.route", expected: 3) { Benchmark.consume(DatadogContracts1.V2.AppBuilder.Apps.Tags.Update.route) }
+            Self.record("DatadogContracts1.V2.AppBuilder.Apps.VersionName.Update.route", expected: 3) { Benchmark.consume(DatadogContracts1.V2.AppBuilder.Apps.VersionName.Update.route) }
+            Self.record("DatadogContracts1.V2.AppBuilder.Apps.Versions.List.route", expected: 3) { Benchmark.consume(DatadogContracts1.V2.AppBuilder.Apps.Versions.List.route) }
+            Self.record("DatadogContracts1.V2.AppBuilder.Apps.List.route", expected: 2) { Benchmark.consume(DatadogContracts1.V2.AppBuilder.Apps.List.route) }
+            Self.record("DatadogContracts1.V2.AppBuilder.Apps.Create.route", expected: 2) { Benchmark.consume(DatadogContracts1.V2.AppBuilder.Apps.Create.route) }
+            Self.record("DatadogContracts1.V2.AppBuilder.Apps.DeleteRequest.route", expected: 2) { Benchmark.consume(DatadogContracts1.V2.AppBuilder.Apps.DeleteRequest.route) }
+            Self.record("DatadogContracts1.V2.AppBuilder.Apps.Get.route", expected: 2) { Benchmark.consume(DatadogContracts1.V2.AppBuilder.Apps.Get.route) }
+            Self.record("DatadogContracts1.V2.AppBuilder.Apps.Update.route", expected: 2) { Benchmark.consume(DatadogContracts1.V2.AppBuilder.Apps.Update.route) }
+            Self.record("DatadogContracts1.V2.AppBuilder.Apps.DeleteAppId.route", expected: 2) { Benchmark.consume(DatadogContracts1.V2.AppBuilder.Apps.DeleteAppId.route) }
+            Self.record("DatadogContracts1.V2.AppBuilder.Apps.PublishRequest.route", expected: 3) { Benchmark.consume(DatadogContracts1.V2.AppBuilder.Apps.PublishRequest.route) }
+            Self.record("DatadogContracts1.V2.AppBuilder.Apps.Revert.route", expected: 3) { Benchmark.consume(DatadogContracts1.V2.AppBuilder.Apps.Revert.route) }
+            Self.record("DatadogContracts1.V2.AppBuilder.Blueprint.Get.route", expected: 2) { Benchmark.consume(DatadogContracts1.V2.AppBuilder.Blueprint.Get.route) }
+            Self.record("DatadogContracts1.V2.AppBuilder.Blueprints.IntegrationId.Get.route", expected: 2) { Benchmark.consume(DatadogContracts1.V2.AppBuilder.Blueprints.IntegrationId.Get.route) }
+            Self.record("DatadogContracts1.V2.AppBuilder.Blueprints.Slugs.Get.route", expected: 2) { Benchmark.consume(DatadogContracts1.V2.AppBuilder.Blueprints.Slugs.Get.route) }
+            Self.record("DatadogContracts1.V2.AppBuilder.Blueprints.List.route", expected: 2) { Benchmark.consume(DatadogContracts1.V2.AppBuilder.Blueprints.List.route) }
+            Self.record("DatadogContracts1.V2.AppBuilder.Tags.List.route", expected: 2) { Benchmark.consume(DatadogContracts1.V2.AppBuilder.Tags.List.route) }
+            Self.record("DatadogContracts1.V2.ApplicationKeys.List.route", expected: 3) { Benchmark.consume(DatadogContracts1.V2.ApplicationKeys.List.route) }
+            Self.record("DatadogContracts1.V2.ApplicationKeys.Get.route", expected: 3) { Benchmark.consume(DatadogContracts1.V2.ApplicationKeys.Get.route) }
+            Self.record("DatadogContracts1.V2.ApplicationKeys.Update.route", expected: 3) { Benchmark.consume(DatadogContracts1.V2.ApplicationKeys.Update.route) }
+            Self.record("DatadogContracts1.V2.ApplicationKeys.Delete.route", expected: 3) { Benchmark.consume(DatadogContracts1.V2.ApplicationKeys.Delete.route) }
+            Self.record("DatadogContracts1.V2.Audit.Events.Search.Run.route", expected: 2) { Benchmark.consume(DatadogContracts1.V2.Audit.Events.Search.Run.route) }
+        }
+
+        @Test
+        func `Routes 3`() {
+            Self.record("DatadogContracts1.V2.Audit.Events.List.route", expected: 2) { Benchmark.consume(DatadogContracts1.V2.Audit.Events.List.route) }
+            Self.record("DatadogContracts1.V2.AuthnMappings.List.route", expected: 2) { Benchmark.consume(DatadogContracts1.V2.AuthnMappings.List.route) }
+            Self.record("DatadogContracts1.V2.AuthnMappings.Create.route", expected: 2) { Benchmark.consume(DatadogContracts1.V2.AuthnMappings.Create.route) }
+            Self.record("DatadogContracts1.V2.AuthnMappings.Get.route", expected: 2) { Benchmark.consume(DatadogContracts1.V2.AuthnMappings.Get.route) }
+            Self.record("DatadogContracts1.V2.AuthnMappings.Update.route", expected: 2) { Benchmark.consume(DatadogContracts1.V2.AuthnMappings.Update.route) }
+            Self.record("DatadogContracts1.V2.AuthnMappings.Delete.route", expected: 2) { Benchmark.consume(DatadogContracts1.V2.AuthnMappings.Delete.route) }
+            Self.record("DatadogContracts1.V2.BitsAi.Investigations.List.route", expected: 2) { Benchmark.consume(DatadogContracts1.V2.BitsAi.Investigations.List.route) }
+            Self.record("DatadogContracts1.V2.BitsAi.Investigations.Create.route", expected: 2) { Benchmark.consume(DatadogContracts1.V2.BitsAi.Investigations.Create.route) }
+            Self.record("DatadogContracts1.V2.BitsAi.Investigations.Get.route", expected: 2) { Benchmark.consume(DatadogContracts1.V2.BitsAi.Investigations.Get.route) }
+            Self.record("DatadogContracts1.V2.Budgets.CurrentPeriod.Get.route", expected: 3) { Benchmark.consume(DatadogContracts1.V2.Budgets.CurrentPeriod.Get.route) }
+            Self.record("DatadogContracts1.V2.Budgets.Instances.Capacity.Create.route", expected: 3) { Benchmark.consume(DatadogContracts1.V2.Budgets.Instances.Capacity.Create.route) }
+            Self.record("DatadogContracts1.V2.Budgets.Instances.Dimensions.List.route", expected: 3) { Benchmark.consume(DatadogContracts1.V2.Budgets.Instances.Dimensions.List.route) }
+            Self.record("DatadogContracts1.V2.Budgets.Instances.Reset.Run.route", expected: 3) { Benchmark.consume(DatadogContracts1.V2.Budgets.Instances.Reset.Run.route) }
+            Self.record("DatadogContracts1.V2.Budgets.Instances.Summary.Get.route", expected: 3) { Benchmark.consume(DatadogContracts1.V2.Budgets.Instances.Summary.Get.route) }
+            Self.record("DatadogContracts1.V2.Budgets.Instances.List.route", expected: 3) { Benchmark.consume(DatadogContracts1.V2.Budgets.Instances.List.route) }
+            Self.record("DatadogContracts1.V2.Budgets.List.route", expected: 2) { Benchmark.consume(DatadogContracts1.V2.Budgets.List.route) }
+            Self.record("DatadogContracts1.V2.Budgets.Create.route", expected: 2) { Benchmark.consume(DatadogContracts1.V2.Budgets.Create.route) }
+            Self.record("DatadogContracts1.V2.Budgets.Get.route", expected: 2) { Benchmark.consume(DatadogContracts1.V2.Budgets.Get.route) }
+            Self.record("DatadogContracts1.V2.Budgets.Update.route", expected: 2) { Benchmark.consume(DatadogContracts1.V2.Budgets.Update.route) }
+            Self.record("DatadogContracts1.V2.Budgets.Delete.route", expected: 2) { Benchmark.consume(DatadogContracts1.V2.Budgets.Delete.route) }
+            Self.record("DatadogContracts1.V2.CasesValue.Aggregate.Run.route", expected: 2) { Benchmark.consume(DatadogContracts1.V2.CasesValue.Aggregate.Run.route) }
+            Self.record("DatadogContracts1.V2.CasesValue.Bulk.Create.route", expected: 2) { Benchmark.consume(DatadogContracts1.V2.CasesValue.Bulk.Create.route) }
+            Self.record("DatadogContracts1.V2.CasesValue.Count.Get.route", expected: 2) { Benchmark.consume(DatadogContracts1.V2.CasesValue.Count.Get.route) }
+            Self.record("DatadogContracts1.V2.CasesValue.Link.List.route", expected: 2) { Benchmark.consume(DatadogContracts1.V2.CasesValue.Link.List.route) }
+            Self.record("DatadogContracts1.V2.CasesValue.Link.Create.route", expected: 2) { Benchmark.consume(DatadogContracts1.V2.CasesValue.Link.Create.route) }
+            Self.record("DatadogContracts1.V2.CasesValue.Link.Delete.route", expected: 2) { Benchmark.consume(DatadogContracts1.V2.CasesValue.Link.Delete.route) }
+            Self.record("DatadogContracts1.V2.CasesValue.Projects.Favorites.List.route", expected: 2) { Benchmark.consume(DatadogContracts1.V2.CasesValue.Projects.Favorites.List.route) }
+            Self.record("DatadogContracts1.V2.CasesValue.Projects.Favorites.Create.route", expected: 3) { Benchmark.consume(DatadogContracts1.V2.CasesValue.Projects.Favorites.Create.route) }
+            Self.record("DatadogContracts1.V2.CasesValue.Projects.Favorites.Delete.route", expected: 3) { Benchmark.consume(DatadogContracts1.V2.CasesValue.Projects.Favorites.Delete.route) }
+            Self.record("DatadogContracts1.V2.CasesValue.Projects.NotificationRules.List.route", expected: 3) {
+                Benchmark.consume(DatadogContracts1.V2.CasesValue.Projects.NotificationRules.List.route)
             }
-            Self.record("DatadogContracts1.V2.Security.Findings.NotificationRules.Get.route", expected: 3) { Benchmark.consume(DatadogContracts1.V2.Security.Findings.NotificationRules.Get.route) }
-            Self.record("DatadogContracts1.V2.Security.Findings.NotificationRules.Replace.route", expected: 3) {
-                Benchmark.consume(DatadogContracts1.V2.Security.Findings.NotificationRules.Replace.route)
+            Self.record("DatadogContracts1.V2.CasesValue.Projects.NotificationRules.Create.route", expected: 3) {
+                Benchmark.consume(DatadogContracts1.V2.CasesValue.Projects.NotificationRules.Create.route)
             }
-            Self.record("DatadogContracts1.V2.Security.Findings.NotificationRules.Delete.route", expected: 3) {
-                Benchmark.consume(DatadogContracts1.V2.Security.Findings.NotificationRules.Delete.route)
+            Self.record("DatadogContracts1.V2.CasesValue.Projects.NotificationRules.Update.route", expected: 3) {
+                Benchmark.consume(DatadogContracts1.V2.CasesValue.Projects.NotificationRules.Update.route)
             }
-            Self.record("DatadogContracts1.V2.Security.Findings.Search.Run.route", expected: 2) { Benchmark.consume(DatadogContracts1.V2.Security.Findings.Search.Run.route) }
-            Self.record("DatadogContracts1.V2.Security.Findings.ServicenowTickets.Create.route", expected: 3) {
-                Benchmark.consume(DatadogContracts1.V2.Security.Findings.ServicenowTickets.Create.route)
+            Self.record("DatadogContracts1.V2.CasesValue.Projects.NotificationRules.Delete.route", expected: 3) {
+                Benchmark.consume(DatadogContracts1.V2.CasesValue.Projects.NotificationRules.Delete.route)
             }
-            Self.record("DatadogContracts1.V2.Security.Findings.ServicenowTickets.Update.route", expected: 3) {
-                Benchmark.consume(DatadogContracts1.V2.Security.Findings.ServicenowTickets.Update.route)
+            Self.record("DatadogContracts1.V2.CasesValue.Projects.Rules.List.route", expected: 3) { Benchmark.consume(DatadogContracts1.V2.CasesValue.Projects.Rules.List.route) }
+            Self.record("DatadogContracts1.V2.CasesValue.Projects.Rules.Create.route", expected: 3) { Benchmark.consume(DatadogContracts1.V2.CasesValue.Projects.Rules.Create.route) }
+            Self.record("DatadogContracts1.V2.CasesValue.Projects.Rules.Get.route", expected: 3) { Benchmark.consume(DatadogContracts1.V2.CasesValue.Projects.Rules.Get.route) }
+            Self.record("DatadogContracts1.V2.CasesValue.Projects.Rules.Replace.route", expected: 3) { Benchmark.consume(DatadogContracts1.V2.CasesValue.Projects.Rules.Replace.route) }
+            Self.record("DatadogContracts1.V2.CasesValue.Projects.Rules.Delete.route", expected: 3) { Benchmark.consume(DatadogContracts1.V2.CasesValue.Projects.Rules.Delete.route) }
+            Self.record("DatadogContracts1.V2.CasesValue.Projects.Rules.Disable.route", expected: 4) { Benchmark.consume(DatadogContracts1.V2.CasesValue.Projects.Rules.Disable.route) }
+            Self.record("DatadogContracts1.V2.CasesValue.Projects.Rules.Enable.route", expected: 4) { Benchmark.consume(DatadogContracts1.V2.CasesValue.Projects.Rules.Enable.route) }
+            Self.record("DatadogContracts1.V2.CasesValue.Projects.List.route", expected: 2) { Benchmark.consume(DatadogContracts1.V2.CasesValue.Projects.List.route) }
+            Self.record("DatadogContracts1.V2.CasesValue.Projects.Create.route", expected: 2) { Benchmark.consume(DatadogContracts1.V2.CasesValue.Projects.Create.route) }
+            Self.record("DatadogContracts1.V2.CasesValue.Projects.Get.route", expected: 3) { Benchmark.consume(DatadogContracts1.V2.CasesValue.Projects.Get.route) }
+            Self.record("DatadogContracts1.V2.CasesValue.Projects.Update.route", expected: 2) { Benchmark.consume(DatadogContracts1.V2.CasesValue.Projects.Update.route) }
+            Self.record("DatadogContracts1.V2.CasesValue.Projects.Delete.route", expected: 2) { Benchmark.consume(DatadogContracts1.V2.CasesValue.Projects.Delete.route) }
+            Self.record("DatadogContracts1.V2.CasesValue.Types.CustomAttributes.List.route", expected: 3) { Benchmark.consume(DatadogContracts1.V2.CasesValue.Types.CustomAttributes.List.route) }
+            Self.record("DatadogContracts1.V2.CasesValue.Types.CustomAttributes.ListCaseTypeId.route", expected: 3) {
+                Benchmark.consume(DatadogContracts1.V2.CasesValue.Types.CustomAttributes.ListCaseTypeId.route)
             }
-            Self.record("DatadogContracts1.V2.Security.Findings.Severity.Update.route", expected: 2) { Benchmark.consume(DatadogContracts1.V2.Security.Findings.Severity.Update.route) }
-            Self.record("DatadogContracts1.V2.Security.Findings.List.route", expected: 2) { Benchmark.consume(DatadogContracts1.V2.Security.Findings.List.route) }
-            Self.record("DatadogContracts1.V2.Security.Ownership.History.ListResourceIdQuery.route", expected: 3) {
-                Benchmark.consume(DatadogContracts1.V2.Security.Ownership.History.ListResourceIdQuery.route)
+            Self.record("DatadogContracts1.V2.CasesValue.Types.CustomAttributes.Create.route", expected: 3) { Benchmark.consume(DatadogContracts1.V2.CasesValue.Types.CustomAttributes.Create.route) }
+            Self.record("DatadogContracts1.V2.CasesValue.Types.CustomAttributes.Update.route", expected: 3) { Benchmark.consume(DatadogContracts1.V2.CasesValue.Types.CustomAttributes.Update.route) }
+            Self.record("DatadogContracts1.V2.CasesValue.Types.CustomAttributes.Delete.route", expected: 3) { Benchmark.consume(DatadogContracts1.V2.CasesValue.Types.CustomAttributes.Delete.route) }
+        }
+
+        @Test
+        func `Routes 4`() {
+            Self.record("DatadogContracts1.V2.CasesValue.Types.List.route", expected: 2) { Benchmark.consume(DatadogContracts1.V2.CasesValue.Types.List.route) }
+            Self.record("DatadogContracts1.V2.CasesValue.Types.Create.route", expected: 2) { Benchmark.consume(DatadogContracts1.V2.CasesValue.Types.Create.route) }
+            Self.record("DatadogContracts1.V2.CasesValue.Types.Replace.route", expected: 2) { Benchmark.consume(DatadogContracts1.V2.CasesValue.Types.Replace.route) }
+            Self.record("DatadogContracts1.V2.CasesValue.Types.Delete.route", expected: 2) { Benchmark.consume(DatadogContracts1.V2.CasesValue.Types.Delete.route) }
+            Self.record("DatadogContracts1.V2.CasesValue.Views.List.route", expected: 2) { Benchmark.consume(DatadogContracts1.V2.CasesValue.Views.List.route) }
+            Self.record("DatadogContracts1.V2.CasesValue.Views.Create.route", expected: 2) { Benchmark.consume(DatadogContracts1.V2.CasesValue.Views.Create.route) }
+            Self.record("DatadogContracts1.V2.CasesValue.Views.Get.route", expected: 2) { Benchmark.consume(DatadogContracts1.V2.CasesValue.Views.Get.route) }
+            Self.record("DatadogContracts1.V2.CasesValue.Views.Update.route", expected: 2) { Benchmark.consume(DatadogContracts1.V2.CasesValue.Views.Update.route) }
+            Self.record("DatadogContracts1.V2.CasesValue.Views.Delete.route", expected: 2) { Benchmark.consume(DatadogContracts1.V2.CasesValue.Views.Delete.route) }
+            Self.record("DatadogContracts1.V2.CasesValue.Comment.Create.route", expected: 3) { Benchmark.consume(DatadogContracts1.V2.CasesValue.Comment.Create.route) }
+            Self.record("DatadogContracts1.V2.CasesValue.Comment.Replace.route", expected: 3) { Benchmark.consume(DatadogContracts1.V2.CasesValue.Comment.Replace.route) }
+            Self.record("DatadogContracts1.V2.CasesValue.Comment.Delete.route", expected: 4) { Benchmark.consume(DatadogContracts1.V2.CasesValue.Comment.Delete.route) }
+            Self.record("DatadogContracts1.V2.CasesValue.CustomAttributes.Update.route", expected: 4) { Benchmark.consume(DatadogContracts1.V2.CasesValue.CustomAttributes.Update.route) }
+            Self.record("DatadogContracts1.V2.CasesValue.CustomAttributes.Delete.route", expected: 4) { Benchmark.consume(DatadogContracts1.V2.CasesValue.CustomAttributes.Delete.route) }
+            Self.record("DatadogContracts1.V2.CasesValue.Insights.Replace.route", expected: 4) { Benchmark.consume(DatadogContracts1.V2.CasesValue.Insights.Replace.route) }
+            Self.record("DatadogContracts1.V2.CasesValue.Insights.Delete.route", expected: 4) { Benchmark.consume(DatadogContracts1.V2.CasesValue.Insights.Delete.route) }
+            Self.record("DatadogContracts1.V2.CasesValue.Relationships.Incidents.Create.route", expected: 3) {
+                Benchmark.consume(DatadogContracts1.V2.CasesValue.Relationships.Incidents.Create.route)
             }
-            Self.record("DatadogContracts1.V2.Security.Ownership.History.ListResourceIdOwnerType.route", expected: 3) {
-                Benchmark.consume(DatadogContracts1.V2.Security.Ownership.History.ListResourceIdOwnerType.route)
+            Self.record("DatadogContracts1.V2.CasesValue.Relationships.JiraIssues.Create.route", expected: 3) {
+                Benchmark.consume(DatadogContracts1.V2.CasesValue.Relationships.JiraIssues.Create.route)
             }
-            Self.record("DatadogContracts1.V2.Security.Ownership.Evidence.Get.route", expected: 3) { Benchmark.consume(DatadogContracts1.V2.Security.Ownership.Evidence.Get.route) }
-            Self.record("DatadogContracts1.V2.Security.Ownership.GetResourceId.route", expected: 2) { Benchmark.consume(DatadogContracts1.V2.Security.Ownership.GetResourceId.route) }
-            Self.record("DatadogContracts1.V2.Security.Ownership.GetResourceIdOwnerType.route", expected: 3) {
-                Benchmark.consume(DatadogContracts1.V2.Security.Ownership.GetResourceIdOwnerType.route)
+            Self.record("DatadogContracts1.V2.CasesValue.Relationships.JiraIssues.Update.route", expected: 3) {
+                Benchmark.consume(DatadogContracts1.V2.CasesValue.Relationships.JiraIssues.Update.route)
             }
-            Self.record("DatadogContracts1.V2.Security.Ownership.Feedback.route", expected: 3) { Benchmark.consume(DatadogContracts1.V2.Security.Ownership.Feedback.route) }
-            Self.record("DatadogContracts1.V2.Security.RemediationGroups.List.route", expected: 3) { Benchmark.consume(DatadogContracts1.V2.Security.RemediationGroups.List.route) }
-            Self.record("DatadogContracts1.V2.Security.RemediationGroups.Get.route", expected: 3) { Benchmark.consume(DatadogContracts1.V2.Security.RemediationGroups.Get.route) }
-            Self.record("DatadogContracts1.V2.Security.Sboms.List.route", expected: 2) { Benchmark.consume(DatadogContracts1.V2.Security.Sboms.List.route) }
-            Self.record("DatadogContracts1.V2.Security.Sboms.Get.route", expected: 2) { Benchmark.consume(DatadogContracts1.V2.Security.Sboms.Get.route) }
-            Self.record("DatadogContracts1.V2.Security.ScannedAssetsMetadata.List.route", expected: 3) { Benchmark.consume(DatadogContracts1.V2.Security.ScannedAssetsMetadata.List.route) }
-            Self.record("DatadogContracts1.V2.Security.Siem.EntityRisks.Contributors.Get.route", expected: 3) {
-                Benchmark.consume(DatadogContracts1.V2.Security.Siem.EntityRisks.Contributors.Get.route)
+            Self.record("DatadogContracts1.V2.CasesValue.Relationships.JiraIssues.Delete.route", expected: 3) {
+                Benchmark.consume(DatadogContracts1.V2.CasesValue.Relationships.JiraIssues.Delete.route)
             }
-            Self.record("DatadogContracts1.V2.Security.Siem.IocExplorer.Indicator.Get.route", expected: 2) { Benchmark.consume(DatadogContracts1.V2.Security.Siem.IocExplorer.Indicator.Get.route) }
-            Self.record("DatadogContracts1.V2.Security.Siem.IocExplorer.Triage.Run.route", expected: 2) { Benchmark.consume(DatadogContracts1.V2.Security.Siem.IocExplorer.Triage.Run.route) }
-            Self.record("DatadogContracts1.V2.Security.Siem.IocExplorer.List.route", expected: 2) { Benchmark.consume(DatadogContracts1.V2.Security.Siem.IocExplorer.List.route) }
-            Self.record("DatadogContracts1.V2.Security.Signals.NotificationRules.Get.route", expected: 3) { Benchmark.consume(DatadogContracts1.V2.Security.Signals.NotificationRules.Get.route) }
-            Self.record("DatadogContracts1.V2.Security.Signals.NotificationRules.Create.route", expected: 3) {
-                Benchmark.consume(DatadogContracts1.V2.Security.Signals.NotificationRules.Create.route)
+            Self.record("DatadogContracts1.V2.CasesValue.Relationships.Notebook.Create.route", expected: 3) { Benchmark.consume(DatadogContracts1.V2.CasesValue.Relationships.Notebook.Create.route) }
+            Self.record("DatadogContracts1.V2.CasesValue.Relationships.Project.Update.route", expected: 3) { Benchmark.consume(DatadogContracts1.V2.CasesValue.Relationships.Project.Update.route) }
+            Self.record("DatadogContracts1.V2.CasesValue.Relationships.ServicenowTickets.Create.route", expected: 4) {
+                Benchmark.consume(DatadogContracts1.V2.CasesValue.Relationships.ServicenowTickets.Create.route)
             }
-            Self.record("DatadogContracts1.V2.Security.Signals.NotificationRules.GetId.route", expected: 3) { Benchmark.consume(DatadogContracts1.V2.Security.Signals.NotificationRules.GetId.route) }
-            Self.record("DatadogContracts1.V2.Security.Signals.NotificationRules.Update.route", expected: 3) {
-                Benchmark.consume(DatadogContracts1.V2.Security.Signals.NotificationRules.Update.route)
-            }
-            Self.record("DatadogContracts1.V2.Security.Signals.NotificationRules.Delete.route", expected: 3) {
-                Benchmark.consume(DatadogContracts1.V2.Security.Signals.NotificationRules.Delete.route)
-            }
-            Self.record("DatadogContracts1.V2.Security.ThreatIntel.Stix.Create.route", expected: 2) { Benchmark.consume(DatadogContracts1.V2.Security.ThreatIntel.Stix.Create.route) }
-            Self.record("DatadogContracts1.V2.Security.Vulnerabilities.NotificationRules.Get.route", expected: 3) {
-                Benchmark.consume(DatadogContracts1.V2.Security.Vulnerabilities.NotificationRules.Get.route)
-            }
-            Self.record("DatadogContracts1.V2.Security.Vulnerabilities.NotificationRules.Create.route", expected: 3) {
-                Benchmark.consume(DatadogContracts1.V2.Security.Vulnerabilities.NotificationRules.Create.route)
-            }
-            Self.record("DatadogContracts1.V2.Security.Vulnerabilities.NotificationRules.GetId.route", expected: 3) {
-                Benchmark.consume(DatadogContracts1.V2.Security.Vulnerabilities.NotificationRules.GetId.route)
-            }
-            Self.record("DatadogContracts1.V2.Security.Vulnerabilities.NotificationRules.Update.route", expected: 3) {
-                Benchmark.consume(DatadogContracts1.V2.Security.Vulnerabilities.NotificationRules.Update.route)
-            }
-            Self.record("DatadogContracts1.V2.Security.Vulnerabilities.NotificationRules.Delete.route", expected: 3) {
-                Benchmark.consume(DatadogContracts1.V2.Security.Vulnerabilities.NotificationRules.Delete.route)
-            }
-            Self.record("DatadogContracts1.V2.Security.Vulnerabilities.List.route", expected: 2) { Benchmark.consume(DatadogContracts1.V2.Security.Vulnerabilities.List.route) }
-            Self.record("DatadogContracts1.V2.Security.Vulnerabilities.Create.route", expected: 2) { Benchmark.consume(DatadogContracts1.V2.Security.Vulnerabilities.Create.route) }
+            Self.record("DatadogContracts1.V2.CasesValue.Timelines.List.route", expected: 4) { Benchmark.consume(DatadogContracts1.V2.CasesValue.Timelines.List.route) }
+            Self.record("DatadogContracts1.V2.CasesValue.Watchers.List.route", expected: 4) { Benchmark.consume(DatadogContracts1.V2.CasesValue.Watchers.List.route) }
+            Self.record("DatadogContracts1.V2.CasesValue.Watchers.Update.route", expected: 4) { Benchmark.consume(DatadogContracts1.V2.CasesValue.Watchers.Update.route) }
+            Self.record("DatadogContracts1.V2.CasesValue.Watchers.Delete.route", expected: 4) { Benchmark.consume(DatadogContracts1.V2.CasesValue.Watchers.Delete.route) }
+            Self.record("DatadogContracts1.V2.CasesValue.List.route", expected: 2) { Benchmark.consume(DatadogContracts1.V2.CasesValue.List.route) }
+            Self.record("DatadogContracts1.V2.CasesValue.Create.route", expected: 2) { Benchmark.consume(DatadogContracts1.V2.CasesValue.Create.route) }
+            Self.record("DatadogContracts1.V2.CasesValue.Get.route", expected: 3) { Benchmark.consume(DatadogContracts1.V2.CasesValue.Get.route) }
+            Self.record("DatadogContracts1.V2.CasesValue.Archive.route", expected: 3) { Benchmark.consume(DatadogContracts1.V2.CasesValue.Archive.route) }
+            Self.record("DatadogContracts1.V2.CasesValue.Assign.route", expected: 3) { Benchmark.consume(DatadogContracts1.V2.CasesValue.Assign.route) }
+            Self.record("DatadogContracts1.V2.CasesValue.Attributes.route", expected: 3) { Benchmark.consume(DatadogContracts1.V2.CasesValue.Attributes.route) }
+            Self.record("DatadogContracts1.V2.CasesValue.Description.route", expected: 3) { Benchmark.consume(DatadogContracts1.V2.CasesValue.Description.route) }
+            Self.record("DatadogContracts1.V2.CasesValue.DueDate.route", expected: 3) { Benchmark.consume(DatadogContracts1.V2.CasesValue.DueDate.route) }
+            Self.record("DatadogContracts1.V2.CasesValue.Priority.route", expected: 3) { Benchmark.consume(DatadogContracts1.V2.CasesValue.Priority.route) }
+            Self.record("DatadogContracts1.V2.CasesValue.ResolvedReason.route", expected: 3) { Benchmark.consume(DatadogContracts1.V2.CasesValue.ResolvedReason.route) }
+            Self.record("DatadogContracts1.V2.CasesValue.Status.route", expected: 3) { Benchmark.consume(DatadogContracts1.V2.CasesValue.Status.route) }
+            Self.record("DatadogContracts1.V2.CasesValue.Title.route", expected: 3) { Benchmark.consume(DatadogContracts1.V2.CasesValue.Title.route) }
+            Self.record("DatadogContracts1.V2.CasesValue.Unarchive.route", expected: 3) { Benchmark.consume(DatadogContracts1.V2.CasesValue.Unarchive.route) }
+            Self.record("DatadogContracts1.V2.CasesValue.Unassign.route", expected: 3) { Benchmark.consume(DatadogContracts1.V2.CasesValue.Unassign.route) }
         }
     }
 #endif

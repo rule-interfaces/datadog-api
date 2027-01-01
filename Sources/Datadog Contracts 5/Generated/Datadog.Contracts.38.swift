@@ -1,6 +1,6 @@
 public import Datadog_Types
-public import Datadog_Types_15
-public import Datadog_Types_19
+public import Datadog_Types_16
+public import Datadog_Types_20
 public import HTTP
 public import HTTP_Router_Interface
 public import HTTP_Router_JSON
@@ -9,78 +9,90 @@ public import Interface
 public import JSON
 public import JSON_Macros
 
-extension DatadogContracts5.V2.Ci.TestOptimization.Settings {
+extension DatadogContracts5.V2.IntegrationInterfaces.AzureOpenai {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Service: Service.Interface, Sendable {
+    public struct Accounts: Accounts.Interface, Sendable {
         public protocol Interface {
-            func create(_ request: DatadogContracts5.V2.Ci.TestOptimization.Settings.Service.Request.Create) async throws(Datadog.Failure) -> Datadog.TestOptimizationServiceSettingsResponse
-            func update(_ request: DatadogContracts5.V2.Ci.TestOptimization.Settings.Service.Request.Update) async throws(Datadog.Failure) -> Datadog.TestOptimizationServiceSettingsResponse
-            func delete(_ request: DatadogContracts5.V2.Ci.TestOptimization.Settings.Service.Request.Delete) async throws(Datadog.Failure)
+            func list() async throws(Datadog.Failure) -> Datadog.AzureOpenAIIntegrationAccountsResponse
+            func create(_ request: DatadogContracts5.V2.IntegrationInterfaces.AzureOpenai.Accounts.Request.Create) async throws(Datadog.Failure) -> Datadog.AzureOpenAIIntegrationAccountResponse
+            func get(accountId: String) async throws(Datadog.Failure) -> Datadog.AzureOpenAIIntegrationAccountResponse
+            func update(
+                accountId: String,
+                _ request: DatadogContracts5.V2.IntegrationInterfaces.AzureOpenai.Accounts.Request.Update
+            ) async throws(Datadog.Failure) -> Datadog.AzureOpenAIIntegrationAccountResponse
+            func delete(accountId: String) async throws(Datadog.Failure)
         }
     }
 }
 
-extension DatadogContracts5.V2.Ci.TestOptimization.Settings.Service: HTTP.Interface {}
+extension DatadogContracts5.V2.IntegrationInterfaces.AzureOpenai.Accounts: HTTP.Interface {}
 
-extension DatadogContracts5.V2.Ci.TestOptimization.Settings.Service.Create: HTTP.Operation {
+extension DatadogContracts5.V2.IntegrationInterfaces.AzureOpenai.Accounts.List: HTTP.Operation {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .get
+        "api/v2/integration-interfaces/azure-openai/accounts"
+    }
+}
+
+extension DatadogContracts5.V2.IntegrationInterfaces.AzureOpenai.Accounts.Create: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .post
-        "api/v2/ci/test-optimization/settings/service"
-        HTTP.Body.json(DatadogContracts5.V2.Ci.TestOptimization.Settings.Service.Request.Create.self)
+        "api/v2/integration-interfaces/azure-openai/accounts"
+        HTTP.Body.json(DatadogContracts5.V2.IntegrationInterfaces.AzureOpenai.Accounts.Request.Create.self)
     }
 }
 
-extension DatadogContracts5.V2.Ci.TestOptimization.Settings.Service.Update: HTTP.Operation {
+extension DatadogContracts5.V2.IntegrationInterfaces.AzureOpenai.Accounts.Get: HTTP.Operation {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .get
+        "api/v2/integration-interfaces/azure-openai/accounts"
+        \.accountId
+    }
+}
+
+extension DatadogContracts5.V2.IntegrationInterfaces.AzureOpenai.Accounts.Update: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .patch
-        "api/v2/ci/test-optimization/settings/service"
-        HTTP.Body.json(DatadogContracts5.V2.Ci.TestOptimization.Settings.Service.Request.Update.self)
+        "api/v2/integration-interfaces/azure-openai/accounts"
+        \.accountId
+        HTTP.Body.json(DatadogContracts5.V2.IntegrationInterfaces.AzureOpenai.Accounts.Request.Update.self)
     }
 }
 
-extension DatadogContracts5.V2.Ci.TestOptimization.Settings.Service.Delete: HTTP.Acknowledged {
+extension DatadogContracts5.V2.IntegrationInterfaces.AzureOpenai.Accounts.Delete: HTTP.Acknowledged {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .delete
-        "api/v2/ci/test-optimization/settings/service"
-        HTTP.Body.json(DatadogContracts5.V2.Ci.TestOptimization.Settings.Service.Request.Delete.self)
+        "api/v2/integration-interfaces/azure-openai/accounts"
+        \.accountId
     }
 }
 
-extension DatadogContracts5.V2.Ci.TestOptimization.Settings.Service {
+extension DatadogContracts5.V2.IntegrationInterfaces.AzureOpenai.Accounts {
     public enum Request {}
 }
 
-extension DatadogContracts5.V2.Ci.TestOptimization.Settings.Service.Request {
+extension DatadogContracts5.V2.IntegrationInterfaces.AzureOpenai.Accounts.Request {
     @Coded(keys: .snake, nulls: .omitted)
     public struct Create: Hashable, Sendable, JSON.Coded {
-        public var data: Datadog.TestOptimizationGetServiceSettingsRequestData
+        public var data: Datadog.AzureOpenAIIntegrationAccountCreateData
 
-        public init(data: Datadog.TestOptimizationGetServiceSettingsRequestData) {
+        public init(data: Datadog.AzureOpenAIIntegrationAccountCreateData) {
             self.data = data
         }
     }
 }
 
-extension DatadogContracts5.V2.Ci.TestOptimization.Settings.Service.Request {
+extension DatadogContracts5.V2.IntegrationInterfaces.AzureOpenai.Accounts.Request {
     @Coded(keys: .snake, nulls: .omitted)
     public struct Update: Hashable, Sendable, JSON.Coded {
-        public var data: Datadog.TestOptimizationUpdateServiceSettingsRequestData
+        public var data: Datadog.AzureOpenAIIntegrationAccountUpdateData
 
-        public init(data: Datadog.TestOptimizationUpdateServiceSettingsRequestData) {
-            self.data = data
-        }
-    }
-}
-
-extension DatadogContracts5.V2.Ci.TestOptimization.Settings.Service.Request {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Delete: Hashable, Sendable, JSON.Coded {
-        public var data: Datadog.TestOptimizationDeleteServiceSettingsRequestData
-
-        public init(data: Datadog.TestOptimizationDeleteServiceSettingsRequestData) {
+        public init(data: Datadog.AzureOpenAIIntegrationAccountUpdateData) {
             self.data = data
         }
     }

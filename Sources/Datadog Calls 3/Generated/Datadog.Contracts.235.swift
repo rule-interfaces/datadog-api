@@ -1,19 +1,22 @@
 public import Datadog_Calls_1
-import Datadog_Contracts_16
-public import Datadog_Types_23
+import Datadog_Contracts_11
 
-extension Datadog.Path.V2.ProductAnalytics.Journey {
-    public struct Timeseries: Sendable {
+extension Datadog.Path.V2.SecurityMonitoring.Rule {
+    public struct VersionHistory: Sendable {
         package let contract: DatadogContracts.API
+        package let ruleId: String
     }
 }
 
-extension Datadog.Path.V2.ProductAnalytics.Journey {
-    public var timeseries: Datadog.Path.V2.ProductAnalytics.Journey.Timeseries { .init(contract: contract) }
+extension Datadog.Path.V2.SecurityMonitoring.Rule {
+    public var versionHistory: Datadog.Path.V2.SecurityMonitoring.Rule.VersionHistory { .init(contract: contract, ruleId: ruleId) }
 }
 
-extension Datadog.Path.V2.ProductAnalytics.Journey.Timeseries {
-    public func callAsFunction(data: Datadog.ProductAnalyticsFormulaJourneyRequestData) async throws(Datadog.Failure) -> Datadog.ProductAnalyticsJourneyTimeseriesResponse {
-        try await self.contract.v2.productAnalytics.journey.timeseries(DatadogContracts16.V2.ProductAnalytics.Journey.Timeseries.RequestValues.CallAsFunction(data: data))
+extension Datadog.Path.V2.SecurityMonitoring.Rule.VersionHistory {
+    public func get(pageSize: Int64? = nil, pageNumber: Int64? = nil) async throws(Datadog.Failure) -> Datadog.GetRuleVersionHistoryResponse {
+        try await self.contract.v2.securityMonitoring.rules.versionHistory.get(
+            ruleId: self.ruleId,
+            DatadogContracts11.V2.SecurityMonitoring.Rules.VersionHistory.Request.GetQuery(pageSize: pageSize, pageNumber: pageNumber)
+        )
     }
 }

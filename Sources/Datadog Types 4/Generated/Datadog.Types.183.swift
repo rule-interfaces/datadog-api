@@ -1,40 +1,26 @@
-public import Coder
+import Coder_Macros
 public import Datadog_Types_1
-public import IETF_RFC_3339
 public import JSON
-import JSON_IETF_RFC_3339
 public import JSON_Macros
 
 extension Datadog {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct MaintenanceTemplateDataAttributes: Hashable, Sendable, JSON.Coded {
-        public var completedDescription: String?
-        public var componentIds: [String]?
-        public var createdAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
-        public var inProgressDescription: String?
-        public var maintenanceTitle: String?
-        public var modifiedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
-        public var name: String?
-        public var scheduledDescription: String?
+    public struct JobDefinitionFromRule: Hashable, Sendable, JSON.Coded {
+        public var from: Int64
+        public var id: String
+        public var index: String
+        public var to: Int64
+        @Named("caseIndex")
+        public var caseIndex: Int32?
+        public var notifications: [String]?
 
-        public init(
-            completedDescription: String? = nil,
-            componentIds: [String]? = nil,
-            createdAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
-            inProgressDescription: String? = nil,
-            maintenanceTitle: String? = nil,
-            modifiedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
-            name: String? = nil,
-            scheduledDescription: String? = nil
-        ) {
-            self.completedDescription = completedDescription
-            self.componentIds = componentIds
-            self.createdAt = createdAt
-            self.inProgressDescription = inProgressDescription
-            self.maintenanceTitle = maintenanceTitle
-            self.modifiedAt = modifiedAt
-            self.name = name
-            self.scheduledDescription = scheduledDescription
+        public init(from: Int64, id: String, index: String, to: Int64, caseIndex: Int32? = nil, notifications: [String]? = nil) {
+            self.from = from
+            self.id = id
+            self.index = index
+            self.to = to
+            self.caseIndex = caseIndex
+            self.notifications = notifications
         }
     }
 }

@@ -1,22 +1,26 @@
 public import Datadog_Calls_1
-import Datadog_Contracts_14
-public import Datadog_Types_16
+import Datadog_Contracts_10
 public import Datadog_Types_20
+public import Datadog_Types_23
 
-extension Datadog.Path.V2.Logs {
-    public struct ArchiveSearches: Sendable {
+extension Datadog.Path.V2.Security.Findings.Automation {
+    public struct DueDateRules: Sendable {
         package let contract: DatadogContracts.API
     }
 }
 
-extension Datadog.Path.V2.Logs {
-    public var archiveSearches: Datadog.Path.V2.Logs.ArchiveSearches { .init(contract: contract) }
+extension Datadog.Path.V2.Security.Findings.Automation {
+    public var dueDateRules: Datadog.Path.V2.Security.Findings.Automation.DueDateRules { .init(contract: contract) }
 }
 
-extension Datadog.Path.V2.Logs.ArchiveSearches {
-    public func list() async throws(Datadog.Failure) -> Datadog.ArchiveSearchListResponse { try await self.contract.v2.logs.archiveSearches.list() }
+extension Datadog.Path.V2.Security.Findings.Automation.DueDateRules {
+    public func list(pageSize: Int64? = nil, pageNumber: Int64? = nil) async throws(Datadog.Failure) -> Datadog.DueDateRulesResponse {
+        try await self.contract.v2.security.findings.automation.dueDateRules.list(
+            DatadogContracts10.V2.Security.Findings.Automation.DueDateRules.Request.ListQuery(pageSize: pageSize, pageNumber: pageNumber)
+        )
+    }
 
-    public func create(data: Datadog.ArchiveSearchCreateRequestData) async throws(Datadog.Failure) -> Datadog.ArchiveSearchResponse {
-        try await self.contract.v2.logs.archiveSearches.create(DatadogContracts14.V2.Logs.ArchiveSearches.Request.Create(data: data))
+    public func create(data: Datadog.DueDateRuleDataCreate) async throws(Datadog.Failure) -> Datadog.DueDateRuleResponse {
+        try await self.contract.v2.security.findings.automation.dueDateRules.create(DatadogContracts10.V2.Security.Findings.Automation.DueDateRules.Request.Create(data: data))
     }
 }

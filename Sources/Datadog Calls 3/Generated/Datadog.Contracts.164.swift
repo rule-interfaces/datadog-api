@@ -1,28 +1,30 @@
 public import Datadog_Calls_1
-import Datadog_Contracts_15
+import Datadog_Contracts_11
 public import Datadog_Types_19
+public import Datadog_Types_22
 
-extension Datadog.Path.V2.Network.Connections {
-    public struct Aggregate: Sendable {
+extension Datadog.Path.V2.SecurityMonitoring.Configuration {
+    public struct SecurityFilter: Sendable {
         package let contract: DatadogContracts.API
+        package let securityFilterId: String
     }
 }
 
-extension Datadog.Path.V2.Network.Connections {
-    public var aggregate: Datadog.Path.V2.Network.Connections.Aggregate { .init(contract: contract) }
+extension Datadog.Path.V2.SecurityMonitoring.Configuration {
+    public func securityFilter(_ securityFilterId: String) -> Datadog.Path.V2.SecurityMonitoring.Configuration.SecurityFilter { .init(contract: contract, securityFilterId: securityFilterId) }
 }
 
-extension Datadog.Path.V2.Network.Connections.Aggregate {
-    public func list(
-        from: Int64? = nil,
-        to: Int64? = nil,
-        groupBy: String? = nil,
-        tags: String? = nil,
-        query: String? = nil,
-        limit: Int32? = nil
-    ) async throws(Datadog.Failure) -> Datadog.SingleAggregatedConnectionResponseArray {
-        try await self.contract.v2.network.connections.aggregate.list(
-            DatadogContracts15.V2.Network.Connections.Aggregate.Request.ListQuery(from: from, to: to, groupBy: groupBy, tags: tags, query: query, limit: limit)
+extension Datadog.Path.V2.SecurityMonitoring.Configuration.SecurityFilter {
+    public func get() async throws(Datadog.Failure) -> Datadog.SecurityFilterResponse {
+        try await self.contract.v2.securityMonitoring.configuration.securityFilters.get(securityFilterId: self.securityFilterId)
+    }
+
+    public func update(data: Datadog.SecurityFilterUpdateData) async throws(Datadog.Failure) -> Datadog.SecurityFilterResponse {
+        try await self.contract.v2.securityMonitoring.configuration.securityFilters.update(
+            securityFilterId: self.securityFilterId,
+            DatadogContracts11.V2.SecurityMonitoring.Configuration.SecurityFilters.Request.Update(data: data)
         )
     }
+
+    public func delete() async throws(Datadog.Failure) { try await self.contract.v2.securityMonitoring.configuration.securityFilters.delete(securityFilterId: self.securityFilterId) }
 }

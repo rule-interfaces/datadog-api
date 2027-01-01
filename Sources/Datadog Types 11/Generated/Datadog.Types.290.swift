@@ -1,17 +1,31 @@
-import Coder_Macros
 public import Datadog_Types_1
-public import Datadog_Types_4
 public import JSON
-public import JSON_Macros
 
 extension Datadog {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct IncidentCondition: Hashable, Sendable, JSON.Coded {
-        @Named("tagValues")
-        public var tagValues: [Datadog.IncidentTagValue]?
+    public enum GithubPersonalAccessTokenUpdateHostname: Hashable, Sendable, JSON.Coded {
+        indirect case text(String)
+        indirect case actionConnectionAwsSecretsManagerReference(Datadog.ActionConnectionAWSSecretsManagerReference)
+        case other(JSON)
+    }
+}
 
-        public init(tagValues: [Datadog.IncidentTagValue]? = nil) {
-            self.tagValues = tagValues
-        }
+extension Datadog.GithubPersonalAccessTokenUpdateHostname {
+    public static var coder: Datadog.Alternatives<Self> {
+        .init(
+            read: { (json: JSON) throws(JSON.Error) in
+                if json.isObject && json["type"] == .string("aws_secrets_manager") {
+                    return .actionConnectionAwsSecretsManagerReference(try Datadog.ActionConnectionAWSSecretsManagerReference.coder.parse(json: json))
+                }
+                if json.isString { return .text(try String.coder.parse(json: json)) }
+                return .other(json)
+            },
+            write: { (value: Self) throws(JSON.Error) in
+                switch value {
+                case .text(let value): try String.coder.json(value)
+                case .actionConnectionAwsSecretsManagerReference(let value): try Datadog.ActionConnectionAWSSecretsManagerReference.coder.json(value)
+                case .other(let value): value
+                }
+            }
+        )
     }
 }

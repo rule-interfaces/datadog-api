@@ -4,37 +4,31 @@ public import JSON_Macros
 
 extension Datadog {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct SyntheticsBasicAuthNTLM: Hashable, Sendable, JSON.Coded {
-        public let type: Datadog.SyntheticsBasicAuthNTLM.TypeValue
-        public var domain: String?
-        public var password: String?
-        public var username: String?
-        public var workstation: String?
+    public struct SyntheticsBasicAuthDigest: Hashable, Sendable, JSON.Coded {
+        public var password: String
+        public let type: Datadog.SyntheticsBasicAuthDigest.TypeValue
+        public var username: String
 
-        public init(domain: String? = nil, password: String? = nil, username: String? = nil, workstation: String? = nil) {
-            self.domain = domain
+        public init(password: String, username: String) {
             self.password = password
             self.username = username
-            self.workstation = workstation
-            self.type = .ntlm
+            self.type = .digest
         }
 
-        private init(type: Datadog.SyntheticsBasicAuthNTLM.TypeValue, domain: String?, password: String?, username: String?, workstation: String?) {
-            self.type = type
-            self.domain = domain
+        private init(password: String, type: Datadog.SyntheticsBasicAuthDigest.TypeValue, username: String) {
             self.password = password
+            self.type = type
             self.username = username
-            self.workstation = workstation
         }
     }
 }
 
-extension Datadog.SyntheticsBasicAuthNTLM.TypeValue {
+extension Datadog.SyntheticsBasicAuthDigest.TypeValue {
     public var description: String { rawValue }
 }
 
-extension Datadog.SyntheticsBasicAuthNTLM {
+extension Datadog.SyntheticsBasicAuthDigest {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case ntlm
+        case digest
     }
 }

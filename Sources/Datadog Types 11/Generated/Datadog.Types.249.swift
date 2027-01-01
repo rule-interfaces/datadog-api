@@ -5,31 +5,15 @@ public import JSON_Macros
 
 extension Datadog {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct FlakyTestHistoryPolicyMeta: Hashable, Sendable, JSON.Coded {
-        public var branches: [String]?
-        public var config: Datadog.FlakyTestHistoryPolicyMetaConfig?
-        public var daysActive: Int32?
-        public var daysWithoutFlake: Int32?
-        public var failureRate: Double?
-        public var state: String?
-        public var totalRuns: Int32?
+    public struct EventsGroupBy: Hashable, Sendable, JSON.Coded {
+        public var facet: String
+        public var limit: Int32?
+        public var sort: Datadog.EventsGroupBySort?
 
-        public init(
-            branches: [String]? = nil,
-            config: Datadog.FlakyTestHistoryPolicyMetaConfig? = nil,
-            daysActive: Int32? = nil,
-            daysWithoutFlake: Int32? = nil,
-            failureRate: Double? = nil,
-            state: String? = nil,
-            totalRuns: Int32? = nil
-        ) {
-            self.branches = branches
-            self.config = config
-            self.daysActive = daysActive
-            self.daysWithoutFlake = daysWithoutFlake
-            self.failureRate = failureRate
-            self.state = state
-            self.totalRuns = totalRuns
+        public init(facet: String, limit: Int32? = nil, sort: Datadog.EventsGroupBySort? = nil) {
+            self.facet = facet
+            self.limit = limit
+            self.sort = sort
         }
     }
 }

@@ -4,19 +4,42 @@ public import JSON_Macros
 
 extension Datadog {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct Unit: Hashable, Sendable, JSON.Coded {
-        public var family: String?
-        public var name: String?
-        public var plural: String?
-        public var scaleFactor: Double?
-        public var shortName: String?
+    public struct TableResultV2DataAttributesSchemaFieldsItems: Hashable, Sendable, JSON.Coded {
+        public var name: String
+        public var type: Datadog.TableResultV2DataAttributesSchemaFieldsItems.TypeValue
 
-        public init(family: String? = nil, name: String? = nil, plural: String? = nil, scaleFactor: Double? = nil, shortName: String? = nil) {
-            self.family = family
+        public init(name: String, type: Datadog.TableResultV2DataAttributesSchemaFieldsItems.TypeValue) {
             self.name = name
-            self.plural = plural
-            self.scaleFactor = scaleFactor
-            self.shortName = shortName
+            self.type = type
         }
+    }
+}
+
+extension Datadog.TableResultV2DataAttributesSchemaFieldsItems.TypeValue {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "STRING": .string
+            case "INT32": .int32
+            default: .other(rawValue)
+            }
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .string: "STRING"
+        case .int32: "INT32"
+        case .other(let value): value
+        }
+    }
+}
+
+extension Datadog.TableResultV2DataAttributesSchemaFieldsItems {
+    public enum TypeValue: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case string
+        case int32
+        case other(String)
     }
 }

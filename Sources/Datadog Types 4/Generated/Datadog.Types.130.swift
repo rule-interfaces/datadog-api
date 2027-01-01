@@ -4,17 +4,63 @@ public import JSON_Macros
 
 extension Datadog {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct IncidentUserDefinedFieldValidValue: Hashable, Sendable, JSON.Coded {
-        public var displayName: String
-        public var value: String
-        public var description: String?
-        public var shortDescription: String?
+    public struct IncidentTypeConfiguration: Hashable, Sendable, JSON.Coded {
+        public var allowIncidentDeletion: Bool?
+        public var allowWorkflows: Bool?
+        public var createMessage: String?
+        public var editableTimestamps: Bool?
+        public var privateIncidents: Bool?
+        public var privateIncidentsByDefault: Bool?
+        public var slugSource: Datadog.IncidentTypeConfiguration.SlugSource?
+        public var testIncidents: Bool?
 
-        public init(displayName: String, value: String, description: String? = nil, shortDescription: String? = nil) {
-            self.displayName = displayName
-            self.value = value
-            self.description = description
-            self.shortDescription = shortDescription
+        public init(
+            allowIncidentDeletion: Bool? = nil,
+            allowWorkflows: Bool? = nil,
+            createMessage: String? = nil,
+            editableTimestamps: Bool? = nil,
+            privateIncidents: Bool? = nil,
+            privateIncidentsByDefault: Bool? = nil,
+            slugSource: Datadog.IncidentTypeConfiguration.SlugSource? = nil,
+            testIncidents: Bool? = nil
+        ) {
+            self.allowIncidentDeletion = allowIncidentDeletion
+            self.allowWorkflows = allowWorkflows
+            self.createMessage = createMessage
+            self.editableTimestamps = editableTimestamps
+            self.privateIncidents = privateIncidents
+            self.privateIncidentsByDefault = privateIncidentsByDefault
+            self.slugSource = slugSource
+            self.testIncidents = testIncidents
         }
+    }
+}
+
+extension Datadog.IncidentTypeConfiguration.SlugSource {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "default": .`default`
+            case "servicenow": .servicenow
+            default: .other(rawValue)
+            }
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .`default`: "default"
+        case .servicenow: "servicenow"
+        case .other(let value): value
+        }
+    }
+}
+
+extension Datadog.IncidentTypeConfiguration {
+    public enum SlugSource: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case `default`
+        case servicenow
+        case other(String)
     }
 }

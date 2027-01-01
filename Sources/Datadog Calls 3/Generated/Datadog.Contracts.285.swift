@@ -1,11 +1,11 @@
 public import Datadog_Calls_1
 
-extension Datadog.Path.V2.RemoteConfig.Products.Rum {
-    public struct Configs: Sendable {
+extension Datadog.Path.V2 {
+    public struct StaticAnalysisSca: Sendable {
         package let contract: DatadogContracts.API
     }
 }
 
-extension Datadog.Path.V2.RemoteConfig.Products.Rum {
-    public var configs: Datadog.Path.V2.RemoteConfig.Products.Rum.Configs { .init(contract: contract) }
+extension Datadog.Path.V2 {
+    public var staticAnalysisSca: Datadog.Path.V2.StaticAnalysisSca { .init(contract: contract) }
 }

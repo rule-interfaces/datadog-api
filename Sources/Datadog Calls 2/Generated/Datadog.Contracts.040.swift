@@ -1,25 +1,22 @@
 public import Datadog_Calls_1
-import Datadog_Contracts_9
-public import Datadog_Types_17
-public import Datadog_Types_20
+import Datadog_Contracts_5
+public import Datadog_Types_21
+public import Datadog_Types_24
 
-extension Datadog.Path.V2.Fleet {
-    public struct ConfigPolicy: Sendable {
+extension Datadog.Path.V2.IntegrationInterfaces.OpenaiUsageAndCosts {
+    public struct Accounts: Sendable {
         package let contract: DatadogContracts.API
-        package let id: String
     }
 }
 
-extension Datadog.Path.V2.Fleet {
-    public func configPolicy(_ id: String) -> Datadog.Path.V2.Fleet.ConfigPolicy { .init(contract: contract, id: id) }
+extension Datadog.Path.V2.IntegrationInterfaces.OpenaiUsageAndCosts {
+    public var accounts: Datadog.Path.V2.IntegrationInterfaces.OpenaiUsageAndCosts.Accounts { .init(contract: contract) }
 }
 
-extension Datadog.Path.V2.Fleet.ConfigPolicy {
-    public func get() async throws(Datadog.Failure) -> Datadog.FleetConfigPolicyV2Response { try await self.contract.v2.fleet.configPolicies.get(id: self.id) }
+extension Datadog.Path.V2.IntegrationInterfaces.OpenaiUsageAndCosts.Accounts {
+    public func list() async throws(Datadog.Failure) -> Datadog.OpenAIUsageAndCostsIntegrationAccountsResponse { try await self.contract.v2.integrationInterfaces.openaiUsageAndCosts.accounts.list() }
 
-    public func replace(data: Datadog.FleetConfigPolicyV2UpdateData) async throws(Datadog.Failure) -> Datadog.FleetConfigPolicyV2WriteResponse {
-        try await self.contract.v2.fleet.configPolicies.replace(id: self.id, DatadogContracts9.V2.Fleet.ConfigPolicies.Request.Replace(data: data))
+    public func create(data: Datadog.OpenAIUsageAndCostsIntegrationAccountCreateData) async throws(Datadog.Failure) -> Datadog.OpenAIUsageAndCostsIntegrationAccountResponse {
+        try await self.contract.v2.integrationInterfaces.openaiUsageAndCosts.accounts.create(DatadogContracts5.V2.IntegrationInterfaces.OpenaiUsageAndCosts.Accounts.Request.Create(data: data))
     }
-
-    public func delete() async throws(Datadog.Failure) { try await self.contract.v2.fleet.configPolicies.delete(id: self.id) }
 }

@@ -1,23 +1,32 @@
+public import Coder
 public import Datadog_Calls_1
-import Datadog_Contracts_15
-public import Datadog_Types_24
+public import Datadog_Contracts_11
+public import Datadog_Types_14
+public import Datadog_Types_19
+public import IETF_RFC_3339
 
-extension Datadog.Path.V2.OnCall.Schedule {
-    public struct Responders: Sendable {
+extension Datadog.Path.V2.SecurityMonitoring.SampleLogGeneration {
+    public struct Subscriptions: Sendable {
         package let contract: DatadogContracts.API
-        package let scheduleId: String
     }
 }
 
-extension Datadog.Path.V2.OnCall.Schedule {
-    public var responders: Datadog.Path.V2.OnCall.Schedule.Responders { .init(contract: contract, scheduleId: scheduleId) }
+extension Datadog.Path.V2.SecurityMonitoring.SampleLogGeneration {
+    public var subscriptions: Datadog.Path.V2.SecurityMonitoring.SampleLogGeneration.Subscriptions { .init(contract: contract) }
 }
 
-extension Datadog.Path.V2.OnCall.Schedule.Responders {
-    public func get(include: String? = nil, filterPosition: String? = nil, filterAtTs: String? = nil) async throws(Datadog.Failure) -> Datadog.ScheduleOnCallResponders {
-        try await self.contract.v2.onCall.schedules.responders.get(
-            scheduleId: self.scheduleId,
-            DatadogContracts15.V2.OnCall.Schedules.Responders.Request.GetQuery(include: include, filterPosition: filterPosition, filterAtTs: filterAtTs)
+extension Datadog.Path.V2.SecurityMonitoring.SampleLogGeneration.Subscriptions {
+    public func list(
+        status: DatadogContracts11.V2.SecurityMonitoring.SampleLogGeneration.Subscriptions.Request.ListQuery.Status? = nil,
+        startTimestamp: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
+        endTimestamp: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil
+    ) async throws(Datadog.Failure) -> Datadog.SampleLogGenerationSubscriptionsResponse {
+        try await self.contract.v2.securityMonitoring.sampleLogGeneration.subscriptions.list(
+            DatadogContracts11.V2.SecurityMonitoring.SampleLogGeneration.Subscriptions.Request.ListQuery(status: status, startTimestamp: startTimestamp, endTimestamp: endTimestamp)
         )
+    }
+
+    public func create(data: Datadog.SampleLogGenerationSubscriptionCreateData) async throws(Datadog.Failure) -> Datadog.SampleLogGenerationSubscriptionResponse {
+        try await self.contract.v2.securityMonitoring.sampleLogGeneration.subscriptions.create(DatadogContracts11.V2.SecurityMonitoring.SampleLogGeneration.Subscriptions.Request.Create(data: data))
     }
 }

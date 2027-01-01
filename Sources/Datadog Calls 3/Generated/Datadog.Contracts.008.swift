@@ -1,23 +1,21 @@
 public import Datadog_Calls_1
-import Datadog_Contracts_13
-public import Datadog_Types_22
+public import Datadog_Calls_2
+import Datadog_Contracts_10
+public import Datadog_Types_19
 
-extension Datadog.Path.V2.Kubernetes.Autoscaling.Cluster.Recommendations {
-    public struct Periodic: Sendable {
+extension Datadog.Path.V2.Rum.Config.TeamsOwnership {
+    public struct Mapping: Sendable {
         package let contract: DatadogContracts.API
-        package let clusterName: String
+        package let id: String
     }
 }
 
-extension Datadog.Path.V2.Kubernetes.Autoscaling.Cluster.Recommendations {
-    public var periodic: Datadog.Path.V2.Kubernetes.Autoscaling.Cluster.Recommendations.Periodic { .init(contract: contract, clusterName: clusterName) }
+extension Datadog.Path.V2.Rum.Config.TeamsOwnership {
+    public func mapping(_ id: String) -> Datadog.Path.V2.Rum.Config.TeamsOwnership.Mapping { .init(contract: contract, id: id) }
 }
 
-extension Datadog.Path.V2.Kubernetes.Autoscaling.Cluster.Recommendations.Periodic {
-    public func list(filterClusterId: String? = nil) async throws(Datadog.Failure) -> Datadog.ClusterAutoscalingRecommendationsResponse {
-        try await self.contract.v2.kubernetes.autoscaling.clusters.recommendations.periodic.list(
-            clusterName: self.clusterName,
-            DatadogContracts13.V2.Kubernetes.Autoscaling.Clusters.Recommendations.Periodic.Request.ListQuery(filterClusterId: filterClusterId)
-        )
-    }
+extension Datadog.Path.V2.Rum.Config.TeamsOwnership.Mapping {
+    public func get() async throws(Datadog.Failure) -> Datadog.TeamsOwnershipMappingResponse { try await self.contract.v2.rum.config.teamsOwnership.mappings.get(id: self.id) }
+
+    public func delete() async throws(Datadog.Failure) { try await self.contract.v2.rum.config.teamsOwnership.mappings.delete(id: self.id) }
 }

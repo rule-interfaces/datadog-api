@@ -1,55 +1,45 @@
 public import Datadog_Types
 public import Datadog_Types_17
-public import Form
-public import Form_Macros
+public import Datadog_Types_24
 public import HTTP
-import HTTP_Router_Form
 public import HTTP_Router_Interface
 public import HTTP_Router_JSON
 import IETF_RFC_9110
 public import Interface
-import JSON
+public import JSON
+public import JSON_Macros
 
-extension DatadogContracts7.V2.Deletion {
+extension DatadogContracts7.V2.LlmObs.V1.Spans.Events {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Requests: Requests.Interface, Sendable {
+    public struct Search: Search.Interface, Sendable {
         public protocol Interface {
-            var cancel: DatadogContracts7.V2.Deletion.Requests.Cancel { get }
-            func list(_ query: DatadogContracts7.V2.Deletion.Requests.Request.ListQuery) async throws(Datadog.Failure) -> Datadog.GetDataDeletionsResponseBody
+            func callAsFunction(_ request: DatadogContracts7.V2.LlmObs.V1.Spans.Events.Search.RequestValues.CallAsFunction) async throws(Datadog.Failure) -> Datadog.LLMObsSpansResponse
         }
     }
 }
 
-extension DatadogContracts7.V2.Deletion.Requests: HTTP.Interface {}
+extension DatadogContracts7.V2.LlmObs.V1.Spans.Events.Search: HTTP.Interface {}
 
-extension DatadogContracts7.V2.Deletion.Requests.List: HTTP.Operation {
+extension DatadogContracts7.V2.LlmObs.V1.Spans.Events.Search.Run: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
-        .get
-        "api/v2/deletion/requests"
-        HTTP.Query.form(DatadogContracts7.V2.Deletion.Requests.Request.ListQuery.self)
+        .post
+        "api/v2/llm-obs/v1/spans/events/search"
+        HTTP.Body.json(DatadogContracts7.V2.LlmObs.V1.Spans.Events.Search.RequestValues.CallAsFunction.self)
     }
 }
 
-extension DatadogContracts7.V2.Deletion.Requests {
-    public enum Request {}
+extension DatadogContracts7.V2.LlmObs.V1.Spans.Events.Search {
+    public enum RequestValues {}
 }
 
-extension DatadogContracts7.V2.Deletion.Requests.Request {
-    @Form_Macros::Form(keys: .snake, arrays: .repeated)
-    public struct ListQuery: Hashable, Sendable, Form::Form.Coded {
-        public var nextPage: String?
-        public var product: String?
-        public var query: String?
-        public var status: String?
-        public var pageSize: Int64?
+extension DatadogContracts7.V2.LlmObs.V1.Spans.Events.Search.RequestValues {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct CallAsFunction: Hashable, Sendable, JSON.Coded {
+        public var data: Datadog.LLMObsSearchSpansRequestData
 
-        public init(nextPage: String? = nil, product: String? = nil, query: String? = nil, status: String? = nil, pageSize: Int64? = nil) {
-            self.nextPage = nextPage
-            self.product = product
-            self.query = query
-            self.status = status
-            self.pageSize = pageSize
+        public init(data: Datadog.LLMObsSearchSpansRequestData) {
+            self.data = data
         }
     }
 }

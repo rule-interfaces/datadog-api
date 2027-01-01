@@ -1,29 +1,25 @@
-import Datadog_Contracts_6
-public import Datadog_Types
-public import Datadog_Types_10
+public import Datadog_Contracts_2
 public import Datadog_Types_16
 
-extension Datadog.Path.V2.Cost {
-    public struct TagDescription: Sendable {
+extension Datadog.Path.V2.Csm.Onboarding.Serverless {
+    public struct Agents: Sendable {
         package let contract: DatadogContracts.API
-        package let tagKey: String
     }
 }
 
-extension Datadog.Path.V2.Cost {
-    public func tagDescription(_ tagKey: String) -> Datadog.Path.V2.Cost.TagDescription { .init(contract: contract, tagKey: tagKey) }
+extension Datadog.Path.V2.Csm.Onboarding.Serverless {
+    public var agents: Datadog.Path.V2.Csm.Onboarding.Serverless.Agents { .init(contract: contract) }
 }
 
-extension Datadog.Path.V2.Cost.TagDescription {
-    public func get(filterCloud: String? = nil) async throws(Datadog.Failure) -> Datadog.CostTagDescriptionResponse {
-        try await self.contract.v2.cost.tagDescriptions.get(tagKey: self.tagKey, DatadogContracts6.V2.Cost.TagDescriptions.Request.GetQuery(filterCloud: filterCloud))
-    }
-
-    public func replace(data: Datadog.CostTagDescriptionUpsertRequestData) async throws(Datadog.Failure) {
-        try await self.contract.v2.cost.tagDescriptions.replace(tagKey: self.tagKey, DatadogContracts6.V2.Cost.TagDescriptions.Request.Replace(data: data))
-    }
-
-    public func delete(cloud: String? = nil) async throws(Datadog.Failure) {
-        try await self.contract.v2.cost.tagDescriptions.delete(tagKey: self.tagKey, DatadogContracts6.V2.Cost.TagDescriptions.Request.DeleteQuery(cloud: cloud))
+extension Datadog.Path.V2.Csm.Onboarding.Serverless.Agents {
+    public func list(
+        page: Int32? = nil,
+        size: Int32? = nil,
+        query: String? = nil,
+        orderDirection: DatadogContracts2.V2.Csm.Onboarding.Serverless.Agents.Request.ListQuery.OrderDirection? = nil
+    ) async throws(Datadog.Failure) -> Datadog.CsmAgentsResponse {
+        try await self.contract.v2.csm.onboarding.serverless.agents.list(
+            DatadogContracts2.V2.Csm.Onboarding.Serverless.Agents.Request.ListQuery(page: page, size: size, query: query, orderDirection: orderDirection)
+        )
     }
 }

@@ -1,32 +1,21 @@
 public import Datadog_Calls_1
-import Datadog_Contracts_13
-public import Datadog_Types_12
-public import Datadog_Types_17
-public import HTTP
-public import HTTP_Router_Reply
+public import Datadog_Calls_2
+import Datadog_Contracts_10
+public import Datadog_Types_15
+public import Datadog_Types_22
 
-extension Datadog.Path.V2.LlmObs.V1 {
-    public struct Projects: Sendable {
+extension Datadog.Path.V2.Rum.Query.Insight {
+    public struct AggregatedWaterfall: Sendable {
         package let contract: DatadogContracts.API
     }
 }
 
-extension Datadog.Path.V2.LlmObs.V1 {
-    public var projects: Datadog.Path.V2.LlmObs.V1.Projects { .init(contract: contract) }
+extension Datadog.Path.V2.Rum.Query.Insight {
+    public var aggregatedWaterfall: Datadog.Path.V2.Rum.Query.Insight.AggregatedWaterfall { .init(contract: contract) }
 }
 
-extension Datadog.Path.V2.LlmObs.V1.Projects {
-    public func list(filterId: String? = nil, filterName: String? = nil, pageCursor: String? = nil, pageLimit: Int64? = nil) async throws(Datadog.Failure) -> Datadog.LLMObsProjectsResponse {
-        try await self.contract.v2.llmObs.v1.projects.list(
-            DatadogContracts13.V2.LlmObs.V1.Projects.Request.ListQuery(filterId: filterId, filterName: filterName, pageCursor: pageCursor, pageLimit: pageLimit)
-        )
-    }
-
-    public func create(data: Datadog.LLMObsProjectDataRequest) async throws(Datadog.Failure) -> Datadog.LLMObsProjectResponse {
-        try await self.contract.v2.llmObs.v1.projects.create(DatadogContracts13.V2.LlmObs.V1.Projects.Request.Create(data: data)).body
-    }
-
-    public func createReply(data: Datadog.LLMObsProjectDataRequest) async throws(Datadog.Failure) -> HTTP.Reply.Message<HTTP.Reply.Nothing, Datadog.LLMObsProjectResponse> {
-        try await self.contract.v2.llmObs.v1.projects.create(DatadogContracts13.V2.LlmObs.V1.Projects.Request.Create(data: data))
+extension Datadog.Path.V2.Rum.Query.Insight.AggregatedWaterfall {
+    public func create(data: Datadog.AggregatedWaterfallRequestData) async throws(Datadog.Failure) -> Datadog.AggregatedWaterfallResponse {
+        try await self.contract.v2.rum.query.insight.aggregatedWaterfall.create(DatadogContracts10.V2.Rum.Query.Insight.AggregatedWaterfall.Request.Create(data: data))
     }
 }

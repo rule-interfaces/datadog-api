@@ -4,15 +4,40 @@ public import JSON_Macros
 
 extension Datadog {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct RUMRecoveryCountAttributes: Hashable, Sendable, JSON.Coded {
-        public var from: Int64
-        public var query: String
-        public var to: Int64
+    public struct RUMOperationStrongLinkUpdateRequestAttributes: Hashable, Sendable, JSON.Coded {
+        public var status: Datadog.RUMOperationStrongLinkUpdateRequestAttributes.Status
 
-        public init(from: Int64, query: String, to: Int64) {
-            self.from = from
-            self.query = query
-            self.to = to
+        public init(status: Datadog.RUMOperationStrongLinkUpdateRequestAttributes.Status) {
+            self.status = status
         }
+    }
+}
+
+extension Datadog.RUMOperationStrongLinkUpdateRequestAttributes.Status {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "CONFIRMED": .confirmed
+            case "REJECTED": .rejected
+            default: .other(rawValue)
+            }
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .confirmed: "CONFIRMED"
+        case .rejected: "REJECTED"
+        case .other(let value): value
+        }
+    }
+}
+
+extension Datadog.RUMOperationStrongLinkUpdateRequestAttributes {
+    public enum Status: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case confirmed
+        case rejected
+        case other(String)
     }
 }

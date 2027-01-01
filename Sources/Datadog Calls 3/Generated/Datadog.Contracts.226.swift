@@ -1,19 +1,21 @@
 public import Datadog_Calls_1
-import Datadog_Contracts_16
-public import Datadog_Types_18
+import Datadog_Contracts_11
+public import Datadog_Types_23
 
-extension Datadog.Path.V2.ProductAnalytics.Accounts {
-    public struct Query: Sendable {
+extension Datadog.Path.V2.SecurityMonitoring.Dataset {
+    public struct VersionStep: Sendable {
         package let contract: DatadogContracts.API
+        package let datasetId: String
+        package let version: Int64
     }
 }
 
-extension Datadog.Path.V2.ProductAnalytics.Accounts {
-    public var query: Datadog.Path.V2.ProductAnalytics.Accounts.Query { .init(contract: contract) }
+extension Datadog.Path.V2.SecurityMonitoring.Dataset {
+    public func version(_ version: Int64) -> Datadog.Path.V2.SecurityMonitoring.Dataset.VersionStep { .init(contract: contract, datasetId: datasetId, version: version) }
 }
 
-extension Datadog.Path.V2.ProductAnalytics.Accounts.Query {
-    public func callAsFunction(data: Datadog.QueryAccountRequestData? = nil) async throws(Datadog.Failure) -> Datadog.QueryResponse {
-        try await self.contract.v2.productAnalytics.accounts.query(DatadogContracts16.V2.ProductAnalytics.Accounts.Query.RequestValues.CallAsFunction(data: data))
+extension Datadog.Path.V2.SecurityMonitoring.Dataset.VersionStep {
+    public func get() async throws(Datadog.Failure) -> Datadog.SecurityMonitoringDatasetResponse {
+        try await self.contract.v2.securityMonitoring.datasets.version.get(datasetId: self.datasetId, version: self.version)
     }
 }

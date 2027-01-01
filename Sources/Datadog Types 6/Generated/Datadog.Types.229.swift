@@ -1,29 +1,16 @@
 public import Datadog_Types_1
 public import JSON
+public import JSON_Macros
 
 extension Datadog {
-    public enum RUMBucketGroupByValue: Hashable, Sendable, JSON.Coded {
-        indirect case text(String)
-        indirect case number(Double)
-        case other(JSON)
-    }
-}
+    @Coded(keys: .snake)
+    public struct ReportScheduleAuthorAttributes: Hashable, Sendable, JSON.Coded {
+        public var email: String?
+        public var name: String?
 
-extension Datadog.RUMBucketGroupByValue {
-    public static var coder: Datadog.Alternatives<Self> {
-        .init(
-            read: { (json: JSON) throws(JSON.Error) in
-                if json.isString { return .text(try String.coder.parse(json: json)) }
-                if json.isNumber { return .number(try Double.coder.parse(json: json)) }
-                return .other(json)
-            },
-            write: { (value: Self) throws(JSON.Error) in
-                switch value {
-                case .text(let value): try String.coder.json(value)
-                case .number(let value): try Double.coder.json(value)
-                case .other(let value): value
-                }
-            }
-        )
+        public init(email: String? = nil, name: String? = nil) {
+            self.email = email
+            self.name = name
+        }
     }
 }

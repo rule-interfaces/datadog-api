@@ -1,21 +1,25 @@
-public import Coder
 public import Datadog_Calls_1
-import Datadog_Contracts_10
-public import IETF_RFC_9562
+import Datadog_Contracts_6
+public import Datadog_Types_19
+public import Datadog_Types_22
 
-extension Datadog.Path.V2.Incidents.Config.Global {
-    public struct IncidentHandle: Sendable {
+extension Datadog.Path.V2.Integration.Oci {
+    public struct Tenancy: Sendable {
         package let contract: DatadogContracts.API
-        package let incidentHandleId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>
+        package let tenancyOcid: String
     }
 }
 
-extension Datadog.Path.V2.Incidents.Config.Global {
-    public func incidentHandle(_ incidentHandleId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>) -> Datadog.Path.V2.Incidents.Config.Global.IncidentHandle {
-        .init(contract: contract, incidentHandleId: incidentHandleId)
-    }
+extension Datadog.Path.V2.Integration.Oci {
+    public func tenancy(_ tenancyOcid: String) -> Datadog.Path.V2.Integration.Oci.Tenancy { .init(contract: contract, tenancyOcid: tenancyOcid) }
 }
 
-extension Datadog.Path.V2.Incidents.Config.Global.IncidentHandle {
-    public func delete() async throws(Datadog.Failure) { try await self.contract.v2.incidents.config.global.incidentHandles.delete(incidentHandleId: self.incidentHandleId) }
+extension Datadog.Path.V2.Integration.Oci.Tenancy {
+    public func get() async throws(Datadog.Failure) -> Datadog.TenancyConfig { try await self.contract.v2.integration.oci.tenancies.get(tenancyOcid: self.tenancyOcid) }
+
+    public func update(data: Datadog.UpdateTenancyConfigData) async throws(Datadog.Failure) -> Datadog.TenancyConfig {
+        try await self.contract.v2.integration.oci.tenancies.update(tenancyOcid: self.tenancyOcid, DatadogContracts6.V2.Integration.Oci.Tenancies.Request.Update(data: data))
+    }
+
+    public func delete() async throws(Datadog.Failure) { try await self.contract.v2.integration.oci.tenancies.delete(tenancyOcid: self.tenancyOcid) }
 }

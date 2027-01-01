@@ -4,26 +4,26 @@ public import JSON_Macros
 
 extension Datadog {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct LogsStringBuilderProcessor: Hashable, Sendable, JSON.Coded {
+    public struct LogsArithmeticProcessor: Hashable, Sendable, JSON.Coded {
+        public var expression: String
         public var target: String
-        public var template: String
-        public let type: Datadog.LogsStringBuilderProcessor.TypeValue
+        public let type: Datadog.LogsArithmeticProcessor.TypeValue
         public var isEnabled: Bool?
         public var isReplaceMissing: Bool?
         public var name: String?
 
-        public init(target: String, template: String, isEnabled: Bool? = nil, isReplaceMissing: Bool? = nil, name: String? = nil) {
+        public init(expression: String, target: String, isEnabled: Bool? = nil, isReplaceMissing: Bool? = nil, name: String? = nil) {
+            self.expression = expression
             self.target = target
-            self.template = template
             self.isEnabled = isEnabled
             self.isReplaceMissing = isReplaceMissing
             self.name = name
-            self.type = .stringBuilderProcessor
+            self.type = .arithmeticProcessor
         }
 
-        private init(target: String, template: String, type: Datadog.LogsStringBuilderProcessor.TypeValue, isEnabled: Bool?, isReplaceMissing: Bool?, name: String?) {
+        private init(expression: String, target: String, type: Datadog.LogsArithmeticProcessor.TypeValue, isEnabled: Bool?, isReplaceMissing: Bool?, name: String?) {
+            self.expression = expression
             self.target = target
-            self.template = template
             self.type = type
             self.isEnabled = isEnabled
             self.isReplaceMissing = isReplaceMissing
@@ -32,12 +32,12 @@ extension Datadog {
     }
 }
 
-extension Datadog.LogsStringBuilderProcessor.TypeValue {
+extension Datadog.LogsArithmeticProcessor.TypeValue {
     public var description: String { rawValue }
 }
 
-extension Datadog.LogsStringBuilderProcessor {
+extension Datadog.LogsArithmeticProcessor {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case stringBuilderProcessor = "string-builder-processor"
+        case arithmeticProcessor = "arithmetic-processor"
     }
 }

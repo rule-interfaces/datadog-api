@@ -4,13 +4,13 @@ public import JSON_Macros
 
 extension Datadog {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct MetricFilteringRuleMutationAttributes: Hashable, Sendable, JSON.Coded {
-        public var filteredOutEntriesCount: Int64
-        public var filteredOutEntriesMessage: String?
+    public struct MetricFilteringRuleEntryAttributes: Hashable, Sendable, JSON.Coded {
+        public var value: String
+        public var updatedTimestamp: Int64?
 
-        public init(filteredOutEntriesCount: Int64, filteredOutEntriesMessage: String? = nil) {
-            self.filteredOutEntriesCount = filteredOutEntriesCount
-            self.filteredOutEntriesMessage = filteredOutEntriesMessage
+        public init(value: String, updatedTimestamp: Int64? = nil) {
+            self.value = value
+            self.updatedTimestamp = updatedTimestamp
         }
     }
 }

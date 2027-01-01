@@ -1,24 +1,20 @@
 public import Datadog_Calls_1
-import Datadog_Contracts_16
-public import Datadog_Types_13
-public import Datadog_Types_18
+import Datadog_Contracts_11
+public import Datadog_Types_14
+public import Datadog_Types_23
 
-extension Datadog.Path.V2 {
-    public struct OrgGroups: Sendable {
+extension Datadog.Path.V2.SecurityMonitoring.Signals.Bulk {
+    public struct State: Sendable {
         package let contract: DatadogContracts.API
     }
 }
 
-extension Datadog.Path.V2 {
-    public var orgGroups: Datadog.Path.V2.OrgGroups { .init(contract: contract) }
+extension Datadog.Path.V2.SecurityMonitoring.Signals.Bulk {
+    public var state: Datadog.Path.V2.SecurityMonitoring.Signals.Bulk.State { .init(contract: contract) }
 }
 
-extension Datadog.Path.V2.OrgGroups {
-    public func list(pageNumber: Int64? = nil, pageSize: Int64? = nil, sort: String? = nil) async throws(Datadog.Failure) -> Datadog.OrgGroupListResponse {
-        try await self.contract.v2.orgGroups.list(DatadogContracts16.V2.OrgGroups.Request.ListQuery(pageNumber: pageNumber, pageSize: pageSize, sort: sort))
-    }
-
-    public func create(data: Datadog.OrgGroupCreateData) async throws(Datadog.Failure) -> Datadog.OrgGroupResponse {
-        try await self.contract.v2.orgGroups.create(DatadogContracts16.V2.OrgGroups.Request.Create(data: data))
+extension Datadog.Path.V2.SecurityMonitoring.Signals.Bulk.State {
+    public func update(data: [Datadog.SecurityMonitoringSignalsBulkStateUpdateData]) async throws(Datadog.Failure) -> Datadog.SecurityMonitoringSignalsBulkTriageUpdateResponse {
+        try await self.contract.v2.securityMonitoring.signals.bulk.state.update(DatadogContracts11.V2.SecurityMonitoring.Signals.Bulk.State.Request.Update(data: data))
     }
 }

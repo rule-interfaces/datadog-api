@@ -1,42 +1,115 @@
 public import Datadog_Types_1
-public import Datadog_Types_2
-public import Datadog_Types_7
-public import Datadog_Types_8
-public import Datadog_Types_9
+public import Datadog_Types_3
 public import JSON
+public import JSON_Macros
 
 extension Datadog {
-    public enum EscalationTarget: Hashable, Sendable, JSON.Coded {
-        indirect case teamTarget(Datadog.TeamTarget)
-        indirect case userTarget(Datadog.UserTarget)
-        indirect case scheduleTarget(Datadog.ScheduleTarget)
-        indirect case configuredScheduleTarget(Datadog.ConfiguredScheduleTarget)
-        indirect case agentTarget(Datadog.AgentTarget)
-        case other(JSON)
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct GpuBenchmarkConfigGroup: Hashable, Sendable, JSON.Coded {
+        public var role: Datadog.GpuBenchmarkConfigGroup.Role
+        public var settings: [Datadog.GpuBenchmarkConfigSetting]
+        public var blockSize: Int32?
+        public var dataParallel: Int32?
+        public var expertParallel: Int32?
+        public var gpuMemoryUtilization: Double?
+        public var gpuModel: String?
+        public var gpusPerReplica: Int32?
+        public var image: String?
+        public var instanceType: String?
+        public var kvCacheDtype: String?
+        public var kvCacheSizeTokens: Int64?
+        public var kvOffloading: String?
+        public var maxBatchedTokens: Int32?
+        public var maxModelLen: Int32?
+        public var maxNumSeqs: Int32?
+        public var pipelineParallel: Int32?
+        public var prefixCaching: Bool?
+        public var quantization: String?
+        public var replicas: Int32?
+        public var speculativeDecoding: String?
+        public var tensorParallel: Int32?
+
+        public init(
+            role: Datadog.GpuBenchmarkConfigGroup.Role,
+            settings: [Datadog.GpuBenchmarkConfigSetting],
+            blockSize: Int32? = nil,
+            dataParallel: Int32? = nil,
+            expertParallel: Int32? = nil,
+            gpuMemoryUtilization: Double? = nil,
+            gpuModel: String? = nil,
+            gpusPerReplica: Int32? = nil,
+            image: String? = nil,
+            instanceType: String? = nil,
+            kvCacheDtype: String? = nil,
+            kvCacheSizeTokens: Int64? = nil,
+            kvOffloading: String? = nil,
+            maxBatchedTokens: Int32? = nil,
+            maxModelLen: Int32? = nil,
+            maxNumSeqs: Int32? = nil,
+            pipelineParallel: Int32? = nil,
+            prefixCaching: Bool? = nil,
+            quantization: String? = nil,
+            replicas: Int32? = nil,
+            speculativeDecoding: String? = nil,
+            tensorParallel: Int32? = nil
+        ) {
+            self.role = role
+            self.settings = settings
+            self.blockSize = blockSize
+            self.dataParallel = dataParallel
+            self.expertParallel = expertParallel
+            self.gpuMemoryUtilization = gpuMemoryUtilization
+            self.gpuModel = gpuModel
+            self.gpusPerReplica = gpusPerReplica
+            self.image = image
+            self.instanceType = instanceType
+            self.kvCacheDtype = kvCacheDtype
+            self.kvCacheSizeTokens = kvCacheSizeTokens
+            self.kvOffloading = kvOffloading
+            self.maxBatchedTokens = maxBatchedTokens
+            self.maxModelLen = maxModelLen
+            self.maxNumSeqs = maxNumSeqs
+            self.pipelineParallel = pipelineParallel
+            self.prefixCaching = prefixCaching
+            self.quantization = quantization
+            self.replicas = replicas
+            self.speculativeDecoding = speculativeDecoding
+            self.tensorParallel = tensorParallel
+        }
     }
 }
 
-extension Datadog.EscalationTarget {
-    public static var coder: Datadog.Alternatives<Self> {
-        .init(
-            read: { (json: JSON) throws(JSON.Error) in
-                if json.isObject && json["type"] == .string("teams") { return .teamTarget(try Datadog.TeamTarget.coder.parse(json: json)) }
-                if json.isObject && json["type"] == .string("users") { return .userTarget(try Datadog.UserTarget.coder.parse(json: json)) }
-                if json.isObject && json["type"] == .string("schedules") { return .scheduleTarget(try Datadog.ScheduleTarget.coder.parse(json: json)) }
-                if json.isObject && json["type"] == .string("schedule_target") { return .configuredScheduleTarget(try Datadog.ConfiguredScheduleTarget.coder.parse(json: json)) }
-                if json.isObject && json["type"] == .string("agent") { return .agentTarget(try Datadog.AgentTarget.coder.parse(json: json)) }
-                return .other(json)
-            },
-            write: { (value: Self) throws(JSON.Error) in
-                switch value {
-                case .teamTarget(let value): try Datadog.TeamTarget.coder.json(value)
-                case .userTarget(let value): try Datadog.UserTarget.coder.json(value)
-                case .scheduleTarget(let value): try Datadog.ScheduleTarget.coder.json(value)
-                case .configuredScheduleTarget(let value): try Datadog.ConfiguredScheduleTarget.coder.json(value)
-                case .agentTarget(let value): try Datadog.AgentTarget.coder.json(value)
-                case .other(let value): value
-                }
+extension Datadog.GpuBenchmarkConfigGroup.Role {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "aggregated": .aggregated
+            case "prefill": .prefill
+            case "decode": .decode
+            case "frontend": .frontend
+            default: .other(rawValue)
             }
-        )
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .aggregated: "aggregated"
+        case .prefill: "prefill"
+        case .decode: "decode"
+        case .frontend: "frontend"
+        case .other(let value): value
+        }
+    }
+}
+
+extension Datadog.GpuBenchmarkConfigGroup {
+    public enum Role: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case aggregated
+        case prefill
+        case decode
+        case frontend
+        case other(String)
     }
 }

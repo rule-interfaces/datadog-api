@@ -1,34 +1,36 @@
+import Coder_Macros
 public import Datadog_Types_1
 public import JSON
 public import JSON_Macros
 
 extension Datadog {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct APIKeyIncludedHost: Hashable, Sendable, JSON.Coded {
-        public var attributes: Datadog.APIKeyIncludedHostAttributes
-        public var id: String
-        public let type: Datadog.APIKeyIncludedHost.TypeValue
+    public struct AuthNMappingTeam: Hashable, Sendable, JSON.Coded {
+        @Absent(Datadog.AuthNMappingTeam.TypeValue.team)
+        public let type: Datadog.AuthNMappingTeam.TypeValue
+        public var attributes: Datadog.AuthNMappingTeamAttributes?
+        public var id: String?
 
-        public init(attributes: Datadog.APIKeyIncludedHostAttributes, id: String) {
+        public init(attributes: Datadog.AuthNMappingTeamAttributes? = nil, id: String? = nil) {
             self.attributes = attributes
             self.id = id
-            self.type = .hosts
+            self.type = .team
         }
 
-        private init(attributes: Datadog.APIKeyIncludedHostAttributes, id: String, type: Datadog.APIKeyIncludedHost.TypeValue) {
+        private init(type: Datadog.AuthNMappingTeam.TypeValue, attributes: Datadog.AuthNMappingTeamAttributes?, id: String?) {
+            self.type = type
             self.attributes = attributes
             self.id = id
-            self.type = type
         }
     }
 }
 
-extension Datadog.APIKeyIncludedHost.TypeValue {
+extension Datadog.AuthNMappingTeam.TypeValue {
     public var description: String { rawValue }
 }
 
-extension Datadog.APIKeyIncludedHost {
+extension Datadog.AuthNMappingTeam {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case hosts
+        case team
     }
 }

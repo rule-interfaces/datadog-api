@@ -4,25 +4,37 @@ public import JSON_Macros
 
 extension Datadog {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct SampleLogGenerationBulkSubscriptionAttributes: Hashable, Sendable, JSON.Coded {
-        public var contentPackIds: [String]
-        public var duration: Datadog.SampleLogGenerationBulkSubscriptionAttributes.Duration?
+    public struct OwnershipFeedbackRequestAttributes: Hashable, Sendable, JSON.Coded {
+        public var action: Datadog.OwnershipFeedbackRequestAttributes.Action
+        public var inferenceChecksum: String
+        public var correctedOwnerHandle: String?
+        public var correctedOwnerType: String?
+        public var reason: String?
 
-        public init(contentPackIds: [String], duration: Datadog.SampleLogGenerationBulkSubscriptionAttributes.Duration? = nil) {
-            self.contentPackIds = contentPackIds
-            self.duration = duration
+        public init(
+            action: Datadog.OwnershipFeedbackRequestAttributes.Action,
+            inferenceChecksum: String,
+            correctedOwnerHandle: String? = nil,
+            correctedOwnerType: String? = nil,
+            reason: String? = nil
+        ) {
+            self.action = action
+            self.inferenceChecksum = inferenceChecksum
+            self.correctedOwnerHandle = correctedOwnerHandle
+            self.correctedOwnerType = correctedOwnerType
+            self.reason = reason
         }
     }
 }
 
-extension Datadog.SampleLogGenerationBulkSubscriptionAttributes.Duration {
+extension Datadog.OwnershipFeedbackRequestAttributes.Action {
     public init(rawValue: String) {
         self =
             switch rawValue {
-            case "1h": ._1H
-            case "1d": ._1D
-            case "3d": ._3D
-            case "7d": ._7D
+            case "confirm": .confirm
+            case "reject": .reject
+            case "correct": .correct
+            case "persist": .persist
             default: .other(rawValue)
             }
     }
@@ -31,21 +43,21 @@ extension Datadog.SampleLogGenerationBulkSubscriptionAttributes.Duration {
 
     public var description: String {
         switch self {
-        case ._1H: "1h"
-        case ._1D: "1d"
-        case ._3D: "3d"
-        case ._7D: "7d"
+        case .confirm: "confirm"
+        case .reject: "reject"
+        case .correct: "correct"
+        case .persist: "persist"
         case .other(let value): value
         }
     }
 }
 
-extension Datadog.SampleLogGenerationBulkSubscriptionAttributes {
-    public enum Duration: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case _1H
-        case _1D
-        case _3D
-        case _7D
+extension Datadog.OwnershipFeedbackRequestAttributes {
+    public enum Action: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case confirm
+        case reject
+        case correct
+        case persist
         case other(String)
     }
 }

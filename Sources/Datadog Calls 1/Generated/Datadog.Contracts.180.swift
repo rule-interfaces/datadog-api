@@ -1,27 +1,20 @@
-public import Datadog_Contracts_6
-public import Datadog_Types_22
+import Datadog_Contracts_2
+public import Datadog_Types
+public import Datadog_Types_21
+public import Datadog_Types_24
 
-extension Datadog.Path.V2.Cost.Commitments.Coverage {
-    public struct Timeseries: Sendable {
+extension Datadog.Path.V2.Cost.Recommendations {
+    public struct Aggregate: Sendable {
         package let contract: DatadogContracts.API
     }
 }
 
-extension Datadog.Path.V2.Cost.Commitments.Coverage {
-    public var timeseries: Datadog.Path.V2.Cost.Commitments.Coverage.Timeseries { .init(contract: contract) }
+extension Datadog.Path.V2.Cost.Recommendations {
+    public var aggregate: Datadog.Path.V2.Cost.Recommendations.Aggregate { .init(contract: contract) }
 }
 
-extension Datadog.Path.V2.Cost.Commitments.Coverage.Timeseries {
-    public func get(
-        provider: DatadogContracts6.V2.Cost.Commitments.Coverage.Timeseries.Request.GetQuery.Provider,
-        start: Int64,
-        end: Int64,
-        product: String? = nil,
-        productScope: DatadogContracts6.V2.Cost.Commitments.Coverage.Timeseries.Request.GetQuery.ProductScope? = nil,
-        filterBy: String? = nil
-    ) async throws(Datadog.Failure) -> Datadog.CommitmentsCoverageTimeseriesResponse {
-        try await self.contract.v2.cost.commitments.coverage.timeseries.get(
-            DatadogContracts6.V2.Cost.Commitments.Coverage.Timeseries.Request.GetQuery(provider: provider, start: start, end: end, product: product, productScope: productScope, filterBy: filterBy)
-        )
+extension Datadog.Path.V2.Cost.Recommendations.Aggregate {
+    public func callAsFunction(data: Datadog.RecommendationsAggregateRequestData) async throws(Datadog.Failure) -> Datadog.RecommendationsAggregateResponse {
+        try await self.contract.v2.cost.recommendations.aggregate(DatadogContracts2.V2.Cost.Recommendations.Aggregate.RequestValues.CallAsFunction(data: data))
     }
 }

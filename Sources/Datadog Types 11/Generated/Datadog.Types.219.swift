@@ -1,26 +1,32 @@
-public import Coder
 public import Datadog_Types_1
 public import Datadog_Types_3
-public import IETF_RFC_3339
 public import JSON
-import JSON_IETF_RFC_3339
 public import JSON_Macros
 
 extension Datadog {
-    @Coded(keys: .snake)
-    public struct FolderNotebookAttributes: Hashable, Sendable, JSON.Coded {
-        public var author: Datadog.FolderAuthor?
-        public var modifiedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
-        public var notebookType: String?
-        public var tags: [String]?
-        public var title: String?
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct FleetDeploymentV2DetailAgent: Hashable, Sendable, JSON.Coded {
+        public var error: String?
+        public var hostname: String?
+        public var runningStep: String?
+        public var status: String?
+        public var statusDetails: String?
+        public var versions: [Datadog.FleetDeploymentHostPackage]?
 
-        public init(author: Datadog.FolderAuthor? = nil, modifiedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil, notebookType: String? = nil, tags: [String]? = nil, title: String? = nil) {
-            self.author = author
-            self.modifiedAt = modifiedAt
-            self.notebookType = notebookType
-            self.tags = tags
-            self.title = title
+        public init(
+            error: String? = nil,
+            hostname: String? = nil,
+            runningStep: String? = nil,
+            status: String? = nil,
+            statusDetails: String? = nil,
+            versions: [Datadog.FleetDeploymentHostPackage]? = nil
+        ) {
+            self.error = error
+            self.hostname = hostname
+            self.runningStep = runningStep
+            self.status = status
+            self.statusDetails = statusDetails
+            self.versions = versions
         }
     }
 }

@@ -1,40 +1,19 @@
-import Datadog_Contracts_7
+import Datadog_Contracts_3
 public import Datadog_Types
-public import Datadog_Types_21
-public import Form
+public import Datadog_Types_17
 
-extension Datadog.Path.V2.ErrorTracking.Issue.Impact {
-    public struct Users: Sendable {
+extension Datadog.Path.V2.Experiments.Results {
+    public struct Refresh: Sendable {
         package let contract: DatadogContracts.API
-        package let issueId: String
     }
 }
 
-extension Datadog.Path.V2.ErrorTracking.Issue.Impact {
-    public var users: Datadog.Path.V2.ErrorTracking.Issue.Impact.Users { .init(contract: contract, issueId: issueId) }
+extension Datadog.Path.V2.Experiments.Results {
+    public var refresh: Datadog.Path.V2.Experiments.Results.Refresh { .init(contract: contract) }
 }
 
-extension Datadog.Path.V2.ErrorTracking.Issue.Impact.Users {
-    public func get(
-        filterFrom: Int64,
-        filterTo: Int64,
-        filterQuery: String? = nil,
-        filterSegmentIds: Datadog.Joined<String>? = nil,
-        filterSegmentNames: Datadog.Joined<String>? = nil,
-        filterSegmentOnly: Bool? = nil,
-        pageSize: Int64? = nil
-    ) async throws(Datadog.Failure) -> Datadog.IssueImpactedUsersResponse {
-        try await self.contract.v2.errorTracking.issues.impact.users.get(
-            issueId: self.issueId,
-            DatadogContracts7.V2.ErrorTracking.Issues.Impact.Users.Request.GetQuery(
-                filterFrom: filterFrom,
-                filterTo: filterTo,
-                filterQuery: filterQuery,
-                filterSegmentIds: filterSegmentIds,
-                filterSegmentNames: filterSegmentNames,
-                filterSegmentOnly: filterSegmentOnly,
-                pageSize: pageSize
-            )
-        )
+extension Datadog.Path.V2.Experiments.Results.Refresh {
+    public func callAsFunction(fullRefresh: Bool? = nil) async throws(Datadog.Failure) -> Datadog.ExperimentsRefreshExperimentResultsV2DTOArray {
+        try await self.contract.v2.experiments.results.refresh(DatadogContracts3.V2.Experiments.Results.Refresh.RequestValues.CallAsFunctionQuery(fullRefresh: fullRefresh))
     }
 }

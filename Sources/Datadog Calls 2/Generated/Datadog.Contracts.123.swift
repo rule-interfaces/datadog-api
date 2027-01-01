@@ -1,26 +1,25 @@
 public import Datadog_Calls_1
-public import Datadog_Contracts_10
+import Datadog_Contracts_6
+public import Datadog_Types_10
+public import Datadog_Types_16
 
-extension Datadog.Path.V2.Incidents {
-    public struct Search: Sendable {
+extension Datadog.Path.V2.Integrations.Cloudflare {
+    public struct Account: Sendable {
         package let contract: DatadogContracts.API
+        package let accountId: String
     }
 }
 
-extension Datadog.Path.V2.Incidents {
-    public var search: Datadog.Path.V2.Incidents.Search { .init(contract: contract) }
+extension Datadog.Path.V2.Integrations.Cloudflare {
+    public func account(_ accountId: String) -> Datadog.Path.V2.Integrations.Cloudflare.Account { .init(contract: contract, accountId: accountId) }
 }
 
-extension Datadog.Path.V2.Incidents.Search {
-    public func callAsFunction(
-        query: String,
-        include: DatadogContracts10.V2.Incidents.Search.RequestValues.CallAsFunctionQuery.Include? = nil,
-        sort: String? = nil,
-        pageSize: Int64? = nil,
-        pageOffset: Int64? = nil
-    ) async throws(Datadog.Failure) -> Datadog.IncidentSearchResponse {
-        try await self.contract.v2.incidents.search(
-            DatadogContracts10.V2.Incidents.Search.RequestValues.CallAsFunctionQuery(query: query, include: include, sort: sort, pageSize: pageSize, pageOffset: pageOffset)
-        )
+extension Datadog.Path.V2.Integrations.Cloudflare.Account {
+    public func get() async throws(Datadog.Failure) -> Datadog.CloudflareAccountResponse { try await self.contract.v2.integrations.cloudflare.accounts.get(accountId: self.accountId) }
+
+    public func update(data: Datadog.CloudflareAccountUpdateRequestData) async throws(Datadog.Failure) -> Datadog.CloudflareAccountResponse {
+        try await self.contract.v2.integrations.cloudflare.accounts.update(accountId: self.accountId, DatadogContracts6.V2.Integrations.Cloudflare.Accounts.Request.Update(data: data))
     }
+
+    public func delete() async throws(Datadog.Failure) { try await self.contract.v2.integrations.cloudflare.accounts.delete(accountId: self.accountId) }
 }

@@ -1,36 +1,25 @@
-public import Datadog_Contracts_6
-public import Datadog_Types_22
+import Datadog_Contracts_2
+public import Datadog_Types
+public import Datadog_Types_17
+public import Datadog_Types_20
 
-extension Datadog.Path.V2.Cost.Commitments {
-    public struct CommitmentList: Sendable {
+extension Datadog.Path.V2.Cost.GcpUcConfig {
+    public struct Item: Sendable {
         package let contract: DatadogContracts.API
+        package let cloudAccountId: Int64
     }
 }
 
-extension Datadog.Path.V2.Cost.Commitments {
-    public var commitmentList: Datadog.Path.V2.Cost.Commitments.CommitmentList { .init(contract: contract) }
+extension Datadog.Path.V2.Cost.GcpUcConfig {
+    public func callAsFunction(_ cloudAccountId: Int64) -> Datadog.Path.V2.Cost.GcpUcConfig.Item { .init(contract: contract, cloudAccountId: cloudAccountId) }
 }
 
-extension Datadog.Path.V2.Cost.Commitments.CommitmentList {
-    public func get(
-        provider: DatadogContracts6.V2.Cost.Commitments.CommitmentList.Request.GetQuery.Provider,
-        start: Int64,
-        end: Int64,
-        product: String? = nil,
-        productScope: DatadogContracts6.V2.Cost.Commitments.CommitmentList.Request.GetQuery.ProductScope? = nil,
-        filterBy: String? = nil,
-        commitmentType: DatadogContracts6.V2.Cost.Commitments.CommitmentList.Request.GetQuery.CommitmentType? = nil
-    ) async throws(Datadog.Failure) -> Datadog.CommitmentsListResponse {
-        try await self.contract.v2.cost.commitments.commitmentList.get(
-            DatadogContracts6.V2.Cost.Commitments.CommitmentList.Request.GetQuery(
-                provider: provider,
-                start: start,
-                end: end,
-                product: product,
-                productScope: productScope,
-                filterBy: filterBy,
-                commitmentType: commitmentType
-            )
-        )
+extension Datadog.Path.V2.Cost.GcpUcConfig.Item {
+    public func get() async throws(Datadog.Failure) -> Datadog.GcpUcConfigResponse { try await self.contract.v2.cost.gcpUcConfig.get(cloudAccountId: self.cloudAccountId) }
+
+    public func update(data: Datadog.GCPUsageCostConfigPatchData) async throws(Datadog.Failure) -> Datadog.GCPUsageCostConfigResponse {
+        try await self.contract.v2.cost.gcpUcConfig.update(cloudAccountId: self.cloudAccountId, DatadogContracts2.V2.Cost.GcpUcConfig.Request.Update(data: data))
     }
+
+    public func delete() async throws(Datadog.Failure) { try await self.contract.v2.cost.gcpUcConfig.delete(cloudAccountId: self.cloudAccountId) }
 }

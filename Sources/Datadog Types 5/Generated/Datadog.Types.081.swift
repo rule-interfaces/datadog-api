@@ -1,56 +1,36 @@
-public import Coder
 public import Datadog_Types_1
-public import IETF_RFC_3339
 public import JSON
-import JSON_IETF_RFC_3339
 public import JSON_Macros
 
 extension Datadog {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct MetricTagAggregationEstimateAttributes: Hashable, Sendable, JSON.Coded {
-        public var excludeTagsMode: Bool
-        public var status: Datadog.MetricTagAggregationEstimateAttributes.Status
-        public var tags: [String]
-        public var currentIngestedCardinality: Int64?
-        public var estimatedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
-        public var estimatedIngestedCardinality: Int64?
-        public var estimatedReductionRatio: Double?
-        public var metricType: String?
+    public struct MetricTagAggregationRuleSummaryAttributes: Hashable, Sendable, JSON.Coded {
+        public var count: Int64
+        public var deploymentStatus: Datadog.MetricTagAggregationRuleSummaryAttributes.DeploymentStatus
+        public var ruleName: String
+        public var updatedBy: String
+        public var updatedTimestamp: Int64
+        public var version: Int64
 
-        public init(
-            excludeTagsMode: Bool,
-            status: Datadog.MetricTagAggregationEstimateAttributes.Status,
-            tags: [String],
-            currentIngestedCardinality: Int64? = nil,
-            estimatedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
-            estimatedIngestedCardinality: Int64? = nil,
-            estimatedReductionRatio: Double? = nil,
-            metricType: String? = nil
-        ) {
-            self.excludeTagsMode = excludeTagsMode
-            self.status = status
-            self.tags = tags
-            self.currentIngestedCardinality = currentIngestedCardinality
-            self.estimatedAt = estimatedAt
-            self.estimatedIngestedCardinality = estimatedIngestedCardinality
-            self.estimatedReductionRatio = estimatedReductionRatio
-            self.metricType = metricType
+        public init(count: Int64, deploymentStatus: Datadog.MetricTagAggregationRuleSummaryAttributes.DeploymentStatus, ruleName: String, updatedBy: String, updatedTimestamp: Int64, version: Int64) {
+            self.count = count
+            self.deploymentStatus = deploymentStatus
+            self.ruleName = ruleName
+            self.updatedBy = updatedBy
+            self.updatedTimestamp = updatedTimestamp
+            self.version = version
         }
     }
 }
 
-extension Datadog.MetricTagAggregationEstimateAttributes.Status {
+extension Datadog.MetricTagAggregationRuleSummaryAttributes.DeploymentStatus {
     public init(rawValue: String) {
         self =
             switch rawValue {
-            case "ok": .ok
-            case "unsupported_metric_type": .unsupportedMetricType
-            case "no_tag_configuration": .noTagConfiguration
-            case "recently_configured": .recentlyConfigured
-            case "no_ingested_volume": .noIngestedVolume
-            case "no_cardinality_data": .noCardinalityData
-            case "metric_not_found": .metricNotFound
-            case "error": .error
+            case "deployed": .deployed
+            case "in_progress": .inProgress
+            case "partially_deployed": .partiallyDeployed
+            case "unknown": .unknown
             default: .other(rawValue)
             }
     }
@@ -59,29 +39,21 @@ extension Datadog.MetricTagAggregationEstimateAttributes.Status {
 
     public var description: String {
         switch self {
-        case .ok: "ok"
-        case .unsupportedMetricType: "unsupported_metric_type"
-        case .noTagConfiguration: "no_tag_configuration"
-        case .recentlyConfigured: "recently_configured"
-        case .noIngestedVolume: "no_ingested_volume"
-        case .noCardinalityData: "no_cardinality_data"
-        case .metricNotFound: "metric_not_found"
-        case .error: "error"
+        case .deployed: "deployed"
+        case .inProgress: "in_progress"
+        case .partiallyDeployed: "partially_deployed"
+        case .unknown: "unknown"
         case .other(let value): value
         }
     }
 }
 
-extension Datadog.MetricTagAggregationEstimateAttributes {
-    public enum Status: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case ok
-        case unsupportedMetricType
-        case noTagConfiguration
-        case recentlyConfigured
-        case noIngestedVolume
-        case noCardinalityData
-        case metricNotFound
-        case error
+extension Datadog.MetricTagAggregationRuleSummaryAttributes {
+    public enum DeploymentStatus: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case deployed
+        case inProgress
+        case partiallyDeployed
+        case unknown
         case other(String)
     }
 }

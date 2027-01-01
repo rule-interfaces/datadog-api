@@ -4,40 +4,40 @@ public import JSON_Macros
 
 extension Datadog {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct LogsArithmeticProcessor: Hashable, Sendable, JSON.Coded {
-        public var expression: String
+    public struct LogsUserAgentParser: Hashable, Sendable, JSON.Coded {
+        public var sources: [String]
         public var target: String
-        public let type: Datadog.LogsArithmeticProcessor.TypeValue
+        public let type: Datadog.LogsUserAgentParser.TypeValue
         public var isEnabled: Bool?
-        public var isReplaceMissing: Bool?
+        public var isEncoded: Bool?
         public var name: String?
 
-        public init(expression: String, target: String, isEnabled: Bool? = nil, isReplaceMissing: Bool? = nil, name: String? = nil) {
-            self.expression = expression
+        public init(sources: [String], target: String, isEnabled: Bool? = nil, isEncoded: Bool? = nil, name: String? = nil) {
+            self.sources = sources
             self.target = target
             self.isEnabled = isEnabled
-            self.isReplaceMissing = isReplaceMissing
+            self.isEncoded = isEncoded
             self.name = name
-            self.type = .arithmeticProcessor
+            self.type = .userAgentParser
         }
 
-        private init(expression: String, target: String, type: Datadog.LogsArithmeticProcessor.TypeValue, isEnabled: Bool?, isReplaceMissing: Bool?, name: String?) {
-            self.expression = expression
+        private init(sources: [String], target: String, type: Datadog.LogsUserAgentParser.TypeValue, isEnabled: Bool?, isEncoded: Bool?, name: String?) {
+            self.sources = sources
             self.target = target
             self.type = type
             self.isEnabled = isEnabled
-            self.isReplaceMissing = isReplaceMissing
+            self.isEncoded = isEncoded
             self.name = name
         }
     }
 }
 
-extension Datadog.LogsArithmeticProcessor.TypeValue {
+extension Datadog.LogsUserAgentParser.TypeValue {
     public var description: String { rawValue }
 }
 
-extension Datadog.LogsArithmeticProcessor {
+extension Datadog.LogsUserAgentParser {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case arithmeticProcessor = "arithmetic-processor"
+        case userAgentParser = "user-agent-parser"
     }
 }

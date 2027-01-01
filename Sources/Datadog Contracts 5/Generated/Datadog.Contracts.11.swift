@@ -1,110 +1,171 @@
+public import Coder
+import Coder_Macros
 public import Datadog_Types
-public import Datadog_Types_10
-public import Datadog_Types_22
+public import Datadog_Types_12
+public import Datadog_Types_21
+public import Datadog_Types_24
 public import Form
+import Form_IETF_RFC_4122
 public import Form_Macros
 public import HTTP
 import HTTP_Router_Form
 public import HTTP_Router_Interface
 public import HTTP_Router_JSON
 import IETF_RFC_9110
+public import IETF_RFC_9562
 public import Interface
 public import JSON
+import JSON_IETF_RFC_9562
 public import JSON_Macros
 
-extension DatadogContracts5.V2.CasesValue {
+extension DatadogContracts5.V2.Incidents.Config {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Views: Views.Interface, Sendable {
+    public struct Statuses: Statuses.Interface, Sendable {
         public protocol Interface {
-            func list(_ query: DatadogContracts5.V2.CasesValue.Views.Request.ListQuery) async throws(Datadog.Failure) -> Datadog.CaseViewsResponse
-            func create(_ request: DatadogContracts5.V2.CasesValue.Views.Request.Create) async throws(Datadog.Failure) -> Datadog.CaseViewResponse
-            func get(viewId: String) async throws(Datadog.Failure) -> Datadog.CaseViewResponse
-            func update(viewId: String, _ request: DatadogContracts5.V2.CasesValue.Views.Request.Update) async throws(Datadog.Failure) -> Datadog.CaseViewResponse
-            func delete(viewId: String) async throws(Datadog.Failure)
+            func list(_ query: DatadogContracts5.V2.Incidents.Config.Statuses.Request.ListQuery) async throws(Datadog.Failure) -> Datadog.IncidentStatusesResponse
+            func create(
+                _ query: DatadogContracts5.V2.Incidents.Config.Statuses.Request.CreateQuery,
+                _ request: DatadogContracts5.V2.Incidents.Config.Statuses.Request.Create
+            ) async throws(Datadog.Failure) -> Datadog.IncidentStatusResponse
+            func get(
+                statusId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>,
+                _ query: DatadogContracts5.V2.Incidents.Config.Statuses.Request.GetQuery
+            ) async throws(Datadog.Failure) -> Datadog.IncidentStatusResponse
+            func update(
+                statusId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>,
+                _ query: DatadogContracts5.V2.Incidents.Config.Statuses.Request.UpdateQuery,
+                _ request: DatadogContracts5.V2.Incidents.Config.Statuses.Request.Update
+            ) async throws(Datadog.Failure) -> Datadog.IncidentStatusResponse
+            func delete(statusId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>) async throws(Datadog.Failure)
         }
     }
 }
 
-extension DatadogContracts5.V2.CasesValue.Views: HTTP.Interface {}
+extension DatadogContracts5.V2.Incidents.Config.Statuses: HTTP.Interface {}
 
-extension DatadogContracts5.V2.CasesValue.Views.List: HTTP.Operation {
+extension DatadogContracts5.V2.Incidents.Config.Statuses.List: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
-        "api/v2/cases/views"
-        HTTP.Query.form(DatadogContracts5.V2.CasesValue.Views.Request.ListQuery.self)
+        "api/v2/incidents/config/statuses"
+        HTTP.Query.form(DatadogContracts5.V2.Incidents.Config.Statuses.Request.ListQuery.self)
     }
 }
 
-extension DatadogContracts5.V2.CasesValue.Views.Create: HTTP.Operation {
+extension DatadogContracts5.V2.Incidents.Config.Statuses.Create: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .post
-        "api/v2/cases/views"
-        HTTP.Body.json(DatadogContracts5.V2.CasesValue.Views.Request.Create.self)
+        "api/v2/incidents/config/statuses"
+        HTTP.Query.form(DatadogContracts5.V2.Incidents.Config.Statuses.Request.CreateQuery.self)
+        HTTP.Body.json(DatadogContracts5.V2.Incidents.Config.Statuses.Request.Create.self)
     }
 }
 
-extension DatadogContracts5.V2.CasesValue.Views.Get: HTTP.Operation {
+extension DatadogContracts5.V2.Incidents.Config.Statuses.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
-        "api/v2/cases/views"
-        \.viewId
+        "api/v2/incidents/config/statuses"
+        HTTP.Segment.form(Coder::Coder.Text<IETF.RFC.`9562`.UUID>.self)
+        HTTP.Query.form(DatadogContracts5.V2.Incidents.Config.Statuses.Request.GetQuery.self)
     }
 }
 
-extension DatadogContracts5.V2.CasesValue.Views.Update: HTTP.Operation {
+extension DatadogContracts5.V2.Incidents.Config.Statuses.Update: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
-        .put
-        "api/v2/cases/views"
-        \.viewId
-        HTTP.Body.json(DatadogContracts5.V2.CasesValue.Views.Request.Update.self)
+        .patch
+        "api/v2/incidents/config/statuses"
+        HTTP.Segment.form(Coder::Coder.Text<IETF.RFC.`9562`.UUID>.self)
+        HTTP.Query.form(DatadogContracts5.V2.Incidents.Config.Statuses.Request.UpdateQuery.self)
+        HTTP.Body.json(DatadogContracts5.V2.Incidents.Config.Statuses.Request.Update.self)
     }
 }
 
-extension DatadogContracts5.V2.CasesValue.Views.Delete: HTTP.Acknowledged {
+extension DatadogContracts5.V2.Incidents.Config.Statuses.Delete: HTTP.Acknowledged {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .delete
-        "api/v2/cases/views"
-        \.viewId
+        "api/v2/incidents/config/statuses"
+        HTTP.Segment.form(Coder::Coder.Text<IETF.RFC.`9562`.UUID>.self)
     }
 }
 
-extension DatadogContracts5.V2.CasesValue.Views {
+extension DatadogContracts5.V2.Incidents.Config.Statuses {
     public enum Request {}
 }
 
-extension DatadogContracts5.V2.CasesValue.Views.Request {
+extension DatadogContracts5.V2.Incidents.Config.Statuses.Request {
     @Form_Macros::Form(keys: .snake, arrays: .repeated)
     public struct ListQuery: Hashable, Sendable, Form::Form.Coded {
-        public var projectId: String
+        @Named("filter[incident-type]")
+        public var filterIncidentType: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
+        @Named("filter[enabled]")
+        public var filterEnabled: Bool?
+        @Named("filter[with_archived]")
+        public var filterWithArchived: Bool?
+        public var include: String?
 
-        public init(projectId: String) {
-            self.projectId = projectId
+        public init(filterIncidentType: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil, filterEnabled: Bool? = nil, filterWithArchived: Bool? = nil, include: String? = nil) {
+            self.filterIncidentType = filterIncidentType
+            self.filterEnabled = filterEnabled
+            self.filterWithArchived = filterWithArchived
+            self.include = include
         }
     }
 }
 
-extension DatadogContracts5.V2.CasesValue.Views.Request {
+extension DatadogContracts5.V2.Incidents.Config.Statuses.Request {
+    @Form_Macros::Form(keys: .snake, arrays: .repeated)
+    public struct CreateQuery: Hashable, Sendable, Form::Form.Coded {
+        public var include: String?
+
+        public init(include: String? = nil) {
+            self.include = include
+        }
+    }
+}
+
+extension DatadogContracts5.V2.Incidents.Config.Statuses.Request {
     @Coded(keys: .snake, nulls: .omitted)
     public struct Create: Hashable, Sendable, JSON.Coded {
-        public var data: Datadog.CaseViewCreate
+        public var data: Datadog.IncidentStatusDataRequest
 
-        public init(data: Datadog.CaseViewCreate) {
+        public init(data: Datadog.IncidentStatusDataRequest) {
             self.data = data
         }
     }
 }
 
-extension DatadogContracts5.V2.CasesValue.Views.Request {
+extension DatadogContracts5.V2.Incidents.Config.Statuses.Request {
+    @Form_Macros::Form(keys: .snake, arrays: .repeated)
+    public struct GetQuery: Hashable, Sendable, Form::Form.Coded {
+        public var include: String?
+
+        public init(include: String? = nil) {
+            self.include = include
+        }
+    }
+}
+
+extension DatadogContracts5.V2.Incidents.Config.Statuses.Request {
+    @Form_Macros::Form(keys: .snake, arrays: .repeated)
+    public struct UpdateQuery: Hashable, Sendable, Form::Form.Coded {
+        public var include: String?
+
+        public init(include: String? = nil) {
+            self.include = include
+        }
+    }
+}
+
+extension DatadogContracts5.V2.Incidents.Config.Statuses.Request {
     @Coded(keys: .snake, nulls: .omitted)
     public struct Update: Hashable, Sendable, JSON.Coded {
-        public var data: Datadog.CaseViewUpdate
+        public var data: Datadog.IncidentStatusPatchDataRequest
 
-        public init(data: Datadog.CaseViewUpdate) {
+        public init(data: Datadog.IncidentStatusPatchDataRequest) {
             self.data = data
         }
     }

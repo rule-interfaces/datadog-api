@@ -4,28 +4,13 @@ public import JSON_Macros
 
 extension Datadog {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct RemediationGroupCaseRelationshipData: Hashable, Sendable, JSON.Coded {
-        public var id: String
-        public let type: Datadog.RemediationGroupCaseRelationshipData.TypeValue
+    public struct RemediationGroupOwnerList: Hashable, Sendable, JSON.Coded {
+        public var items: [String]
+        public var total: Int64
 
-        public init(id: String) {
-            self.id = id
-            self.type = .cases
+        public init(items: [String], total: Int64) {
+            self.items = items
+            self.total = total
         }
-
-        private init(id: String, type: Datadog.RemediationGroupCaseRelationshipData.TypeValue) {
-            self.id = id
-            self.type = type
-        }
-    }
-}
-
-extension Datadog.RemediationGroupCaseRelationshipData.TypeValue {
-    public var description: String { rawValue }
-}
-
-extension Datadog.RemediationGroupCaseRelationshipData {
-    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case cases
     }
 }

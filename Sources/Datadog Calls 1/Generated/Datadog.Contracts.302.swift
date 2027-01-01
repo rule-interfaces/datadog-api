@@ -1,17 +1,32 @@
-import Datadog_Contracts_7
+import Datadog_Contracts_3
 public import Datadog_Types
+public import Datadog_Types_23
 
-extension Datadog.Path.V2.Dora.Failure {
-    public struct Item: Sendable {
+extension Datadog.Path.V2 {
+    public struct Events: Sendable {
         package let contract: DatadogContracts.API
-        package let failureId: String
     }
 }
 
-extension Datadog.Path.V2.Dora.Failure {
-    public func callAsFunction(_ failureId: String) -> Datadog.Path.V2.Dora.Failure.Item { .init(contract: contract, failureId: failureId) }
+extension Datadog.Path.V2 {
+    public var events: Datadog.Path.V2.Events { .init(contract: contract) }
 }
 
-extension Datadog.Path.V2.Dora.Failure.Item {
-    public func delete() async throws(Datadog.Failure) { try await self.contract.v2.dora.failure.delete(failureId: self.failureId) }
+extension Datadog.Path.V2.Events {
+    public func list(
+        filterQuery: String? = nil,
+        filterFrom: String? = nil,
+        filterTo: String? = nil,
+        sort: String? = nil,
+        pageCursor: String? = nil,
+        pageLimit: Int32? = nil
+    ) async throws(Datadog.Failure) -> Datadog.EventsListResponse {
+        try await self.contract.v2.events.list(
+            DatadogContracts3.V2.Events.Request.ListQuery(filterQuery: filterQuery, filterFrom: filterFrom, filterTo: filterTo, sort: sort, pageCursor: pageCursor, pageLimit: pageLimit)
+        )
+    }
+
+    public func create(data: Datadog.EventCreateRequest) async throws(Datadog.Failure) -> Datadog.EventCreateResponsePayload {
+        try await self.contract.v2.events.create(DatadogContracts3.V2.Events.Request.Create(data: data))
+    }
 }

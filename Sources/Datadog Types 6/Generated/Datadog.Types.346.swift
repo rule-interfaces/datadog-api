@@ -4,42 +4,13 @@ public import JSON_Macros
 
 extension Datadog {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct SankeyNetworkQuerySort: Hashable, Sendable, JSON.Coded {
-        public var field: String?
-        public var order: Datadog.SankeyNetworkQuerySort.Order?
+    public struct ProductAnalyticsAudienceOccurrenceFilter: Hashable, Sendable, JSON.Coded {
+        public var `operator`: String?
+        public var value: String?
 
-        public init(field: String? = nil, order: Datadog.SankeyNetworkQuerySort.Order? = nil) {
-            self.field = field
-            self.order = order
+        public init(operator: String? = nil, value: String? = nil) {
+            self.`operator` = `operator`
+            self.value = value
         }
-    }
-}
-
-extension Datadog.SankeyNetworkQuerySort.Order {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "asc": .asc
-            case "desc": .desc
-            default: .other(rawValue)
-            }
-    }
-
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .asc: "asc"
-        case .desc: "desc"
-        case .other(let value): value
-        }
-    }
-}
-
-extension Datadog.SankeyNetworkQuerySort {
-    public enum Order: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case asc
-        case desc
-        case other(String)
     }
 }

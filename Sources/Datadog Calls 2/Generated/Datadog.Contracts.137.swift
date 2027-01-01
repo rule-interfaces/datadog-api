@@ -1,11 +1,22 @@
 public import Datadog_Calls_1
+import Datadog_Contracts_6
+public import Datadog_Types_23
+public import Datadog_Types_24
 
-extension Datadog.Path.V2.IntegrationInterfaces {
-    public struct CoreweaveCloud: Sendable {
+extension Datadog.Path.V2 {
+    public struct IpAllowlist: Sendable {
         package let contract: DatadogContracts.API
     }
 }
 
-extension Datadog.Path.V2.IntegrationInterfaces {
-    public var coreweaveCloud: Datadog.Path.V2.IntegrationInterfaces.CoreweaveCloud { .init(contract: contract) }
+extension Datadog.Path.V2 {
+    public var ipAllowlist: Datadog.Path.V2.IpAllowlist { .init(contract: contract) }
+}
+
+extension Datadog.Path.V2.IpAllowlist {
+    public func get() async throws(Datadog.Failure) -> Datadog.IPAllowlistResponse { try await self.contract.v2.ipAllowlist.get() }
+
+    public func update(data: Datadog.IPAllowlistData) async throws(Datadog.Failure) -> Datadog.IPAllowlistResponse {
+        try await self.contract.v2.ipAllowlist.update(DatadogContracts6.V2.IpAllowlist.Request.Update(data: data))
+    }
 }

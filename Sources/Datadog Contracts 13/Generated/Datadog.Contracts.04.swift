@@ -1,98 +1,74 @@
+import Coder_Macros
 public import Datadog_Types
-public import Datadog_Types_10
-public import Datadog_Types_16
-public import Datadog_Types_20
+public import Datadog_Types_24
+public import Form
+public import Form_Macros
 public import HTTP
+import HTTP_Router_Form
 public import HTTP_Router_Interface
 public import HTTP_Router_JSON
 import IETF_RFC_9110
 public import Interface
-public import JSON
-public import JSON_Macros
+import JSON
 
-extension DatadogContracts13.V2.Integrations.ConfluentCloud {
+extension DatadogContracts13.V2.Team {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Accounts: Accounts.Interface, Sendable {
+    public struct Members: Members.Interface, Sendable {
         public protocol Interface {
-            var resources: DatadogContracts13.V2.Integrations.ConfluentCloud.Accounts.Resources { get }
-            func list() async throws(Datadog.Failure) -> Datadog.ConfluentAccountsResponse
-            func create(_ request: DatadogContracts13.V2.Integrations.ConfluentCloud.Accounts.Request.Create) async throws(Datadog.Failure) -> Datadog.ConfluentAccountResponse
-            func get(accountId: String) async throws(Datadog.Failure) -> Datadog.ConfluentAccountResponse
-            func update(accountId: String, _ request: DatadogContracts13.V2.Integrations.ConfluentCloud.Accounts.Request.Update) async throws(Datadog.Failure) -> Datadog.ConfluentAccountResponse
-            func delete(accountId: String) async throws(Datadog.Failure)
+            func list(teamId: String, _ query: DatadogContracts13.V2.Team.Members.Request.ListQuery) async throws(Datadog.Failure) -> Datadog.TeamHierarchyMembersResponse
         }
     }
 }
 
-extension DatadogContracts13.V2.Integrations.ConfluentCloud.Accounts: HTTP.Interface {}
+extension DatadogContracts13.V2.Team.Members: HTTP.Interface {}
 
-extension DatadogContracts13.V2.Integrations.ConfluentCloud.Accounts.List: HTTP.Operation {
+extension DatadogContracts13.V2.Team.Members.List: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
-        "api/v2/integrations/confluent-cloud/accounts"
+        "api/v2/team"
+        \.teamId
+        "members"
+        HTTP.Query.form(DatadogContracts13.V2.Team.Members.Request.ListQuery.self)
     }
 }
 
-extension DatadogContracts13.V2.Integrations.ConfluentCloud.Accounts.Create: HTTP.Operation {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .post
-        "api/v2/integrations/confluent-cloud/accounts"
-        HTTP.Body.json(DatadogContracts13.V2.Integrations.ConfluentCloud.Accounts.Request.Create.self)
-    }
-}
-
-extension DatadogContracts13.V2.Integrations.ConfluentCloud.Accounts.Get: HTTP.Operation {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .get
-        "api/v2/integrations/confluent-cloud/accounts"
-        \.accountId
-    }
-}
-
-extension DatadogContracts13.V2.Integrations.ConfluentCloud.Accounts.Update: HTTP.Operation {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .patch
-        "api/v2/integrations/confluent-cloud/accounts"
-        \.accountId
-        HTTP.Body.json(DatadogContracts13.V2.Integrations.ConfluentCloud.Accounts.Request.Update.self)
-    }
-}
-
-extension DatadogContracts13.V2.Integrations.ConfluentCloud.Accounts.Delete: HTTP.Acknowledged {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .delete
-        "api/v2/integrations/confluent-cloud/accounts"
-        \.accountId
-    }
-}
-
-extension DatadogContracts13.V2.Integrations.ConfluentCloud.Accounts {
+extension DatadogContracts13.V2.Team.Members {
     public enum Request {}
 }
 
-extension DatadogContracts13.V2.Integrations.ConfluentCloud.Accounts.Request {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Create: Hashable, Sendable, JSON.Coded {
-        public var data: Datadog.ConfluentAccountCreateRequestData
+extension DatadogContracts13.V2.Team.Members.Request {
+    @Form_Macros::Form(keys: .snake, arrays: .repeated)
+    public struct ListQuery: Hashable, Sendable, Form::Form.Coded {
+        @Named("filter[is_direct_only]")
+        public var filterIsDirectOnly: Bool?
+        @Named("filter[include_service_accounts]")
+        public var filterIncludeServiceAccounts: Bool?
+        @Named("filter[keyword]")
+        public var filterKeyword: String?
+        public var include: String?
+        public var sort: String?
+        @Named("page[number]")
+        public var pageNumber: Int64?
+        @Named("page[size]")
+        public var pageSize: Int64?
 
-        public init(data: Datadog.ConfluentAccountCreateRequestData) {
-            self.data = data
-        }
-    }
-}
-
-extension DatadogContracts13.V2.Integrations.ConfluentCloud.Accounts.Request {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Update: Hashable, Sendable, JSON.Coded {
-        public var data: Datadog.ConfluentAccountUpdateRequestData
-
-        public init(data: Datadog.ConfluentAccountUpdateRequestData) {
-            self.data = data
+        public init(
+            filterIsDirectOnly: Bool? = nil,
+            filterIncludeServiceAccounts: Bool? = nil,
+            filterKeyword: String? = nil,
+            include: String? = nil,
+            sort: String? = nil,
+            pageNumber: Int64? = nil,
+            pageSize: Int64? = nil
+        ) {
+            self.filterIsDirectOnly = filterIsDirectOnly
+            self.filterIncludeServiceAccounts = filterIncludeServiceAccounts
+            self.filterKeyword = filterKeyword
+            self.include = include
+            self.sort = sort
+            self.pageNumber = pageNumber
+            self.pageSize = pageSize
         }
     }
 }

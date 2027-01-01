@@ -1,72 +1,117 @@
 public import Datadog_Types
-public import Datadog_Types_17
-public import Datadog_Types_3
+public import Datadog_Types_14
+public import Datadog_Types_7
 public import HTTP
 public import HTTP_Router_Interface
 public import HTTP_Router_JSON
-public import HTTP_Router_Reply
 import IETF_RFC_9110
 public import Interface
 public import JSON
 public import JSON_Macros
 
-extension DatadogContracts14.V2.Metrics {
+extension DatadogContracts14.V1.Integration.Slack.Configuration.Accounts {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct HistoricalMetricsConfigurations: HistoricalMetricsConfigurations.Interface, Sendable {
+    public struct Channels: Channels.Interface, Sendable {
         public protocol Interface {
+            func list(accountName: String) async throws(Datadog.Failure) -> [Datadog.SlackIntegrationChannel]
             func create(
-                _ request: DatadogContracts14.V2.Metrics.HistoricalMetricsConfigurations.Request.Create
-            ) async throws(Datadog.Failure) -> HTTP.Reply.Message<HTTP.Reply.Nothing, Datadog.HistoricalMetricsConfigurationResponse>
-            func get(metricName: String) async throws(Datadog.Failure) -> Datadog.HistoricalMetricsConfigurationResponse
-            func delete(metricName: String) async throws(Datadog.Failure)
+                accountName: String,
+                _ request: DatadogContracts14.V1.Integration.Slack.Configuration.Accounts.Channels.Request.Create
+            ) async throws(Datadog.Failure) -> Datadog.SlackIntegrationChannel
+            func get(accountName: String, channelName: String) async throws(Datadog.Failure) -> Datadog.SlackIntegrationChannel
+            func update(
+                accountName: String,
+                channelName: String,
+                _ request: DatadogContracts14.V1.Integration.Slack.Configuration.Accounts.Channels.Request.Update
+            ) async throws(Datadog.Failure) -> Datadog.SlackIntegrationChannel
+            func delete(accountName: String, channelName: String) async throws(Datadog.Failure)
         }
     }
 }
 
-extension DatadogContracts14.V2.Metrics.HistoricalMetricsConfigurations: HTTP.Interface {}
+extension DatadogContracts14.V1.Integration.Slack.Configuration.Accounts.Channels: HTTP.Interface {}
 
-extension DatadogContracts14.V2.Metrics.HistoricalMetricsConfigurations.Create: HTTP.Operation {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .post
-        "api/v2/metrics/historical-metrics-configurations"
-        HTTP.Body.json(DatadogContracts14.V2.Metrics.HistoricalMetricsConfigurations.Request.Create.self)
-    }
-
-    public static var reply: HTTP.Reply.Answer<HTTP.Reply.Parts<HTTP.Reply.Nothing, HTTP.Reply.JSON<Datadog.HistoricalMetricsConfigurationResponse.Codec>>, Datadog.Failure.Refusal> {
-        .init(HTTP.Reply.Parts(HTTP.Reply.Nothing(), HTTP.Reply.JSON(Datadog.HistoricalMetricsConfigurationResponse.coder)), or: Datadog.Failure.refusal)
-    }
-}
-
-extension DatadogContracts14.V2.Metrics.HistoricalMetricsConfigurations.Get: HTTP.Operation {
+extension DatadogContracts14.V1.Integration.Slack.Configuration.Accounts.Channels.List: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
-        "api/v2/metrics/historical-metrics-configurations"
-        \.metricName
+        "api/v1/integration/slack/configuration/accounts"
+        \.accountName
+        "channels"
     }
 }
 
-extension DatadogContracts14.V2.Metrics.HistoricalMetricsConfigurations.Delete: HTTP.Acknowledged {
+extension DatadogContracts14.V1.Integration.Slack.Configuration.Accounts.Channels.Create: HTTP.Operation {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .post
+        "api/v1/integration/slack/configuration/accounts"
+        \.accountName
+        "channels"
+        HTTP.Body.json(DatadogContracts14.V1.Integration.Slack.Configuration.Accounts.Channels.Request.Create.self)
+    }
+}
+
+extension DatadogContracts14.V1.Integration.Slack.Configuration.Accounts.Channels.Get: HTTP.Operation {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .get
+        "api/v1/integration/slack/configuration/accounts"
+        \.accountName
+        "channels"
+        \.channelName
+    }
+}
+
+extension DatadogContracts14.V1.Integration.Slack.Configuration.Accounts.Channels.Update: HTTP.Operation {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .patch
+        "api/v1/integration/slack/configuration/accounts"
+        \.accountName
+        "channels"
+        \.channelName
+        HTTP.Body.json(DatadogContracts14.V1.Integration.Slack.Configuration.Accounts.Channels.Request.Update.self)
+    }
+}
+
+extension DatadogContracts14.V1.Integration.Slack.Configuration.Accounts.Channels.Delete: HTTP.Acknowledged {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .delete
-        "api/v2/metrics/historical-metrics-configurations"
-        \.metricName
+        "api/v1/integration/slack/configuration/accounts"
+        \.accountName
+        "channels"
+        \.channelName
     }
 }
 
-extension DatadogContracts14.V2.Metrics.HistoricalMetricsConfigurations {
+extension DatadogContracts14.V1.Integration.Slack.Configuration.Accounts.Channels {
     public enum Request {}
 }
 
-extension DatadogContracts14.V2.Metrics.HistoricalMetricsConfigurations.Request {
+extension DatadogContracts14.V1.Integration.Slack.Configuration.Accounts.Channels.Request {
     @Coded(keys: .snake, nulls: .omitted)
     public struct Create: Hashable, Sendable, JSON.Coded {
-        public var data: Datadog.HistoricalMetricsConfigurationCreateData
+        public var display: Datadog.SlackIntegrationChannelDisplay?
+        public var name: String?
 
-        public init(data: Datadog.HistoricalMetricsConfigurationCreateData) {
-            self.data = data
+        public init(display: Datadog.SlackIntegrationChannelDisplay? = nil, name: String? = nil) {
+            self.display = display
+            self.name = name
+        }
+    }
+}
+
+extension DatadogContracts14.V1.Integration.Slack.Configuration.Accounts.Channels.Request {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct Update: Hashable, Sendable, JSON.Coded {
+        public var display: Datadog.SlackIntegrationChannelDisplay?
+        public var name: String?
+
+        public init(display: Datadog.SlackIntegrationChannelDisplay? = nil, name: String? = nil) {
+            self.display = display
+            self.name = name
         }
     }
 }

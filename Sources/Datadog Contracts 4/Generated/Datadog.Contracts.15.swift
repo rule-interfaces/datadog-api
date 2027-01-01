@@ -1,50 +1,44 @@
-public import Coder
 public import Datadog_Types
-public import Datadog_Types_15
-import Form_IETF_RFC_4122
+public import Datadog_Types_17
+public import Datadog_Types_20
 public import HTTP
-import HTTP_Router_Form
 public import HTTP_Router_Interface
-import HTTP_Router_JSON
+public import HTTP_Router_JSON
 import IETF_RFC_9110
-public import IETF_RFC_9562
 public import Interface
 public import JSON
-import JSON_IETF_RFC_9562
 public import JSON_Macros
 
-extension DatadogContracts4.V2.AppBuilder.Apps {
+extension DatadogContracts4.V2.Fleet.Deployments {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct SelfService: SelfService.Interface, Sendable {
+    public struct Upgrade: Upgrade.Interface, Sendable {
         public protocol Interface {
-            func update(appId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>, _ request: DatadogContracts4.V2.AppBuilder.Apps.SelfService.Request.Update) async throws(Datadog.Failure)
+            func callAsFunction(_ request: DatadogContracts4.V2.Fleet.Deployments.Upgrade.RequestValues.CallAsFunction) async throws(Datadog.Failure) -> Datadog.FleetDeploymentV2CreateResponse
         }
     }
 }
 
-extension DatadogContracts4.V2.AppBuilder.Apps.SelfService: HTTP.Interface {}
+extension DatadogContracts4.V2.Fleet.Deployments.Upgrade: HTTP.Interface {}
 
-extension DatadogContracts4.V2.AppBuilder.Apps.SelfService.Update: HTTP.Acknowledged {
+extension DatadogContracts4.V2.Fleet.Deployments.Upgrade.Run: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
-        .patch
-        "api/v2/app-builder/apps"
-        HTTP.Segment.form(Coder::Coder.Text<IETF.RFC.`9562`.UUID>.self)
-        "self-service"
-        HTTP.Body.json(DatadogContracts4.V2.AppBuilder.Apps.SelfService.Request.Update.self)
+        .post
+        "api/v2/fleet/deployments/upgrade"
+        HTTP.Body.json(DatadogContracts4.V2.Fleet.Deployments.Upgrade.RequestValues.CallAsFunction.self)
     }
 }
 
-extension DatadogContracts4.V2.AppBuilder.Apps.SelfService {
-    public enum Request {}
+extension DatadogContracts4.V2.Fleet.Deployments.Upgrade {
+    public enum RequestValues {}
 }
 
-extension DatadogContracts4.V2.AppBuilder.Apps.SelfService.Request {
+extension DatadogContracts4.V2.Fleet.Deployments.Upgrade.RequestValues {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct Update: Hashable, Sendable, JSON.Coded {
-        public var data: Datadog.UpdateAppSelfServiceRequestData?
+    public struct CallAsFunction: Hashable, Sendable, JSON.Coded {
+        public var data: Datadog.FleetDeploymentPackageUpgradeV2Create
 
-        public init(data: Datadog.UpdateAppSelfServiceRequestData? = nil) {
+        public init(data: Datadog.FleetDeploymentPackageUpgradeV2Create) {
             self.data = data
         }
     }

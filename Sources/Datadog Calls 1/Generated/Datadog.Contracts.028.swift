@@ -1,11 +1,12 @@
 public import Datadog_Types
 
 extension Datadog.Path.V2.Agenthealth {
-    public struct Hosts: Sendable {
+    public struct Resource: Sendable {
         package let contract: DatadogContracts.API
+        package let resourceId: String
     }
 }
 
 extension Datadog.Path.V2.Agenthealth {
-    public var hosts: Datadog.Path.V2.Agenthealth.Hosts { .init(contract: contract) }
+    public func resource(_ resourceId: String) -> Datadog.Path.V2.Agenthealth.Resource { .init(contract: contract, resourceId: resourceId) }
 }

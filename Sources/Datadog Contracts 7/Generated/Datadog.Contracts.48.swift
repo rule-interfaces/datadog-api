@@ -1,55 +1,96 @@
+import Coder_Macros
 public import Datadog_Types
-public import Datadog_Types_10
-public import Datadog_Types_20
+public import Form
+public import Form_Macros
 public import HTTP
+public import HTTP_Router
+import HTTP_Router_Form
 public import HTTP_Router_Interface
-public import HTTP_Router_JSON
+public import HTTP_Router_Multipart
 import IETF_RFC_9110
 public import Interface
-public import JSON
-public import JSON_Macros
 
-extension DatadogContracts7.V2.Dora {
+extension DatadogContracts7.V2.LlmObs.V2.Datasets.Records {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Failures: Failures.Interface, Sendable {
+    public struct Upload: Upload.Interface, Sendable {
         public protocol Interface {
-            func create(_ request: DatadogContracts7.V2.Dora.Failures.Request.Create) async throws(Datadog.Failure) -> Datadog.DORAFailuresListResponse
-            func get(failureId: String) async throws(Datadog.Failure) -> Datadog.DORAFailureFetchResponse
+            func callAsFunction(
+                projectId: String,
+                datasetId: String,
+                _ query: DatadogContracts7.V2.LlmObs.V2.Datasets.Records.Upload.RequestValues.CallAsFunctionQuery,
+                _ request: DatadogContracts7.V2.LlmObs.V2.Datasets.Records.Upload.RequestValues.CallAsFunction
+            ) async throws(Datadog.Failure)
         }
     }
 }
 
-extension DatadogContracts7.V2.Dora.Failures: HTTP.Interface {}
+extension DatadogContracts7.V2.LlmObs.V2.Datasets.Records.Upload: HTTP.Interface {}
 
-extension DatadogContracts7.V2.Dora.Failures.Create: HTTP.Operation {
+extension DatadogContracts7.V2.LlmObs.V2.Datasets.Records.Upload.Run: HTTP.Acknowledged {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .post
-        "api/v2/dora/failures"
-        HTTP.Body.json(DatadogContracts7.V2.Dora.Failures.Request.Create.self)
+        "api/v2/llm-obs/v2"
+        \.projectId
+        "datasets"
+        \.datasetId
+        "records/upload"
+        HTTP.Query.form(DatadogContracts7.V2.LlmObs.V2.Datasets.Records.Upload.RequestValues.CallAsFunctionQuery.self)
+        HTTP.Body.multipart(DatadogContracts7.V2.LlmObs.V2.Datasets.Records.Upload.RequestValues.CallAsFunction.self)
     }
 }
 
-extension DatadogContracts7.V2.Dora.Failures.Get: HTTP.Operation {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .get
-        "api/v2/dora/failures"
-        \.failureId
+extension DatadogContracts7.V2.LlmObs.V2.Datasets.Records.Upload {
+    public enum RequestValues {}
+}
+
+extension DatadogContracts7.V2.LlmObs.V2.Datasets.Records.Upload.RequestValues {
+    @Form_Macros::Form(keys: .snake, arrays: .repeated)
+    public struct CallAsFunctionQuery: Hashable, Sendable, Form::Form.Coded {
+        public var deduplicate: Bool?
+        public var overwrite: Bool?
+        public var tags: [String]?
+        @Named("include[user_data]")
+        public var includeUserData: Bool?
+
+        public init(deduplicate: Bool? = nil, overwrite: Bool? = nil, tags: [String]? = nil, includeUserData: Bool? = nil) {
+            self.deduplicate = deduplicate
+            self.overwrite = overwrite
+            self.tags = tags
+            self.includeUserData = includeUserData
+        }
     }
 }
 
-extension DatadogContracts7.V2.Dora.Failures {
-    public enum Request {}
+extension DatadogContracts7.V2.LlmObs.V2.Datasets.Records.Upload.RequestValues {
+    public struct CallAsFunction: Hashable, Sendable, HTTP.Body.Multipart.Upload {
+        public var file: HTTP.Body.Multipart.File?
+
+        public init(file: HTTP.Body.Multipart.File? = nil) {
+            self.file = file
+        }
+    }
 }
 
-extension DatadogContracts7.V2.Dora.Failures.Request {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Create: Hashable, Sendable, JSON.Coded {
-        public var data: Datadog.DORAListFailuresRequestData
+extension DatadogContracts7.V2.LlmObs.V2.Datasets.Records.Upload.RequestValues.CallAsFunction {
+    public init?(values: Values, files: [String: [HTTP.Body.Multipart.File]]) {
+        self.init(file: files["file"]?.first)
+    }
 
-        public init(data: Datadog.DORAListFailuresRequestData) {
-            self.data = data
+    public var values: Values { .init() }
+
+    public var files: [String: [HTTP.Body.Multipart.File]] {
+        var parts: [String: [HTTP.Body.Multipart.File]] = [:]
+        parts["file"] = file.map { [$0] }
+        return parts
+    }
+}
+
+extension DatadogContracts7.V2.LlmObs.V2.Datasets.Records.Upload.RequestValues.CallAsFunction {
+    @Form_Macros::Form(keys: .snake, arrays: .repeated)
+    public struct Values: Hashable, Sendable, Form::Form.Coded {
+
+        public init() {
         }
     }
 }

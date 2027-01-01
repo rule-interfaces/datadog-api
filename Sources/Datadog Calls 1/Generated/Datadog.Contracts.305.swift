@@ -1,28 +1,21 @@
-import Datadog_Contracts_7
+import Datadog_Contracts_3
 public import Datadog_Types
-public import Datadog_Types_10
-public import Datadog_Types_16
-public import HTTP
-public import HTTP_Router_Reply
+public import Datadog_Types_24
 
-extension Datadog.Path.V2.Dora {
-    public struct Incident: Sendable {
+extension Datadog.Path.V2.Events.Config {
+    public struct Pipelines: Sendable {
         package let contract: DatadogContracts.API
     }
 }
 
-extension Datadog.Path.V2.Dora {
-    public var incident: Datadog.Path.V2.Dora.Incident { .init(contract: contract) }
+extension Datadog.Path.V2.Events.Config {
+    public var pipelines: Datadog.Path.V2.Events.Config.Pipelines { .init(contract: contract) }
 }
 
-extension Datadog.Path.V2.Dora.Incident {
-    @available(*, deprecated, message: "The description marks this call as deprecated.")
-    public func create(data: Datadog.DORAFailureRequestData) async throws(Datadog.Failure) -> Datadog.DORAFailureResponse {
-        try await self.contract.v2.dora.incident.create(DatadogContracts7.V2.Dora.Incident.Request.Create(data: data)).body
-    }
+extension Datadog.Path.V2.Events.Config.Pipelines {
+    public func list() async throws(Datadog.Failure) -> Datadog.EventPipelinesListResponse { try await self.contract.v2.events.config.pipelines.list() }
 
-    @available(*, deprecated, message: "The description marks this call as deprecated.")
-    public func createReply(data: Datadog.DORAFailureRequestData) async throws(Datadog.Failure) -> HTTP.Reply.Message<HTTP.Reply.Nothing, Datadog.DORAFailureResponse> {
-        try await self.contract.v2.dora.incident.create(DatadogContracts7.V2.Dora.Incident.Request.Create(data: data))
+    public func create(data: Datadog.EventPipelineCreateData) async throws(Datadog.Failure) -> Datadog.EventPipelineResponse {
+        try await self.contract.v2.events.config.pipelines.create(DatadogContracts3.V2.Events.Config.Pipelines.Request.Create(data: data))
     }
 }

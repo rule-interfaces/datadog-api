@@ -1,30 +1,20 @@
 public import Datadog_Calls_1
-import Datadog_Contracts_15
-public import Datadog_Types_24
+import Datadog_Contracts_11
+public import Datadog_Types_14
+public import Datadog_Types_19
 
-extension Datadog.Path.V2.OnCall {
-    public struct EscalationPolicy: Sendable {
+extension Datadog.Path.V2.SecurityMonitoring.Rules {
+    public struct Proposals: Sendable {
         package let contract: DatadogContracts.API
-        package let policyId: String
     }
 }
 
-extension Datadog.Path.V2.OnCall {
-    public func escalationPolicy(_ policyId: String) -> Datadog.Path.V2.OnCall.EscalationPolicy { .init(contract: contract, policyId: policyId) }
+extension Datadog.Path.V2.SecurityMonitoring.Rules {
+    public var proposals: Datadog.Path.V2.SecurityMonitoring.Rules.Proposals { .init(contract: contract) }
 }
 
-extension Datadog.Path.V2.OnCall.EscalationPolicy {
-    public func get(include: String? = nil) async throws(Datadog.Failure) -> Datadog.EscalationPolicy {
-        try await self.contract.v2.onCall.escalationPolicies.get(policyId: self.policyId, DatadogContracts15.V2.OnCall.EscalationPolicies.Request.GetQuery(include: include))
+extension Datadog.Path.V2.SecurityMonitoring.Rules.Proposals {
+    public func create(data: Datadog.SecurityMonitoringRuleProposalStartRequestData) async throws(Datadog.Failure) -> Datadog.SecurityMonitoringRuleProposalStartResponse {
+        try await self.contract.v2.securityMonitoring.rules.proposals.create(DatadogContracts11.V2.SecurityMonitoring.Rules.Proposals.Request.Create(data: data))
     }
-
-    public func replace(data: Datadog.EscalationPolicyUpdateRequestData, include: String? = nil) async throws(Datadog.Failure) -> Datadog.EscalationPolicy {
-        try await self.contract.v2.onCall.escalationPolicies.replace(
-            policyId: self.policyId,
-            DatadogContracts15.V2.OnCall.EscalationPolicies.Request.ReplaceQuery(include: include),
-            DatadogContracts15.V2.OnCall.EscalationPolicies.Request.Replace(data: data)
-        )
-    }
-
-    public func delete() async throws(Datadog.Failure) { try await self.contract.v2.onCall.escalationPolicies.delete(policyId: self.policyId) }
 }

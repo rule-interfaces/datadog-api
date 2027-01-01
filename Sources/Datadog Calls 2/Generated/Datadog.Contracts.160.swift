@@ -1,30 +1,47 @@
 public import Datadog_Calls_1
-import Datadog_Contracts_11
-public import Datadog_Types_21
+import Datadog_Contracts_7
 public import Datadog_Types_24
 
-extension Datadog.Path.V2.IntegrationInterfaces.OpenaiCompliance {
-    public struct Account: Sendable {
+extension Datadog.Path.V2.LlmObs.V1.Spans {
+    public struct Events: Sendable {
         package let contract: DatadogContracts.API
-        package let accountId: String
     }
 }
 
-extension Datadog.Path.V2.IntegrationInterfaces.OpenaiCompliance {
-    public func account(_ accountId: String) -> Datadog.Path.V2.IntegrationInterfaces.OpenaiCompliance.Account { .init(contract: contract, accountId: accountId) }
+extension Datadog.Path.V2.LlmObs.V1.Spans {
+    public var events: Datadog.Path.V2.LlmObs.V1.Spans.Events { .init(contract: contract) }
 }
 
-extension Datadog.Path.V2.IntegrationInterfaces.OpenaiCompliance.Account {
-    public func get() async throws(Datadog.Failure) -> Datadog.OpenAIComplianceIntegrationAccountResponse {
-        try await self.contract.v2.integrationInterfaces.openaiCompliance.accounts.get(accountId: self.accountId)
-    }
-
-    public func update(data: Datadog.OpenAIComplianceIntegrationAccountUpdateData) async throws(Datadog.Failure) -> Datadog.OpenAIComplianceIntegrationAccountResponse {
-        try await self.contract.v2.integrationInterfaces.openaiCompliance.accounts.update(
-            accountId: self.accountId,
-            DatadogContracts11.V2.IntegrationInterfaces.OpenaiCompliance.Accounts.Request.Update(data: data)
+extension Datadog.Path.V2.LlmObs.V1.Spans.Events {
+    public func list(
+        filterFrom: String? = nil,
+        filterTo: String? = nil,
+        filterQuery: String? = nil,
+        filterSpanId: String? = nil,
+        filterTraceId: String? = nil,
+        filterSpanKind: String? = nil,
+        filterSpanName: String? = nil,
+        filterMlApp: String? = nil,
+        pageLimit: Int64? = nil,
+        pageCursor: String? = nil,
+        sort: String? = nil,
+        includeAttachments: Bool? = nil
+    ) async throws(Datadog.Failure) -> Datadog.LLMObsSpansResponse {
+        try await self.contract.v2.llmObs.v1.spans.events.list(
+            DatadogContracts7.V2.LlmObs.V1.Spans.Events.Request.ListQuery(
+                filterFrom: filterFrom,
+                filterTo: filterTo,
+                filterQuery: filterQuery,
+                filterSpanId: filterSpanId,
+                filterTraceId: filterTraceId,
+                filterSpanKind: filterSpanKind,
+                filterSpanName: filterSpanName,
+                filterMlApp: filterMlApp,
+                pageLimit: pageLimit,
+                pageCursor: pageCursor,
+                sort: sort,
+                includeAttachments: includeAttachments
+            )
         )
     }
-
-    public func delete() async throws(Datadog.Failure) { try await self.contract.v2.integrationInterfaces.openaiCompliance.accounts.delete(accountId: self.accountId) }
 }

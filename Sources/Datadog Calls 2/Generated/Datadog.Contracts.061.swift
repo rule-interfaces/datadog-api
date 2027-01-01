@@ -1,29 +1,20 @@
 public import Datadog_Calls_1
-import Datadog_Contracts_9
-public import Datadog_Types_17
+import Datadog_Contracts_6
+public import Datadog_Types_15
+public import Datadog_Types_9
 
-extension Datadog.Path.V2.Governance.DetectionType {
-    public struct Detections: Sendable {
+extension Datadog.Path.V2.Integration.Aws {
+    public struct ValidateManagedPolicy: Sendable {
         package let contract: DatadogContracts.API
-        package let detectionType: String
     }
 }
 
-extension Datadog.Path.V2.Governance.DetectionType {
-    public var detections: Datadog.Path.V2.Governance.DetectionType.Detections { .init(contract: contract, detectionType: detectionType) }
+extension Datadog.Path.V2.Integration.Aws {
+    public var validateManagedPolicy: Datadog.Path.V2.Integration.Aws.ValidateManagedPolicy { .init(contract: contract) }
 }
 
-extension Datadog.Path.V2.Governance.DetectionType.Detections {
-    public func list(
-        filterState: String? = nil,
-        filterQuery: String? = nil,
-        sort: String? = nil,
-        pageNumber: Int64? = nil,
-        pageSize: Int64? = nil
-    ) async throws(Datadog.Failure) -> Datadog.GovernanceControlDetectionsResponse {
-        try await self.contract.v2.governance.control.detections.list(
-            detectionType: self.detectionType,
-            DatadogContracts9.V2.Governance.Control.Detections.Request.ListQuery(filterState: filterState, filterQuery: filterQuery, sort: sort, pageNumber: pageNumber, pageSize: pageSize)
-        )
+extension Datadog.Path.V2.Integration.Aws.ValidateManagedPolicy {
+    public func callAsFunction(data: Datadog.AWSManagedPolicyValidationRequestData) async throws(Datadog.Failure) -> Datadog.AWSManagedPolicyValidationResponse {
+        try await self.contract.v2.integration.aws.validateManagedPolicy(DatadogContracts6.V2.Integration.Aws.ValidateManagedPolicy.RequestValues.CallAsFunction(data: data))
     }
 }

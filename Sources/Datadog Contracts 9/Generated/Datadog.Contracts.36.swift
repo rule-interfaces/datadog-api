@@ -1,6 +1,7 @@
-import Coder_Macros
 public import Datadog_Types
-public import Datadog_Types_23
+public import Datadog_Types_16
+public import Datadog_Types_22
+public import Datadog_Types_9
 public import Form
 public import Form_Macros
 public import HTTP
@@ -9,40 +10,107 @@ public import HTTP_Router_Interface
 public import HTTP_Router_JSON
 import IETF_RFC_9110
 public import Interface
-import JSON
+public import JSON
+public import JSON_Macros
 
-extension DatadogContracts9.V2.Governance {
+extension DatadogContracts9.V2 {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Insights: Insights.Interface, Sendable {
+    public struct Providers: Providers.Interface, Sendable {
         public protocol Interface {
-            func list(_ query: DatadogContracts9.V2.Governance.Insights.Request.ListQuery) async throws(Datadog.Failure) -> Datadog.GovernanceInsightsResponse
+            var deletion: DatadogContracts9.V2.Providers.Deletion { get }
+            var modelValue: DatadogContracts9.V2.Providers.ModelValue { get }
+            var modelPricing: DatadogContracts9.V2.Providers.ModelPricing { get }
+            var models: DatadogContracts9.V2.Providers.Models { get }
+            func list() async throws(Datadog.Failure) -> Datadog.AiGatewayProviderListResponse
+            func create(_ request: DatadogContracts9.V2.Providers.Request.Create) async throws(Datadog.Failure) -> Datadog.AiGatewayProviderResponse
+            func get(id: String) async throws(Datadog.Failure) -> Datadog.AiGatewayProviderResponse
+            func update(id: String, _ request: DatadogContracts9.V2.Providers.Request.Update) async throws(Datadog.Failure) -> Datadog.AiGatewayProviderResponse
+            func delete(id: String, _ query: DatadogContracts9.V2.Providers.Request.DeleteQuery) async throws(Datadog.Failure)
         }
     }
 }
 
-extension DatadogContracts9.V2.Governance.Insights: HTTP.Interface {}
+extension DatadogContracts9.V2.Providers: HTTP.Interface {}
 
-extension DatadogContracts9.V2.Governance.Insights.List: HTTP.Operation {
+extension DatadogContracts9.V2.Providers.List: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
-        "api/v2/governance/insights"
-        HTTP.Query.form(DatadogContracts9.V2.Governance.Insights.Request.ListQuery.self)
+        "api/v2/providers"
     }
 }
 
-extension DatadogContracts9.V2.Governance.Insights {
+extension DatadogContracts9.V2.Providers.Create: HTTP.Operation {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .post
+        "api/v2/providers"
+        HTTP.Body.json(DatadogContracts9.V2.Providers.Request.Create.self)
+    }
+}
+
+extension DatadogContracts9.V2.Providers.Get: HTTP.Operation {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .get
+        "api/v2/providers"
+        \.id
+    }
+}
+
+extension DatadogContracts9.V2.Providers.Update: HTTP.Operation {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .patch
+        "api/v2/providers"
+        \.id
+        HTTP.Body.json(DatadogContracts9.V2.Providers.Request.Update.self)
+    }
+}
+
+extension DatadogContracts9.V2.Providers.Delete: HTTP.Acknowledged {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .delete
+        "api/v2/providers"
+        \.id
+        HTTP.Query.form(DatadogContracts9.V2.Providers.Request.DeleteQuery.self)
+    }
+}
+
+extension DatadogContracts9.V2.Providers {
     public enum Request {}
 }
 
-extension DatadogContracts9.V2.Governance.Insights.Request {
-    @Form_Macros::Form(keys: .snake, arrays: .repeated)
-    public struct ListQuery: Hashable, Sendable, Form::Form.Coded {
-        @Named("filter[product]")
-        public var filterProduct: [String]?
+extension DatadogContracts9.V2.Providers.Request {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct Create: Hashable, Sendable, JSON.Coded {
+        public var data: Datadog.AiGatewayProviderCreateData
 
-        public init(filterProduct: [String]? = nil) {
-            self.filterProduct = filterProduct
+        public init(data: Datadog.AiGatewayProviderCreateData) {
+            self.data = data
+        }
+    }
+}
+
+extension DatadogContracts9.V2.Providers.Request {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct Update: Hashable, Sendable, JSON.Coded {
+        public var data: Datadog.AiGatewayProviderUpdateData
+
+        public init(data: Datadog.AiGatewayProviderUpdateData) {
+            self.data = data
+        }
+    }
+}
+
+extension DatadogContracts9.V2.Providers.Request {
+    @Form_Macros::Form(keys: .snake, arrays: .repeated)
+    public struct DeleteQuery: Hashable, Sendable, Form::Form.Coded {
+        public var force: Bool?
+
+        public init(force: Bool? = nil) {
+            self.force = force
         }
     }
 }

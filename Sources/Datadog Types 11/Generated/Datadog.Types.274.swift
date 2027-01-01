@@ -5,15 +5,13 @@ public import JSON_Macros
 
 extension Datadog {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct HeatgridColorBin: Hashable, Sendable, JSON.Coded {
+    public struct HeatgridColorStop: Hashable, Sendable, JSON.Coded {
         public var color: Datadog.HeatgridColor
-        public var label: String?
-        public var lowerBound: Double?
+        public var position: Int64
 
-        public init(color: Datadog.HeatgridColor, label: String? = nil, lowerBound: Double? = nil) {
+        public init(color: Datadog.HeatgridColor, position: Int64) {
             self.color = color
-            self.label = label
-            self.lowerBound = lowerBound
+            self.position = position
         }
     }
 }

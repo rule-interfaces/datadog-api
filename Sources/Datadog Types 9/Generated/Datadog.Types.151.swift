@@ -4,24 +4,29 @@ public import JSON_Macros
 
 extension Datadog {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct AutomationRuleAction: Hashable, Sendable, JSON.Coded {
-        public var data: Datadog.AutomationRuleActionData
-        public var type: Datadog.AutomationRuleAction.TypeValue
+    public struct AutomationRuleTrigger: Hashable, Sendable, JSON.Coded {
+        public var type: Datadog.AutomationRuleTrigger.TypeValue
+        public var data: Datadog.AutomationRuleTriggerData?
 
-        public init(data: Datadog.AutomationRuleActionData, type: Datadog.AutomationRuleAction.TypeValue) {
-            self.data = data
+        public init(type: Datadog.AutomationRuleTrigger.TypeValue, data: Datadog.AutomationRuleTriggerData? = nil) {
             self.type = type
+            self.data = data
         }
     }
 }
 
-extension Datadog.AutomationRuleAction.TypeValue {
+extension Datadog.AutomationRuleTrigger.TypeValue {
     public init(rawValue: String) {
         self =
             switch rawValue {
-            case "EXECUTE_WORKFLOW": .executeWorkflow
-            case "ASSIGN_AGENT": .assignAgent
-            case "ROUTE_TO_INTEGRATION": .routeToIntegration
+            case "CASE_CREATED": .caseCreated
+            case "STATUS_TRANSITIONED": .statusTransitioned
+            case "ATTRIBUTE_VALUE_CHANGED": .attributeValueChanged
+            case "EVENT_CORRELATION_SIGNAL_CORRELATED": .eventCorrelationSignalCorrelated
+            case "CASE_REVIEW_APPROVED": .caseReviewApproved
+            case "COMMENT_ADDED": .commentAdded
+            case "CASE_MOVED_TO_PROJECT": .caseMovedToProject
+            case "CASE_UPDATED": .caseUpdated
             default: .other(rawValue)
             }
     }
@@ -30,19 +35,29 @@ extension Datadog.AutomationRuleAction.TypeValue {
 
     public var description: String {
         switch self {
-        case .executeWorkflow: "EXECUTE_WORKFLOW"
-        case .assignAgent: "ASSIGN_AGENT"
-        case .routeToIntegration: "ROUTE_TO_INTEGRATION"
+        case .caseCreated: "CASE_CREATED"
+        case .statusTransitioned: "STATUS_TRANSITIONED"
+        case .attributeValueChanged: "ATTRIBUTE_VALUE_CHANGED"
+        case .eventCorrelationSignalCorrelated: "EVENT_CORRELATION_SIGNAL_CORRELATED"
+        case .caseReviewApproved: "CASE_REVIEW_APPROVED"
+        case .commentAdded: "COMMENT_ADDED"
+        case .caseMovedToProject: "CASE_MOVED_TO_PROJECT"
+        case .caseUpdated: "CASE_UPDATED"
         case .other(let value): value
         }
     }
 }
 
-extension Datadog.AutomationRuleAction {
+extension Datadog.AutomationRuleTrigger {
     public enum TypeValue: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case executeWorkflow
-        case assignAgent
-        case routeToIntegration
+        case caseCreated
+        case statusTransitioned
+        case attributeValueChanged
+        case eventCorrelationSignalCorrelated
+        case caseReviewApproved
+        case commentAdded
+        case caseMovedToProject
+        case caseUpdated
         case other(String)
     }
 }

@@ -1,17 +1,11 @@
 public import Datadog_Calls_1
-import Datadog_Contracts_15
-public import Datadog_Types_18
 
-extension Datadog.Path.V2.OnCall {
-    public struct Teams: Sendable {
+extension Datadog.Path.V2.SecurityMonitoring.Rules.Hygiene {
+    public struct Actions: Sendable {
         package let contract: DatadogContracts.API
     }
 }
 
-extension Datadog.Path.V2.OnCall {
-    public var teams: Datadog.Path.V2.OnCall.Teams { .init(contract: contract) }
-}
-
-extension Datadog.Path.V2.OnCall.Teams {
-    public func list() async throws(Datadog.Failure) -> Datadog.OnCallTeamsResponse { try await self.contract.v2.onCall.teams.list() }
+extension Datadog.Path.V2.SecurityMonitoring.Rules.Hygiene {
+    public var actions: Datadog.Path.V2.SecurityMonitoring.Rules.Hygiene.Actions { .init(contract: contract) }
 }

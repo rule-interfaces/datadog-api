@@ -6,7 +6,7 @@ public import JSON_Macros
 
 extension Datadog {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct EntityV3QueueDatadog: Hashable, Sendable, JSON.Coded {
+    public struct EntityV3DatastoreDatadog: Hashable, Sendable, JSON.Coded {
         public var events: [Datadog.EntityV3DatadogEventItem]?
         public var logs: [Datadog.EntityV3DatadogLogItem]?
         @Named("performanceData")

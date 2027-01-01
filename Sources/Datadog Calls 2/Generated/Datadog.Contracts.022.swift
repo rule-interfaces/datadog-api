@@ -1,39 +1,22 @@
-public import Coder
 public import Datadog_Calls_1
-import Datadog_Contracts_9
-public import IETF_RFC_3339
-public import IETF_RFC_9562
+import Datadog_Contracts_5
+public import Datadog_Types_17
+public import Datadog_Types_24
 
-extension Datadog.Path.V2.FeatureFlags.History {
-    public struct Export: Sendable {
+extension Datadog.Path.V2.IntegrationInterfaces.GithubCosts {
+    public struct Accounts: Sendable {
         package let contract: DatadogContracts.API
     }
 }
 
-extension Datadog.Path.V2.FeatureFlags.History {
-    public var export: Datadog.Path.V2.FeatureFlags.History.Export { .init(contract: contract) }
+extension Datadog.Path.V2.IntegrationInterfaces.GithubCosts {
+    public var accounts: Datadog.Path.V2.IntegrationInterfaces.GithubCosts.Accounts { .init(contract: contract) }
 }
 
-extension Datadog.Path.V2.FeatureFlags.History.Export {
-    public func callAsFunction(
-        startDate: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
-        endDate: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
-        teams: [String]? = nil,
-        tags: [String]? = nil,
-        featureFlagId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil,
-        environmentId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil,
-        includeSuggestionEvents: Bool? = nil
-    ) async throws(Datadog.Failure) -> String {
-        try await self.contract.v2.featureFlags.history.export(
-            DatadogContracts9.V2.FeatureFlags.History.Export.RequestValues.CallAsFunctionQuery(
-                startDate: startDate,
-                endDate: endDate,
-                teams: teams,
-                tags: tags,
-                featureFlagId: featureFlagId,
-                environmentId: environmentId,
-                includeSuggestionEvents: includeSuggestionEvents
-            )
-        )
+extension Datadog.Path.V2.IntegrationInterfaces.GithubCosts.Accounts {
+    public func list() async throws(Datadog.Failure) -> Datadog.GitHubCostsIntegrationAccountsResponse { try await self.contract.v2.integrationInterfaces.githubCosts.accounts.list() }
+
+    public func create(data: Datadog.GitHubCostsIntegrationAccountCreateData) async throws(Datadog.Failure) -> Datadog.GitHubCostsIntegrationAccountResponse {
+        try await self.contract.v2.integrationInterfaces.githubCosts.accounts.create(DatadogContracts5.V2.IntegrationInterfaces.GithubCosts.Accounts.Request.Create(data: data))
     }
 }

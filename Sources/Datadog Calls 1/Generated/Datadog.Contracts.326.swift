@@ -1,22 +1,25 @@
-import Datadog_Contracts_8
+public import Coder
+import Datadog_Contracts_3
 public import Datadog_Types
-public import Datadog_Types_11
 public import Datadog_Types_16
+public import IETF_RFC_9562
 
-extension Datadog.Path.V2.Events.Config {
-    public struct PipelineOrder: Sendable {
+extension Datadog.Path.V2.Experiments.Holdout {
+    public struct Experiments: Sendable {
         package let contract: DatadogContracts.API
+        package let holdoutId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>
     }
 }
 
-extension Datadog.Path.V2.Events.Config {
-    public var pipelineOrder: Datadog.Path.V2.Events.Config.PipelineOrder { .init(contract: contract) }
+extension Datadog.Path.V2.Experiments.Holdout {
+    public var experiments: Datadog.Path.V2.Experiments.Holdout.Experiments { .init(contract: contract, holdoutId: holdoutId) }
 }
 
-extension Datadog.Path.V2.Events.Config.PipelineOrder {
-    public func get() async throws(Datadog.Failure) -> Datadog.EventPipelineOrderResponse { try await self.contract.v2.events.config.pipelineOrder.get() }
-
-    public func replace(data: Datadog.EventPipelineOrderUpdateData) async throws(Datadog.Failure) -> Datadog.EventPipelineOrderResponse {
-        try await self.contract.v2.events.config.pipelineOrder.replace(DatadogContracts8.V2.Events.Config.PipelineOrder.Request.Replace(data: data))
+extension Datadog.Path.V2.Experiments.Holdout.Experiments {
+    public func list(pageOffset: Int64? = nil, pageLimit: Int64? = nil) async throws(Datadog.Failure) -> Datadog.ExperimentsCoveredExperimentV2DTOArray {
+        try await self.contract.v2.experiments.holdouts.experiments.list(
+            holdoutId: self.holdoutId,
+            DatadogContracts3.V2.Experiments.Holdouts.Experiments.Request.ListQuery(pageOffset: pageOffset, pageLimit: pageLimit)
+        )
     }
 }

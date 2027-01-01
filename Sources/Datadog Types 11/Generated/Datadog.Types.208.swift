@@ -5,22 +5,22 @@ public import JSON_Macros
 
 extension Datadog {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ExperimentsDatadogPercentileAggregationInput: Hashable, Sendable, JSON.Coded {
-        public var datadogMetricMeasure: Datadog.ExperimentsDatadogPercentileMeasureInput
+    public struct ExperimentsWarehousePercentileAggregationInput: Hashable, Sendable, JSON.Coded {
         public var percentile: Double
+        public var warehouseMetricMeasure: Datadog.ExperimentsWarehouseMetricMeasure
+        public var datadogMetricMeasure: Datadog.ExperimentsNullableDatadogPercentileMeasureInput?
         public var propertyFilters: [[Datadog.ExperimentsPropertyFilterInput]]?
-        public var warehouseMetricMeasure: Datadog.ExperimentsNullableWarehouseMetricMeasureInput?
 
         public init(
-            datadogMetricMeasure: Datadog.ExperimentsDatadogPercentileMeasureInput,
             percentile: Double,
-            propertyFilters: [[Datadog.ExperimentsPropertyFilterInput]]? = nil,
-            warehouseMetricMeasure: Datadog.ExperimentsNullableWarehouseMetricMeasureInput? = nil
+            warehouseMetricMeasure: Datadog.ExperimentsWarehouseMetricMeasure,
+            datadogMetricMeasure: Datadog.ExperimentsNullableDatadogPercentileMeasureInput? = nil,
+            propertyFilters: [[Datadog.ExperimentsPropertyFilterInput]]? = nil
         ) {
-            self.datadogMetricMeasure = datadogMetricMeasure
             self.percentile = percentile
-            self.propertyFilters = propertyFilters
             self.warehouseMetricMeasure = warehouseMetricMeasure
+            self.datadogMetricMeasure = datadogMetricMeasure
+            self.propertyFilters = propertyFilters
         }
     }
 }

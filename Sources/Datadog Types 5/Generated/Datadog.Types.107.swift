@@ -4,15 +4,21 @@ public import JSON_Macros
 
 extension Datadog {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct MetricOrigin: Hashable, Sendable, JSON.Coded {
-        public var metricType: Int32?
-        public var product: Int32?
-        public var service: Int32?
+    public struct McpScanRequestDataAttributesLibrariesItems: Hashable, Sendable, JSON.Coded {
+        public var isDev: Bool
+        public var isDirect: Bool
+        public var packageManager: String
+        public var purl: String
+        public var exclusions: [String]?
+        public var targetFrameworks: [String]?
 
-        public init(metricType: Int32? = nil, product: Int32? = nil, service: Int32? = nil) {
-            self.metricType = metricType
-            self.product = product
-            self.service = service
+        public init(isDev: Bool, isDirect: Bool, packageManager: String, purl: String, exclusions: [String]? = nil, targetFrameworks: [String]? = nil) {
+            self.isDev = isDev
+            self.isDirect = isDirect
+            self.packageManager = packageManager
+            self.purl = purl
+            self.exclusions = exclusions
+            self.targetFrameworks = targetFrameworks
         }
     }
 }

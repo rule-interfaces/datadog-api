@@ -4,18 +4,20 @@ public import JSON_Macros
 
 extension Datadog {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct SecurityIaCCustomRuleValidationFinding: Hashable, Sendable, JSON.Coded {
+    public struct SecurityIaCCustomRuleValidationError: Hashable, Sendable, JSON.Coded {
+        public var code: String
+        public var endColumn: Int64
         public var endLine: Int64
-        public var resourceName: String
-        public var resourceType: String
-        public var searchKey: String
+        public var message: String
+        public var startColumn: Int64
         public var startLine: Int64
 
-        public init(endLine: Int64, resourceName: String, resourceType: String, searchKey: String, startLine: Int64) {
+        public init(code: String, endColumn: Int64, endLine: Int64, message: String, startColumn: Int64, startLine: Int64) {
+            self.code = code
+            self.endColumn = endColumn
             self.endLine = endLine
-            self.resourceName = resourceName
-            self.resourceType = resourceType
-            self.searchKey = searchKey
+            self.message = message
+            self.startColumn = startColumn
             self.startLine = startLine
         }
     }

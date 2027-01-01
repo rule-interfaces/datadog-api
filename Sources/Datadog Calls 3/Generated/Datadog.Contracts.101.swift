@@ -1,38 +1,24 @@
 public import Datadog_Calls_1
-import Datadog_Contracts_14
-public import Datadog_Types_19
-public import Datadog_Types_6
+import Datadog_Contracts_10
+public import Datadog_Types_20
+public import Datadog_Types_23
 
-extension Datadog.Path.V2.Logs.Config.RestrictionQuery {
-    public struct Roles: Sendable {
+extension Datadog.Path.V2.Security.Findings {
+    public struct Cases: Sendable {
         package let contract: DatadogContracts.API
-        package let restrictionQueryId: String
     }
 }
 
-extension Datadog.Path.V2.Logs.Config.RestrictionQuery {
-    public var roles: Datadog.Path.V2.Logs.Config.RestrictionQuery.Roles { .init(contract: contract, restrictionQueryId: restrictionQueryId) }
+extension Datadog.Path.V2.Security.Findings {
+    public var cases: Datadog.Path.V2.Security.Findings.Cases { .init(contract: contract) }
 }
 
-extension Datadog.Path.V2.Logs.Config.RestrictionQuery.Roles {
-    public func list(pageSize: Int64? = nil, pageNumber: Int64? = nil) async throws(Datadog.Failure) -> Datadog.RestrictionQueryRolesResponse {
-        try await self.contract.v2.logs.config.restrictionQueries.roles.list(
-            restrictionQueryId: self.restrictionQueryId,
-            DatadogContracts14.V2.Logs.Config.RestrictionQueries.Roles.Request.ListQuery(pageSize: pageSize, pageNumber: pageNumber)
-        )
+extension Datadog.Path.V2.Security.Findings.Cases {
+    public func create(data: [Datadog.CreateCaseRequestData]) async throws(Datadog.Failure) -> Datadog.FindingCaseResponseArray {
+        try await self.contract.v2.security.findings.casesValue.create(DatadogContracts10.V2.Security.Findings.CasesValue.Request.Create(data: data))
     }
 
-    public func create(data: Datadog.RelationshipToRoleData? = nil) async throws(Datadog.Failure) {
-        try await self.contract.v2.logs.config.restrictionQueries.roles.create(
-            restrictionQueryId: self.restrictionQueryId,
-            DatadogContracts14.V2.Logs.Config.RestrictionQueries.Roles.Request.Create(data: data)
-        )
-    }
-
-    public func delete(data: Datadog.RelationshipToRoleData? = nil) async throws(Datadog.Failure) {
-        try await self.contract.v2.logs.config.restrictionQueries.roles.delete(
-            restrictionQueryId: self.restrictionQueryId,
-            DatadogContracts14.V2.Logs.Config.RestrictionQueries.Roles.Request.Delete(data: data)
-        )
+    public func delete(data: Datadog.DetachCaseRequestData? = nil) async throws(Datadog.Failure) {
+        try await self.contract.v2.security.findings.casesValue.delete(DatadogContracts10.V2.Security.Findings.CasesValue.Request.Delete(data: data))
     }
 }

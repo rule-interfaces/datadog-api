@@ -1,29 +1,15 @@
-public import Datadog_Types
-public import Datadog_Types_17
 public import HTTP
 public import HTTP_Router_Interface
-public import HTTP_Router_JSON
-import IETF_RFC_9110
 public import Interface
-import JSON
 
-extension DatadogContracts6.V2.Cost.TagDescriptions {
+extension DatadogContracts6.V2.Integration {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Generate: Generate.Interface, Sendable {
+    public struct Statuspage: Statuspage.Interface, Sendable {
         public protocol Interface {
-            func get(tagKey: String) async throws(Datadog.Failure) -> Datadog.GenerateCostTagDescriptionResponse
+            var account: DatadogContracts6.V2.Integration.Statuspage.Account { get }
+            var urlSettings: DatadogContracts6.V2.Integration.Statuspage.UrlSettings { get }
         }
     }
 }
 
-extension DatadogContracts6.V2.Cost.TagDescriptions.Generate: HTTP.Interface {}
-
-extension DatadogContracts6.V2.Cost.TagDescriptions.Generate.Get: HTTP.Operation {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .get
-        "api/v2/cost/tag_descriptions"
-        \.tagKey
-        "generate"
-    }
-}
+extension DatadogContracts6.V2.Integration.Statuspage: HTTP.Interface {}

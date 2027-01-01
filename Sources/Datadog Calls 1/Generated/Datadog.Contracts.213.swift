@@ -1,20 +1,22 @@
-import Datadog_Contracts_6
+import Datadog_Contracts_2
 public import Datadog_Types
-public import Datadog_Types_20
+public import Datadog_Types_13
+public import Datadog_Types_18
 
-extension Datadog.Path.V2.Cost {
-    public struct TagKey: Sendable {
+extension Datadog.Path.V2.Csm.Ownership {
+    public struct Settings: Sendable {
         package let contract: DatadogContracts.API
-        package let tagKey: String
     }
 }
 
-extension Datadog.Path.V2.Cost {
-    public func tagKey(_ tagKey: String) -> Datadog.Path.V2.Cost.TagKey { .init(contract: contract, tagKey: tagKey) }
+extension Datadog.Path.V2.Csm.Ownership {
+    public var settings: Datadog.Path.V2.Csm.Ownership.Settings { .init(contract: contract) }
 }
 
-extension Datadog.Path.V2.Cost.TagKey {
-    public func get(filterMetric: String? = nil, pageSize: Int32? = nil) async throws(Datadog.Failure) -> Datadog.CostTagKeyResponse {
-        try await self.contract.v2.cost.tagKeys.get(tagKey: self.tagKey, DatadogContracts6.V2.Cost.TagKeys.Request.GetQuery(filterMetric: filterMetric, pageSize: pageSize))
+extension Datadog.Path.V2.Csm.Ownership.Settings {
+    public func get() async throws(Datadog.Failure) -> Datadog.OwnershipSettingsResponse { try await self.contract.v2.csm.ownership.settings.get() }
+
+    public func create(data: Datadog.OwnershipSettingsRequestData) async throws(Datadog.Failure) -> Datadog.OwnershipSettingsResponse {
+        try await self.contract.v2.csm.ownership.settings.create(DatadogContracts2.V2.Csm.Ownership.Settings.Request.Create(data: data))
     }
 }

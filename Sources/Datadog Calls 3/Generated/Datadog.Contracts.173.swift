@@ -1,14 +1,20 @@
-public import Coder
 public import Datadog_Calls_1
-public import IETF_RFC_9562
+import Datadog_Contracts_11
+public import Datadog_Types_22
 
-extension Datadog.Path.V2.Oauth2 {
-    public struct Client: Sendable {
+extension Datadog.Path.V2.SecurityMonitoring.EntityContext {
+    public struct Item: Sendable {
         package let contract: DatadogContracts.API
-        package let clientUuid: Coder::Coder.Text<IETF.RFC.`9562`.UUID>
+        package let id: String
     }
 }
 
-extension Datadog.Path.V2.Oauth2 {
-    public func client(_ clientUuid: Coder::Coder.Text<IETF.RFC.`9562`.UUID>) -> Datadog.Path.V2.Oauth2.Client { .init(contract: contract, clientUuid: clientUuid) }
+extension Datadog.Path.V2.SecurityMonitoring.EntityContext {
+    public func callAsFunction(_ id: String) -> Datadog.Path.V2.SecurityMonitoring.EntityContext.Item { .init(contract: contract, id: id) }
+}
+
+extension Datadog.Path.V2.SecurityMonitoring.EntityContext.Item {
+    public func get(from: String? = nil, to: String? = nil, asOf: String? = nil) async throws(Datadog.Failure) -> Datadog.SingleEntityContextResponse {
+        try await self.contract.v2.securityMonitoring.entityContext.get(id: self.id, DatadogContracts11.V2.SecurityMonitoring.EntityContext.Request.GetQuery(from: from, to: to, asOf: asOf))
+    }
 }

@@ -1,19 +1,40 @@
+public import Coder
 public import Datadog_Calls_1
-import Datadog_Contracts_13
-public import Datadog_Types_21
+public import Datadog_Calls_2
+import Datadog_Contracts_10
+public import Datadog_Types_19
+public import IETF_RFC_9562
 
-extension Datadog.Path.V2.LlmObs.V1.TopicDiscoveryRuns {
-    public struct Status: Sendable {
+extension Datadog.Path.V2.Rum.Replay.ViewershipHistory {
+    public struct Sessions: Sendable {
         package let contract: DatadogContracts.API
     }
 }
 
-extension Datadog.Path.V2.LlmObs.V1.TopicDiscoveryRuns {
-    public var status: Datadog.Path.V2.LlmObs.V1.TopicDiscoveryRuns.Status { .init(contract: contract) }
+extension Datadog.Path.V2.Rum.Replay.ViewershipHistory {
+    public var sessions: Datadog.Path.V2.Rum.Replay.ViewershipHistory.Sessions { .init(contract: contract) }
 }
 
-extension Datadog.Path.V2.LlmObs.V1.TopicDiscoveryRuns.Status {
-    public func get(configId: String) async throws(Datadog.Failure) -> Datadog.LLMObsPatternsRunStatusResponse {
-        try await self.contract.v2.llmObs.v1.topicDiscoveryRuns.status.get(DatadogContracts13.V2.LlmObs.V1.TopicDiscoveryRuns.Status.Request.GetQuery(configId: configId))
+extension Datadog.Path.V2.Rum.Replay.ViewershipHistory.Sessions {
+    public func list(
+        filterWatchedAtStart: Int64? = nil,
+        pageNumber: Int64? = nil,
+        filterCreatedBy: String? = nil,
+        filterWatchedAtEnd: Int64? = nil,
+        filterSessionIds: String? = nil,
+        pageSize: Int64? = nil,
+        filterApplicationId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil
+    ) async throws(Datadog.Failure) -> Datadog.ViewershipHistorySessionArray {
+        try await self.contract.v2.rum.replay.viewershipHistory.sessions.list(
+            DatadogContracts10.V2.Rum.Replay.ViewershipHistory.Sessions.Request.ListQuery(
+                filterWatchedAtStart: filterWatchedAtStart,
+                pageNumber: pageNumber,
+                filterCreatedBy: filterCreatedBy,
+                filterWatchedAtEnd: filterWatchedAtEnd,
+                filterSessionIds: filterSessionIds,
+                pageSize: pageSize,
+                filterApplicationId: filterApplicationId
+            )
+        )
     }
 }

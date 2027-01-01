@@ -4,18 +4,18 @@ public import JSON_Macros
 
 extension Datadog {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ServiceDefinitionV2Dot1MSTeams: Hashable, Sendable, JSON.Coded {
+    public struct ServiceDefinitionV2Dot1Slack: Hashable, Sendable, JSON.Coded {
         public var contact: String
-        public let type: Datadog.ServiceDefinitionV2Dot1MSTeams.TypeValue
+        public let type: Datadog.ServiceDefinitionV2Dot1Slack.TypeValue
         public var name: String?
 
         public init(contact: String, name: String? = nil) {
             self.contact = contact
             self.name = name
-            self.type = .microsoftTeams
+            self.type = .slack
         }
 
-        private init(contact: String, type: Datadog.ServiceDefinitionV2Dot1MSTeams.TypeValue, name: String?) {
+        private init(contact: String, type: Datadog.ServiceDefinitionV2Dot1Slack.TypeValue, name: String?) {
             self.contact = contact
             self.type = type
             self.name = name
@@ -23,12 +23,12 @@ extension Datadog {
     }
 }
 
-extension Datadog.ServiceDefinitionV2Dot1MSTeams.TypeValue {
+extension Datadog.ServiceDefinitionV2Dot1Slack.TypeValue {
     public var description: String { rawValue }
 }
 
-extension Datadog.ServiceDefinitionV2Dot1MSTeams {
+extension Datadog.ServiceDefinitionV2Dot1Slack {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case microsoftTeams = "microsoft-teams"
+        case slack
     }
 }

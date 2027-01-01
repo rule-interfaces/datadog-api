@@ -5,14 +5,14 @@ public import JSON_Macros
 
 extension Datadog {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct SelfServiceTriggerWrapper: Hashable, Sendable, JSON.Coded {
-        @Named("selfServiceTrigger")
-        public var selfServiceTrigger: JSON
+    public struct SoftwareCatalogTriggerWrapper: Hashable, Sendable, JSON.Coded {
+        @Named("softwareCatalogTrigger")
+        public var softwareCatalogTrigger: JSON
         @Named("startStepNames")
         public var startStepNames: [String]?
 
-        public init(selfServiceTrigger: JSON, startStepNames: [String]? = nil) {
-            self.selfServiceTrigger = selfServiceTrigger
+        public init(softwareCatalogTrigger: JSON, startStepNames: [String]? = nil) {
+            self.softwareCatalogTrigger = softwareCatalogTrigger
             self.startStepNames = startStepNames
         }
     }

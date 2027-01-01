@@ -1,24 +1,25 @@
-import Datadog_Contracts_8
+public import Coder
+import Datadog_Contracts_3
 public import Datadog_Types
-public import Datadog_Types_24
+public import Datadog_Types_17
+public import IETF_RFC_9562
 
-extension Datadog.Path.V2.Events.Config {
-    public struct Pipeline: Sendable {
+extension Datadog.Path.V2.Experiments.Holdout.Results {
+    public struct Refresh: Sendable {
         package let contract: DatadogContracts.API
-        package let pipelineId: String
+        package let holdoutId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>
     }
 }
 
-extension Datadog.Path.V2.Events.Config {
-    public func pipeline(_ pipelineId: String) -> Datadog.Path.V2.Events.Config.Pipeline { .init(contract: contract, pipelineId: pipelineId) }
+extension Datadog.Path.V2.Experiments.Holdout.Results {
+    public var refresh: Datadog.Path.V2.Experiments.Holdout.Results.Refresh { .init(contract: contract, holdoutId: holdoutId) }
 }
 
-extension Datadog.Path.V2.Events.Config.Pipeline {
-    public func get() async throws(Datadog.Failure) -> Datadog.EventPipelineResponse { try await self.contract.v2.events.config.pipelines.get(pipelineId: self.pipelineId) }
-
-    public func replace(data: Datadog.EventPipelineUpdateData) async throws(Datadog.Failure) -> Datadog.EventPipelineResponse {
-        try await self.contract.v2.events.config.pipelines.replace(pipelineId: self.pipelineId, DatadogContracts8.V2.Events.Config.Pipelines.Request.Replace(data: data))
+extension Datadog.Path.V2.Experiments.Holdout.Results.Refresh {
+    public func callAsFunction(fullRefresh: Bool? = nil) async throws(Datadog.Failure) -> Datadog.ExperimentsHoldoutResultsRefreshV2DTO {
+        try await self.contract.v2.experiments.holdouts.results.refresh(
+            holdoutId: self.holdoutId,
+            DatadogContracts3.V2.Experiments.Holdouts.Results.Refresh.RequestValues.CallAsFunctionQuery(fullRefresh: fullRefresh)
+        )
     }
-
-    public func delete() async throws(Datadog.Failure) { try await self.contract.v2.events.config.pipelines.delete(pipelineId: self.pipelineId) }
 }

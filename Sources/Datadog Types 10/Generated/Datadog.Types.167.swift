@@ -1,50 +1,34 @@
+public import Coder
 public import Datadog_Types_1
-public import Datadog_Types_2
+public import Datadog_Types_3
+public import IETF_RFC_3339
+public import IETF_RFC_9562
 public import JSON
+import JSON_IETF_RFC_3339
+import JSON_IETF_RFC_9562
 public import JSON_Macros
 
 extension Datadog {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct DdsqlTabularQueryResponseAttributes: Hashable, Sendable, JSON.Coded {
-        public var state: Datadog.DdsqlTabularQueryResponseAttributes.State
-        public var columns: [Datadog.DdsqlTabularQueryColumn]?
-        public var queryId: String?
-        public var warnings: [String]?
+    public struct DatasetAttributesResponse: Hashable, Sendable, JSON.Coded {
+        public var createdAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
+        public var createdBy: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
+        public var name: String?
+        public var principals: [String]?
+        public var productFilters: [Datadog.FiltersPerProduct]?
 
-        public init(state: Datadog.DdsqlTabularQueryResponseAttributes.State, columns: [Datadog.DdsqlTabularQueryColumn]? = nil, queryId: String? = nil, warnings: [String]? = nil) {
-            self.state = state
-            self.columns = columns
-            self.queryId = queryId
-            self.warnings = warnings
+        public init(
+            createdAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
+            createdBy: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil,
+            name: String? = nil,
+            principals: [String]? = nil,
+            productFilters: [Datadog.FiltersPerProduct]? = nil
+        ) {
+            self.createdAt = createdAt
+            self.createdBy = createdBy
+            self.name = name
+            self.principals = principals
+            self.productFilters = productFilters
         }
-    }
-}
-
-extension Datadog.DdsqlTabularQueryResponseAttributes.State {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "running": .running
-            case "completed": .completed
-            default: .other(rawValue)
-            }
-    }
-
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .running: "running"
-        case .completed: "completed"
-        case .other(let value): value
-        }
-    }
-}
-
-extension Datadog.DdsqlTabularQueryResponseAttributes {
-    public enum State: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case running
-        case completed
-        case other(String)
     }
 }

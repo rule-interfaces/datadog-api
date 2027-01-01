@@ -3,29 +3,47 @@ public import JSON
 public import JSON_Macros
 
 extension Datadog {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct RUMSdkConfigSerializedRegex: Hashable, Sendable, JSON.Coded {
-        public let rcSerializedType: Datadog.RUMSdkConfigSerializedRegex.RcSerializedType
-        public var value: String
+    @Coded(keys: .snake)
+    public struct ProductCatalogSKUPricingTier: Hashable, Sendable, JSON.Coded {
+        public var minUsageQuantity: Int64
+        public var price: String
+        public var pricingUnitType: Datadog.ProductCatalogSKUPricingTier.PricingUnitType
+        public var maxUsageQuantity: Int64?
 
-        public init(value: String) {
-            self.value = value
-            self.rcSerializedType = .regex
-        }
-
-        private init(rcSerializedType: Datadog.RUMSdkConfigSerializedRegex.RcSerializedType, value: String) {
-            self.rcSerializedType = rcSerializedType
-            self.value = value
+        public init(minUsageQuantity: Int64, price: String, pricingUnitType: Datadog.ProductCatalogSKUPricingTier.PricingUnitType, maxUsageQuantity: Int64? = nil) {
+            self.minUsageQuantity = minUsageQuantity
+            self.price = price
+            self.pricingUnitType = pricingUnitType
+            self.maxUsageQuantity = maxUsageQuantity
         }
     }
 }
 
-extension Datadog.RUMSdkConfigSerializedRegex.RcSerializedType {
-    public var description: String { rawValue }
+extension Datadog.ProductCatalogSKUPricingTier.PricingUnitType {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "block": .block
+            case "unit": .unit
+            default: .other(rawValue)
+            }
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .block: "block"
+        case .unit: "unit"
+        case .other(let value): value
+        }
+    }
 }
 
-extension Datadog.RUMSdkConfigSerializedRegex {
-    public enum RcSerializedType: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case regex
+extension Datadog.ProductCatalogSKUPricingTier {
+    public enum PricingUnitType: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case block
+        case unit
+        case other(String)
     }
 }

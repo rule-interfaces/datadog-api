@@ -7,19 +7,48 @@ public import JSON_Macros
 
 extension Datadog {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct VariantResponseAttributes: Hashable, Sendable, JSON.Coded {
-        public var key: String
-        public var name: String
-        public var value: String
-        public var createdAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
-        public var updatedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
+    public struct AttachmentDataAttributes: Hashable, Sendable, JSON.Coded {
+        public var attachment: Datadog.AttachmentDataAttributesAttachment?
+        public var attachmentType: Datadog.AttachmentDataAttributes.AttachmentType?
+        public var modified: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
 
-        public init(key: String, name: String, value: String, createdAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil, updatedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil) {
-            self.key = key
-            self.name = name
-            self.value = value
-            self.createdAt = createdAt
-            self.updatedAt = updatedAt
+        public init(
+            attachment: Datadog.AttachmentDataAttributesAttachment? = nil,
+            attachmentType: Datadog.AttachmentDataAttributes.AttachmentType? = nil,
+            modified: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil
+        ) {
+            self.attachment = attachment
+            self.attachmentType = attachmentType
+            self.modified = modified
         }
+    }
+}
+
+extension Datadog.AttachmentDataAttributes.AttachmentType {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "postmortem": .postmortem
+            case "link": .link
+            default: .other(rawValue)
+            }
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .postmortem: "postmortem"
+        case .link: "link"
+        case .other(let value): value
+        }
+    }
+}
+
+extension Datadog.AttachmentDataAttributes {
+    public enum AttachmentType: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case postmortem
+        case link
+        case other(String)
     }
 }

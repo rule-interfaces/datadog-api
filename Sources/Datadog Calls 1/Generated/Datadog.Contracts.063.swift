@@ -1,25 +1,19 @@
-import Datadog_Contracts_4
+import Datadog_Contracts_1
 public import Datadog_Types
-public import Datadog_Types_19
-public import Datadog_Types_22
+public import Datadog_Types_17
 
-extension Datadog.Path.V2.Apm.Config {
-    public struct RetentionFilter: Sendable {
+extension Datadog.Path.V2.AppBuilder {
+    public struct Blueprints: Sendable {
         package let contract: DatadogContracts.API
-        package let filterId: String
     }
 }
 
-extension Datadog.Path.V2.Apm.Config {
-    public func retentionFilter(_ filterId: String) -> Datadog.Path.V2.Apm.Config.RetentionFilter { .init(contract: contract, filterId: filterId) }
+extension Datadog.Path.V2.AppBuilder {
+    public var blueprints: Datadog.Path.V2.AppBuilder.Blueprints { .init(contract: contract) }
 }
 
-extension Datadog.Path.V2.Apm.Config.RetentionFilter {
-    public func get() async throws(Datadog.Failure) -> Datadog.RetentionFilterResponse { try await self.contract.v2.apm.config.retentionFilters.get(filterId: self.filterId) }
-
-    public func replace(data: Datadog.RetentionFilterUpdateData) async throws(Datadog.Failure) -> Datadog.RetentionFilterResponse {
-        try await self.contract.v2.apm.config.retentionFilters.replace(filterId: self.filterId, DatadogContracts4.V2.Apm.Config.RetentionFilters.Request.Replace(data: data))
+extension Datadog.Path.V2.AppBuilder.Blueprints {
+    public func list(limit: Int64? = nil, page: Int64? = nil) async throws(Datadog.Failure) -> Datadog.ListBlueprintsResponse {
+        try await self.contract.v2.appBuilder.blueprints.list(DatadogContracts1.V2.AppBuilder.Blueprints.Request.ListQuery(limit: limit, page: page))
     }
-
-    public func delete() async throws(Datadog.Failure) { try await self.contract.v2.apm.config.retentionFilters.delete(filterId: self.filterId) }
 }

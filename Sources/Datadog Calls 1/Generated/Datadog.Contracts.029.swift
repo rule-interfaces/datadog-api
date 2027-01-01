@@ -1,39 +1,19 @@
-import Datadog_Contracts_3
-public import Datadog_Types
-public import Datadog_Types_22
+public import Datadog_Contracts_1
+public import Datadog_Types_20
 
-extension Datadog.Path.V2.Agenthealth {
+extension Datadog.Path.V2.Agenthealth.Resource {
     public struct Issues: Sendable {
         package let contract: DatadogContracts.API
+        package let resourceId: String
     }
 }
 
-extension Datadog.Path.V2.Agenthealth {
-    public var issues: Datadog.Path.V2.Agenthealth.Issues { .init(contract: contract) }
+extension Datadog.Path.V2.Agenthealth.Resource {
+    public var issues: Datadog.Path.V2.Agenthealth.Resource.Issues { .init(contract: contract, resourceId: resourceId) }
 }
 
-extension Datadog.Path.V2.Agenthealth.Issues {
-    public func list(
-        countBy: String? = nil,
-        pageLimit: Int64? = nil,
-        pageOffset: Int64? = nil,
-        filterSeverity: String? = nil,
-        filterCategory: String? = nil,
-        filterIssueType: String? = nil,
-        filterResourceKind: String? = nil,
-        filterResourceId: String? = nil
-    ) async throws(Datadog.Failure) -> Datadog.AgentHealthIssuesResponse {
-        try await self.contract.v2.agenthealth.issues.list(
-            DatadogContracts3.V2.Agenthealth.Issues.Request.ListQuery(
-                countBy: countBy,
-                pageLimit: pageLimit,
-                pageOffset: pageOffset,
-                filterSeverity: filterSeverity,
-                filterCategory: filterCategory,
-                filterIssueType: filterIssueType,
-                filterResourceKind: filterResourceKind,
-                filterResourceId: filterResourceId
-            )
-        )
+extension Datadog.Path.V2.Agenthealth.Resource.Issues {
+    public func list(agentType: DatadogContracts1.V2.Agenthealth.Hosts.Issues.Request.ListQuery.AgentType? = nil) async throws(Datadog.Failure) -> Datadog.AgentHealthHostIssuesResponse {
+        try await self.contract.v2.agenthealth.hosts.issues.list(resourceId: self.resourceId, DatadogContracts1.V2.Agenthealth.Hosts.Issues.Request.ListQuery(agentType: agentType))
     }
 }

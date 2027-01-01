@@ -4,18 +4,32 @@ public import JSON
 public import JSON_Macros
 
 extension Datadog {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct GovernanceInsightAuditQuery: Hashable, Sendable, JSON.Coded {
-        public var compute: Datadog.GovernanceInsightAuditCompute
-        public var indexes: [String]
-        public var query: String
-        public var source: String
+    @Coded(keys: .snake)
+    public struct GovernanceControlParameterDefinition: Hashable, Sendable, JSON.Coded {
+        public var description: String
+        public var displayName: String
+        public var name: String
+        public var required: Bool
+        public var type: String
+        public var defaultValue: JSON?
+        public var supportedValues: [Datadog.GovernanceControlSupportedValue]?
 
-        public init(compute: Datadog.GovernanceInsightAuditCompute, indexes: [String], query: String, source: String) {
-            self.compute = compute
-            self.indexes = indexes
-            self.query = query
-            self.source = source
+        public init(
+            description: String,
+            displayName: String,
+            name: String,
+            required: Bool,
+            type: String,
+            defaultValue: JSON? = nil,
+            supportedValues: [Datadog.GovernanceControlSupportedValue]? = nil
+        ) {
+            self.description = description
+            self.displayName = displayName
+            self.name = name
+            self.required = required
+            self.type = type
+            self.defaultValue = defaultValue
+            self.supportedValues = supportedValues
         }
     }
 }

@@ -4,21 +4,19 @@ public import JSON_Macros
 
 extension Datadog {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct SecurityMonitoringAzureAppRegistration: Hashable, Sendable, JSON.Coded {
-        public var clientId: String
-        public var errorCount: Int64
+    public struct SecurityMonitoringAWSIdentityCenterAWSAccount: Hashable, Sendable, JSON.Coded {
+        public var accountConfigId: String
+        public var accountId: String
+        public var accountName: String
+        public var collectingUsers: Bool
         public var resourceCollectionEnabled: Bool
-        public var subscriptionCount: Int64
-        public var tenantId: String
-        public var displayName: String?
 
-        public init(clientId: String, errorCount: Int64, resourceCollectionEnabled: Bool, subscriptionCount: Int64, tenantId: String, displayName: String? = nil) {
-            self.clientId = clientId
-            self.errorCount = errorCount
+        public init(accountConfigId: String, accountId: String, accountName: String, collectingUsers: Bool, resourceCollectionEnabled: Bool) {
+            self.accountConfigId = accountConfigId
+            self.accountId = accountId
+            self.accountName = accountName
+            self.collectingUsers = collectingUsers
             self.resourceCollectionEnabled = resourceCollectionEnabled
-            self.subscriptionCount = subscriptionCount
-            self.tenantId = tenantId
-            self.displayName = displayName
         }
     }
 }

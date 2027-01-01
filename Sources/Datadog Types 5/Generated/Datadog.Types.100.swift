@@ -6,16 +6,20 @@ import JSON_IETF_RFC_3339
 public import JSON_Macros
 
 extension Datadog {
-    @Coded(keys: .snake)
-    public struct OrgAuthorizedClientAttributes: Hashable, Sendable, JSON.Coded {
-        public var disabled: Bool
-        public var userCount: Int64
-        public var lastExercised: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct OrgConfigReadAttributes: Hashable, Sendable, JSON.Coded {
+        public var description: String
+        public var name: String
+        public var value: JSON
+        public var valueType: String
+        public var modifiedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
 
-        public init(disabled: Bool, userCount: Int64, lastExercised: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil) {
-            self.disabled = disabled
-            self.userCount = userCount
-            self.lastExercised = lastExercised
+        public init(description: String, name: String, value: JSON, valueType: String, modifiedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil) {
+            self.description = description
+            self.name = name
+            self.value = value
+            self.valueType = valueType
+            self.modifiedAt = modifiedAt
         }
     }
 }

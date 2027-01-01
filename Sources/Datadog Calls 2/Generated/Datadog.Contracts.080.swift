@@ -1,22 +1,22 @@
-public import Coder
 public import Datadog_Calls_1
-import Datadog_Contracts_10
-public import Datadog_Types_23
-public import IETF_RFC_9562
+import Datadog_Contracts_6
+public import Datadog_Types_17
+public import Datadog_Types_24
 
-extension Datadog.Path.V2.Gpu.Benchmarks.Sweep {
-    public struct Compare: Sendable {
+extension Datadog.Path.V2.Integration.Jira {
+    public struct IssueTemplates: Sendable {
         package let contract: DatadogContracts.API
-        package let sweepId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>
     }
 }
 
-extension Datadog.Path.V2.Gpu.Benchmarks.Sweep {
-    public var compare: Datadog.Path.V2.Gpu.Benchmarks.Sweep.Compare { .init(contract: contract, sweepId: sweepId) }
+extension Datadog.Path.V2.Integration.Jira {
+    public var issueTemplates: Datadog.Path.V2.Integration.Jira.IssueTemplates { .init(contract: contract) }
 }
 
-extension Datadog.Path.V2.Gpu.Benchmarks.Sweep.Compare {
-    public func get(with: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil) async throws(Datadog.Failure) -> Datadog.GpuBenchmarkSweepComparisonResponse {
-        try await self.contract.v2.gpu.benchmarks.sweeps.compare.get(sweepId: self.sweepId, DatadogContracts10.V2.Gpu.Benchmarks.Sweeps.Compare.Request.GetQuery(with: with))
+extension Datadog.Path.V2.Integration.Jira.IssueTemplates {
+    public func list() async throws(Datadog.Failure) -> Datadog.JiraIssueTemplatesResponse { try await self.contract.v2.integration.jira.issueTemplates.list() }
+
+    public func create(data: Datadog.JiraIssueTemplateCreateRequestData? = nil) async throws(Datadog.Failure) -> Datadog.JiraIssueTemplateResponse {
+        try await self.contract.v2.integration.jira.issueTemplates.create(DatadogContracts6.V2.Integration.Jira.IssueTemplates.Request.Create(data: data))
     }
 }

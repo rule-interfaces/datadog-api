@@ -1,6 +1,6 @@
 public import Datadog_Types
-public import Datadog_Types_16
-public import Datadog_Types_24
+public import Datadog_Types_14
+public import Datadog_Types_22
 public import HTTP
 public import HTTP_Router_Interface
 public import HTTP_Router_JSON
@@ -9,92 +9,93 @@ public import Interface
 public import JSON
 public import JSON_Macros
 
-extension DatadogContracts11.V2.IntegrationInterfaces.ClaudeCompliance {
+extension DatadogContracts11.V2.SecurityMonitoring.Configuration {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Accounts: Accounts.Interface, Sendable {
+    public struct CriticalAssets: CriticalAssets.Interface, Sendable {
         public protocol Interface {
-            func list() async throws(Datadog.Failure) -> Datadog.ClaudeComplianceIntegrationAccountsResponse
+            var rules: DatadogContracts11.V2.SecurityMonitoring.Configuration.CriticalAssets.Rules { get }
+            func list() async throws(Datadog.Failure) -> Datadog.SecurityMonitoringCriticalAssetsResponse
             func create(
-                _ request: DatadogContracts11.V2.IntegrationInterfaces.ClaudeCompliance.Accounts.Request.Create
-            ) async throws(Datadog.Failure) -> Datadog.ClaudeComplianceIntegrationAccountResponse
-            func get(accountId: String) async throws(Datadog.Failure) -> Datadog.ClaudeComplianceIntegrationAccountResponse
+                _ request: DatadogContracts11.V2.SecurityMonitoring.Configuration.CriticalAssets.Request.Create
+            ) async throws(Datadog.Failure) -> Datadog.SecurityMonitoringCriticalAssetResponse
+            func get(criticalAssetId: String) async throws(Datadog.Failure) -> Datadog.SecurityMonitoringCriticalAssetResponse
             func update(
-                accountId: String,
-                _ request: DatadogContracts11.V2.IntegrationInterfaces.ClaudeCompliance.Accounts.Request.Update
-            ) async throws(Datadog.Failure) -> Datadog.ClaudeComplianceIntegrationAccountResponse
-            func delete(accountId: String) async throws(Datadog.Failure)
+                criticalAssetId: String,
+                _ request: DatadogContracts11.V2.SecurityMonitoring.Configuration.CriticalAssets.Request.Update
+            ) async throws(Datadog.Failure) -> Datadog.SecurityMonitoringCriticalAssetResponse
+            func delete(criticalAssetId: String) async throws(Datadog.Failure)
         }
     }
 }
 
-extension DatadogContracts11.V2.IntegrationInterfaces.ClaudeCompliance.Accounts: HTTP.Interface {}
+extension DatadogContracts11.V2.SecurityMonitoring.Configuration.CriticalAssets: HTTP.Interface {}
 
-extension DatadogContracts11.V2.IntegrationInterfaces.ClaudeCompliance.Accounts.List: HTTP.Operation {
+extension DatadogContracts11.V2.SecurityMonitoring.Configuration.CriticalAssets.List: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
-        "api/v2/integration-interfaces/claude-compliance/accounts"
+        "api/v2/security_monitoring/configuration/critical_assets"
     }
 }
 
-extension DatadogContracts11.V2.IntegrationInterfaces.ClaudeCompliance.Accounts.Create: HTTP.Operation {
+extension DatadogContracts11.V2.SecurityMonitoring.Configuration.CriticalAssets.Create: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .post
-        "api/v2/integration-interfaces/claude-compliance/accounts"
-        HTTP.Body.json(DatadogContracts11.V2.IntegrationInterfaces.ClaudeCompliance.Accounts.Request.Create.self)
+        "api/v2/security_monitoring/configuration/critical_assets"
+        HTTP.Body.json(DatadogContracts11.V2.SecurityMonitoring.Configuration.CriticalAssets.Request.Create.self)
     }
 }
 
-extension DatadogContracts11.V2.IntegrationInterfaces.ClaudeCompliance.Accounts.Get: HTTP.Operation {
+extension DatadogContracts11.V2.SecurityMonitoring.Configuration.CriticalAssets.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
-        "api/v2/integration-interfaces/claude-compliance/accounts"
-        \.accountId
+        "api/v2/security_monitoring/configuration/critical_assets"
+        \.criticalAssetId
     }
 }
 
-extension DatadogContracts11.V2.IntegrationInterfaces.ClaudeCompliance.Accounts.Update: HTTP.Operation {
+extension DatadogContracts11.V2.SecurityMonitoring.Configuration.CriticalAssets.Update: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .patch
-        "api/v2/integration-interfaces/claude-compliance/accounts"
-        \.accountId
-        HTTP.Body.json(DatadogContracts11.V2.IntegrationInterfaces.ClaudeCompliance.Accounts.Request.Update.self)
+        "api/v2/security_monitoring/configuration/critical_assets"
+        \.criticalAssetId
+        HTTP.Body.json(DatadogContracts11.V2.SecurityMonitoring.Configuration.CriticalAssets.Request.Update.self)
     }
 }
 
-extension DatadogContracts11.V2.IntegrationInterfaces.ClaudeCompliance.Accounts.Delete: HTTP.Acknowledged {
+extension DatadogContracts11.V2.SecurityMonitoring.Configuration.CriticalAssets.Delete: HTTP.Acknowledged {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .delete
-        "api/v2/integration-interfaces/claude-compliance/accounts"
-        \.accountId
+        "api/v2/security_monitoring/configuration/critical_assets"
+        \.criticalAssetId
     }
 }
 
-extension DatadogContracts11.V2.IntegrationInterfaces.ClaudeCompliance.Accounts {
+extension DatadogContracts11.V2.SecurityMonitoring.Configuration.CriticalAssets {
     public enum Request {}
 }
 
-extension DatadogContracts11.V2.IntegrationInterfaces.ClaudeCompliance.Accounts.Request {
+extension DatadogContracts11.V2.SecurityMonitoring.Configuration.CriticalAssets.Request {
     @Coded(keys: .snake, nulls: .omitted)
     public struct Create: Hashable, Sendable, JSON.Coded {
-        public var data: Datadog.ClaudeComplianceIntegrationAccountCreateData
+        public var data: Datadog.SecurityMonitoringCriticalAssetCreateData
 
-        public init(data: Datadog.ClaudeComplianceIntegrationAccountCreateData) {
+        public init(data: Datadog.SecurityMonitoringCriticalAssetCreateData) {
             self.data = data
         }
     }
 }
 
-extension DatadogContracts11.V2.IntegrationInterfaces.ClaudeCompliance.Accounts.Request {
+extension DatadogContracts11.V2.SecurityMonitoring.Configuration.CriticalAssets.Request {
     @Coded(keys: .snake, nulls: .omitted)
     public struct Update: Hashable, Sendable, JSON.Coded {
-        public var data: Datadog.ClaudeComplianceIntegrationAccountUpdateData
+        public var data: Datadog.SecurityMonitoringCriticalAssetUpdateData
 
-        public init(data: Datadog.ClaudeComplianceIntegrationAccountUpdateData) {
+        public init(data: Datadog.SecurityMonitoringCriticalAssetUpdateData) {
             self.data = data
         }
     }

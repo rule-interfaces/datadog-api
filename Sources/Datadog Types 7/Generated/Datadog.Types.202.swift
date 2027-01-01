@@ -5,61 +5,39 @@ public import JSON_Macros
 
 extension Datadog {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct SecurityEntityIdentityAttributes: Hashable, Sendable, JSON.Coded {
-        @Named("accountStatus")
-        public var accountStatus: [String]?
-        @Named("accountStatusDetail")
-        public var accountStatusDetail: [String]?
-        @Named("creationTime")
-        public var creationTime: [Int64]?
-        public var department: [String]?
-        @Named("identitySource")
-        public var identitySource: [String]?
-        @Named("jobTitle")
-        public var jobTitle: [String]?
-        @Named("lastPasswordChange")
-        public var lastPasswordChange: [Int64]?
-        @Named("lastSeen")
-        public var lastSeen: [Int64]?
-        @Named("mfaEnforced")
-        public var mfaEnforced: [String]?
-        @Named("mfaEnrolled")
-        public var mfaEnrolled: [String]?
-        @Named("officeLocation")
-        public var officeLocation: [String]?
-        @Named("principalId")
-        public var principalId: String?
-        @Named("userType")
-        public var userType: [String]?
+    public struct SecurityEntityMetadata: Hashable, Sendable, JSON.Coded {
+        public var environments: [String]
+        @Named("mitreTactics")
+        public var mitreTactics: [String]
+        @Named("mitreTechniques")
+        public var mitreTechniques: [String]
+        public var services: [String]
+        public var sources: [String]
+        @Named("accountID")
+        public var accountId: String?
+        @Named("projectID")
+        public var projectId: String?
+        @Named("subscriptionID")
+        public var subscriptionId: String?
 
         public init(
-            accountStatus: [String]? = nil,
-            accountStatusDetail: [String]? = nil,
-            creationTime: [Int64]? = nil,
-            department: [String]? = nil,
-            identitySource: [String]? = nil,
-            jobTitle: [String]? = nil,
-            lastPasswordChange: [Int64]? = nil,
-            lastSeen: [Int64]? = nil,
-            mfaEnforced: [String]? = nil,
-            mfaEnrolled: [String]? = nil,
-            officeLocation: [String]? = nil,
-            principalId: String? = nil,
-            userType: [String]? = nil
+            environments: [String],
+            mitreTactics: [String],
+            mitreTechniques: [String],
+            services: [String],
+            sources: [String],
+            accountId: String? = nil,
+            projectId: String? = nil,
+            subscriptionId: String? = nil
         ) {
-            self.accountStatus = accountStatus
-            self.accountStatusDetail = accountStatusDetail
-            self.creationTime = creationTime
-            self.department = department
-            self.identitySource = identitySource
-            self.jobTitle = jobTitle
-            self.lastPasswordChange = lastPasswordChange
-            self.lastSeen = lastSeen
-            self.mfaEnforced = mfaEnforced
-            self.mfaEnrolled = mfaEnrolled
-            self.officeLocation = officeLocation
-            self.principalId = principalId
-            self.userType = userType
+            self.environments = environments
+            self.mitreTactics = mitreTactics
+            self.mitreTechniques = mitreTechniques
+            self.services = services
+            self.sources = sources
+            self.accountId = accountId
+            self.projectId = projectId
+            self.subscriptionId = subscriptionId
         }
     }
 }

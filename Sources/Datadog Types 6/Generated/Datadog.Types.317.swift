@@ -1,20 +1,45 @@
+import Coder_Macros
 public import Datadog_Types_1
 public import JSON
 public import JSON_Macros
 
 extension Datadog {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ProcessQueryDefinition: Hashable, Sendable, JSON.Coded {
-        public var metric: String
-        public var filterBy: [String]?
-        public var limit: Int64?
-        public var searchBy: String?
+    public struct ReadinessGate: Hashable, Sendable, JSON.Coded {
+        @Named("thresholdType")
+        public var thresholdType: Datadog.ReadinessGate.ThresholdType
 
-        public init(metric: String, filterBy: [String]? = nil, limit: Int64? = nil, searchBy: String? = nil) {
-            self.metric = metric
-            self.filterBy = filterBy
-            self.limit = limit
-            self.searchBy = searchBy
+        public init(thresholdType: Datadog.ReadinessGate.ThresholdType) {
+            self.thresholdType = thresholdType
         }
+    }
+}
+
+extension Datadog.ReadinessGate.ThresholdType {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "ANY": .any
+            case "ALL": .all
+            default: .other(rawValue)
+            }
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .any: "ANY"
+        case .all: "ALL"
+        case .other(let value): value
+        }
+    }
+}
+
+extension Datadog.ReadinessGate {
+    public enum ThresholdType: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case any
+        case all
+        case other(String)
     }
 }

@@ -1,20 +1,22 @@
 public import Datadog_Calls_1
-import Datadog_Contracts_16
-public import Datadog_Types_17
-public import Datadog_Types_23
+import Datadog_Contracts_11
 
-extension Datadog.Path.V2.ProductAnalytics.Accounts {
-    public struct FacetInfo: Sendable {
+extension Datadog.Path.V2.SecurityMonitoring.Dataset {
+    public struct VersionHistory: Sendable {
         package let contract: DatadogContracts.API
+        package let datasetId: String
     }
 }
 
-extension Datadog.Path.V2.ProductAnalytics.Accounts {
-    public var facetInfo: Datadog.Path.V2.ProductAnalytics.Accounts.FacetInfo { .init(contract: contract) }
+extension Datadog.Path.V2.SecurityMonitoring.Dataset {
+    public var versionHistory: Datadog.Path.V2.SecurityMonitoring.Dataset.VersionHistory { .init(contract: contract, datasetId: datasetId) }
 }
 
-extension Datadog.Path.V2.ProductAnalytics.Accounts.FacetInfo {
-    public func create(data: Datadog.FacetInfoRequestData? = nil) async throws(Datadog.Failure) -> Datadog.FacetInfoResponse {
-        try await self.contract.v2.productAnalytics.accounts.facetInfo.create(DatadogContracts16.V2.ProductAnalytics.Accounts.FacetInfo.Request.Create(data: data))
+extension Datadog.Path.V2.SecurityMonitoring.Dataset.VersionHistory {
+    public func get(pageSize: Int64? = nil, pageNumber: Int64? = nil) async throws(Datadog.Failure) -> Datadog.SecurityMonitoringDatasetVersionHistoryResponse {
+        try await self.contract.v2.securityMonitoring.datasets.versionHistory.get(
+            datasetId: self.datasetId,
+            DatadogContracts11.V2.SecurityMonitoring.Datasets.VersionHistory.Request.GetQuery(pageSize: pageSize, pageNumber: pageNumber)
+        )
     }
 }

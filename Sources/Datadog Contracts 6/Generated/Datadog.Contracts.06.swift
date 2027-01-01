@@ -1,45 +1,27 @@
 public import Datadog_Types
-public import Datadog_Types_20
-public import Datadog_Types_9
+public import Datadog_Types_15
 public import HTTP
 public import HTTP_Router_Interface
 public import HTTP_Router_JSON
 import IETF_RFC_9110
 public import Interface
-public import JSON
-public import JSON_Macros
+import JSON
 
-extension DatadogContracts6.V2.CodeCoverage.Branch {
+extension DatadogContracts6.V2.Integration.Aws {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Summary: Summary.Interface, Sendable {
+    public struct GenerateNewExternalId: GenerateNewExternalId.Interface, Sendable {
         public protocol Interface {
-            func create(_ request: DatadogContracts6.V2.CodeCoverage.Branch.Summary.Request.Create) async throws(Datadog.Failure) -> Datadog.CoverageSummaryResponse
+            func callAsFunction() async throws(Datadog.Failure) -> Datadog.AWSNewExternalIDResponse
         }
     }
 }
 
-extension DatadogContracts6.V2.CodeCoverage.Branch.Summary: HTTP.Interface {}
+extension DatadogContracts6.V2.Integration.Aws.GenerateNewExternalId: HTTP.Interface {}
 
-extension DatadogContracts6.V2.CodeCoverage.Branch.Summary.Create: HTTP.Operation {
+extension DatadogContracts6.V2.Integration.Aws.GenerateNewExternalId.Run: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .post
-        "api/v2/code-coverage/branch/summary"
-        HTTP.Body.json(DatadogContracts6.V2.CodeCoverage.Branch.Summary.Request.Create.self)
-    }
-}
-
-extension DatadogContracts6.V2.CodeCoverage.Branch.Summary {
-    public enum Request {}
-}
-
-extension DatadogContracts6.V2.CodeCoverage.Branch.Summary.Request {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Create: Hashable, Sendable, JSON.Coded {
-        public var data: Datadog.BranchCoverageSummaryRequestData
-
-        public init(data: Datadog.BranchCoverageSummaryRequestData) {
-            self.data = data
-        }
+        "api/v2/integration/aws/generate_new_external_id"
     }
 }

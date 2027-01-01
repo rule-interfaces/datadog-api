@@ -1,69 +1,37 @@
-public import Coder
 public import Datadog_Types
-public import Datadog_Types_15
-public import Form
-import Form_IETF_RFC_4122
-public import Form_Macros
+public import Datadog_Types_20
 public import HTTP
-import HTTP_Router_Form
 public import HTTP_Router_Interface
-import HTTP_Router_JSON
+public import HTTP_Router_JSON
 import IETF_RFC_9110
-public import IETF_RFC_9562
 public import Interface
-public import JSON
-import JSON_IETF_RFC_9562
-public import JSON_Macros
+import JSON
 
-extension DatadogContracts4.V2.AppBuilder.Apps {
+extension DatadogContracts4.V2.Fleet {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct VersionName: VersionName.Interface, Sendable {
+    public struct Schedules: Schedules.Interface, Sendable {
         public protocol Interface {
-            func update(
-                appId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>,
-                _ query: DatadogContracts4.V2.AppBuilder.Apps.VersionName.Request.UpdateQuery,
-                _ request: DatadogContracts4.V2.AppBuilder.Apps.VersionName.Request.Update
-            ) async throws(Datadog.Failure)
+            func list() async throws(Datadog.Failure) -> Datadog.FleetSchedulesV2Response
+            func get(id: String) async throws(Datadog.Failure) -> Datadog.FleetScheduleV2Response
         }
     }
 }
 
-extension DatadogContracts4.V2.AppBuilder.Apps.VersionName: HTTP.Interface {}
+extension DatadogContracts4.V2.Fleet.Schedules: HTTP.Interface {}
 
-extension DatadogContracts4.V2.AppBuilder.Apps.VersionName.Update: HTTP.Acknowledged {
+extension DatadogContracts4.V2.Fleet.Schedules.List: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
-        .patch
-        "api/v2/app-builder/apps"
-        HTTP.Segment.form(Coder::Coder.Text<IETF.RFC.`9562`.UUID>.self)
-        "version-name"
-        HTTP.Query.form(DatadogContracts4.V2.AppBuilder.Apps.VersionName.Request.UpdateQuery.self)
-        HTTP.Body.json(DatadogContracts4.V2.AppBuilder.Apps.VersionName.Request.Update.self)
+        .get
+        "api/v2/fleet/schedules"
     }
 }
 
-extension DatadogContracts4.V2.AppBuilder.Apps.VersionName {
-    public enum Request {}
-}
-
-extension DatadogContracts4.V2.AppBuilder.Apps.VersionName.Request {
-    @Form_Macros::Form(keys: .snake, arrays: .repeated)
-    public struct UpdateQuery: Hashable, Sendable, Form::Form.Coded {
-        public var version: String
-
-        public init(version: String) {
-            self.version = version
-        }
-    }
-}
-
-extension DatadogContracts4.V2.AppBuilder.Apps.VersionName.Request {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Update: Hashable, Sendable, JSON.Coded {
-        public var data: Datadog.UpdateAppVersionNameRequestData?
-
-        public init(data: Datadog.UpdateAppVersionNameRequestData? = nil) {
-            self.data = data
-        }
+extension DatadogContracts4.V2.Fleet.Schedules.Get: HTTP.Operation {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .get
+        "api/v2/fleet/schedules"
+        \.id
     }
 }

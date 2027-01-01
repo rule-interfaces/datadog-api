@@ -8,48 +8,36 @@ public import JSON_Macros
 
 extension Datadog {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GpuBenchmarkSweepComparisonStep: Hashable, Sendable, JSON.Coded {
-        public var comparability: Datadog.GpuBenchmarkSweepComparisonStep.Comparability
-        public var concurrency: Int64
+    public struct GpuBenchmarkRunVerdict: Hashable, Sendable, JSON.Coded {
+        public var comparability: Datadog.GpuBenchmarkRunVerdict.Comparability
+        public var comparedWithRunId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>
         public var crossBenchmark: Bool
         public var metrics: [Datadog.GpuBenchmarkMetricDelta]
-        public var runId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>
-        public var settings: [Datadog.GpuBenchmarkSettingDiff]
-        public var source: Datadog.GpuBenchmarkSweepComparisonStep.Source
-        public var verdict: Datadog.GpuBenchmarkSweepComparisonStep.Verdict
-        public var withRunId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>
-        public var deploymentSettings: [Datadog.GpuBenchmarkDeploymentSettingDiff]?
-        public var verdictReason: String?
+        public var source: Datadog.GpuBenchmarkRunVerdict.Source
+        public var verdict: Datadog.GpuBenchmarkRunVerdict.Verdict
+        public var reason: String?
 
         public init(
-            comparability: Datadog.GpuBenchmarkSweepComparisonStep.Comparability,
-            concurrency: Int64,
+            comparability: Datadog.GpuBenchmarkRunVerdict.Comparability,
+            comparedWithRunId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>,
             crossBenchmark: Bool,
             metrics: [Datadog.GpuBenchmarkMetricDelta],
-            runId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>,
-            settings: [Datadog.GpuBenchmarkSettingDiff],
-            source: Datadog.GpuBenchmarkSweepComparisonStep.Source,
-            verdict: Datadog.GpuBenchmarkSweepComparisonStep.Verdict,
-            withRunId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>,
-            deploymentSettings: [Datadog.GpuBenchmarkDeploymentSettingDiff]? = nil,
-            verdictReason: String? = nil
+            source: Datadog.GpuBenchmarkRunVerdict.Source,
+            verdict: Datadog.GpuBenchmarkRunVerdict.Verdict,
+            reason: String? = nil
         ) {
             self.comparability = comparability
-            self.concurrency = concurrency
+            self.comparedWithRunId = comparedWithRunId
             self.crossBenchmark = crossBenchmark
             self.metrics = metrics
-            self.runId = runId
-            self.settings = settings
             self.source = source
             self.verdict = verdict
-            self.withRunId = withRunId
-            self.deploymentSettings = deploymentSettings
-            self.verdictReason = verdictReason
+            self.reason = reason
         }
     }
 }
 
-extension Datadog.GpuBenchmarkSweepComparisonStep.Comparability {
+extension Datadog.GpuBenchmarkRunVerdict.Comparability {
     public init(rawValue: String) {
         self =
             switch rawValue {
@@ -72,7 +60,7 @@ extension Datadog.GpuBenchmarkSweepComparisonStep.Comparability {
     }
 }
 
-extension Datadog.GpuBenchmarkSweepComparisonStep.Source {
+extension Datadog.GpuBenchmarkRunVerdict.Source {
     public init(rawValue: String) {
         self =
             switch rawValue {
@@ -95,7 +83,7 @@ extension Datadog.GpuBenchmarkSweepComparisonStep.Source {
     }
 }
 
-extension Datadog.GpuBenchmarkSweepComparisonStep.Verdict {
+extension Datadog.GpuBenchmarkRunVerdict.Verdict {
     public init(rawValue: String) {
         self =
             switch rawValue {
@@ -120,7 +108,7 @@ extension Datadog.GpuBenchmarkSweepComparisonStep.Verdict {
     }
 }
 
-extension Datadog.GpuBenchmarkSweepComparisonStep {
+extension Datadog.GpuBenchmarkRunVerdict {
     public enum Comparability: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
         case comparable
         case settingsChanged
@@ -129,7 +117,7 @@ extension Datadog.GpuBenchmarkSweepComparisonStep {
     }
 }
 
-extension Datadog.GpuBenchmarkSweepComparisonStep {
+extension Datadog.GpuBenchmarkRunVerdict {
     public enum Source: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
         case requested
         case baseline
@@ -138,7 +126,7 @@ extension Datadog.GpuBenchmarkSweepComparisonStep {
     }
 }
 
-extension Datadog.GpuBenchmarkSweepComparisonStep {
+extension Datadog.GpuBenchmarkRunVerdict {
     public enum Verdict: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
         case improvement
         case regression

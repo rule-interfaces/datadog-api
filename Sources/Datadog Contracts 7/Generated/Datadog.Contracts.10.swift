@@ -2,13 +2,13 @@ public import HTTP
 public import HTTP_Router_Interface
 public import Interface
 
-extension DatadogContracts7.V2 {
+extension DatadogContracts7.V2.LlmObs.V1 {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Dashboards: Dashboards.Interface, Sendable {
+    public struct Evaluators: Evaluators.Interface, Sendable {
         public protocol Interface {
-            var usage: DatadogContracts7.V2.Dashboards.Usage { get }
+            var custom: DatadogContracts7.V2.LlmObs.V1.Evaluators.Custom { get }
         }
     }
 }
 
-extension DatadogContracts7.V2.Dashboards: HTTP.Interface {}
+extension DatadogContracts7.V2.LlmObs.V1.Evaluators: HTTP.Interface {}

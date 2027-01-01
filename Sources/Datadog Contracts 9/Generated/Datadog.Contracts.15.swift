@@ -1,6 +1,5 @@
 public import Datadog_Types
-public import Datadog_Types_17
-public import Datadog_Types_20
+public import Datadog_Types_24
 public import HTTP
 public import HTTP_Router_Interface
 public import HTTP_Router_JSON
@@ -9,36 +8,36 @@ public import Interface
 public import JSON
 public import JSON_Macros
 
-extension DatadogContracts9.V2.Fleet.Deployments {
+extension DatadogContracts9.V2.ProductAnalytics.Retention {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Upgrade: Upgrade.Interface, Sendable {
+    public struct Scalar: Scalar.Interface, Sendable {
         public protocol Interface {
-            func callAsFunction(_ request: DatadogContracts9.V2.Fleet.Deployments.Upgrade.RequestValues.CallAsFunction) async throws(Datadog.Failure) -> Datadog.FleetDeploymentV2CreateResponse
+            func callAsFunction(_ request: DatadogContracts9.V2.ProductAnalytics.Retention.Scalar.RequestValues.CallAsFunction) async throws(Datadog.Failure) -> Datadog.ProductAnalyticsScalarResponse
         }
     }
 }
 
-extension DatadogContracts9.V2.Fleet.Deployments.Upgrade: HTTP.Interface {}
+extension DatadogContracts9.V2.ProductAnalytics.Retention.Scalar: HTTP.Interface {}
 
-extension DatadogContracts9.V2.Fleet.Deployments.Upgrade.Run: HTTP.Operation {
+extension DatadogContracts9.V2.ProductAnalytics.Retention.Scalar.Run: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .post
-        "api/v2/fleet/deployments/upgrade"
-        HTTP.Body.json(DatadogContracts9.V2.Fleet.Deployments.Upgrade.RequestValues.CallAsFunction.self)
+        "api/v2/product-analytics/retention/scalar"
+        HTTP.Body.json(DatadogContracts9.V2.ProductAnalytics.Retention.Scalar.RequestValues.CallAsFunction.self)
     }
 }
 
-extension DatadogContracts9.V2.Fleet.Deployments.Upgrade {
+extension DatadogContracts9.V2.ProductAnalytics.Retention.Scalar {
     public enum RequestValues {}
 }
 
-extension DatadogContracts9.V2.Fleet.Deployments.Upgrade.RequestValues {
+extension DatadogContracts9.V2.ProductAnalytics.Retention.Scalar.RequestValues {
     @Coded(keys: .snake, nulls: .omitted)
     public struct CallAsFunction: Hashable, Sendable, JSON.Coded {
-        public var data: Datadog.FleetDeploymentPackageUpgradeV2Create
+        public var data: Datadog.ProductAnalyticsFormulaRetentionRequestData
 
-        public init(data: Datadog.FleetDeploymentPackageUpgradeV2Create) {
+        public init(data: Datadog.ProductAnalyticsFormulaRetentionRequestData) {
             self.data = data
         }
     }

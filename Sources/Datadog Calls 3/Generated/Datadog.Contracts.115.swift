@@ -1,23 +1,35 @@
 public import Datadog_Calls_1
-import Datadog_Contracts_14
-public import Datadog_Types_18
+public import Datadog_Contracts_10
+public import Datadog_Types_22
 
-extension Datadog.Path.V2.Metrics {
-    public struct ServerFilteringRules: Sendable {
+extension Datadog.Path.V2.Security {
+    public struct ScannedAssetsMetadata: Sendable {
         package let contract: DatadogContracts.API
     }
 }
 
-extension Datadog.Path.V2.Metrics {
-    public var serverFilteringRules: Datadog.Path.V2.Metrics.ServerFilteringRules { .init(contract: contract) }
+extension Datadog.Path.V2.Security {
+    public var scannedAssetsMetadata: Datadog.Path.V2.Security.ScannedAssetsMetadata { .init(contract: contract) }
 }
 
-extension Datadog.Path.V2.Metrics.ServerFilteringRules {
-    public func list(sort: String? = nil, pageOffset: Int64? = nil, pageLimit: Int64? = nil) async throws(Datadog.Failure) -> Datadog.MetricServerFilteringRuleListResponse {
-        try await self.contract.v2.metrics.serverFilteringRules.list(DatadogContracts14.V2.Metrics.ServerFilteringRules.Request.ListQuery(sort: sort, pageOffset: pageOffset, pageLimit: pageLimit))
-    }
-
-    public func create(data: Datadog.MetricServerFilteringRuleCreateData) async throws(Datadog.Failure) -> Datadog.MetricServerFilteringRuleMutationResponse {
-        try await self.contract.v2.metrics.serverFilteringRules.create(DatadogContracts14.V2.Metrics.ServerFilteringRules.Request.Create(data: data))
+extension Datadog.Path.V2.Security.ScannedAssetsMetadata {
+    public func list(
+        pageToken: String? = nil,
+        pageNumber: Int64? = nil,
+        filterAssetType: DatadogContracts10.V2.Security.ScannedAssetsMetadata.Request.ListQuery.FilterAssetType? = nil,
+        filterAssetName: String? = nil,
+        filterLastSuccessOrigin: String? = nil,
+        filterLastSuccessEnv: String? = nil
+    ) async throws(Datadog.Failure) -> Datadog.ScannedAssetsMetadata {
+        try await self.contract.v2.security.scannedAssetsMetadata.list(
+            DatadogContracts10.V2.Security.ScannedAssetsMetadata.Request.ListQuery(
+                pageToken: pageToken,
+                pageNumber: pageNumber,
+                filterAssetType: filterAssetType,
+                filterAssetName: filterAssetName,
+                filterLastSuccessOrigin: filterLastSuccessOrigin,
+                filterLastSuccessEnv: filterLastSuccessEnv
+            )
+        )
     }
 }

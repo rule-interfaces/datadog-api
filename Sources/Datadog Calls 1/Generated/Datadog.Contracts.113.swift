@@ -1,11 +1,17 @@
+import Datadog_Contracts_2
 public import Datadog_Types
 
-extension Datadog.Path.V2 {
-    public struct Catalog: Sendable {
+extension Datadog.Path.V2.Catalog {
+    public struct KindStep: Sendable {
         package let contract: DatadogContracts.API
+        package let kindId: String
     }
 }
 
-extension Datadog.Path.V2 {
-    public var catalog: Datadog.Path.V2.Catalog { .init(contract: contract) }
+extension Datadog.Path.V2.Catalog {
+    public func kind(_ kindId: String) -> Datadog.Path.V2.Catalog.KindStep { .init(contract: contract, kindId: kindId) }
+}
+
+extension Datadog.Path.V2.Catalog.KindStep {
+    public func delete() async throws(Datadog.Failure) { try await self.contract.v2.catalog.kind.delete(kindId: self.kindId) }
 }

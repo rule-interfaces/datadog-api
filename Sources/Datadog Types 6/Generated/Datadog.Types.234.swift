@@ -4,13 +4,11 @@ public import JSON_Macros
 
 extension Datadog {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct RUMMetricResponseGroupBy: Hashable, Sendable, JSON.Coded {
-        public var path: String?
-        public var tagName: String?
+    public struct RUMMetricResponseFilter: Hashable, Sendable, JSON.Coded {
+        public var query: String?
 
-        public init(path: String? = nil, tagName: String? = nil) {
-            self.path = path
-            self.tagName = tagName
+        public init(query: String? = nil) {
+            self.query = query
         }
     }
 }

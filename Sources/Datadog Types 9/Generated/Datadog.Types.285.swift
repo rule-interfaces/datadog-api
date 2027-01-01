@@ -4,13 +4,42 @@ public import JSON_Macros
 
 extension Datadog {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct WidgetFormulaStyle: Hashable, Sendable, JSON.Coded {
-        public var palette: String?
-        public var paletteIndex: Int64?
+    public struct WidgetFormulaLimit: Hashable, Sendable, JSON.Coded {
+        public var count: Int64?
+        public var order: Datadog.WidgetFormulaLimit.Order?
 
-        public init(palette: String? = nil, paletteIndex: Int64? = nil) {
-            self.palette = palette
-            self.paletteIndex = paletteIndex
+        public init(count: Int64? = nil, order: Datadog.WidgetFormulaLimit.Order? = nil) {
+            self.count = count
+            self.order = order
         }
+    }
+}
+
+extension Datadog.WidgetFormulaLimit.Order {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "asc": .asc
+            case "desc": .desc
+            default: .other(rawValue)
+            }
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .asc: "asc"
+        case .desc: "desc"
+        case .other(let value): value
+        }
+    }
+}
+
+extension Datadog.WidgetFormulaLimit {
+    public enum Order: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case asc
+        case desc
+        case other(String)
     }
 }

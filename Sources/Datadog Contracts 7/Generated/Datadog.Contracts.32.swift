@@ -1,14 +1,71 @@
+public import Datadog_Types
+public import Datadog_Types_12
+public import Datadog_Types_17
+public import Datadog_Types_23
+public import Form
+public import Form_Macros
 public import HTTP
+import HTTP_Router_Form
 public import HTTP_Router_Interface
+public import HTTP_Router_JSON
+import IETF_RFC_9110
 public import Interface
+public import JSON
+public import JSON_Macros
 
-extension DatadogContracts7.V2.Dem.Journeys {
+extension DatadogContracts7.V2.LlmObs.V1 {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Suites: Suites.Interface, Sendable {
+    public struct TopicDiscoveryRuns: TopicDiscoveryRuns.Interface, Sendable {
         public protocol Interface {
-            var batch: DatadogContracts7.V2.Dem.Journeys.Suites.Batch { get }
+            var status: DatadogContracts7.V2.LlmObs.V1.TopicDiscoveryRuns.Status { get }
+            func list(_ query: DatadogContracts7.V2.LlmObs.V1.TopicDiscoveryRuns.Request.ListQuery) async throws(Datadog.Failure) -> Datadog.LLMObsPatternsRunsResponse
+            func create(_ request: DatadogContracts7.V2.LlmObs.V1.TopicDiscoveryRuns.Request.Create) async throws(Datadog.Failure) -> Datadog.LLMObsPatternsTriggerResponse
         }
     }
 }
 
-extension DatadogContracts7.V2.Dem.Journeys.Suites: HTTP.Interface {}
+extension DatadogContracts7.V2.LlmObs.V1.TopicDiscoveryRuns: HTTP.Interface {}
+
+extension DatadogContracts7.V2.LlmObs.V1.TopicDiscoveryRuns.List: HTTP.Operation {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .get
+        "api/v2/llm-obs/v1/topic-discovery-runs"
+        HTTP.Query.form(DatadogContracts7.V2.LlmObs.V1.TopicDiscoveryRuns.Request.ListQuery.self)
+    }
+}
+
+extension DatadogContracts7.V2.LlmObs.V1.TopicDiscoveryRuns.Create: HTTP.Operation {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .post
+        "api/v2/llm-obs/v1/topic-discovery-runs"
+        HTTP.Body.json(DatadogContracts7.V2.LlmObs.V1.TopicDiscoveryRuns.Request.Create.self)
+    }
+}
+
+extension DatadogContracts7.V2.LlmObs.V1.TopicDiscoveryRuns {
+    public enum Request {}
+}
+
+extension DatadogContracts7.V2.LlmObs.V1.TopicDiscoveryRuns.Request {
+    @Form_Macros::Form(keys: .snake, arrays: .repeated)
+    public struct ListQuery: Hashable, Sendable, Form::Form.Coded {
+        public var configId: String
+
+        public init(configId: String) {
+            self.configId = configId
+        }
+    }
+}
+
+extension DatadogContracts7.V2.LlmObs.V1.TopicDiscoveryRuns.Request {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct Create: Hashable, Sendable, JSON.Coded {
+        public var data: Datadog.LLMObsPatternsTriggerRequestData
+
+        public init(data: Datadog.LLMObsPatternsTriggerRequestData) {
+            self.data = data
+        }
+    }
+}

@@ -4,44 +4,17 @@ public import JSON_Macros
 
 extension Datadog {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct TestOptimizationFlakyTestsManagementPoliciesAutoDisableRule: Hashable, Sendable, JSON.Coded {
+    public struct TestOptimizationFlakyTestsManagementPoliciesBranchRule: Hashable, Sendable, JSON.Coded {
+        public var branches: [String]?
         public var enabled: Bool?
-        public var status: Datadog.TestOptimizationFlakyTestsManagementPoliciesAutoDisableRule.Status?
-        public var windowSeconds: Int64?
+        public var excludedBranches: [String]?
+        public var excludedTestServices: [String]?
 
-        public init(enabled: Bool? = nil, status: Datadog.TestOptimizationFlakyTestsManagementPoliciesAutoDisableRule.Status? = nil, windowSeconds: Int64? = nil) {
+        public init(branches: [String]? = nil, enabled: Bool? = nil, excludedBranches: [String]? = nil, excludedTestServices: [String]? = nil) {
+            self.branches = branches
             self.enabled = enabled
-            self.status = status
-            self.windowSeconds = windowSeconds
+            self.excludedBranches = excludedBranches
+            self.excludedTestServices = excludedTestServices
         }
-    }
-}
-
-extension Datadog.TestOptimizationFlakyTestsManagementPoliciesAutoDisableRule.Status {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "active": .active
-            case "quarantined": .quarantined
-            default: .other(rawValue)
-            }
-    }
-
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .active: "active"
-        case .quarantined: "quarantined"
-        case .other(let value): value
-        }
-    }
-}
-
-extension Datadog.TestOptimizationFlakyTestsManagementPoliciesAutoDisableRule {
-    public enum Status: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case active
-        case quarantined
-        case other(String)
     }
 }

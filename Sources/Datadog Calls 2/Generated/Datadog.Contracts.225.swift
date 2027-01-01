@@ -1,25 +1,18 @@
 public import Datadog_Calls_1
-import Datadog_Contracts_12
+import Datadog_Contracts_7
 public import Datadog_Types_19
-public import Datadog_Types_22
 
-extension Datadog.Path.V2.Integration.Oci {
-    public struct Tenancy: Sendable {
+extension Datadog.Path.V2.Logs.Config.RestrictionQueries {
+    public struct RoleStep: Sendable {
         package let contract: DatadogContracts.API
-        package let tenancyOcid: String
+        package let roleId: String
     }
 }
 
-extension Datadog.Path.V2.Integration.Oci {
-    public func tenancy(_ tenancyOcid: String) -> Datadog.Path.V2.Integration.Oci.Tenancy { .init(contract: contract, tenancyOcid: tenancyOcid) }
+extension Datadog.Path.V2.Logs.Config.RestrictionQueries {
+    public func role(_ roleId: String) -> Datadog.Path.V2.Logs.Config.RestrictionQueries.RoleStep { .init(contract: contract, roleId: roleId) }
 }
 
-extension Datadog.Path.V2.Integration.Oci.Tenancy {
-    public func get() async throws(Datadog.Failure) -> Datadog.TenancyConfig { try await self.contract.v2.integration.oci.tenancies.get(tenancyOcid: self.tenancyOcid) }
-
-    public func update(data: Datadog.UpdateTenancyConfigData) async throws(Datadog.Failure) -> Datadog.TenancyConfig {
-        try await self.contract.v2.integration.oci.tenancies.update(tenancyOcid: self.tenancyOcid, DatadogContracts12.V2.Integration.Oci.Tenancies.Request.Update(data: data))
-    }
-
-    public func delete() async throws(Datadog.Failure) { try await self.contract.v2.integration.oci.tenancies.delete(tenancyOcid: self.tenancyOcid) }
+extension Datadog.Path.V2.Logs.Config.RestrictionQueries.RoleStep {
+    public func get() async throws(Datadog.Failure) -> Datadog.RestrictionQueryListResponse { try await self.contract.v2.logs.config.restrictionQueries.role.get(roleId: self.roleId) }
 }

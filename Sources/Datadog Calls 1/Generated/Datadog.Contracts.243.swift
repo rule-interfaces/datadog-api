@@ -1,12 +1,12 @@
 public import Datadog_Types
 
-extension Datadog.Path.V2.Dashboard.Lists {
-    public struct DashboardList: Sendable {
+extension Datadog.Path.V2.DataObservability.Monitors {
+    public struct Run: Sendable {
         package let contract: DatadogContracts.API
-        package let dashboardListId: Int64
+        package let runId: String
     }
 }
 
-extension Datadog.Path.V2.Dashboard.Lists {
-    public func dashboardList(_ dashboardListId: Int64) -> Datadog.Path.V2.Dashboard.Lists.DashboardList { .init(contract: contract, dashboardListId: dashboardListId) }
+extension Datadog.Path.V2.DataObservability.Monitors {
+    public func run(_ runId: String) -> Datadog.Path.V2.DataObservability.Monitors.Run { .init(contract: contract, runId: runId) }
 }

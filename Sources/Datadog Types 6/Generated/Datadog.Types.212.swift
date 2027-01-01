@@ -4,13 +4,17 @@ public import JSON_Macros
 
 extension Datadog {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ProductAnalyticsJourneyFunnelCompute: Hashable, Sendable, JSON.Coded {
-        public var aggregation: String?
-        public var metric: String?
+    public struct ProductAnalyticsInterval: Hashable, Sendable, JSON.Coded {
+        public var milliseconds: Int64?
+        public var startTime: Int64?
+        public var times: [Int64]?
+        public var type: String?
 
-        public init(aggregation: String? = nil, metric: String? = nil) {
-            self.aggregation = aggregation
-            self.metric = metric
+        public init(milliseconds: Int64? = nil, startTime: Int64? = nil, times: [Int64]? = nil, type: String? = nil) {
+            self.milliseconds = milliseconds
+            self.startTime = startTime
+            self.times = times
+            self.type = type
         }
     }
 }

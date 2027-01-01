@@ -4,15 +4,17 @@ public import JSON_Macros
 
 extension Datadog {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct LLMObsInferenceFunction: Hashable, Sendable, JSON.Coded {
-        public var name: String
-        public var parameters: JSON
-        public var description: String?
+    public struct LLMObsInferenceToolResult: Hashable, Sendable, JSON.Coded {
+        public var name: String?
+        public var result: String?
+        public var toolId: String?
+        public var type: String?
 
-        public init(name: String, parameters: JSON, description: String? = nil) {
+        public init(name: String? = nil, result: String? = nil, toolId: String? = nil, type: String? = nil) {
             self.name = name
-            self.parameters = parameters
-            self.description = description
+            self.result = result
+            self.toolId = toolId
+            self.type = type
         }
     }
 }

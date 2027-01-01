@@ -1,61 +1,64 @@
+public import Coder
 public import Datadog_Types
 public import Datadog_Types_16
-public import Datadog_Types_9
+public import Form
+import Form_IETF_RFC_4122
+public import Form_Macros
 public import HTTP
+import HTTP_Router_Form
 public import HTTP_Router_Interface
 public import HTTP_Router_JSON
 import IETF_RFC_9110
+public import IETF_RFC_9562
 public import Interface
-public import JSON
-public import JSON_Macros
+import JSON
+import JSON_IETF_RFC_9562
 
-extension DatadogContracts9.V2 {
+extension DatadogContracts9.V2.RateLimits.Instances {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Governance: Governance.Interface, Sendable {
+    public struct Summary: Summary.Interface, Sendable {
         public protocol Interface {
-            var config: DatadogContracts9.V2.Governance.Config { get }
-            var control: DatadogContracts9.V2.Governance.Control { get }
-            var detections: DatadogContracts9.V2.Governance.Detections { get }
-            var insights: DatadogContracts9.V2.Governance.Insights { get }
-            var notificationSettings: DatadogContracts9.V2.Governance.NotificationSettings { get }
-            var tagRules: DatadogContracts9.V2.Governance.TagRules { get }
-            var telemetryQuotas: DatadogContracts9.V2.Governance.TelemetryQuotas { get }
-            func get() async throws(Datadog.Failure) -> Datadog.AiGatewayGovernanceResponse
-            func replace(_ request: DatadogContracts9.V2.Governance.Request.Replace) async throws(Datadog.Failure) -> Datadog.AiGatewayGovernanceResponse
+            func list() async throws(Datadog.Failure) -> Datadog.AiGatewayRateLimitInstancesSummaryListResponse
+            func get(
+                id: Coder::Coder.Text<IETF.RFC.`9562`.UUID>,
+                _ query: DatadogContracts9.V2.RateLimits.Instances.Summary.Request.GetQuery
+            ) async throws(Datadog.Failure) -> Datadog.AiGatewayRateLimitInstancesSummaryResponse
         }
     }
 }
 
-extension DatadogContracts9.V2.Governance: HTTP.Interface {}
+extension DatadogContracts9.V2.RateLimits.Instances.Summary: HTTP.Interface {}
 
-extension DatadogContracts9.V2.Governance.Get: HTTP.Operation {
+extension DatadogContracts9.V2.RateLimits.Instances.Summary.List: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
-        "api/v2/governance"
+        "api/v2/rate-limits/instances/summary"
     }
 }
 
-extension DatadogContracts9.V2.Governance.Replace: HTTP.Operation {
+extension DatadogContracts9.V2.RateLimits.Instances.Summary.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
-        .put
-        "api/v2/governance"
-        HTTP.Body.json(DatadogContracts9.V2.Governance.Request.Replace.self)
+        .get
+        "api/v2/rate-limits"
+        HTTP.Segment.form(Coder::Coder.Text<IETF.RFC.`9562`.UUID>.self)
+        "instances/summary"
+        HTTP.Query.form(DatadogContracts9.V2.RateLimits.Instances.Summary.Request.GetQuery.self)
     }
 }
 
-extension DatadogContracts9.V2.Governance {
+extension DatadogContracts9.V2.RateLimits.Instances.Summary {
     public enum Request {}
 }
 
-extension DatadogContracts9.V2.Governance.Request {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Replace: Hashable, Sendable, JSON.Coded {
-        public var data: Datadog.AiGatewayGovernanceReplaceData
+extension DatadogContracts9.V2.RateLimits.Instances.Summary.Request {
+    @Form_Macros::Form(keys: .snake, arrays: .repeated)
+    public struct GetQuery: Hashable, Sendable, Form::Form.Coded {
+        public var splitDim: [String]?
 
-        public init(data: Datadog.AiGatewayGovernanceReplaceData) {
-            self.data = data
+        public init(splitDim: [String]? = nil) {
+            self.splitDim = splitDim
         }
     }
 }

@@ -4,27 +4,27 @@ public import JSON_Macros
 
 extension Datadog {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct StatusPageAsIncludedRelationshipsCreatedByUserData: Hashable, Sendable, JSON.Coded {
+    public struct StatusPageAsIncludedRelationshipsLastModifiedByUserData: Hashable, Sendable, JSON.Coded {
         public var id: String
-        public let type: Datadog.StatusPageAsIncludedRelationshipsCreatedByUserData.TypeValue
+        public let type: Datadog.StatusPageAsIncludedRelationshipsLastModifiedByUserData.TypeValue
 
         public init(id: String) {
             self.id = id
             self.type = .users
         }
 
-        private init(id: String, type: Datadog.StatusPageAsIncludedRelationshipsCreatedByUserData.TypeValue) {
+        private init(id: String, type: Datadog.StatusPageAsIncludedRelationshipsLastModifiedByUserData.TypeValue) {
             self.id = id
             self.type = type
         }
     }
 }
 
-extension Datadog.StatusPageAsIncludedRelationshipsCreatedByUserData.TypeValue {
+extension Datadog.StatusPageAsIncludedRelationshipsLastModifiedByUserData.TypeValue {
     public var description: String { rawValue }
 }
 
-extension Datadog.StatusPageAsIncludedRelationshipsCreatedByUserData {
+extension Datadog.StatusPageAsIncludedRelationshipsLastModifiedByUserData {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
         case users
     }

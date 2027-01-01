@@ -1,96 +1,51 @@
 public import Datadog_Types
-public import Datadog_Types_16
-public import Datadog_Types_20
+public import Datadog_Types_23
 public import HTTP
 public import HTTP_Router_Interface
 public import HTTP_Router_JSON
 import IETF_RFC_9110
 public import Interface
-public import JSON
-public import JSON_Macros
+import JSON
 
-extension DatadogContracts6.V2.Cost {
+extension DatadogContracts6.V2.Integration.GoogleChat {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct AwsCurConfig: AwsCurConfig.Interface, Sendable {
+    public struct Organizations: Organizations.Interface, Sendable {
         public protocol Interface {
-            func list() async throws(Datadog.Failure) -> Datadog.AwsCURConfigsResponse
-            func create(_ request: DatadogContracts6.V2.Cost.AwsCurConfig.Request.Create) async throws(Datadog.Failure) -> Datadog.AwsCurConfigResponse
-            func get(cloudAccountId: Int64) async throws(Datadog.Failure) -> Datadog.AwsCurConfigResponse
-            func update(cloudAccountId: Int64, _ request: DatadogContracts6.V2.Cost.AwsCurConfig.Request.Update) async throws(Datadog.Failure) -> Datadog.AwsCURConfigsResponse
-            func delete(cloudAccountId: Int64) async throws(Datadog.Failure)
+            var app: DatadogContracts6.V2.Integration.GoogleChat.Organizations.App { get }
+            var delegatedUser: DatadogContracts6.V2.Integration.GoogleChat.Organizations.DelegatedUser { get }
+            var organizationHandles: DatadogContracts6.V2.Integration.GoogleChat.Organizations.OrganizationHandles { get }
+            var targetAudiences: DatadogContracts6.V2.Integration.GoogleChat.Organizations.TargetAudiences { get }
+            func list() async throws(Datadog.Failure) -> Datadog.GoogleChatOrganizationsResponse
+            func get(organizationBindingId: String) async throws(Datadog.Failure) -> Datadog.GoogleChatOrganizationResponse
+            func delete(organizationBindingId: String) async throws(Datadog.Failure)
         }
     }
 }
 
-extension DatadogContracts6.V2.Cost.AwsCurConfig: HTTP.Interface {}
+extension DatadogContracts6.V2.Integration.GoogleChat.Organizations: HTTP.Interface {}
 
-extension DatadogContracts6.V2.Cost.AwsCurConfig.List: HTTP.Operation {
+extension DatadogContracts6.V2.Integration.GoogleChat.Organizations.List: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
-        "api/v2/cost/aws_cur_config"
+        "api/v2/integration/google-chat/organizations"
     }
 }
 
-extension DatadogContracts6.V2.Cost.AwsCurConfig.Create: HTTP.Operation {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .post
-        "api/v2/cost/aws_cur_config"
-        HTTP.Body.json(DatadogContracts6.V2.Cost.AwsCurConfig.Request.Create.self)
-    }
-}
-
-extension DatadogContracts6.V2.Cost.AwsCurConfig.Get: HTTP.Operation {
+extension DatadogContracts6.V2.Integration.GoogleChat.Organizations.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
-        "api/v2/cost/aws_cur_config"
-        \.cloudAccountId
+        "api/v2/integration/google-chat/organizations"
+        \.organizationBindingId
     }
 }
 
-extension DatadogContracts6.V2.Cost.AwsCurConfig.Update: HTTP.Operation {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .patch
-        "api/v2/cost/aws_cur_config"
-        \.cloudAccountId
-        HTTP.Body.json(DatadogContracts6.V2.Cost.AwsCurConfig.Request.Update.self)
-    }
-}
-
-extension DatadogContracts6.V2.Cost.AwsCurConfig.Delete: HTTP.Acknowledged {
+extension DatadogContracts6.V2.Integration.GoogleChat.Organizations.Delete: HTTP.Acknowledged {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .delete
-        "api/v2/cost/aws_cur_config"
-        \.cloudAccountId
-    }
-}
-
-extension DatadogContracts6.V2.Cost.AwsCurConfig {
-    public enum Request {}
-}
-
-extension DatadogContracts6.V2.Cost.AwsCurConfig.Request {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Create: Hashable, Sendable, JSON.Coded {
-        public var data: Datadog.AwsCURConfigPostData
-
-        public init(data: Datadog.AwsCURConfigPostData) {
-            self.data = data
-        }
-    }
-}
-
-extension DatadogContracts6.V2.Cost.AwsCurConfig.Request {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Update: Hashable, Sendable, JSON.Coded {
-        public var data: Datadog.AwsCURConfigPatchData
-
-        public init(data: Datadog.AwsCURConfigPatchData) {
-            self.data = data
-        }
+        "api/v2/integration/google-chat/organizations"
+        \.organizationBindingId
     }
 }

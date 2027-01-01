@@ -1,30 +1,55 @@
 public import Datadog_Types_1
 public import Datadog_Types_3
 public import JSON
+public import JSON_Macros
 
 extension Datadog {
-    public enum HeatgridSortBy: Hashable, Sendable, JSON.Coded {
-        indirect case heatgridSortByValue(Datadog.HeatgridSortByValue)
-        indirect case heatgridSortByLabel(Datadog.HeatgridSortByLabel)
-        case other(JSON)
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct FunnelComparisonDuration: Hashable, Sendable, JSON.Coded {
+        public var type: Datadog.FunnelComparisonDuration.TypeValue
+        public var customTimeframe: Datadog.FunnelComparisonCustomTimeframe?
+
+        public init(type: Datadog.FunnelComparisonDuration.TypeValue, customTimeframe: Datadog.FunnelComparisonCustomTimeframe? = nil) {
+            self.type = type
+            self.customTimeframe = customTimeframe
+        }
     }
 }
 
-extension Datadog.HeatgridSortBy {
-    public static var coder: Datadog.Alternatives<Self> {
-        .init(
-            read: { (json: JSON) throws(JSON.Error) in
-                if json.isObject && json["property"] == .string("value") { return .heatgridSortByValue(try Datadog.HeatgridSortByValue.coder.parse(json: json)) }
-                if json.isObject && json["property"] == .string("label") { return .heatgridSortByLabel(try Datadog.HeatgridSortByLabel.coder.parse(json: json)) }
-                return .other(json)
-            },
-            write: { (value: Self) throws(JSON.Error) in
-                switch value {
-                case .heatgridSortByValue(let value): try Datadog.HeatgridSortByValue.coder.json(value)
-                case .heatgridSortByLabel(let value): try Datadog.HeatgridSortByLabel.coder.json(value)
-                case .other(let value): value
-                }
+extension Datadog.FunnelComparisonDuration.TypeValue {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "previous_timeframe": .previousTimeframe
+            case "custom_timeframe": .customTimeframe
+            case "previous_day": .previousDay
+            case "previous_week": .previousWeek
+            case "previous_month": .previousMonth
+            default: .other(rawValue)
             }
-        )
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .previousTimeframe: "previous_timeframe"
+        case .customTimeframe: "custom_timeframe"
+        case .previousDay: "previous_day"
+        case .previousWeek: "previous_week"
+        case .previousMonth: "previous_month"
+        case .other(let value): value
+        }
+    }
+}
+
+extension Datadog.FunnelComparisonDuration {
+    public enum TypeValue: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case previousTimeframe
+        case customTimeframe
+        case previousDay
+        case previousWeek
+        case previousMonth
+        case other(String)
     }
 }

@@ -1,93 +1,93 @@
+public import Coder
 public import Datadog_Types
-public import Datadog_Types_20
-public import Datadog_Types_22
+public import Datadog_Types_21
+public import Datadog_Types_23
+import Form_IETF_RFC_4122
 public import HTTP
+import HTTP_Router_Form
 public import HTTP_Router_Interface
 public import HTTP_Router_JSON
 import IETF_RFC_9110
+public import IETF_RFC_9562
 public import Interface
 public import JSON
+import JSON_IETF_RFC_9562
 public import JSON_Macros
 
-extension DatadogContracts5.V2.CasesValue.Projects {
+extension DatadogContracts5.V2.Incidents.Config {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct NotificationRules: NotificationRules.Interface, Sendable {
+    public struct ImpactFields: ImpactFields.Interface, Sendable {
         public protocol Interface {
-            func list(projectId: String) async throws(Datadog.Failure) -> Datadog.CaseNotificationRulesResponse
-            func create(projectId: String, _ request: DatadogContracts5.V2.CasesValue.Projects.NotificationRules.Request.Create) async throws(Datadog.Failure) -> Datadog.CaseNotificationRuleResponse
-            func update(projectId: String, notificationRuleId: String, _ request: DatadogContracts5.V2.CasesValue.Projects.NotificationRules.Request.Update) async throws(Datadog.Failure)
-            func delete(projectId: String, notificationRuleId: String) async throws(Datadog.Failure)
+            func list() async throws(Datadog.Failure) -> Datadog.IncidentImpactFieldsResponse
+            func create(_ request: DatadogContracts5.V2.Incidents.Config.ImpactFields.Request.Create) async throws(Datadog.Failure) -> Datadog.IncidentImpactFieldResponse
+            func replace(
+                fieldId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>,
+                _ request: DatadogContracts5.V2.Incidents.Config.ImpactFields.Request.Replace
+            ) async throws(Datadog.Failure) -> Datadog.IncidentImpactFieldResponse
+            func delete(fieldId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>) async throws(Datadog.Failure)
         }
     }
 }
 
-extension DatadogContracts5.V2.CasesValue.Projects.NotificationRules: HTTP.Interface {}
+extension DatadogContracts5.V2.Incidents.Config.ImpactFields: HTTP.Interface {}
 
-extension DatadogContracts5.V2.CasesValue.Projects.NotificationRules.List: HTTP.Operation {
+extension DatadogContracts5.V2.Incidents.Config.ImpactFields.List: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
-        "api/v2/cases/projects"
-        \.projectId
-        "notification_rules"
+        "api/v2/incidents/config/impact-fields"
     }
 }
 
-extension DatadogContracts5.V2.CasesValue.Projects.NotificationRules.Create: HTTP.Operation {
+extension DatadogContracts5.V2.Incidents.Config.ImpactFields.Create: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .post
-        "api/v2/cases/projects"
-        \.projectId
-        "notification_rules"
-        HTTP.Body.json(DatadogContracts5.V2.CasesValue.Projects.NotificationRules.Request.Create.self)
+        "api/v2/incidents/config/impact-fields"
+        HTTP.Body.json(DatadogContracts5.V2.Incidents.Config.ImpactFields.Request.Create.self)
     }
 }
 
-extension DatadogContracts5.V2.CasesValue.Projects.NotificationRules.Update: HTTP.Acknowledged {
+extension DatadogContracts5.V2.Incidents.Config.ImpactFields.Replace: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .put
-        "api/v2/cases/projects"
-        \.projectId
-        "notification_rules"
-        \.notificationRuleId
-        HTTP.Body.json(DatadogContracts5.V2.CasesValue.Projects.NotificationRules.Request.Update.self)
+        "api/v2/incidents/config/impact-fields"
+        HTTP.Segment.form(Coder::Coder.Text<IETF.RFC.`9562`.UUID>.self)
+        HTTP.Body.json(DatadogContracts5.V2.Incidents.Config.ImpactFields.Request.Replace.self)
     }
 }
 
-extension DatadogContracts5.V2.CasesValue.Projects.NotificationRules.Delete: HTTP.Acknowledged {
+extension DatadogContracts5.V2.Incidents.Config.ImpactFields.Delete: HTTP.Acknowledged {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .delete
-        "api/v2/cases/projects"
-        \.projectId
-        "notification_rules"
-        \.notificationRuleId
+        "api/v2/incidents/config/impact-fields"
+        HTTP.Segment.form(Coder::Coder.Text<IETF.RFC.`9562`.UUID>.self)
     }
 }
 
-extension DatadogContracts5.V2.CasesValue.Projects.NotificationRules {
+extension DatadogContracts5.V2.Incidents.Config.ImpactFields {
     public enum Request {}
 }
 
-extension DatadogContracts5.V2.CasesValue.Projects.NotificationRules.Request {
+extension DatadogContracts5.V2.Incidents.Config.ImpactFields.Request {
     @Coded(keys: .snake, nulls: .omitted)
     public struct Create: Hashable, Sendable, JSON.Coded {
-        public var data: Datadog.CaseNotificationRuleCreate
+        public var data: Datadog.IncidentImpactFieldDataRequest
 
-        public init(data: Datadog.CaseNotificationRuleCreate) {
+        public init(data: Datadog.IncidentImpactFieldDataRequest) {
             self.data = data
         }
     }
 }
 
-extension DatadogContracts5.V2.CasesValue.Projects.NotificationRules.Request {
+extension DatadogContracts5.V2.Incidents.Config.ImpactFields.Request {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct Update: Hashable, Sendable, JSON.Coded {
-        public var data: Datadog.CaseNotificationRuleUpdate
+    public struct Replace: Hashable, Sendable, JSON.Coded {
+        public var data: Datadog.IncidentImpactFieldDataRequest
 
-        public init(data: Datadog.CaseNotificationRuleUpdate) {
+        public init(data: Datadog.IncidentImpactFieldDataRequest) {
             self.data = data
         }
     }

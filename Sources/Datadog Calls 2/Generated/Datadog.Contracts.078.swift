@@ -1,22 +1,36 @@
-public import Coder
 public import Datadog_Calls_1
-import Datadog_Contracts_10
-public import Datadog_Types_21
-public import IETF_RFC_9562
+import Datadog_Contracts_6
+public import Datadog_Types_11
+public import Datadog_Types_17
 
-extension Datadog.Path.V2.Gpu.Benchmarks.Run {
-    public struct EndpointConfig: Sendable {
+extension Datadog.Path.V2.Integration.GoogleChat.OrganizationBinding {
+    public struct TargetAudience: Sendable {
         package let contract: DatadogContracts.API
-        package let runId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>
+        package let organizationBindingId: String
+        package let targetAudienceId: String
     }
 }
 
-extension Datadog.Path.V2.Gpu.Benchmarks.Run {
-    public var endpointConfig: Datadog.Path.V2.Gpu.Benchmarks.Run.EndpointConfig { .init(contract: contract, runId: runId) }
+extension Datadog.Path.V2.Integration.GoogleChat.OrganizationBinding {
+    public func targetAudience(_ targetAudienceId: String) -> Datadog.Path.V2.Integration.GoogleChat.OrganizationBinding.TargetAudience {
+        .init(contract: contract, organizationBindingId: organizationBindingId, targetAudienceId: targetAudienceId)
+    }
 }
 
-extension Datadog.Path.V2.Gpu.Benchmarks.Run.EndpointConfig {
-    public func replace(data: Datadog.GpuBenchmarkEndpointConfigData) async throws(Datadog.Failure) -> Datadog.GpuBenchmarkRunResponse {
-        try await self.contract.v2.gpu.benchmarks.runs.endpointConfig.replace(runId: self.runId, DatadogContracts10.V2.Gpu.Benchmarks.Runs.EndpointConfig.Request.Replace(data: data))
+extension Datadog.Path.V2.Integration.GoogleChat.OrganizationBinding.TargetAudience {
+    public func get() async throws(Datadog.Failure) -> Datadog.GoogleChatTargetAudienceResponse {
+        try await self.contract.v2.integration.googleChat.organizations.targetAudiences.get(organizationBindingId: self.organizationBindingId, targetAudienceId: self.targetAudienceId)
+    }
+
+    public func update(data: Datadog.GoogleChatTargetAudienceUpdateRequestData) async throws(Datadog.Failure) -> Datadog.GoogleChatTargetAudienceResponse {
+        try await self.contract.v2.integration.googleChat.organizations.targetAudiences.update(
+            organizationBindingId: self.organizationBindingId,
+            targetAudienceId: self.targetAudienceId,
+            DatadogContracts6.V2.Integration.GoogleChat.Organizations.TargetAudiences.Request.Update(data: data)
+        )
+    }
+
+    public func delete() async throws(Datadog.Failure) {
+        try await self.contract.v2.integration.googleChat.organizations.targetAudiences.delete(organizationBindingId: self.organizationBindingId, targetAudienceId: self.targetAudienceId)
     }
 }

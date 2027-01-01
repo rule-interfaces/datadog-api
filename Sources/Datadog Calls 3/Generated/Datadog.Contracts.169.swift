@@ -1,17 +1,32 @@
 public import Datadog_Calls_1
-import Datadog_Contracts_15
-public import Datadog_Types_5
+import Datadog_Contracts_11
+public import Datadog_Types_14
+public import Datadog_Types_22
+public import Datadog_Types_23
 
-extension Datadog.Path.V2.Oauth2.WellKnown {
-    public struct OpenidConfiguration: Sendable {
+extension Datadog.Path.V2.SecurityMonitoring {
+    public struct Datasets: Sendable {
         package let contract: DatadogContracts.API
     }
 }
 
-extension Datadog.Path.V2.Oauth2.WellKnown {
-    public var openidConfiguration: Datadog.Path.V2.Oauth2.WellKnown.OpenidConfiguration { .init(contract: contract) }
+extension Datadog.Path.V2.SecurityMonitoring {
+    public var datasets: Datadog.Path.V2.SecurityMonitoring.Datasets { .init(contract: contract) }
 }
 
-extension Datadog.Path.V2.Oauth2.WellKnown.OpenidConfiguration {
-    public func get() async throws(Datadog.Failure) -> Datadog.OIDCDiscoveryDocument { try await self.contract.v2.oauth2.wellKnown.openidConfiguration.get() }
+extension Datadog.Path.V2.SecurityMonitoring.Datasets {
+    public func list(
+        pageSize: Int64? = nil,
+        pageNumber: Int64? = nil,
+        sort: String? = nil,
+        filterQuery: String? = nil
+    ) async throws(Datadog.Failure) -> Datadog.SecurityMonitoringDatasetsListResponse {
+        try await self.contract.v2.securityMonitoring.datasets.list(
+            DatadogContracts11.V2.SecurityMonitoring.Datasets.Request.ListQuery(pageSize: pageSize, pageNumber: pageNumber, sort: sort, filterQuery: filterQuery)
+        )
+    }
+
+    public func create(data: Datadog.SecurityMonitoringDatasetCreateData) async throws(Datadog.Failure) -> Datadog.SecurityMonitoringDatasetCreateResponse {
+        try await self.contract.v2.securityMonitoring.datasets.create(DatadogContracts11.V2.SecurityMonitoring.Datasets.Request.Create(data: data))
+    }
 }

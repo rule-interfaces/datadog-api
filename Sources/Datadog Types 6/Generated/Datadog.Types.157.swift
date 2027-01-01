@@ -4,37 +4,13 @@ public import JSON_Macros
 
 extension Datadog {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct RUMRecoveryBatchCreateAttributes: Hashable, Sendable, JSON.Coded {
-        public var from: Int64
-        public var query: String
-        public let requestType: Datadog.RUMRecoveryBatchCreateAttributes.RequestType
-        public var to: Int64
-        public var estimatedCount: Int64?
+    public struct RUMRecoveryCountResponseAttributes: Hashable, Sendable, JSON.Coded {
+        public var estimatedCount: Int64
+        public var maxRecoverableSessions: Int64
 
-        public init(from: Int64, query: String, to: Int64, estimatedCount: Int64? = nil) {
-            self.from = from
-            self.query = query
-            self.to = to
+        public init(estimatedCount: Int64, maxRecoverableSessions: Int64) {
             self.estimatedCount = estimatedCount
-            self.requestType = .batch
+            self.maxRecoverableSessions = maxRecoverableSessions
         }
-
-        private init(from: Int64, query: String, requestType: Datadog.RUMRecoveryBatchCreateAttributes.RequestType, to: Int64, estimatedCount: Int64?) {
-            self.from = from
-            self.query = query
-            self.requestType = requestType
-            self.to = to
-            self.estimatedCount = estimatedCount
-        }
-    }
-}
-
-extension Datadog.RUMRecoveryBatchCreateAttributes.RequestType {
-    public var description: String { rawValue }
-}
-
-extension Datadog.RUMRecoveryBatchCreateAttributes {
-    public enum RequestType: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case batch
     }
 }

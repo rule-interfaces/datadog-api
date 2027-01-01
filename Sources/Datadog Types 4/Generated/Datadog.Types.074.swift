@@ -4,7 +4,7 @@ public import JSON_Macros
 
 extension Datadog {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct IPPrefixesAPI: Hashable, Sendable, JSON.Coded {
+    public struct IPPrefixesAgents: Hashable, Sendable, JSON.Coded {
         public var prefixesIpv4: [String]?
         public var prefixesIpv6: [String]?
 

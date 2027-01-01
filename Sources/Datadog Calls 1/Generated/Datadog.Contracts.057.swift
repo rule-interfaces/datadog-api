@@ -1,23 +1,25 @@
-import Datadog_Contracts_4
+import Datadog_Contracts_1
 public import Datadog_Types
-public import Datadog_Types_20
-public import HTTP
-public import HTTP_Router
-public import HTTP_Router_Multipart
+public import Datadog_Types_19
+public import Datadog_Types_22
 
-extension Datadog.Path.V2.Apicatalog {
-    public struct Openapi: Sendable {
+extension Datadog.Path.V2.Apm.Config {
+    public struct Metric: Sendable {
         package let contract: DatadogContracts.API
+        package let metricId: String
     }
 }
 
-extension Datadog.Path.V2.Apicatalog {
-    public var openapi: Datadog.Path.V2.Apicatalog.Openapi { .init(contract: contract) }
+extension Datadog.Path.V2.Apm.Config {
+    public func metric(_ metricId: String) -> Datadog.Path.V2.Apm.Config.Metric { .init(contract: contract, metricId: metricId) }
 }
 
-extension Datadog.Path.V2.Apicatalog.Openapi {
-    @available(*, deprecated, message: "The description marks this call as deprecated.")
-    public func create(openapiSpecFile: HTTP.Body.Multipart.File? = nil) async throws(Datadog.Failure) -> Datadog.CreateOpenAPIResponse {
-        try await self.contract.v2.apicatalog.openapi.create(DatadogContracts4.V2.Apicatalog.Openapi.Request.Create(openapiSpecFile: openapiSpecFile))
+extension Datadog.Path.V2.Apm.Config.Metric {
+    public func get() async throws(Datadog.Failure) -> Datadog.SpansMetricResponse { try await self.contract.v2.apm.config.metrics.get(metricId: self.metricId) }
+
+    public func update(data: Datadog.SpansMetricUpdateData) async throws(Datadog.Failure) -> Datadog.SpansMetricResponse {
+        try await self.contract.v2.apm.config.metrics.update(metricId: self.metricId, DatadogContracts1.V2.Apm.Config.Metrics.Request.Update(data: data))
     }
+
+    public func delete() async throws(Datadog.Failure) { try await self.contract.v2.apm.config.metrics.delete(metricId: self.metricId) }
 }

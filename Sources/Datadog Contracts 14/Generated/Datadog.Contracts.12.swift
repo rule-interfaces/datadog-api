@@ -1,28 +1,189 @@
 public import Datadog_Types
-public import Datadog_Types_19
+public import Datadog_Types_9
+public import Form
+public import Form_Macros
 public import HTTP
+import HTTP_Router_Form
 public import HTTP_Router_Interface
 public import HTTP_Router_JSON
 import IETF_RFC_9110
 public import Interface
-import JSON
+public import JSON
+public import JSON_Macros
 
-extension DatadogContracts14.V2.Logs.Config.RestrictionQueries {
+extension DatadogContracts14.V1.Integration.Aws {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Role: Role.Interface, Sendable {
+    public struct Filtering: Filtering.Interface, Sendable {
         public protocol Interface {
-            func get(roleId: String) async throws(Datadog.Failure) -> Datadog.RestrictionQueryListResponse
+            func list(_ query: DatadogContracts14.V1.Integration.Aws.Filtering.Request.ListQuery) async throws(Datadog.Failure) -> Datadog.AWSTagFilterListResponse
+            func create(_ request: DatadogContracts14.V1.Integration.Aws.Filtering.Request.Create) async throws(Datadog.Failure) -> JSON
+            func delete(_ request: DatadogContracts14.V1.Integration.Aws.Filtering.Request.Delete) async throws(Datadog.Failure) -> JSON
         }
     }
 }
 
-extension DatadogContracts14.V2.Logs.Config.RestrictionQueries.Role: HTTP.Interface {}
+extension DatadogContracts14.V1.Integration.Aws.Filtering: HTTP.Interface {}
 
-extension DatadogContracts14.V2.Logs.Config.RestrictionQueries.Role.Get: HTTP.Operation {
+extension DatadogContracts14.V1.Integration.Aws.Filtering.List: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
-        "api/v2/logs/config/restriction_queries/role"
-        \.roleId
+        "api/v1/integration/aws/filtering"
+        HTTP.Query.form(DatadogContracts14.V1.Integration.Aws.Filtering.Request.ListQuery.self)
+    }
+}
+
+extension DatadogContracts14.V1.Integration.Aws.Filtering.Create: HTTP.Operation {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .post
+        "api/v1/integration/aws/filtering"
+        HTTP.Body.json(DatadogContracts14.V1.Integration.Aws.Filtering.Request.Create.self)
+    }
+}
+
+extension DatadogContracts14.V1.Integration.Aws.Filtering.Delete: HTTP.Operation {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .delete
+        "api/v1/integration/aws/filtering"
+        HTTP.Body.json(DatadogContracts14.V1.Integration.Aws.Filtering.Request.Delete.self)
+    }
+}
+
+extension DatadogContracts14.V1.Integration.Aws.Filtering {
+    public enum Request {}
+}
+
+extension DatadogContracts14.V1.Integration.Aws.Filtering.Request {
+    @Form_Macros::Form(keys: .snake, arrays: .repeated)
+    public struct ListQuery: Hashable, Sendable, Form::Form.Coded {
+        public var accountId: String
+
+        public init(accountId: String) {
+            self.accountId = accountId
+        }
+    }
+}
+
+extension DatadogContracts14.V1.Integration.Aws.Filtering.Request {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct Create: Hashable, Sendable, JSON.Coded {
+        public var accountId: String?
+        public var namespace: DatadogContracts14.V1.Integration.Aws.Filtering.Request.Create.Namespace?
+        public var tagFilterStr: String?
+
+        public init(accountId: String? = nil, namespace: DatadogContracts14.V1.Integration.Aws.Filtering.Request.Create.Namespace? = nil, tagFilterStr: String? = nil) {
+            self.accountId = accountId
+            self.namespace = namespace
+            self.tagFilterStr = tagFilterStr
+        }
+    }
+}
+
+extension DatadogContracts14.V1.Integration.Aws.Filtering.Request {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct Delete: Hashable, Sendable, JSON.Coded {
+        public var accountId: String?
+        public var namespace: DatadogContracts14.V1.Integration.Aws.Filtering.Request.Delete.Namespace?
+
+        public init(accountId: String? = nil, namespace: DatadogContracts14.V1.Integration.Aws.Filtering.Request.Delete.Namespace? = nil) {
+            self.accountId = accountId
+            self.namespace = namespace
+        }
+    }
+}
+
+extension DatadogContracts14.V1.Integration.Aws.Filtering.Request.Create.Namespace {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "elb": .elb
+            case "application_elb": .applicationElb
+            case "sqs": .sqs
+            case "rds": .rds
+            case "custom": .custom
+            case "network_elb": .networkElb
+            case "lambda": .lambda
+            case "step_functions": .stepFunctions
+            default: .other(rawValue)
+            }
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .elb: "elb"
+        case .applicationElb: "application_elb"
+        case .sqs: "sqs"
+        case .rds: "rds"
+        case .custom: "custom"
+        case .networkElb: "network_elb"
+        case .lambda: "lambda"
+        case .stepFunctions: "step_functions"
+        case .other(let value): value
+        }
+    }
+}
+
+extension DatadogContracts14.V1.Integration.Aws.Filtering.Request.Create {
+    public enum Namespace: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case elb
+        case applicationElb
+        case sqs
+        case rds
+        case custom
+        case networkElb
+        case lambda
+        case stepFunctions
+        case other(String)
+    }
+}
+
+extension DatadogContracts14.V1.Integration.Aws.Filtering.Request.Delete.Namespace {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "elb": .elb
+            case "application_elb": .applicationElb
+            case "sqs": .sqs
+            case "rds": .rds
+            case "custom": .custom
+            case "network_elb": .networkElb
+            case "lambda": .lambda
+            case "step_functions": .stepFunctions
+            default: .other(rawValue)
+            }
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .elb: "elb"
+        case .applicationElb: "application_elb"
+        case .sqs: "sqs"
+        case .rds: "rds"
+        case .custom: "custom"
+        case .networkElb: "network_elb"
+        case .lambda: "lambda"
+        case .stepFunctions: "step_functions"
+        case .other(let value): value
+        }
+    }
+}
+
+extension DatadogContracts14.V1.Integration.Aws.Filtering.Request.Delete {
+    public enum Namespace: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case elb
+        case applicationElb
+        case sqs
+        case rds
+        case custom
+        case networkElb
+        case lambda
+        case stepFunctions
+        case other(String)
     }
 }

@@ -4,11 +4,13 @@ public import JSON_Macros
 
 extension Datadog {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct RUMArchiveConfigPage: Hashable, Sendable, JSON.Coded {
-        public var totalFilteredCount: Int64
+    public struct RUMCrossProductSamplingCreate: Hashable, Sendable, JSON.Coded {
+        public var traceSampleRate: Double
+        public var traceEnabled: Bool?
 
-        public init(totalFilteredCount: Int64) {
-            self.totalFilteredCount = totalFilteredCount
+        public init(traceSampleRate: Double, traceEnabled: Bool? = nil) {
+            self.traceSampleRate = traceSampleRate
+            self.traceEnabled = traceEnabled
         }
     }
 }

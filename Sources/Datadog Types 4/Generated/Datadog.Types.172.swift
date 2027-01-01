@@ -4,24 +4,44 @@ public import JSON_Macros
 
 extension Datadog {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct LogsMetricFilter: Hashable, Sendable, JSON.Coded {
-        public var query: String?
+    public struct LogsMetricCompute: Hashable, Sendable, JSON.Coded {
+        public var aggregationType: Datadog.LogsMetricCompute.AggregationType
+        public var includePercentiles: Bool?
+        public var path: String?
 
-        public init(query: String? = nil) {
-            self.query = query
+        public init(aggregationType: Datadog.LogsMetricCompute.AggregationType, includePercentiles: Bool? = nil, path: String? = nil) {
+            self.aggregationType = aggregationType
+            self.includePercentiles = includePercentiles
+            self.path = path
         }
     }
 }
 
-extension Datadog {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct LogsMetricGroupBy: Hashable, Sendable, JSON.Coded {
-        public var path: String
-        public var tagName: String?
+extension Datadog.LogsMetricCompute.AggregationType {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "count": .count
+            case "distribution": .distribution
+            default: .other(rawValue)
+            }
+    }
 
-        public init(path: String, tagName: String? = nil) {
-            self.path = path
-            self.tagName = tagName
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .count: "count"
+        case .distribution: "distribution"
+        case .other(let value): value
         }
+    }
+}
+
+extension Datadog.LogsMetricCompute {
+    public enum AggregationType: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case count
+        case distribution
+        case other(String)
     }
 }

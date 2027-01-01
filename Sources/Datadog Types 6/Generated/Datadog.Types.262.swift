@@ -1,33 +1,31 @@
-import Coder_Macros
 public import Datadog_Types_1
 public import JSON
 public import JSON_Macros
 
 extension Datadog {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct RelationshipToTeamData: Hashable, Sendable, JSON.Coded {
-        @Absent(Datadog.RelationshipToTeamData.TypeValue.team)
-        public let type: Datadog.RelationshipToTeamData.TypeValue
-        public var id: String?
+    public struct RelationshipToSAMLAssertionAttributeData: Hashable, Sendable, JSON.Coded {
+        public var id: String
+        public let type: Datadog.RelationshipToSAMLAssertionAttributeData.TypeValue
 
-        public init(id: String? = nil) {
+        public init(id: String) {
             self.id = id
-            self.type = .team
+            self.type = .samlAssertionAttributes
         }
 
-        private init(type: Datadog.RelationshipToTeamData.TypeValue, id: String?) {
-            self.type = type
+        private init(id: String, type: Datadog.RelationshipToSAMLAssertionAttributeData.TypeValue) {
             self.id = id
+            self.type = type
         }
     }
 }
 
-extension Datadog.RelationshipToTeamData.TypeValue {
+extension Datadog.RelationshipToSAMLAssertionAttributeData.TypeValue {
     public var description: String { rawValue }
 }
 
-extension Datadog.RelationshipToTeamData {
+extension Datadog.RelationshipToSAMLAssertionAttributeData {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case team
+        case samlAssertionAttributes = "saml_assertion_attributes"
     }
 }

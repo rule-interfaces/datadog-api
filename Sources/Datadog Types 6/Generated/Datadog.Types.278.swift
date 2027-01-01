@@ -1,31 +1,34 @@
+public import Coder
 public import Datadog_Types_1
+public import IETF_RFC_9562
 public import JSON
+import JSON_IETF_RFC_9562
 public import JSON_Macros
 
 extension Datadog {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct RoutingRuleRelationshipsPolicyData: Hashable, Sendable, JSON.Coded {
-        public var id: String
-        public let type: Datadog.RoutingRuleRelationshipsPolicyData.TypeValue
+    public struct RoutingRuleRerouteToTeamAction: Hashable, Sendable, JSON.Coded {
+        public var destinationTeamId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>
+        public let type: Datadog.RoutingRuleRerouteToTeamAction.TypeValue
 
-        public init(id: String) {
-            self.id = id
-            self.type = .policies
+        public init(destinationTeamId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>) {
+            self.destinationTeamId = destinationTeamId
+            self.type = .rerouteToTeam
         }
 
-        private init(id: String, type: Datadog.RoutingRuleRelationshipsPolicyData.TypeValue) {
-            self.id = id
+        private init(destinationTeamId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>, type: Datadog.RoutingRuleRerouteToTeamAction.TypeValue) {
+            self.destinationTeamId = destinationTeamId
             self.type = type
         }
     }
 }
 
-extension Datadog.RoutingRuleRelationshipsPolicyData.TypeValue {
+extension Datadog.RoutingRuleRerouteToTeamAction.TypeValue {
     public var description: String { rawValue }
 }
 
-extension Datadog.RoutingRuleRelationshipsPolicyData {
+extension Datadog.RoutingRuleRerouteToTeamAction {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case policies
+        case rerouteToTeam = "reroute_to_team"
     }
 }

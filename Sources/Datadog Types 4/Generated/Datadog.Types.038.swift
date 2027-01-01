@@ -4,7 +4,7 @@ public import JSON_Macros
 
 extension Datadog {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct IncidentConfigurationPatchDataAttributesRequest: Hashable, Sendable, JSON.Coded {
+    public struct IncidentConfigurationDataAttributesRequest: Hashable, Sendable, JSON.Coded {
         public var executeIntegrations: Bool?
         public var executeNotificationRules: Bool?
         public var includeInAnalytics: Bool?

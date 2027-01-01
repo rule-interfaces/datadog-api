@@ -1,27 +1,26 @@
-import Datadog_Contracts_7
+import Datadog_Contracts_3
 public import Datadog_Types
+public import Datadog_Types_10
+public import Datadog_Types_16
+public import HTTP
+public import HTTP_Router_Reply
 
-extension Datadog.Path.V2.Dem.Journeys {
-    public struct Search: Sendable {
+extension Datadog.Path.V2.Dora {
+    public struct Failure: Sendable {
         package let contract: DatadogContracts.API
     }
 }
 
-extension Datadog.Path.V2.Dem.Journeys {
-    public var search: Datadog.Path.V2.Dem.Journeys.Search { .init(contract: contract) }
+extension Datadog.Path.V2.Dora {
+    public var failure: Datadog.Path.V2.Dora.Failure { .init(contract: contract) }
 }
 
-extension Datadog.Path.V2.Dem.Journeys.Search {
-    public func callAsFunction(
-        query: String? = nil,
-        pageOffset: Int64? = nil,
-        pageLimit: Int64? = nil,
-        creator: String? = nil,
-        team: String? = nil,
-        appId: String? = nil
-    ) async throws(Datadog.Failure) -> Datadog.DemJourneysListResponse {
-        try await self.contract.v2.dem.journeys.search(
-            DatadogContracts7.V2.Dem.Journeys.Search.RequestValues.CallAsFunctionQuery(query: query, pageOffset: pageOffset, pageLimit: pageLimit, creator: creator, team: team, appId: appId)
-        )
+extension Datadog.Path.V2.Dora.Failure {
+    public func create(data: Datadog.DORAFailureRequestData) async throws(Datadog.Failure) -> Datadog.DORAFailureResponse {
+        try await self.contract.v2.dora.failure.create(DatadogContracts3.V2.Dora.Failure.Request.Create(data: data)).body
+    }
+
+    public func createReply(data: Datadog.DORAFailureRequestData) async throws(Datadog.Failure) -> HTTP.Reply.Message<HTTP.Reply.Nothing, Datadog.DORAFailureResponse> {
+        try await self.contract.v2.dora.failure.create(DatadogContracts3.V2.Dora.Failure.Request.Create(data: data))
     }
 }

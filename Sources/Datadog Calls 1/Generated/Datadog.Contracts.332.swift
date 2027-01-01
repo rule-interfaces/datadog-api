@@ -1,40 +1,29 @@
-import Datadog_Contracts_8
+public import Coder
+import Datadog_Contracts_3
 public import Datadog_Types
 public import Datadog_Types_16
 public import Datadog_Types_20
+public import IETF_RFC_9562
 
 extension Datadog.Path.V2.Experiments {
-    public struct ExposureSqlModels: Sendable {
+    public struct MetricSqlModel: Sendable {
         package let contract: DatadogContracts.API
+        package let metricSqlModelId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>
     }
 }
 
 extension Datadog.Path.V2.Experiments {
-    public var exposureSqlModels: Datadog.Path.V2.Experiments.ExposureSqlModels { .init(contract: contract) }
+    public func metricSqlModel(_ metricSqlModelId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>) -> Datadog.Path.V2.Experiments.MetricSqlModel {
+        .init(contract: contract, metricSqlModelId: metricSqlModelId)
+    }
 }
 
-extension Datadog.Path.V2.Experiments.ExposureSqlModels {
-    public func list(
-        include: [String]? = nil,
-        includeArchived: Bool? = nil,
-        pageLimit: Int64? = nil,
-        pageOffset: Int64? = nil,
-        search: String? = nil,
-        sort: String? = nil
-    ) async throws(Datadog.Failure) -> Datadog.ExperimentsExposureSQLModelV2DTOArray {
-        try await self.contract.v2.experiments.exposureSqlModels.list(
-            DatadogContracts8.V2.Experiments.ExposureSqlModels.Request.ListQuery(
-                include: include,
-                includeArchived: includeArchived,
-                pageLimit: pageLimit,
-                pageOffset: pageOffset,
-                search: search,
-                sort: sort
-            )
-        )
+extension Datadog.Path.V2.Experiments.MetricSqlModel {
+    public func get(include: [String]? = nil) async throws(Datadog.Failure) -> Datadog.ExperimentsMetricSQLModelV2DTO {
+        try await self.contract.v2.experiments.metricSqlModels.get(metricSqlModelId: self.metricSqlModelId, DatadogContracts3.V2.Experiments.MetricSqlModels.Request.GetQuery(include: include))
     }
 
-    public func create(data: Datadog.ExperimentsCreateExposureSQLModelV2RequestData) async throws(Datadog.Failure) -> Datadog.ExperimentsExposureSQLModelV2DTO {
-        try await self.contract.v2.experiments.exposureSqlModels.create(DatadogContracts8.V2.Experiments.ExposureSqlModels.Request.Create(data: data))
+    public func replace(data: Datadog.ExperimentsCreateMetricSQLModelV2RequestData) async throws(Datadog.Failure) -> Datadog.ExperimentsUpdateMetricSQLModelV2Response {
+        try await self.contract.v2.experiments.metricSqlModels.replace(metricSqlModelId: self.metricSqlModelId, DatadogContracts3.V2.Experiments.MetricSqlModels.Request.Replace(data: data))
     }
 }

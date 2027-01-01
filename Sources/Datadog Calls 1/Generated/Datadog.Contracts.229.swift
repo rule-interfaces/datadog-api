@@ -1,17 +1,12 @@
-import Datadog_Contracts_6
 public import Datadog_Types
-public import Datadog_Types_18
 
-extension Datadog.Path.V2.Csm.Ownership.Settings {
-    public struct Untagged: Sendable {
+extension Datadog.Path.V2.Dashboard {
+    public struct Item: Sendable {
         package let contract: DatadogContracts.API
+        package let dashboardId: String
     }
 }
 
-extension Datadog.Path.V2.Csm.Ownership.Settings {
-    public var untagged: Datadog.Path.V2.Csm.Ownership.Settings.Untagged { .init(contract: contract) }
-}
-
-extension Datadog.Path.V2.Csm.Ownership.Settings.Untagged {
-    public func get() async throws(Datadog.Failure) -> Datadog.OwnershipUntaggedFindingsResponse { try await self.contract.v2.csm.ownership.settings.untagged.get() }
+extension Datadog.Path.V2.Dashboard {
+    public func callAsFunction(_ dashboardId: String) -> Datadog.Path.V2.Dashboard.Item { .init(contract: contract, dashboardId: dashboardId) }
 }

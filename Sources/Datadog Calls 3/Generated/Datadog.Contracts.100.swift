@@ -1,32 +1,30 @@
+public import Coder
 public import Datadog_Calls_1
-import Datadog_Contracts_14
-public import Datadog_Types_14
+import Datadog_Contracts_10
 public import Datadog_Types_19
-public import Datadog_Types_23
+public import Datadog_Types_22
+public import IETF_RFC_9562
 
-extension Datadog.Path.V2.Logs.Config {
-    public struct RestrictionQuery: Sendable {
+extension Datadog.Path.V2.Security.Findings.Automation {
+    public struct TicketCreationRule: Sendable {
         package let contract: DatadogContracts.API
-        package let restrictionQueryId: String
+        package let ruleId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>
     }
 }
 
-extension Datadog.Path.V2.Logs.Config {
-    public func restrictionQuery(_ restrictionQueryId: String) -> Datadog.Path.V2.Logs.Config.RestrictionQuery { .init(contract: contract, restrictionQueryId: restrictionQueryId) }
+extension Datadog.Path.V2.Security.Findings.Automation {
+    public func ticketCreationRule(_ ruleId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>) -> Datadog.Path.V2.Security.Findings.Automation.TicketCreationRule { .init(contract: contract, ruleId: ruleId) }
 }
 
-extension Datadog.Path.V2.Logs.Config.RestrictionQuery {
-    public func get() async throws(Datadog.Failure) -> Datadog.RestrictionQueryWithRelationshipsResponse {
-        try await self.contract.v2.logs.config.restrictionQueries.get(restrictionQueryId: self.restrictionQueryId)
+extension Datadog.Path.V2.Security.Findings.Automation.TicketCreationRule {
+    public func get() async throws(Datadog.Failure) -> Datadog.TicketCreationRuleResponse { try await self.contract.v2.security.findings.automation.ticketCreationRules.get(ruleId: self.ruleId) }
+
+    public func replace(data: Datadog.TicketCreationRuleDataUpdate) async throws(Datadog.Failure) -> Datadog.TicketCreationRuleResponse {
+        try await self.contract.v2.security.findings.automation.ticketCreationRules.replace(
+            ruleId: self.ruleId,
+            DatadogContracts10.V2.Security.Findings.Automation.TicketCreationRules.Request.Replace(data: data)
+        )
     }
 
-    public func replace(data: Datadog.RestrictionQueryUpdateData? = nil) async throws(Datadog.Failure) -> Datadog.RestrictionQueryWithoutRelationshipsResponse {
-        try await self.contract.v2.logs.config.restrictionQueries.replace(restrictionQueryId: self.restrictionQueryId, DatadogContracts14.V2.Logs.Config.RestrictionQueries.Request.Replace(data: data))
-    }
-
-    public func update(data: Datadog.RestrictionQueryUpdateData? = nil) async throws(Datadog.Failure) -> Datadog.RestrictionQueryWithoutRelationshipsResponse {
-        try await self.contract.v2.logs.config.restrictionQueries.update(restrictionQueryId: self.restrictionQueryId, DatadogContracts14.V2.Logs.Config.RestrictionQueries.Request.Update(data: data))
-    }
-
-    public func delete() async throws(Datadog.Failure) { try await self.contract.v2.logs.config.restrictionQueries.delete(restrictionQueryId: self.restrictionQueryId) }
+    public func delete() async throws(Datadog.Failure) { try await self.contract.v2.security.findings.automation.ticketCreationRules.delete(ruleId: self.ruleId) }
 }

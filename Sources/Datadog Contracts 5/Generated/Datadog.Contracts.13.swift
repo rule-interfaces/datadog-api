@@ -1,63 +1,79 @@
+import Coder_Macros
 public import Datadog_Types
-public import Datadog_Types_16
-public import Datadog_Types_22
+public import Datadog_Types_23
+public import Form
+public import Form_Macros
 public import HTTP
-import HTTP_Router
+import HTTP_Router_Form
 public import HTTP_Router_Interface
 public import HTTP_Router_JSON
 import IETF_RFC_9110
 public import Interface
-public import JSON
-public import JSON_Macros
+import JSON
 
-extension DatadogContracts5.V2.CasesValue {
+extension DatadogContracts5.V2.Incidents.Config.Types {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct CustomAttributes: CustomAttributes.Interface, Sendable {
+    public struct OrgSettings: OrgSettings.Interface, Sendable {
         public protocol Interface {
-            func update(caseId: String, customAttributeKey: String, _ request: DatadogContracts5.V2.CasesValue.CustomAttributes.Request.Update) async throws(Datadog.Failure) -> Datadog.CaseResponse
-            func delete(caseId: String, customAttributeKey: String) async throws(Datadog.Failure) -> Datadog.CaseResponse
+            func list(_ query: DatadogContracts5.V2.Incidents.Config.Types.OrgSettings.Request.ListQuery) async throws(Datadog.Failure) -> Datadog.IncidentOrgSettingsListResponse
+            func get(incidentTypeId: String, _ query: DatadogContracts5.V2.Incidents.Config.Types.OrgSettings.Request.GetQuery) async throws(Datadog.Failure) -> Datadog.IncidentOrgSettingsResponse
         }
     }
 }
 
-extension DatadogContracts5.V2.CasesValue.CustomAttributes: HTTP.Interface {}
+extension DatadogContracts5.V2.Incidents.Config.Types.OrgSettings: HTTP.Interface {}
 
-extension DatadogContracts5.V2.CasesValue.CustomAttributes.Update: HTTP.Operation {
+extension DatadogContracts5.V2.Incidents.Config.Types.OrgSettings.List: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
-        .post
-        HTTP.Segments.Except("api/v2/cases/projects/{}/favorites", "api/v2/cases/projects/{}/notification_rules", "api/v2/cases/projects/{}/rules", "api/v2/cases/types/{}/custom_attributes")
-        "api/v2/cases"
-        \.caseId
-        "custom_attributes"
-        \.customAttributeKey
-        HTTP.Body.json(DatadogContracts5.V2.CasesValue.CustomAttributes.Request.Update.self)
+        .get
+        "api/v2/incidents/config/types/org-settings"
+        HTTP.Query.form(DatadogContracts5.V2.Incidents.Config.Types.OrgSettings.Request.ListQuery.self)
     }
 }
 
-extension DatadogContracts5.V2.CasesValue.CustomAttributes.Delete: HTTP.Operation {
+extension DatadogContracts5.V2.Incidents.Config.Types.OrgSettings.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
-        .delete
-        HTTP.Segments.Except("api/v2/cases/projects/{}/favorites")
-        "api/v2/cases"
-        \.caseId
-        "custom_attributes"
-        \.customAttributeKey
+        .get
+        "api/v2/incidents/config/types"
+        \.incidentTypeId
+        "org-settings"
+        HTTP.Query.form(DatadogContracts5.V2.Incidents.Config.Types.OrgSettings.Request.GetQuery.self)
     }
 }
 
-extension DatadogContracts5.V2.CasesValue.CustomAttributes {
+extension DatadogContracts5.V2.Incidents.Config.Types.OrgSettings {
     public enum Request {}
 }
 
-extension DatadogContracts5.V2.CasesValue.CustomAttributes.Request {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Update: Hashable, Sendable, JSON.Coded {
-        public var data: Datadog.CaseUpdateCustomAttribute
+extension DatadogContracts5.V2.Incidents.Config.Types.OrgSettings.Request {
+    @Form_Macros::Form(keys: .snake, arrays: .repeated)
+    public struct ListQuery: Hashable, Sendable, Form::Form.Coded {
+        @Named("page[size]")
+        public var pageSize: Int64?
+        @Named("page[offset]")
+        public var pageOffset: Int64?
+        @Named("include-deleted")
+        public var includeDeleted: Bool?
+        public var include: String?
 
-        public init(data: Datadog.CaseUpdateCustomAttribute) {
-            self.data = data
+        public init(pageSize: Int64? = nil, pageOffset: Int64? = nil, includeDeleted: Bool? = nil, include: String? = nil) {
+            self.pageSize = pageSize
+            self.pageOffset = pageOffset
+            self.includeDeleted = includeDeleted
+            self.include = include
+        }
+    }
+}
+
+extension DatadogContracts5.V2.Incidents.Config.Types.OrgSettings.Request {
+    @Form_Macros::Form(keys: .snake, arrays: .repeated)
+    public struct GetQuery: Hashable, Sendable, Form::Form.Coded {
+        public var include: String?
+
+        public init(include: String? = nil) {
+            self.include = include
         }
     }
 }

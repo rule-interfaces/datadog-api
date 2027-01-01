@@ -1,20 +1,17 @@
 public import Datadog_Calls_1
-import Datadog_Contracts_12
-public import Datadog_Types_15
-public import Datadog_Types_9
+import Datadog_Contracts_7
 
-extension Datadog.Path.V2.Integration.Aws {
-    public struct ValidateManagedPolicy: Sendable {
+extension Datadog.Path.V2.LlmObs.V1 {
+    public struct TopicDiscoveryConfig: Sendable {
         package let contract: DatadogContracts.API
+        package let configId: String
     }
 }
 
-extension Datadog.Path.V2.Integration.Aws {
-    public var validateManagedPolicy: Datadog.Path.V2.Integration.Aws.ValidateManagedPolicy { .init(contract: contract) }
+extension Datadog.Path.V2.LlmObs.V1 {
+    public func topicDiscoveryConfig(_ configId: String) -> Datadog.Path.V2.LlmObs.V1.TopicDiscoveryConfig { .init(contract: contract, configId: configId) }
 }
 
-extension Datadog.Path.V2.Integration.Aws.ValidateManagedPolicy {
-    public func callAsFunction(data: Datadog.AWSManagedPolicyValidationRequestData) async throws(Datadog.Failure) -> Datadog.AWSManagedPolicyValidationResponse {
-        try await self.contract.v2.integration.aws.validateManagedPolicy(DatadogContracts12.V2.Integration.Aws.ValidateManagedPolicy.RequestValues.CallAsFunction(data: data))
-    }
+extension Datadog.Path.V2.LlmObs.V1.TopicDiscoveryConfig {
+    public func delete() async throws(Datadog.Failure) { try await self.contract.v2.llmObs.v1.topicDiscoveryConfigs.delete(configId: self.configId) }
 }

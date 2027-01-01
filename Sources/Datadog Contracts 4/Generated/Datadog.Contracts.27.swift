@@ -1,51 +1,56 @@
+public import Coder
 public import Datadog_Types
-public import Datadog_Types_1
-public import Datadog_Types_16
+public import Datadog_Types_22
+public import Datadog_Types_23
+import Form_IETF_RFC_4122
 public import HTTP
+import HTTP_Router_Form
 public import HTTP_Router_Interface
 public import HTTP_Router_JSON
 import IETF_RFC_9110
+public import IETF_RFC_9562
 public import Interface
 public import JSON
+import JSON_IETF_RFC_9562
 public import JSON_Macros
 
-extension DatadogContracts4.V2.Audit.Events {
+extension DatadogContracts4.V2.Forms {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Search: Search.Interface, Sendable {
+    public struct Versions: Versions.Interface, Sendable {
         public protocol Interface {
-            func callAsFunction(_ request: DatadogContracts4.V2.Audit.Events.Search.RequestValues.CallAsFunction) async throws(Datadog.Failure) -> Datadog.AuditLogsEventsResponse
+            var upsertAndPublish: DatadogContracts4.V2.Forms.Versions.UpsertAndPublish { get }
+            func callAsFunction(
+                formId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>,
+                _ request: DatadogContracts4.V2.Forms.Versions.RequestValues.CallAsFunction
+            ) async throws(Datadog.Failure) -> Datadog.FormVersionResponse
         }
     }
 }
 
-extension DatadogContracts4.V2.Audit.Events.Search: HTTP.Interface {}
+extension DatadogContracts4.V2.Forms.Versions: HTTP.Interface {}
 
-extension DatadogContracts4.V2.Audit.Events.Search.Run: HTTP.Operation {
+extension DatadogContracts4.V2.Forms.Versions.Run: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .post
-        "api/v2/audit/events/search"
-        HTTP.Body.json(DatadogContracts4.V2.Audit.Events.Search.RequestValues.CallAsFunction.self)
+        "api/v2/forms"
+        HTTP.Segment.form(Coder::Coder.Text<IETF.RFC.`9562`.UUID>.self)
+        "versions"
+        HTTP.Body.json(DatadogContracts4.V2.Forms.Versions.RequestValues.CallAsFunction.self)
     }
 }
 
-extension DatadogContracts4.V2.Audit.Events.Search {
+extension DatadogContracts4.V2.Forms.Versions {
     public enum RequestValues {}
 }
 
-extension DatadogContracts4.V2.Audit.Events.Search.RequestValues {
+extension DatadogContracts4.V2.Forms.Versions.RequestValues {
     @Coded(keys: .snake, nulls: .omitted)
     public struct CallAsFunction: Hashable, Sendable, JSON.Coded {
-        public var filter: Datadog.AuditLogsQueryFilter?
-        public var options: Datadog.AuditLogsQueryOptions?
-        public var page: Datadog.AuditLogsQueryPageOptions?
-        public var sort: String?
+        public var data: Datadog.UpsertFormVersionData
 
-        public init(filter: Datadog.AuditLogsQueryFilter? = nil, options: Datadog.AuditLogsQueryOptions? = nil, page: Datadog.AuditLogsQueryPageOptions? = nil, sort: String? = nil) {
-            self.filter = filter
-            self.options = options
-            self.page = page
-            self.sort = sort
+        public init(data: Datadog.UpsertFormVersionData) {
+            self.data = data
         }
     }
 }

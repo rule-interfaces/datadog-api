@@ -1,18 +1,19 @@
-import Datadog_Contracts_7
+import Datadog_Contracts_3
 public import Datadog_Types
-public import Datadog_Types_14
+public import Datadog_Types_10
 
-extension Datadog.Path.V2.DataObservability {
-    public struct Monitor: Sendable {
+extension Datadog.Path.V2.Dem.Journeys.Suites {
+    public struct Batch: Sendable {
         package let contract: DatadogContracts.API
-        package let monitorId: Int64
     }
 }
 
-extension Datadog.Path.V2.DataObservability {
-    public func monitor(_ monitorId: Int64) -> Datadog.Path.V2.DataObservability.Monitor { .init(contract: contract, monitorId: monitorId) }
+extension Datadog.Path.V2.Dem.Journeys.Suites {
+    public var batch: Datadog.Path.V2.Dem.Journeys.Suites.Batch { .init(contract: contract) }
 }
 
-extension Datadog.Path.V2.DataObservability.Monitor {
-    public func run() async throws(Datadog.Failure) -> Datadog.RunDataObservabilityMonitorResponse { try await self.contract.v2.dataObservability.monitors.run(monitorId: self.monitorId) }
+extension Datadog.Path.V2.Dem.Journeys.Suites.Batch {
+    public func create(data: Datadog.DemBatchGetJourneysData) async throws(Datadog.Failure) -> Datadog.DemJourneysListResponse {
+        try await self.contract.v2.dem.journeys.suites.batch.create(DatadogContracts3.V2.Dem.Journeys.Suites.Batch.Request.Create(data: data))
+    }
 }

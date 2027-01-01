@@ -1,21 +1,39 @@
 public import Datadog_Calls_1
-import Datadog_Contracts_13
-public import Datadog_Types_21
+import Datadog_Contracts_10
+public import Datadog_Types_22
 
-extension Datadog.Path.V2.LlmObs.Project.Dataset.DraftState {
-    public struct Lock: Sendable {
+extension Datadog.Path.V2.SecurityEntities {
+    public struct RiskScores: Sendable {
         package let contract: DatadogContracts.API
-        package let projectId: String
-        package let datasetId: String
     }
 }
 
-extension Datadog.Path.V2.LlmObs.Project.Dataset.DraftState {
-    public var lock: Datadog.Path.V2.LlmObs.Project.Dataset.DraftState.Lock { .init(contract: contract, projectId: projectId, datasetId: datasetId) }
+extension Datadog.Path.V2.SecurityEntities {
+    public var riskScores: Datadog.Path.V2.SecurityEntities.RiskScores { .init(contract: contract) }
 }
 
-extension Datadog.Path.V2.LlmObs.Project.Dataset.DraftState.Lock {
-    public func update() async throws(Datadog.Failure) -> Datadog.LLMObsDatasetDraftStateResponse {
-        try await self.contract.v2.llmObs.v1.datasets.draftState.lock.update(projectId: self.projectId, datasetId: self.datasetId)
+extension Datadog.Path.V2.SecurityEntities.RiskScores {
+    public func list(
+        from: Int64? = nil,
+        to: Int64? = nil,
+        pageSize: Int64? = nil,
+        pageNumber: Int64? = nil,
+        pageQueryId: String? = nil,
+        filterSort: String? = nil,
+        filterQuery: String? = nil,
+        entityType: [String]? = nil
+    ) async throws(Datadog.Failure) -> Datadog.SecurityEntityRiskScoresResponse {
+        try await self.contract.v2.securityEntities.riskScores.list(
+            DatadogContracts10.V2.SecurityEntities.RiskScores.Request.ListQuery(
+                from: from,
+                to: to,
+                pageSize: pageSize,
+                pageNumber: pageNumber,
+                pageQueryId: pageQueryId,
+                filterSort: filterSort,
+                filterQuery: filterQuery,
+                entityType: entityType
+            )
+        )
     }
 }

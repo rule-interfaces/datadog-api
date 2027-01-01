@@ -4,11 +4,11 @@ public import JSON
 public import JSON_Macros
 
 extension Datadog {
-    @Coded(keys: .snake)
-    public struct CreateComponentRequestDataRelationshipsGroup: Hashable, Sendable, JSON.Coded {
-        public var data: Datadog.CreateComponentRequestDataRelationshipsGroupData?
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct CreateMaintenanceRequestDataRelationshipsTemplate: Hashable, Sendable, JSON.Coded {
+        public var data: Datadog.CreateMaintenanceRequestDataRelationshipsTemplateData
 
-        public init(data: Datadog.CreateComponentRequestDataRelationshipsGroupData? = nil) {
+        public init(data: Datadog.CreateMaintenanceRequestDataRelationshipsTemplateData) {
             self.data = data
         }
     }

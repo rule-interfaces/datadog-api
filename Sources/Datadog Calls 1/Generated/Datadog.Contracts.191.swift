@@ -1,25 +1,23 @@
-import Datadog_Contracts_6
+import Datadog_Contracts_2
 public import Datadog_Types
-public import Datadog_Types_17
+public import Datadog_Types_15
 public import Datadog_Types_20
 
-extension Datadog.Path.V2.Cost.GcpUcConfig {
-    public struct Item: Sendable {
+extension Datadog.Path.V2.Cost {
+    public struct AccountFilter: Sendable {
         package let contract: DatadogContracts.API
         package let cloudAccountId: Int64
     }
 }
 
-extension Datadog.Path.V2.Cost.GcpUcConfig {
-    public func callAsFunction(_ cloudAccountId: Int64) -> Datadog.Path.V2.Cost.GcpUcConfig.Item { .init(contract: contract, cloudAccountId: cloudAccountId) }
+extension Datadog.Path.V2.Cost {
+    public func accountFilter(_ cloudAccountId: Int64) -> Datadog.Path.V2.Cost.AccountFilter { .init(contract: contract, cloudAccountId: cloudAccountId) }
 }
 
-extension Datadog.Path.V2.Cost.GcpUcConfig.Item {
-    public func get() async throws(Datadog.Failure) -> Datadog.GcpUcConfigResponse { try await self.contract.v2.cost.gcpUcConfig.get(cloudAccountId: self.cloudAccountId) }
+extension Datadog.Path.V2.Cost.AccountFilter {
+    public func get() async throws(Datadog.Failure) -> Datadog.AccountFiltersResponse { try await self.contract.v2.cost.accountFilters.get(cloudAccountId: self.cloudAccountId) }
 
-    public func update(data: Datadog.GCPUsageCostConfigPatchData) async throws(Datadog.Failure) -> Datadog.GCPUsageCostConfigResponse {
-        try await self.contract.v2.cost.gcpUcConfig.update(cloudAccountId: self.cloudAccountId, DatadogContracts6.V2.Cost.GcpUcConfig.Request.Update(data: data))
+    public func update(data: Datadog.AccountFiltersPatchData) async throws(Datadog.Failure) -> Datadog.AccountFiltersResponse {
+        try await self.contract.v2.cost.accountFilters.update(cloudAccountId: self.cloudAccountId, DatadogContracts2.V2.Cost.AccountFilters.Request.Update(data: data))
     }
-
-    public func delete() async throws(Datadog.Failure) { try await self.contract.v2.cost.gcpUcConfig.delete(cloudAccountId: self.cloudAccountId) }
 }

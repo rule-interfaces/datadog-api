@@ -4,11 +4,28 @@ public import JSON_Macros
 
 extension Datadog {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct AiGatewayModelReasoning: Hashable, Sendable, JSON.Coded {
-        public var controls: [Datadog.AiGatewayModelReasoningControl]
+    public struct UserAuthorizedClientRelationshipUserData: Hashable, Sendable, JSON.Coded {
+        public var id: String
+        public let type: Datadog.UserAuthorizedClientRelationshipUserData.TypeValue
 
-        public init(controls: [Datadog.AiGatewayModelReasoningControl]) {
-            self.controls = controls
+        public init(id: String) {
+            self.id = id
+            self.type = .users
         }
+
+        private init(id: String, type: Datadog.UserAuthorizedClientRelationshipUserData.TypeValue) {
+            self.id = id
+            self.type = type
+        }
+    }
+}
+
+extension Datadog.UserAuthorizedClientRelationshipUserData.TypeValue {
+    public var description: String { rawValue }
+}
+
+extension Datadog.UserAuthorizedClientRelationshipUserData {
+    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
+        case users
     }
 }

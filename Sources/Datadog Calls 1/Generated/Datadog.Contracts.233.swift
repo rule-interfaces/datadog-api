@@ -1,17 +1,11 @@
-import Datadog_Contracts_6
 public import Datadog_Types
-public import Datadog_Types_16
 
-extension Datadog.Path.V2.Csm.Settings.AgentlessHosts {
-    public struct Facets: Sendable {
+extension Datadog.Path.V2 {
+    public struct Dashboards: Sendable {
         package let contract: DatadogContracts.API
     }
 }
 
-extension Datadog.Path.V2.Csm.Settings.AgentlessHosts {
-    public var facets: Datadog.Path.V2.Csm.Settings.AgentlessHosts.Facets { .init(contract: contract) }
-}
-
-extension Datadog.Path.V2.Csm.Settings.AgentlessHosts.Facets {
-    public func list() async throws(Datadog.Failure) -> Datadog.CsmAgentlessHostFacetsResponse { try await self.contract.v2.csm.settings.agentlessHosts.facets.list() }
+extension Datadog.Path.V2 {
+    public var dashboards: Datadog.Path.V2.Dashboards { .init(contract: contract) }
 }

@@ -4,24 +4,17 @@ public import JSON_Macros
 
 extension Datadog {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct JiraAccountsMeta: Hashable, Sendable, JSON.Coded {
-        public var publicKey: String?
+    public struct IncidentServiceNowRecordDataAttributesRequest: Hashable, Sendable, JSON.Coded {
+        public var assignmentGroup: String
+        public var configurationItemMapping: String
+        public var instanceName: String
+        public var recordId: String?
 
-        public init(publicKey: String? = nil) {
-            self.publicKey = publicKey
-        }
-    }
-}
-
-extension Datadog {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct JiraIssueTemplateUpdateRequestAttributes: Hashable, Sendable, JSON.Coded {
-        public var fields: JSON?
-        public var name: String?
-
-        public init(fields: JSON? = nil, name: String? = nil) {
-            self.fields = fields
-            self.name = name
+        public init(assignmentGroup: String, configurationItemMapping: String, instanceName: String, recordId: String? = nil) {
+            self.assignmentGroup = assignmentGroup
+            self.configurationItemMapping = configurationItemMapping
+            self.instanceName = instanceName
+            self.recordId = recordId
         }
     }
 }

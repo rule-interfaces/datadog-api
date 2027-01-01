@@ -4,17 +4,45 @@ public import JSON_Macros
 
 extension Datadog {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct LLMObsInferenceToolCall: Hashable, Sendable, JSON.Coded {
-        public var arguments: JSON?
-        public var name: String?
-        public var toolId: String?
-        public var type: String?
+    public struct LLMObsAnthropicThinkingConfig: Hashable, Sendable, JSON.Coded {
+        public var type: Datadog.LLMObsAnthropicThinkingConfig.TypeValue
+        public var budgetTokens: Int64?
 
-        public init(arguments: JSON? = nil, name: String? = nil, toolId: String? = nil, type: String? = nil) {
-            self.arguments = arguments
-            self.name = name
-            self.toolId = toolId
+        public init(type: Datadog.LLMObsAnthropicThinkingConfig.TypeValue, budgetTokens: Int64? = nil) {
             self.type = type
+            self.budgetTokens = budgetTokens
         }
+    }
+}
+
+extension Datadog.LLMObsAnthropicThinkingConfig.TypeValue {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "enabled": .enabled
+            case "disabled": .disabled
+            case "adaptive": .adaptive
+            default: .other(rawValue)
+            }
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .enabled: "enabled"
+        case .disabled: "disabled"
+        case .adaptive: "adaptive"
+        case .other(let value): value
+        }
+    }
+}
+
+extension Datadog.LLMObsAnthropicThinkingConfig {
+    public enum TypeValue: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case enabled
+        case disabled
+        case adaptive
+        case other(String)
     }
 }

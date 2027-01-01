@@ -4,34 +4,15 @@ public import JSON_Macros
 
 extension Datadog {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct SyntheticsAPIWaitStep: Hashable, Sendable, JSON.Coded {
-        public var name: String
-        public let subtype: Datadog.SyntheticsAPIWaitStep.Subtype
-        public var value: Int32
-        public var id: String?
+    public struct SyntheticsTestOptionsSchedulingTimeframe: Hashable, Sendable, JSON.Coded {
+        public var day: Int32
+        public var from: String
+        public var to: String
 
-        public init(name: String, value: Int32, id: String? = nil) {
-            self.name = name
-            self.value = value
-            self.id = id
-            self.subtype = .wait
+        public init(day: Int32, from: String, to: String) {
+            self.day = day
+            self.from = from
+            self.to = to
         }
-
-        private init(name: String, subtype: Datadog.SyntheticsAPIWaitStep.Subtype, value: Int32, id: String?) {
-            self.name = name
-            self.subtype = subtype
-            self.value = value
-            self.id = id
-        }
-    }
-}
-
-extension Datadog.SyntheticsAPIWaitStep.Subtype {
-    public var description: String { rawValue }
-}
-
-extension Datadog.SyntheticsAPIWaitStep {
-    public enum Subtype: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case wait
     }
 }

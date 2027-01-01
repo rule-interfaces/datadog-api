@@ -4,17 +4,31 @@ public import JSON_Macros
 
 extension Datadog {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct WidgetSearchMeta: Hashable, Sendable, JSON.Coded {
-        public var createdByAnyoneTotal: Int64?
-        public var createdByYouTotal: Int64?
-        public var favoritedByYouTotal: Int64?
-        public var filteredTotal: Int64?
+    public struct AWSCloudAuthIntakeMappingDataResponse: Hashable, Sendable, JSON.Coded {
+        public var attributes: Datadog.AWSCloudAuthIntakeMappingAttributesResponse
+        public var id: String
+        public let type: Datadog.AWSCloudAuthIntakeMappingDataResponse.TypeValue
 
-        public init(createdByAnyoneTotal: Int64? = nil, createdByYouTotal: Int64? = nil, favoritedByYouTotal: Int64? = nil, filteredTotal: Int64? = nil) {
-            self.createdByAnyoneTotal = createdByAnyoneTotal
-            self.createdByYouTotal = createdByYouTotal
-            self.favoritedByYouTotal = favoritedByYouTotal
-            self.filteredTotal = filteredTotal
+        public init(attributes: Datadog.AWSCloudAuthIntakeMappingAttributesResponse, id: String) {
+            self.attributes = attributes
+            self.id = id
+            self.type = .awsCloudAuthIntakeMapping
         }
+
+        private init(attributes: Datadog.AWSCloudAuthIntakeMappingAttributesResponse, id: String, type: Datadog.AWSCloudAuthIntakeMappingDataResponse.TypeValue) {
+            self.attributes = attributes
+            self.id = id
+            self.type = type
+        }
+    }
+}
+
+extension Datadog.AWSCloudAuthIntakeMappingDataResponse.TypeValue {
+    public var description: String { rawValue }
+}
+
+extension Datadog.AWSCloudAuthIntakeMappingDataResponse {
+    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
+        case awsCloudAuthIntakeMapping = "aws_cloud_auth_intake_mapping"
     }
 }

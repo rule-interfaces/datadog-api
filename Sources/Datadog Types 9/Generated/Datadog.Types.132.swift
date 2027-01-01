@@ -4,15 +4,15 @@ public import JSON_Macros
 
 extension Datadog {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct UserCreateAttributes: Hashable, Sendable, JSON.Coded {
-        public var email: String
-        public var name: String?
-        public var title: String?
+    public struct WebIntegrationAccountCreateRequestAttributes: Hashable, Sendable, JSON.Coded {
+        public var name: String
+        public var secrets: JSON
+        public var settings: JSON
 
-        public init(email: String, name: String? = nil, title: String? = nil) {
-            self.email = email
+        public init(name: String, secrets: JSON, settings: JSON) {
             self.name = name
-            self.title = title
+            self.secrets = secrets
+            self.settings = settings
         }
     }
 }

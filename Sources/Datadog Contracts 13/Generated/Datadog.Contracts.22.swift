@@ -1,46 +1,56 @@
+public import Coder
 public import Datadog_Types
-public import Datadog_Types_12
+public import Datadog_Types_20
+public import Form
+import Form_IETF_RFC_3339
+public import Form_Macros
 public import HTTP
+import HTTP_Router_Form
 public import HTTP_Router_Interface
-import HTTP_Router_JSON
+public import HTTP_Router_JSON
+public import IETF_RFC_3339
 import IETF_RFC_9110
 public import Interface
-public import JSON
-public import JSON_Macros
+import JSON
+import JSON_IETF_RFC_3339
 
-extension DatadogContracts13.V2.LlmObs.V1.AnnotationQueues.Interactions {
+extension DatadogContracts13.V2.Usage {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Delete: Delete.Interface, Sendable {
+    public struct HistoricalCost: HistoricalCost.Interface, Sendable {
         public protocol Interface {
-            func callAsFunction(queueId: String, _ request: DatadogContracts13.V2.LlmObs.V1.AnnotationQueues.Interactions.Delete.RequestValues.CallAsFunction) async throws(Datadog.Failure)
+            func list(_ query: DatadogContracts13.V2.Usage.HistoricalCost.Request.ListQuery) async throws(Datadog.Failure) -> Datadog.CostByOrgResponse
         }
     }
 }
 
-extension DatadogContracts13.V2.LlmObs.V1.AnnotationQueues.Interactions.Delete: HTTP.Interface {}
+extension DatadogContracts13.V2.Usage.HistoricalCost: HTTP.Interface {}
 
-extension DatadogContracts13.V2.LlmObs.V1.AnnotationQueues.Interactions.Delete.Run: HTTP.Acknowledged {
+extension DatadogContracts13.V2.Usage.HistoricalCost.List: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
-        .post
-        "api/v2/llm-obs/v1/annotation-queues"
-        \.queueId
-        "interactions/delete"
-        HTTP.Body.json(DatadogContracts13.V2.LlmObs.V1.AnnotationQueues.Interactions.Delete.RequestValues.CallAsFunction.self)
+        .get
+        "api/v2/usage/historical_cost"
+        HTTP.Query.form(DatadogContracts13.V2.Usage.HistoricalCost.Request.ListQuery.self)
     }
 }
 
-extension DatadogContracts13.V2.LlmObs.V1.AnnotationQueues.Interactions.Delete {
-    public enum RequestValues {}
+extension DatadogContracts13.V2.Usage.HistoricalCost {
+    public enum Request {}
 }
 
-extension DatadogContracts13.V2.LlmObs.V1.AnnotationQueues.Interactions.Delete.RequestValues {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct CallAsFunction: Hashable, Sendable, JSON.Coded {
-        public var data: Datadog.LLMObsDeleteAnnotationQueueInteractionsDataRequest
+extension DatadogContracts13.V2.Usage.HistoricalCost.Request {
+    @Form_Macros::Form(keys: .snake, arrays: .repeated)
+    public struct ListQuery: Hashable, Sendable, Form::Form.Coded {
+        public var startMonth: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>
+        public var view: String?
+        public var endMonth: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
+        public var includeConnectedAccounts: Bool?
 
-        public init(data: Datadog.LLMObsDeleteAnnotationQueueInteractionsDataRequest) {
-            self.data = data
+        public init(startMonth: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>, view: String? = nil, endMonth: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil, includeConnectedAccounts: Bool? = nil) {
+            self.startMonth = startMonth
+            self.view = view
+            self.endMonth = endMonth
+            self.includeConnectedAccounts = includeConnectedAccounts
         }
     }
 }

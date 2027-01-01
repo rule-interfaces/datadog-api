@@ -1,27 +1,30 @@
 public import Datadog_Calls_1
-public import Datadog_Contracts_9
-public import Datadog_Types_17
-public import HTTP
-public import HTTP_Router_Reply
+import Datadog_Contracts_5
+public import Datadog_Types_21
+public import Datadog_Types_24
 
-extension Datadog.Path.V2.Fleet.Deployments {
-    public struct Configure: Sendable {
+extension Datadog.Path.V2.IntegrationInterfaces.OpenaiCompliance {
+    public struct Account: Sendable {
         package let contract: DatadogContracts.API
+        package let accountId: String
     }
 }
 
-extension Datadog.Path.V2.Fleet.Deployments {
-    public var configure: Datadog.Path.V2.Fleet.Deployments.Configure { .init(contract: contract) }
+extension Datadog.Path.V2.IntegrationInterfaces.OpenaiCompliance {
+    public func account(_ accountId: String) -> Datadog.Path.V2.IntegrationInterfaces.OpenaiCompliance.Account { .init(contract: contract, accountId: accountId) }
 }
 
-extension Datadog.Path.V2.Fleet.Deployments.Configure {
-    public func callAsFunction(data: Datadog.FleetDeploymentConfigureV2Create) async throws(Datadog.Failure) -> DatadogContracts9.V2.Fleet.Deployments.Configure.Reply.CallAsFunctionReply {
-        try await self.contract.v2.fleet.deployments.configure(DatadogContracts9.V2.Fleet.Deployments.Configure.RequestValues.CallAsFunction(data: data)).body
+extension Datadog.Path.V2.IntegrationInterfaces.OpenaiCompliance.Account {
+    public func get() async throws(Datadog.Failure) -> Datadog.OpenAIComplianceIntegrationAccountResponse {
+        try await self.contract.v2.integrationInterfaces.openaiCompliance.accounts.get(accountId: self.accountId)
     }
 
-    public func reply(
-        data: Datadog.FleetDeploymentConfigureV2Create
-    ) async throws(Datadog.Failure) -> HTTP.Reply.Message<HTTP.Reply.Nothing, DatadogContracts9.V2.Fleet.Deployments.Configure.Reply.CallAsFunctionReply> {
-        try await self.contract.v2.fleet.deployments.configure(DatadogContracts9.V2.Fleet.Deployments.Configure.RequestValues.CallAsFunction(data: data))
+    public func update(data: Datadog.OpenAIComplianceIntegrationAccountUpdateData) async throws(Datadog.Failure) -> Datadog.OpenAIComplianceIntegrationAccountResponse {
+        try await self.contract.v2.integrationInterfaces.openaiCompliance.accounts.update(
+            accountId: self.accountId,
+            DatadogContracts5.V2.IntegrationInterfaces.OpenaiCompliance.Accounts.Request.Update(data: data)
+        )
     }
+
+    public func delete() async throws(Datadog.Failure) { try await self.contract.v2.integrationInterfaces.openaiCompliance.accounts.delete(accountId: self.accountId) }
 }

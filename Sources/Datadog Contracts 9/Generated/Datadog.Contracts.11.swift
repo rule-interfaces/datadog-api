@@ -1,27 +1,46 @@
 public import Datadog_Types
-public import Datadog_Types_17
+public import Datadog_Types_23
 public import HTTP
 public import HTTP_Router_Interface
 public import HTTP_Router_JSON
 import IETF_RFC_9110
 public import Interface
-import JSON
+public import JSON
+public import JSON_Macros
 
-extension DatadogContracts9.V2.Fleet {
+extension DatadogContracts9.V2.ProductAnalytics.Journey {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct AgentVersions: AgentVersions.Interface, Sendable {
+    public struct Timeseries: Timeseries.Interface, Sendable {
         public protocol Interface {
-            func list() async throws(Datadog.Failure) -> Datadog.FleetAgentVersionsV2Response
+            func callAsFunction(
+                _ request: DatadogContracts9.V2.ProductAnalytics.Journey.Timeseries.RequestValues.CallAsFunction
+            ) async throws(Datadog.Failure) -> Datadog.ProductAnalyticsJourneyTimeseriesResponse
         }
     }
 }
 
-extension DatadogContracts9.V2.Fleet.AgentVersions: HTTP.Interface {}
+extension DatadogContracts9.V2.ProductAnalytics.Journey.Timeseries: HTTP.Interface {}
 
-extension DatadogContracts9.V2.Fleet.AgentVersions.List: HTTP.Operation {
+extension DatadogContracts9.V2.ProductAnalytics.Journey.Timeseries.Run: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
-        .get
-        "api/v2/fleet/agent_versions"
+        .post
+        "api/v2/product-analytics/journey/timeseries"
+        HTTP.Body.json(DatadogContracts9.V2.ProductAnalytics.Journey.Timeseries.RequestValues.CallAsFunction.self)
+    }
+}
+
+extension DatadogContracts9.V2.ProductAnalytics.Journey.Timeseries {
+    public enum RequestValues {}
+}
+
+extension DatadogContracts9.V2.ProductAnalytics.Journey.Timeseries.RequestValues {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct CallAsFunction: Hashable, Sendable, JSON.Coded {
+        public var data: Datadog.ProductAnalyticsFormulaJourneyRequestData
+
+        public init(data: Datadog.ProductAnalyticsFormulaJourneyRequestData) {
+            self.data = data
+        }
     }
 }

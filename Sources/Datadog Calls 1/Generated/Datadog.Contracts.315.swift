@@ -1,20 +1,44 @@
-import Datadog_Contracts_7
-public import Datadog_Types
-public import Datadog_Types_24
+public import Coder
+public import Datadog_Contracts_3
+public import Datadog_Types_11
+public import Datadog_Types_20
+public import Datadog_Types_23
+public import IETF_RFC_9562
 
-extension Datadog.Path.V2.ErrorTracking.Issue {
-    public struct Impact: Sendable {
+extension Datadog.Path.V2.Experiments {
+    public struct Protocols: Sendable {
         package let contract: DatadogContracts.API
-        package let issueId: String
     }
 }
 
-extension Datadog.Path.V2.ErrorTracking.Issue {
-    public var impact: Datadog.Path.V2.ErrorTracking.Issue.Impact { .init(contract: contract, issueId: issueId) }
+extension Datadog.Path.V2.Experiments {
+    public var protocols: Datadog.Path.V2.Experiments.Protocols { .init(contract: contract) }
 }
 
-extension Datadog.Path.V2.ErrorTracking.Issue.Impact {
-    public func get(filterFrom: Int64, filterTo: Int64) async throws(Datadog.Failure) -> Datadog.IssueImpactResponse {
-        try await self.contract.v2.errorTracking.issues.impact.get(issueId: self.issueId, DatadogContracts7.V2.ErrorTracking.Issues.Impact.Request.GetQuery(filterFrom: filterFrom, filterTo: filterTo))
+extension Datadog.Path.V2.Experiments.Protocols {
+    public func list(
+        filterStatus: [DatadogContracts3.V2.Experiments.Protocols.Request.ListQuery.FilterStatus]? = nil,
+        filterPrimaryMetricId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil,
+        filterQuery: String? = nil,
+        filterSubjectTypeId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil,
+        pageLimit: Int64? = nil,
+        pageOffset: Int64? = nil,
+        sort: String? = nil
+    ) async throws(Datadog.Failure) -> Datadog.ExperimentsPublicProtocolListResponseArray {
+        try await self.contract.v2.experiments.protocols.list(
+            DatadogContracts3.V2.Experiments.Protocols.Request.ListQuery(
+                filterStatus: filterStatus,
+                filterPrimaryMetricId: filterPrimaryMetricId,
+                filterQuery: filterQuery,
+                filterSubjectTypeId: filterSubjectTypeId,
+                pageLimit: pageLimit,
+                pageOffset: pageOffset,
+                sort: sort
+            )
+        )
+    }
+
+    public func create(data: Datadog.ExperimentsCreateExperimentProtocolRequestData) async throws(Datadog.Failure) -> Datadog.ExperimentsPublicProtocolResponse {
+        try await self.contract.v2.experiments.protocols.create(DatadogContracts3.V2.Experiments.Protocols.Request.Create(data: data))
     }
 }

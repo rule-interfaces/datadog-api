@@ -1,25 +1,87 @@
-public import Coder
 public import Datadog_Types_1
-public import IETF_RFC_3339
 public import JSON
-import JSON_IETF_RFC_3339
 public import JSON_Macros
 
 extension Datadog {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct RUMArchiveConfigAttributes: Hashable, Sendable, JSON.Coded {
-        public var enabled: Bool
-        public var orgId: Int64
-        public var retentionDays: Int32?
-        public var updatedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
-        public var updatedBy: String?
+    public struct RUMRetentionFilterMeta: Hashable, Sendable, JSON.Coded {
+        public var editionMode: Datadog.RUMRetentionFilterMeta.EditionMode?
+        public var source: Datadog.RUMRetentionFilterMeta.Source?
+        public var updatedAt: Int64?
+        public var updatedByHandle: String?
 
-        public init(enabled: Bool, orgId: Int64, retentionDays: Int32? = nil, updatedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil, updatedBy: String? = nil) {
-            self.enabled = enabled
-            self.orgId = orgId
-            self.retentionDays = retentionDays
+        public init(editionMode: Datadog.RUMRetentionFilterMeta.EditionMode? = nil, source: Datadog.RUMRetentionFilterMeta.Source? = nil, updatedAt: Int64? = nil, updatedByHandle: String? = nil) {
+            self.editionMode = editionMode
+            self.source = source
             self.updatedAt = updatedAt
-            self.updatedBy = updatedBy
+            self.updatedByHandle = updatedByHandle
         }
+    }
+}
+
+extension Datadog.RUMRetentionFilterMeta.EditionMode {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "unknown": .unknown
+            case "complete": .complete
+            case "limited": .limited
+            default: .other(rawValue)
+            }
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .unknown: "unknown"
+        case .complete: "complete"
+        case .limited: "limited"
+        case .other(let value): value
+        }
+    }
+}
+
+extension Datadog.RUMRetentionFilterMeta.Source {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "default": .`default`
+            case "ui": .ui
+            case "terraform": .terraform
+            case "unknown": .unknown
+            default: .other(rawValue)
+            }
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .`default`: "default"
+        case .ui: "ui"
+        case .terraform: "terraform"
+        case .unknown: "unknown"
+        case .other(let value): value
+        }
+    }
+}
+
+extension Datadog.RUMRetentionFilterMeta {
+    public enum EditionMode: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case unknown
+        case complete
+        case limited
+        case other(String)
+    }
+}
+
+extension Datadog.RUMRetentionFilterMeta {
+    public enum Source: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case `default`
+        case ui
+        case terraform
+        case unknown
+        case other(String)
     }
 }

@@ -4,22 +4,22 @@ public import JSON_Macros
 
 extension Datadog {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct RUMExclusionFilterUpdateAttributes: Hashable, Sendable, JSON.Coded {
+    public struct RUMExclusionFilterCreateAttributes: Hashable, Sendable, JSON.Coded {
+        public var name: String
         public var enabled: Bool?
-        public var eventType: Datadog.RUMExclusionFilterUpdateAttributes.EventType?
-        public var name: String?
+        public var eventType: Datadog.RUMExclusionFilterCreateAttributes.EventType?
         public var query: String?
 
-        public init(enabled: Bool? = nil, eventType: Datadog.RUMExclusionFilterUpdateAttributes.EventType? = nil, name: String? = nil, query: String? = nil) {
+        public init(name: String, enabled: Bool? = nil, eventType: Datadog.RUMExclusionFilterCreateAttributes.EventType? = nil, query: String? = nil) {
+            self.name = name
             self.enabled = enabled
             self.eventType = eventType
-            self.name = name
             self.query = query
         }
     }
 }
 
-extension Datadog.RUMExclusionFilterUpdateAttributes.EventType {
+extension Datadog.RUMExclusionFilterCreateAttributes.EventType {
     public init(rawValue: String) {
         self =
             switch rawValue {
@@ -50,7 +50,7 @@ extension Datadog.RUMExclusionFilterUpdateAttributes.EventType {
     }
 }
 
-extension Datadog.RUMExclusionFilterUpdateAttributes {
+extension Datadog.RUMExclusionFilterCreateAttributes {
     public enum EventType: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
         case session
         case view

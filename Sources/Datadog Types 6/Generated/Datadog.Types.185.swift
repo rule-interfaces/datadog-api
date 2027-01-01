@@ -4,13 +4,13 @@ public import JSON_Macros
 
 extension Datadog {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct SAMLAssertionAttributeAttributes: Hashable, Sendable, JSON.Coded {
-        public var attributeKey: String?
-        public var attributeValue: String?
+    public struct SLOListResponseMetadataPage: Hashable, Sendable, JSON.Coded {
+        public var totalCount: Int64?
+        public var totalFilteredCount: Int64?
 
-        public init(attributeKey: String? = nil, attributeValue: String? = nil) {
-            self.attributeKey = attributeKey
-            self.attributeValue = attributeValue
+        public init(totalCount: Int64? = nil, totalFilteredCount: Int64? = nil) {
+            self.totalCount = totalCount
+            self.totalFilteredCount = totalFilteredCount
         }
     }
 }

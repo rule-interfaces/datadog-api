@@ -1,16 +1,26 @@
 public import Datadog_Calls_1
-import Datadog_Contracts_13
+public import Datadog_Calls_2
+import Datadog_Contracts_10
+public import Datadog_Types_18
+public import Datadog_Types_6
 
-extension Datadog.Path.V2.LlmObs.V1.Evaluators {
-    public struct Custom: Sendable {
+extension Datadog.Path.V2.Rum.Events {
+    public struct Search: Sendable {
         package let contract: DatadogContracts.API
     }
 }
 
-extension Datadog.Path.V2.LlmObs.V1.Evaluators {
-    public var custom: Datadog.Path.V2.LlmObs.V1.Evaluators.Custom { .init(contract: contract) }
+extension Datadog.Path.V2.Rum.Events {
+    public var search: Datadog.Path.V2.Rum.Events.Search { .init(contract: contract) }
 }
 
-extension Datadog.Path.V2.LlmObs.V1.Evaluators.Custom {
-    public func list() async throws(Datadog.Failure) -> Datadog.LLMObsCustomEvalConfigListResponse { try await self.contract.v2.llmObs.v1.evaluators.custom.list() }
+extension Datadog.Path.V2.Rum.Events.Search {
+    public func callAsFunction(
+        filter: Datadog.RUMQueryFilter? = nil,
+        options: Datadog.RUMQueryOptions? = nil,
+        page: Datadog.RUMQueryPageOptions? = nil,
+        sort: String? = nil
+    ) async throws(Datadog.Failure) -> Datadog.RUMEventsResponse {
+        try await self.contract.v2.rum.events.search(DatadogContracts10.V2.Rum.Events.Search.RequestValues.CallAsFunction(filter: filter, options: options, page: page, sort: sort))
+    }
 }

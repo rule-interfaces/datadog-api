@@ -1,19 +1,11 @@
 public import Datadog_Calls_1
-import Datadog_Contracts_12
-public import Datadog_Types_22
 
-extension Datadog.Path.V2.Integration.Oci {
-    public struct Products: Sendable {
+extension Datadog.Path.V2.Logs.Config.RestrictionQueries {
+    public struct Role: Sendable {
         package let contract: DatadogContracts.API
     }
 }
 
-extension Datadog.Path.V2.Integration.Oci {
-    public var products: Datadog.Path.V2.Integration.Oci.Products { .init(contract: contract) }
-}
-
-extension Datadog.Path.V2.Integration.Oci.Products {
-    public func list(productKeys: String) async throws(Datadog.Failure) -> Datadog.TenancyProductsList {
-        try await self.contract.v2.integration.oci.products.list(DatadogContracts12.V2.Integration.Oci.Products.Request.ListQuery(productKeys: productKeys))
-    }
+extension Datadog.Path.V2.Logs.Config.RestrictionQueries {
+    public var role: Datadog.Path.V2.Logs.Config.RestrictionQueries.Role { .init(contract: contract) }
 }

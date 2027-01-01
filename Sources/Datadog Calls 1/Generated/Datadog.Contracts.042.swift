@@ -1,22 +1,29 @@
-import Datadog_Contracts_3
+import Datadog_Contracts_1
 public import Datadog_Types
-public import Datadog_Types_16
 public import Datadog_Types_9
 
-extension Datadog.Path.V2.AgentlessScanning.Ondemand {
-    public struct Aws: Sendable {
+extension Datadog.Path.V2 {
+    public struct AiImpact: Sendable {
         package let contract: DatadogContracts.API
     }
 }
 
-extension Datadog.Path.V2.AgentlessScanning.Ondemand {
-    public var aws: Datadog.Path.V2.AgentlessScanning.Ondemand.Aws { .init(contract: contract) }
+extension Datadog.Path.V2 {
+    public var aiImpact: Datadog.Path.V2.AiImpact { .init(contract: contract) }
 }
 
-extension Datadog.Path.V2.AgentlessScanning.Ondemand.Aws {
-    public func list() async throws(Datadog.Failure) -> Datadog.AwsOnDemandListResponse { try await self.contract.v2.agentlessScanning.ondemand.aws.list() }
+extension Datadog.Path.V2.AiImpact {
+    public struct UserActivity: Sendable {
+        package let contract: DatadogContracts.API
+    }
+}
 
-    public func create(data: Datadog.AwsOnDemandCreateData) async throws(Datadog.Failure) -> Datadog.AwsOnDemandResponse {
-        try await self.contract.v2.agentlessScanning.ondemand.aws.create(DatadogContracts3.V2.AgentlessScanning.Ondemand.Aws.Request.Create(data: data))
+extension Datadog.Path.V2.AiImpact {
+    public var userActivity: Datadog.Path.V2.AiImpact.UserActivity { .init(contract: contract) }
+}
+
+extension Datadog.Path.V2.AiImpact.UserActivity {
+    public func create(data: [Datadog.AIImpactUserActivityData]) async throws(Datadog.Failure) {
+        try await self.contract.v2.aiImpact.userActivity.create(DatadogContracts1.V2.AiImpact.UserActivity.Request.Create(data: data))
     }
 }

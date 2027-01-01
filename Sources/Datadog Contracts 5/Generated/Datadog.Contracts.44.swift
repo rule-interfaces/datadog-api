@@ -1,74 +1,99 @@
-public import Coder
-import Coder_Macros
 public import Datadog_Types
-public import Datadog_Types_16
-public import Form
-import Form_IETF_RFC_3339
-public import Form_Macros
+public import Datadog_Types_20
+public import Datadog_Types_23
 public import HTTP
-import HTTP_Router_Form
 public import HTTP_Router_Interface
 public import HTTP_Router_JSON
-public import IETF_RFC_3339
 import IETF_RFC_9110
 public import Interface
-import JSON
-import JSON_IETF_RFC_3339
+public import JSON
+public import JSON_Macros
 
-extension DatadogContracts5.V2.Ci.Tests {
+extension DatadogContracts5.V2.IntegrationInterfaces.CoreweaveCloud {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Events: Events.Interface, Sendable {
+    public struct Accounts: Accounts.Interface, Sendable {
         public protocol Interface {
-            var search: DatadogContracts5.V2.Ci.Tests.Events.Search { get }
-            func list(_ query: DatadogContracts5.V2.Ci.Tests.Events.Request.ListQuery) async throws(Datadog.Failure) -> Datadog.CIAppTestEventsResponse
+            func list() async throws(Datadog.Failure) -> Datadog.CoreWeaveCloudIntegrationAccountsResponse
+            func create(_ request: DatadogContracts5.V2.IntegrationInterfaces.CoreweaveCloud.Accounts.Request.Create) async throws(Datadog.Failure) -> Datadog.CoreWeaveCloudIntegrationAccountResponse
+            func get(accountId: String) async throws(Datadog.Failure) -> Datadog.CoreWeaveCloudIntegrationAccountResponse
+            func update(
+                accountId: String,
+                _ request: DatadogContracts5.V2.IntegrationInterfaces.CoreweaveCloud.Accounts.Request.Update
+            ) async throws(Datadog.Failure) -> Datadog.CoreWeaveCloudIntegrationAccountResponse
+            func delete(accountId: String) async throws(Datadog.Failure)
         }
     }
 }
 
-extension DatadogContracts5.V2.Ci.Tests.Events: HTTP.Interface {}
+extension DatadogContracts5.V2.IntegrationInterfaces.CoreweaveCloud.Accounts: HTTP.Interface {}
 
-extension DatadogContracts5.V2.Ci.Tests.Events.List: HTTP.Operation {
+extension DatadogContracts5.V2.IntegrationInterfaces.CoreweaveCloud.Accounts.List: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
-        "api/v2/ci/tests/events"
-        HTTP.Query.form(DatadogContracts5.V2.Ci.Tests.Events.Request.ListQuery.self)
+        "api/v2/integration-interfaces/coreweave-cloud/accounts"
     }
 }
 
-extension DatadogContracts5.V2.Ci.Tests.Events {
+extension DatadogContracts5.V2.IntegrationInterfaces.CoreweaveCloud.Accounts.Create: HTTP.Operation {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .post
+        "api/v2/integration-interfaces/coreweave-cloud/accounts"
+        HTTP.Body.json(DatadogContracts5.V2.IntegrationInterfaces.CoreweaveCloud.Accounts.Request.Create.self)
+    }
+}
+
+extension DatadogContracts5.V2.IntegrationInterfaces.CoreweaveCloud.Accounts.Get: HTTP.Operation {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .get
+        "api/v2/integration-interfaces/coreweave-cloud/accounts"
+        \.accountId
+    }
+}
+
+extension DatadogContracts5.V2.IntegrationInterfaces.CoreweaveCloud.Accounts.Update: HTTP.Operation {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .patch
+        "api/v2/integration-interfaces/coreweave-cloud/accounts"
+        \.accountId
+        HTTP.Body.json(DatadogContracts5.V2.IntegrationInterfaces.CoreweaveCloud.Accounts.Request.Update.self)
+    }
+}
+
+extension DatadogContracts5.V2.IntegrationInterfaces.CoreweaveCloud.Accounts.Delete: HTTP.Acknowledged {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .delete
+        "api/v2/integration-interfaces/coreweave-cloud/accounts"
+        \.accountId
+    }
+}
+
+extension DatadogContracts5.V2.IntegrationInterfaces.CoreweaveCloud.Accounts {
     public enum Request {}
 }
 
-extension DatadogContracts5.V2.Ci.Tests.Events.Request {
-    @Form_Macros::Form(keys: .snake, arrays: .repeated)
-    public struct ListQuery: Hashable, Sendable, Form::Form.Coded {
-        @Named("filter[query]")
-        public var filterQuery: String?
-        @Named("filter[from]")
-        public var filterFrom: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
-        @Named("filter[to]")
-        public var filterTo: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
-        public var sort: String?
-        @Named("page[cursor]")
-        public var pageCursor: String?
-        @Named("page[limit]")
-        public var pageLimit: Int32?
+extension DatadogContracts5.V2.IntegrationInterfaces.CoreweaveCloud.Accounts.Request {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct Create: Hashable, Sendable, JSON.Coded {
+        public var data: Datadog.CoreWeaveCloudIntegrationAccountCreateData
 
-        public init(
-            filterQuery: String? = nil,
-            filterFrom: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
-            filterTo: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
-            sort: String? = nil,
-            pageCursor: String? = nil,
-            pageLimit: Int32? = nil
-        ) {
-            self.filterQuery = filterQuery
-            self.filterFrom = filterFrom
-            self.filterTo = filterTo
-            self.sort = sort
-            self.pageCursor = pageCursor
-            self.pageLimit = pageLimit
+        public init(data: Datadog.CoreWeaveCloudIntegrationAccountCreateData) {
+            self.data = data
+        }
+    }
+}
+
+extension DatadogContracts5.V2.IntegrationInterfaces.CoreweaveCloud.Accounts.Request {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct Update: Hashable, Sendable, JSON.Coded {
+        public var data: Datadog.CoreWeaveCloudIntegrationAccountUpdateData
+
+        public init(data: Datadog.CoreWeaveCloudIntegrationAccountUpdateData) {
+            self.data = data
         }
     }
 }

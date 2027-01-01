@@ -1,24 +1,35 @@
-public import Coder
 public import Datadog_Calls_1
-import Datadog_Contracts_16
-public import Datadog_Types_6
-public import IETF_RFC_9562
+import Datadog_Contracts_11
+public import Datadog_Types_22
+public import Datadog_Types_23
 
-extension Datadog.Path.V2.OrgGroupMemberships {
-    public struct BulkDelete: Sendable {
+extension Datadog.Path.V2.SecurityMonitoring.SignalGrouping {
+    public struct Strategy: Sendable {
         package let contract: DatadogContracts.API
+        package let strategyId: String
     }
 }
 
-extension Datadog.Path.V2.OrgGroupMemberships {
-    public var bulkDelete: Datadog.Path.V2.OrgGroupMemberships.BulkDelete { .init(contract: contract) }
+extension Datadog.Path.V2.SecurityMonitoring.SignalGrouping {
+    public func strategy(_ strategyId: String) -> Datadog.Path.V2.SecurityMonitoring.SignalGrouping.Strategy { .init(contract: contract, strategyId: strategyId) }
 }
 
-extension Datadog.Path.V2.OrgGroupMemberships.BulkDelete {
-    public func callAsFunction(filterOrgGroupId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>, data: [Datadog.OrgGroupMembershipBulkDeleteRequestData]) async throws(Datadog.Failure) {
-        try await self.contract.v2.orgGroupMemberships.bulkDelete(
-            DatadogContracts16.V2.OrgGroupMemberships.BulkDelete.RequestValues.CallAsFunctionQuery(filterOrgGroupId: filterOrgGroupId),
-            DatadogContracts16.V2.OrgGroupMemberships.BulkDelete.RequestValues.CallAsFunction(data: data)
+extension Datadog.Path.V2.SecurityMonitoring.SignalGrouping.Strategy {
+    public func get() async throws(Datadog.Failure) -> Datadog.SignalGroupingStrategyResponse {
+        try await self.contract.v2.securityMonitoring.signalGrouping.strategies.get(strategyId: self.strategyId)
+    }
+
+    public func update(data: Datadog.SignalGroupingStrategyUpdateData) async throws(Datadog.Failure) -> Datadog.SignalGroupingStrategyResponse {
+        try await self.contract.v2.securityMonitoring.signalGrouping.strategies.update(
+            strategyId: self.strategyId,
+            DatadogContracts11.V2.SecurityMonitoring.SignalGrouping.Strategies.Request.Update(data: data)
+        )
+    }
+
+    public func delete(version: Int64) async throws(Datadog.Failure) {
+        try await self.contract.v2.securityMonitoring.signalGrouping.strategies.delete(
+            strategyId: self.strategyId,
+            DatadogContracts11.V2.SecurityMonitoring.SignalGrouping.Strategies.Request.DeleteQuery(version: version)
         )
     }
 }

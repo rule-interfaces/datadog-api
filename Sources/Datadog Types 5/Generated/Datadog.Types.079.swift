@@ -1,27 +1,51 @@
-public import Coder
 public import Datadog_Types_1
-public import IETF_RFC_3339
 public import JSON
-import JSON_IETF_RFC_3339
 public import JSON_Macros
 
 extension Datadog {
-    @Coded(keys: .snake)
-    public struct MetricServerFilteringRuleSummaryAttributes: Hashable, Sendable, JSON.Coded {
-        public var count: Int64
-        public var enforcement: String
-        public var modifiedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>
-        public var name: String
-        public var version: Int64
-        public var modifiedByHandle: String?
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct MetricServerFilteringEntryInput: Hashable, Sendable, JSON.Coded {
+        public var type: Datadog.MetricServerFilteringEntryInput.TypeValue
+        public var value: String
 
-        public init(count: Int64, enforcement: String, modifiedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>, name: String, version: Int64, modifiedByHandle: String? = nil) {
-            self.count = count
-            self.enforcement = enforcement
-            self.modifiedAt = modifiedAt
-            self.name = name
-            self.version = version
-            self.modifiedByHandle = modifiedByHandle
+        public init(type: Datadog.MetricServerFilteringEntryInput.TypeValue, value: String) {
+            self.type = type
+            self.value = value
         }
+    }
+}
+
+extension Datadog.MetricServerFilteringEntryInput.TypeValue {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "metric_server_filtering_metric_names": .metricServerFilteringMetricNames
+            case "metric_server_filtering_prefixes": .metricServerFilteringPrefixes
+            case "metric_server_filtering_except_prefixes": .metricServerFilteringExceptPrefixes
+            case "metric_server_filtering_except_metric_names": .metricServerFilteringExceptMetricNames
+            default: .other(rawValue)
+            }
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .metricServerFilteringMetricNames: "metric_server_filtering_metric_names"
+        case .metricServerFilteringPrefixes: "metric_server_filtering_prefixes"
+        case .metricServerFilteringExceptPrefixes: "metric_server_filtering_except_prefixes"
+        case .metricServerFilteringExceptMetricNames: "metric_server_filtering_except_metric_names"
+        case .other(let value): value
+        }
+    }
+}
+
+extension Datadog.MetricServerFilteringEntryInput {
+    public enum TypeValue: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case metricServerFilteringMetricNames
+        case metricServerFilteringPrefixes
+        case metricServerFilteringExceptPrefixes
+        case metricServerFilteringExceptMetricNames
+        case other(String)
     }
 }

@@ -1,27 +1,19 @@
-public import Datadog_Contracts_6
-public import Datadog_Types_24
+import Datadog_Contracts_2
+public import Datadog_Types
+public import Datadog_Types_20
 
-extension Datadog.Path.V2.Cost.Commitments.OnDemandHotSpots {
-    public struct Scalar: Sendable {
+extension Datadog.Path.V2.Cost {
+    public struct TagKeys: Sendable {
         package let contract: DatadogContracts.API
     }
 }
 
-extension Datadog.Path.V2.Cost.Commitments.OnDemandHotSpots {
-    public var scalar: Datadog.Path.V2.Cost.Commitments.OnDemandHotSpots.Scalar { .init(contract: contract) }
+extension Datadog.Path.V2.Cost {
+    public var tagKeys: Datadog.Path.V2.Cost.TagKeys { .init(contract: contract) }
 }
 
-extension Datadog.Path.V2.Cost.Commitments.OnDemandHotSpots.Scalar {
-    public func get(
-        provider: DatadogContracts6.V2.Cost.Commitments.OnDemandHotSpots.Scalar.Request.GetQuery.Provider,
-        start: Int64,
-        end: Int64,
-        product: String? = nil,
-        productScope: DatadogContracts6.V2.Cost.Commitments.OnDemandHotSpots.Scalar.Request.GetQuery.ProductScope? = nil,
-        filterBy: String? = nil
-    ) async throws(Datadog.Failure) -> Datadog.CommitmentsOnDemandHotspotsScalarResponse {
-        try await self.contract.v2.cost.commitments.onDemandHotSpots.scalar.get(
-            DatadogContracts6.V2.Cost.Commitments.OnDemandHotSpots.Scalar.Request.GetQuery(provider: provider, start: start, end: end, product: product, productScope: productScope, filterBy: filterBy)
-        )
+extension Datadog.Path.V2.Cost.TagKeys {
+    public func list(filterMetric: String? = nil, filterTags: [String]? = nil) async throws(Datadog.Failure) -> Datadog.CostTagKeysResponse {
+        try await self.contract.v2.cost.tagKeys.list(DatadogContracts2.V2.Cost.TagKeys.Request.ListQuery(filterMetric: filterMetric, filterTags: filterTags))
     }
 }

@@ -1,19 +1,12 @@
-import Datadog_Contracts_6
 public import Datadog_Types
-public import Datadog_Types_20
 
-extension Datadog.Path.V2.Csm.Settings.Hosts {
-    public struct FacetInfo: Sendable {
+extension Datadog.Path.V2.Dashboards {
+    public struct Item: Sendable {
         package let contract: DatadogContracts.API
+        package let dashboardId: String
     }
 }
 
-extension Datadog.Path.V2.Csm.Settings.Hosts {
-    public var facetInfo: Datadog.Path.V2.Csm.Settings.Hosts.FacetInfo { .init(contract: contract) }
-}
-
-extension Datadog.Path.V2.Csm.Settings.Hosts.FacetInfo {
-    public func get(facet: String, search: String? = nil, query: String? = nil) async throws(Datadog.Failure) -> Datadog.CsmHostFacetInfoResponse {
-        try await self.contract.v2.csm.settings.hosts.facetInfo.get(DatadogContracts6.V2.Csm.Settings.Hosts.FacetInfo.Request.GetQuery(facet: facet, search: search, query: query))
-    }
+extension Datadog.Path.V2.Dashboards {
+    public func callAsFunction(_ dashboardId: String) -> Datadog.Path.V2.Dashboards.Item { .init(contract: contract, dashboardId: dashboardId) }
 }

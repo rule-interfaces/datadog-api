@@ -4,22 +4,24 @@ public import JSON_Macros
 
 extension Datadog {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct LogsFilter: Hashable, Sendable, JSON.Coded {
-        public var query: String?
+    public struct LogsIndexesOrder: Hashable, Sendable, JSON.Coded {
+        public var indexNames: [String]
 
-        public init(query: String? = nil) {
-            self.query = query
+        public init(indexNames: [String]) {
+            self.indexNames = indexNames
         }
     }
 }
 
 extension Datadog {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct LogsPipelinesOrder: Hashable, Sendable, JSON.Coded {
-        public var pipelineIds: [String]
+    public struct LogsDailyLimitReset: Hashable, Sendable, JSON.Coded {
+        public var resetTime: String?
+        public var resetUtcOffset: String?
 
-        public init(pipelineIds: [String]) {
-            self.pipelineIds = pipelineIds
+        public init(resetTime: String? = nil, resetUtcOffset: String? = nil) {
+            self.resetTime = resetTime
+            self.resetUtcOffset = resetUtcOffset
         }
     }
 }

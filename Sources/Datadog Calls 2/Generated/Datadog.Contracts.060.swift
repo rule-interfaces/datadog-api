@@ -1,23 +1,20 @@
 public import Datadog_Calls_1
-import Datadog_Contracts_9
-public import Datadog_Types_11
-public import Datadog_Types_24
+import Datadog_Contracts_6
+public import Datadog_Types_20
+public import Datadog_Types_9
 
-extension Datadog.Path.V2.Governance {
-    public struct DetectionType: Sendable {
+extension Datadog.Path.V2.Integration.Aws {
+    public struct ValidateCcmConfig: Sendable {
         package let contract: DatadogContracts.API
-        package let detectionType: String
     }
 }
 
-extension Datadog.Path.V2.Governance {
-    public func detectionType(_ detectionType: String) -> Datadog.Path.V2.Governance.DetectionType { .init(contract: contract, detectionType: detectionType) }
+extension Datadog.Path.V2.Integration.Aws {
+    public var validateCcmConfig: Datadog.Path.V2.Integration.Aws.ValidateCcmConfig { .init(contract: contract) }
 }
 
-extension Datadog.Path.V2.Governance.DetectionType {
-    public func get() async throws(Datadog.Failure) -> Datadog.GovernanceControlResponse { try await self.contract.v2.governance.control.get(detectionType: self.detectionType) }
-
-    public func update(data: Datadog.GovernanceControlUpdateData) async throws(Datadog.Failure) -> Datadog.GovernanceControlResponse {
-        try await self.contract.v2.governance.control.update(detectionType: self.detectionType, DatadogContracts9.V2.Governance.Control.Request.Update(data: data))
+extension Datadog.Path.V2.Integration.Aws.ValidateCcmConfig {
+    public func callAsFunction(data: Datadog.AWSCcmConfigValidationRequestData) async throws(Datadog.Failure) -> Datadog.AWSCcmConfigValidationResponse {
+        try await self.contract.v2.integration.aws.validateCcmConfig(DatadogContracts6.V2.Integration.Aws.ValidateCcmConfig.RequestValues.CallAsFunction(data: data))
     }
 }

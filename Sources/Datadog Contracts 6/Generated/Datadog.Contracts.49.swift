@@ -1,11 +1,7 @@
-import Coder_Macros
 public import Datadog_Types
-public import Datadog_Types_18
-public import Datadog_Types_20
-public import Form
-public import Form_Macros
+public import Datadog_Types_15
+public import Datadog_Types_19
 public import HTTP
-import HTTP_Router_Form
 public import HTTP_Router_Interface
 public import HTTP_Router_JSON
 import IETF_RFC_9110
@@ -13,56 +9,80 @@ public import Interface
 public import JSON
 public import JSON_Macros
 
-extension DatadogContracts6.V2.Cost {
+extension DatadogContracts6.V2.Integration.Statuspage {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Recommendations: Recommendations.Interface, Sendable {
+    public struct UrlSettings: UrlSettings.Interface, Sendable {
         public protocol Interface {
-            var aggregate: DatadogContracts6.V2.Cost.Recommendations.Aggregate { get }
-            func create(
-                _ query: DatadogContracts6.V2.Cost.Recommendations.Request.CreateQuery,
-                _ request: DatadogContracts6.V2.Cost.Recommendations.Request.Create
-            ) async throws(Datadog.Failure) -> Datadog.CostRecommendationArray
+            func list() async throws(Datadog.Failure) -> Datadog.StatuspageUrlSettingsResponse
+            func create(_ request: DatadogContracts6.V2.Integration.Statuspage.UrlSettings.Request.Create) async throws(Datadog.Failure) -> Datadog.StatuspageUrlSettingResponse
+            func update(
+                statuspageUrlSettingId: String,
+                _ request: DatadogContracts6.V2.Integration.Statuspage.UrlSettings.Request.Update
+            ) async throws(Datadog.Failure) -> Datadog.StatuspageUrlSettingResponse
+            func delete(statuspageUrlSettingId: String) async throws(Datadog.Failure)
         }
     }
 }
 
-extension DatadogContracts6.V2.Cost.Recommendations: HTTP.Interface {}
+extension DatadogContracts6.V2.Integration.Statuspage.UrlSettings: HTTP.Interface {}
 
-extension DatadogContracts6.V2.Cost.Recommendations.Create: HTTP.Operation {
+extension DatadogContracts6.V2.Integration.Statuspage.UrlSettings.List: HTTP.Operation {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .get
+        "api/v2/integration/statuspage/url_settings"
+    }
+}
+
+extension DatadogContracts6.V2.Integration.Statuspage.UrlSettings.Create: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .post
-        "api/v2/cost/recommendations"
-        HTTP.Query.form(DatadogContracts6.V2.Cost.Recommendations.Request.CreateQuery.self)
-        HTTP.Body.json(DatadogContracts6.V2.Cost.Recommendations.Request.Create.self)
+        "api/v2/integration/statuspage/url_settings"
+        HTTP.Body.json(DatadogContracts6.V2.Integration.Statuspage.UrlSettings.Request.Create.self)
     }
 }
 
-extension DatadogContracts6.V2.Cost.Recommendations {
+extension DatadogContracts6.V2.Integration.Statuspage.UrlSettings.Update: HTTP.Operation {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .patch
+        "api/v2/integration/statuspage/url_settings"
+        \.statuspageUrlSettingId
+        HTTP.Body.json(DatadogContracts6.V2.Integration.Statuspage.UrlSettings.Request.Update.self)
+    }
+}
+
+extension DatadogContracts6.V2.Integration.Statuspage.UrlSettings.Delete: HTTP.Acknowledged {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .delete
+        "api/v2/integration/statuspage/url_settings"
+        \.statuspageUrlSettingId
+    }
+}
+
+extension DatadogContracts6.V2.Integration.Statuspage.UrlSettings {
     public enum Request {}
 }
 
-extension DatadogContracts6.V2.Cost.Recommendations.Request {
-    @Form_Macros::Form(keys: .snake, arrays: .repeated)
-    public struct CreateQuery: Hashable, Sendable, Form::Form.Coded {
-        @Named("page[size]")
-        public var pageSize: Int32?
-        @Named("page[token]")
-        public var pageToken: String?
+extension DatadogContracts6.V2.Integration.Statuspage.UrlSettings.Request {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct Create: Hashable, Sendable, JSON.Coded {
+        public var data: Datadog.StatuspageUrlSettingCreateData
 
-        public init(pageSize: Int32? = nil, pageToken: String? = nil) {
-            self.pageSize = pageSize
-            self.pageToken = pageToken
+        public init(data: Datadog.StatuspageUrlSettingCreateData) {
+            self.data = data
         }
     }
 }
 
-extension DatadogContracts6.V2.Cost.Recommendations.Request {
+extension DatadogContracts6.V2.Integration.Statuspage.UrlSettings.Request {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct Create: Hashable, Sendable, JSON.Coded {
-        public var data: Datadog.RecommendationsFilterRequestData
+    public struct Update: Hashable, Sendable, JSON.Coded {
+        public var data: Datadog.StatuspageUrlSettingUpdateData
 
-        public init(data: Datadog.RecommendationsFilterRequestData) {
+        public init(data: Datadog.StatuspageUrlSettingUpdateData) {
             self.data = data
         }
     }

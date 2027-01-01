@@ -5,15 +5,11 @@ public import JSON_Macros
 
 extension Datadog {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct DeviceDetailsDataAttributes: Hashable, Sendable, JSON.Coded {
+    public struct DeviceBaseDataAttributes: Hashable, Sendable, JSON.Coded {
         public var agentKey: String?
         public var agentVersion: String?
-        public var batteryChargePct: Int64?
-        public var batteryChargeRate: Int64?
         public var batteryCritical: Bool?
-        public var batteryCycleCount: Int64?
         public var batteryMaxCapacityPct: Int64?
-        public var cnmEnabled: Bool?
         public var cpuCores: Int64?
         public var cpuLogicalProcessors: Int64?
         public var cpuModel: String?
@@ -33,20 +29,9 @@ extension Datadog {
         public var modelNumber: String?
         public var os: String?
         public var osVersion: String?
-        public var packetSent: Double?
         public var resourceId: String?
-        public var retransmit: Double?
-        public var retransmitPct: Double?
         public var serialNumber: String?
-        public var status: Datadog.DeviceDetailsDataAttributes.Status?
-        public var tcpCanceled: Double?
-        public var tcpEstablished: Double?
-        public var tcpEstablishmentFailurePct: Double?
-        public var tcpEstablishmentFailures: Double?
-        public var tcpHostUnreachable: Double?
-        public var tcpNetworkUnreachable: Double?
-        public var tcpRefusals: Double?
-        public var tcpTimeouts: Double?
+        public var status: Datadog.DeviceBaseDataAttributes.Status?
         public var type: String?
         public var uptime: Double?
         public var wlanBssid: String?
@@ -57,12 +42,8 @@ extension Datadog {
         public init(
             agentKey: String? = nil,
             agentVersion: String? = nil,
-            batteryChargePct: Int64? = nil,
-            batteryChargeRate: Int64? = nil,
             batteryCritical: Bool? = nil,
-            batteryCycleCount: Int64? = nil,
             batteryMaxCapacityPct: Int64? = nil,
-            cnmEnabled: Bool? = nil,
             cpuCores: Int64? = nil,
             cpuLogicalProcessors: Int64? = nil,
             cpuModel: String? = nil,
@@ -82,20 +63,9 @@ extension Datadog {
             modelNumber: String? = nil,
             os: String? = nil,
             osVersion: String? = nil,
-            packetSent: Double? = nil,
             resourceId: String? = nil,
-            retransmit: Double? = nil,
-            retransmitPct: Double? = nil,
             serialNumber: String? = nil,
-            status: Datadog.DeviceDetailsDataAttributes.Status? = nil,
-            tcpCanceled: Double? = nil,
-            tcpEstablished: Double? = nil,
-            tcpEstablishmentFailurePct: Double? = nil,
-            tcpEstablishmentFailures: Double? = nil,
-            tcpHostUnreachable: Double? = nil,
-            tcpNetworkUnreachable: Double? = nil,
-            tcpRefusals: Double? = nil,
-            tcpTimeouts: Double? = nil,
+            status: Datadog.DeviceBaseDataAttributes.Status? = nil,
             type: String? = nil,
             uptime: Double? = nil,
             wlanBssid: String? = nil,
@@ -104,12 +74,8 @@ extension Datadog {
         ) {
             self.agentKey = agentKey
             self.agentVersion = agentVersion
-            self.batteryChargePct = batteryChargePct
-            self.batteryChargeRate = batteryChargeRate
             self.batteryCritical = batteryCritical
-            self.batteryCycleCount = batteryCycleCount
             self.batteryMaxCapacityPct = batteryMaxCapacityPct
-            self.cnmEnabled = cnmEnabled
             self.cpuCores = cpuCores
             self.cpuLogicalProcessors = cpuLogicalProcessors
             self.cpuModel = cpuModel
@@ -129,20 +95,9 @@ extension Datadog {
             self.modelNumber = modelNumber
             self.os = os
             self.osVersion = osVersion
-            self.packetSent = packetSent
             self.resourceId = resourceId
-            self.retransmit = retransmit
-            self.retransmitPct = retransmitPct
             self.serialNumber = serialNumber
             self.status = status
-            self.tcpCanceled = tcpCanceled
-            self.tcpEstablished = tcpEstablished
-            self.tcpEstablishmentFailurePct = tcpEstablishmentFailurePct
-            self.tcpEstablishmentFailures = tcpEstablishmentFailures
-            self.tcpHostUnreachable = tcpHostUnreachable
-            self.tcpNetworkUnreachable = tcpNetworkUnreachable
-            self.tcpRefusals = tcpRefusals
-            self.tcpTimeouts = tcpTimeouts
             self.type = type
             self.uptime = uptime
             self.wlanBssid = wlanBssid
@@ -152,7 +107,7 @@ extension Datadog {
     }
 }
 
-extension Datadog.DeviceDetailsDataAttributes.Status {
+extension Datadog.DeviceBaseDataAttributes.Status {
     public init(rawValue: String) {
         self =
             switch rawValue {
@@ -179,7 +134,7 @@ extension Datadog.DeviceDetailsDataAttributes.Status {
     }
 }
 
-extension Datadog.DeviceDetailsDataAttributes {
+extension Datadog.DeviceBaseDataAttributes {
     public enum Status: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
         case healthy
         case degraded

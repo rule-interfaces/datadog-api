@@ -1,6 +1,5 @@
 public import Datadog_Types
-public import Datadog_Types_19
-public import Datadog_Types_7
+public import Datadog_Types_12
 public import HTTP
 public import HTTP_Router_Interface
 public import HTTP_Router_JSON
@@ -9,43 +8,39 @@ public import Interface
 public import JSON
 public import JSON_Macros
 
-extension DatadogContracts3.V2.SecurityMonitoring.Signals {
+extension DatadogContracts3.V2.ErrorTracking.Issues {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Search: Search.Interface, Sendable {
+    public struct State: State.Interface, Sendable {
         public protocol Interface {
-            func callAsFunction(
-                _ request: DatadogContracts3.V2.SecurityMonitoring.Signals.Search.RequestValues.CallAsFunction
-            ) async throws(Datadog.Failure) -> Datadog.SecurityMonitoringSignalsListResponse
+            func replace(issueId: String, _ request: DatadogContracts3.V2.ErrorTracking.Issues.State.Request.Replace) async throws(Datadog.Failure) -> Datadog.IssueResponse
         }
     }
 }
 
-extension DatadogContracts3.V2.SecurityMonitoring.Signals.Search: HTTP.Interface {}
+extension DatadogContracts3.V2.ErrorTracking.Issues.State: HTTP.Interface {}
 
-extension DatadogContracts3.V2.SecurityMonitoring.Signals.Search.Run: HTTP.Operation {
+extension DatadogContracts3.V2.ErrorTracking.Issues.State.Replace: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
-        .post
-        "api/v2/security_monitoring/signals/search"
-        HTTP.Body.json(DatadogContracts3.V2.SecurityMonitoring.Signals.Search.RequestValues.CallAsFunction.self)
+        .put
+        "api/v2/error-tracking/issues"
+        \.issueId
+        "state"
+        HTTP.Body.json(DatadogContracts3.V2.ErrorTracking.Issues.State.Request.Replace.self)
     }
 }
 
-extension DatadogContracts3.V2.SecurityMonitoring.Signals.Search {
-    public enum RequestValues {}
+extension DatadogContracts3.V2.ErrorTracking.Issues.State {
+    public enum Request {}
 }
 
-extension DatadogContracts3.V2.SecurityMonitoring.Signals.Search.RequestValues {
+extension DatadogContracts3.V2.ErrorTracking.Issues.State.Request {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct CallAsFunction: Hashable, Sendable, JSON.Coded {
-        public var filter: Datadog.SecurityMonitoringSignalListRequestFilter?
-        public var page: Datadog.SecurityMonitoringSignalListRequestPage?
-        public var sort: String?
+    public struct Replace: Hashable, Sendable, JSON.Coded {
+        public var data: Datadog.IssueUpdateStateRequestData
 
-        public init(filter: Datadog.SecurityMonitoringSignalListRequestFilter? = nil, page: Datadog.SecurityMonitoringSignalListRequestPage? = nil, sort: String? = nil) {
-            self.filter = filter
-            self.page = page
-            self.sort = sort
+        public init(data: Datadog.IssueUpdateStateRequestData) {
+            self.data = data
         }
     }
 }

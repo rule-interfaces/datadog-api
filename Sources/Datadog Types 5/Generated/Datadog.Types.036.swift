@@ -4,15 +4,13 @@ public import JSON_Macros
 
 extension Datadog {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct MonitorOptionsAggregation: Hashable, Sendable, JSON.Coded {
-        public var groupBy: String?
-        public var metric: String?
-        public var type: String?
+    public struct MonitorThresholdWindowOptions: Hashable, Sendable, JSON.Coded {
+        public var recoveryWindow: String?
+        public var triggerWindow: String?
 
-        public init(groupBy: String? = nil, metric: String? = nil, type: String? = nil) {
-            self.groupBy = groupBy
-            self.metric = metric
-            self.type = type
+        public init(recoveryWindow: String? = nil, triggerWindow: String? = nil) {
+            self.recoveryWindow = recoveryWindow
+            self.triggerWindow = triggerWindow
         }
     }
 }

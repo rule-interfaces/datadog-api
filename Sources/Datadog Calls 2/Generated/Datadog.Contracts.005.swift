@@ -1,37 +1,30 @@
-public import Coder
 public import Datadog_Calls_1
-import Datadog_Contracts_8
+import Datadog_Contracts_5
 public import Datadog_Types_16
 public import Datadog_Types_20
-public import IETF_RFC_9562
 
-extension Datadog.Path.V2.Experiments {
-    public struct ExposureSqlModel: Sendable {
+extension Datadog.Path.V2.IntegrationInterfaces.AzureOpenai {
+    public struct Account: Sendable {
         package let contract: DatadogContracts.API
-        package let exposureSqlModelId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>
+        package let accountId: String
     }
 }
 
-extension Datadog.Path.V2.Experiments {
-    public func exposureSqlModel(_ exposureSqlModelId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>) -> Datadog.Path.V2.Experiments.ExposureSqlModel {
-        .init(contract: contract, exposureSqlModelId: exposureSqlModelId)
-    }
+extension Datadog.Path.V2.IntegrationInterfaces.AzureOpenai {
+    public func account(_ accountId: String) -> Datadog.Path.V2.IntegrationInterfaces.AzureOpenai.Account { .init(contract: contract, accountId: accountId) }
 }
 
-extension Datadog.Path.V2.Experiments.ExposureSqlModel {
-    public func get(include: [String]? = nil) async throws(Datadog.Failure) -> Datadog.ExperimentsExposureSQLModelV2DTO {
-        try await self.contract.v2.experiments.exposureSqlModels.get(exposureSqlModelId: self.exposureSqlModelId, DatadogContracts8.V2.Experiments.ExposureSqlModels.Request.GetQuery(include: include))
+extension Datadog.Path.V2.IntegrationInterfaces.AzureOpenai.Account {
+    public func get() async throws(Datadog.Failure) -> Datadog.AzureOpenAIIntegrationAccountResponse {
+        try await self.contract.v2.integrationInterfaces.azureOpenai.accounts.get(accountId: self.accountId)
     }
 
-    public func replace(data: Datadog.ExperimentsCreateExposureSQLModelV2RequestData, include: [String]? = nil) async throws(Datadog.Failure) -> Datadog.ExperimentsUpdateExposureSQLModelV2Response {
-        try await self.contract.v2.experiments.exposureSqlModels.replace(
-            exposureSqlModelId: self.exposureSqlModelId,
-            DatadogContracts8.V2.Experiments.ExposureSqlModels.Request.ReplaceQuery(include: include),
-            DatadogContracts8.V2.Experiments.ExposureSqlModels.Request.Replace(data: data)
+    public func update(data: Datadog.AzureOpenAIIntegrationAccountUpdateData) async throws(Datadog.Failure) -> Datadog.AzureOpenAIIntegrationAccountResponse {
+        try await self.contract.v2.integrationInterfaces.azureOpenai.accounts.update(
+            accountId: self.accountId,
+            DatadogContracts5.V2.IntegrationInterfaces.AzureOpenai.Accounts.Request.Update(data: data)
         )
     }
 
-    public func archive() async throws(Datadog.Failure) { try await self.contract.v2.experiments.exposureSqlModels.archive(exposureSqlModelId: self.exposureSqlModelId) }
-
-    public func unarchive() async throws(Datadog.Failure) { try await self.contract.v2.experiments.exposureSqlModels.unarchive(exposureSqlModelId: self.exposureSqlModelId) }
+    public func delete() async throws(Datadog.Failure) { try await self.contract.v2.integrationInterfaces.azureOpenai.accounts.delete(accountId: self.accountId) }
 }

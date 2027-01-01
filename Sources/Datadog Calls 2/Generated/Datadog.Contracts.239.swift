@@ -1,27 +1,23 @@
-public import Coder
 public import Datadog_Calls_1
-import Datadog_Contracts_12
-public import Datadog_Types_14
-public import Datadog_Types_19
-public import IETF_RFC_9562
+import Datadog_Contracts_7
+public import Datadog_Types_18
 
-extension Datadog.Path.V2.Integration.Servicenow {
-    public struct Template: Sendable {
+extension Datadog.Path.V2.Metrics {
+    public struct AgentFilteringRules: Sendable {
         package let contract: DatadogContracts.API
-        package let templateId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>
     }
 }
 
-extension Datadog.Path.V2.Integration.Servicenow {
-    public func template(_ templateId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>) -> Datadog.Path.V2.Integration.Servicenow.Template { .init(contract: contract, templateId: templateId) }
+extension Datadog.Path.V2.Metrics {
+    public var agentFilteringRules: Datadog.Path.V2.Metrics.AgentFilteringRules { .init(contract: contract) }
 }
 
-extension Datadog.Path.V2.Integration.Servicenow.Template {
-    public func get() async throws(Datadog.Failure) -> Datadog.ServiceNowTemplateResponse { try await self.contract.v2.integration.servicenow.handles.get(templateId: self.templateId) }
-
-    public func replace(data: Datadog.ServiceNowTemplateUpdateRequestData) async throws(Datadog.Failure) -> Datadog.ServiceNowTemplateResponse {
-        try await self.contract.v2.integration.servicenow.handles.replace(templateId: self.templateId, DatadogContracts12.V2.Integration.Servicenow.Handles.Request.Replace(data: data))
+extension Datadog.Path.V2.Metrics.AgentFilteringRules {
+    public func list(sort: String? = nil, pageOffset: Int64? = nil, pageLimit: Int64? = nil) async throws(Datadog.Failure) -> Datadog.MetricAgentFilteringRuleListResponse {
+        try await self.contract.v2.metrics.agentFilteringRules.list(DatadogContracts7.V2.Metrics.AgentFilteringRules.Request.ListQuery(sort: sort, pageOffset: pageOffset, pageLimit: pageLimit))
     }
 
-    public func delete() async throws(Datadog.Failure) { try await self.contract.v2.integration.servicenow.handles.delete(templateId: self.templateId) }
+    public func create(data: Datadog.MetricAgentFilteringRuleCreateData) async throws(Datadog.Failure) -> Datadog.MetricAgentFilteringRuleMutationResponse {
+        try await self.contract.v2.metrics.agentFilteringRules.create(DatadogContracts7.V2.Metrics.AgentFilteringRules.Request.Create(data: data))
+    }
 }

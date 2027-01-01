@@ -1,21 +1,24 @@
 public import Datadog_Calls_1
-import Datadog_Contracts_13
-public import Datadog_Types_23
-public import Datadog_Types_24
+public import Datadog_Calls_2
+import Datadog_Contracts_10
+public import Datadog_Types_15
+public import Datadog_Types_20
 
-extension Datadog.Path.V2.LlmObs.V1.AnnotationQueue {
-    public struct Annotations: Sendable {
+extension Datadog.Path.V2.Rum.Replay.Session {
+    public struct Watches: Sendable {
         package let contract: DatadogContracts.API
-        package let queueId: String
+        package let sessionId: String
     }
 }
 
-extension Datadog.Path.V2.LlmObs.V1.AnnotationQueue {
-    public var annotations: Datadog.Path.V2.LlmObs.V1.AnnotationQueue.Annotations { .init(contract: contract, queueId: queueId) }
+extension Datadog.Path.V2.Rum.Replay.Session {
+    public var watches: Datadog.Path.V2.Rum.Replay.Session.Watches { .init(contract: contract, sessionId: sessionId) }
 }
 
-extension Datadog.Path.V2.LlmObs.V1.AnnotationQueue.Annotations {
-    public func callAsFunction(data: Datadog.LLMObsAnnotationsDataRequest) async throws(Datadog.Failure) -> Datadog.LLMObsAnnotationsResponse {
-        try await self.contract.v2.llmObs.v1.annotationQueues.annotations(queueId: self.queueId, DatadogContracts13.V2.LlmObs.V1.AnnotationQueues.Annotations.RequestValues.CallAsFunction(data: data))
+extension Datadog.Path.V2.Rum.Replay.Session.Watches {
+    public func create(data: Datadog.WatchData) async throws(Datadog.Failure) -> Datadog.Watch {
+        try await self.contract.v2.rum.replay.sessions.watches.create(sessionId: self.sessionId, DatadogContracts10.V2.Rum.Replay.Sessions.Watches.Request.Create(data: data))
     }
+
+    public func delete() async throws(Datadog.Failure) { try await self.contract.v2.rum.replay.sessions.watches.delete(sessionId: self.sessionId) }
 }

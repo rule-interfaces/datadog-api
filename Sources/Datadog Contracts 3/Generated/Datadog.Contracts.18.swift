@@ -4,12 +4,11 @@ public import Interface
 
 extension DatadogContracts3.V2 {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct AgentlessScanning: AgentlessScanning.Interface, Sendable {
+    public struct Dem: Dem.Interface, Sendable {
         public protocol Interface {
-            var accounts: DatadogContracts3.V2.AgentlessScanning.Accounts { get }
-            var ondemand: DatadogContracts3.V2.AgentlessScanning.Ondemand { get }
+            var journeys: DatadogContracts3.V2.Dem.Journeys { get }
         }
     }
 }
 
-extension DatadogContracts3.V2.AgentlessScanning: HTTP.Interface {}
+extension DatadogContracts3.V2.Dem: HTTP.Interface {}

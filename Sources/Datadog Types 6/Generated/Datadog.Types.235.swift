@@ -4,40 +4,13 @@ public import JSON_Macros
 
 extension Datadog {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct RUMMetricResponseUniqueness: Hashable, Sendable, JSON.Coded {
-        public var when: Datadog.RUMMetricResponseUniqueness.When?
+    public struct RUMMetricResponseGroupBy: Hashable, Sendable, JSON.Coded {
+        public var path: String?
+        public var tagName: String?
 
-        public init(when: Datadog.RUMMetricResponseUniqueness.When? = nil) {
-            self.when = when
+        public init(path: String? = nil, tagName: String? = nil) {
+            self.path = path
+            self.tagName = tagName
         }
-    }
-}
-
-extension Datadog.RUMMetricResponseUniqueness.When {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "match": .match
-            case "end": .end
-            default: .other(rawValue)
-            }
-    }
-
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .match: "match"
-        case .end: "end"
-        case .other(let value): value
-        }
-    }
-}
-
-extension Datadog.RUMMetricResponseUniqueness {
-    public enum When: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case match
-        case end
-        case other(String)
     }
 }

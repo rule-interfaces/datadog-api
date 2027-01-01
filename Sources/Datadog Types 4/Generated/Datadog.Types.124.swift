@@ -4,13 +4,13 @@ public import JSON_Macros
 
 extension Datadog {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct IncidentRuleQueryCondition: Hashable, Sendable, JSON.Coded {
-        public var normalizedQuery: String?
-        public var rawQuery: String?
+    public struct IncidentNotificationTemplateArrayMetaPage: Hashable, Sendable, JSON.Coded {
+        public var totalCount: Int64?
+        public var totalFilteredCount: Int64?
 
-        public init(normalizedQuery: String? = nil, rawQuery: String? = nil) {
-            self.normalizedQuery = normalizedQuery
-            self.rawQuery = rawQuery
+        public init(totalCount: Int64? = nil, totalFilteredCount: Int64? = nil) {
+            self.totalCount = totalCount
+            self.totalFilteredCount = totalFilteredCount
         }
     }
 }

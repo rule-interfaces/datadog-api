@@ -4,17 +4,15 @@ public import JSON_Macros
 
 extension Datadog {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct MatchingSignalAttributes: Hashable, Sendable, JSON.Coded {
-        public var eventTrackerId: String
-        public var severity: String
-        public var title: String
-        public var triggerTimeMs: Int64
+    public struct MetricOrigin: Hashable, Sendable, JSON.Coded {
+        public var metricType: Int32?
+        public var product: Int32?
+        public var service: Int32?
 
-        public init(eventTrackerId: String, severity: String, title: String, triggerTimeMs: Int64) {
-            self.eventTrackerId = eventTrackerId
-            self.severity = severity
-            self.title = title
-            self.triggerTimeMs = triggerTimeMs
+        public init(metricType: Int32? = nil, product: Int32? = nil, service: Int32? = nil) {
+            self.metricType = metricType
+            self.product = product
+            self.service = service
         }
     }
 }

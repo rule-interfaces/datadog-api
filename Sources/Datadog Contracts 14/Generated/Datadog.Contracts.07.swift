@@ -1,6 +1,5 @@
 public import Datadog_Types
-public import Datadog_Types_12
-public import Datadog_Types_17
+public import Datadog_Types_3
 public import HTTP
 public import HTTP_Router_Interface
 public import HTTP_Router_JSON
@@ -9,46 +8,54 @@ public import Interface
 public import JSON
 public import JSON_Macros
 
-extension DatadogContracts14.V2.Logs.Config {
+extension DatadogContracts14.V1 {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct ArchiveOrder: ArchiveOrder.Interface, Sendable {
+    public struct Host: Host.Interface, Sendable {
         public protocol Interface {
-            func get() async throws(Datadog.Failure) -> Datadog.LogsArchiveOrder
-            func replace(_ request: DatadogContracts14.V2.Logs.Config.ArchiveOrder.Request.Replace) async throws(Datadog.Failure) -> Datadog.LogsArchiveOrder
+            func mute(hostName: String, _ request: DatadogContracts14.V1.Host.Request.Mute) async throws(Datadog.Failure) -> Datadog.HostMuteResponse
+            func unmute(hostName: String) async throws(Datadog.Failure) -> Datadog.HostMuteResponse
         }
     }
 }
 
-extension DatadogContracts14.V2.Logs.Config.ArchiveOrder: HTTP.Interface {}
+extension DatadogContracts14.V1.Host: HTTP.Interface {}
 
-extension DatadogContracts14.V2.Logs.Config.ArchiveOrder.Get: HTTP.Operation {
+extension DatadogContracts14.V1.Host.Mute: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
-        .get
-        "api/v2/logs/config/archive-order"
+        .post
+        "api/v1/host"
+        \.hostName
+        "mute"
+        HTTP.Body.json(DatadogContracts14.V1.Host.Request.Mute.self)
     }
 }
 
-extension DatadogContracts14.V2.Logs.Config.ArchiveOrder.Replace: HTTP.Operation {
+extension DatadogContracts14.V1.Host.Unmute: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
-        .put
-        "api/v2/logs/config/archive-order"
-        HTTP.Body.json(DatadogContracts14.V2.Logs.Config.ArchiveOrder.Request.Replace.self)
+        .post
+        "api/v1/host"
+        \.hostName
+        "unmute"
     }
 }
 
-extension DatadogContracts14.V2.Logs.Config.ArchiveOrder {
+extension DatadogContracts14.V1.Host {
     public enum Request {}
 }
 
-extension DatadogContracts14.V2.Logs.Config.ArchiveOrder.Request {
+extension DatadogContracts14.V1.Host.Request {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct Replace: Hashable, Sendable, JSON.Coded {
-        public var data: Datadog.LogsArchiveOrderDefinition?
+    public struct Mute: Hashable, Sendable, JSON.Coded {
+        public var end: Int64?
+        public var message: String?
+        public var override: Bool?
 
-        public init(data: Datadog.LogsArchiveOrderDefinition? = nil) {
-            self.data = data
+        public init(end: Int64? = nil, message: String? = nil, override: Bool? = nil) {
+            self.end = end
+            self.message = message
+            self.override = override
         }
     }
 }

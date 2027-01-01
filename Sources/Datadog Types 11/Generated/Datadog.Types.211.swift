@@ -5,11 +5,15 @@ public import JSON_Macros
 
 extension Datadog {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ExperimentsPublicProtocolResponseDataAttributesTargetingRulesItems: Hashable, Sendable, JSON.Coded {
-        public var conditions: [Datadog.ExperimentsPublicProtocolResponseDataAttributesTargetingRulesItemsConditionsItems]?
+    public struct ExperimentsPublicProtocolResponseDataAttributesMetricGroupsItems: Hashable, Sendable, JSON.Coded {
+        public var isDecision: Bool?
+        public var metrics: [Datadog.ExperimentsCreateMetricCollectionV2RequestDataAttributesMetricsItems]?
+        public var name: String?
 
-        public init(conditions: [Datadog.ExperimentsPublicProtocolResponseDataAttributesTargetingRulesItemsConditionsItems]? = nil) {
-            self.conditions = conditions
+        public init(isDecision: Bool? = nil, metrics: [Datadog.ExperimentsCreateMetricCollectionV2RequestDataAttributesMetricsItems]? = nil, name: String? = nil) {
+            self.isDecision = isDecision
+            self.metrics = metrics
+            self.name = name
         }
     }
 }

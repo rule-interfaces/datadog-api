@@ -4,11 +4,13 @@ public import JSON_Macros
 
 extension Datadog {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct AnnotationDisplay: Hashable, Sendable, JSON.Coded {
-        public var bounds: Datadog.AnnotationDisplayBounds?
+    public struct WidgetRelationshipData: Hashable, Sendable, JSON.Coded {
+        public var id: String
+        public var type: String
 
-        public init(bounds: Datadog.AnnotationDisplayBounds? = nil) {
-            self.bounds = bounds
+        public init(id: String, type: String) {
+            self.id = id
+            self.type = type
         }
     }
 }

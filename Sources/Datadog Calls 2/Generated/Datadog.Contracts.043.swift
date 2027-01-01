@@ -1,46 +1,22 @@
 public import Datadog_Calls_1
-import Datadog_Contracts_9
-public import Datadog_Types_20
+import Datadog_Contracts_5
 public import Datadog_Types_23
+public import Datadog_Types_24
 
-extension Datadog.Path.V2 {
-    public struct Folders: Sendable {
+extension Datadog.Path.V2.IntegrationInterfaces.Snowflake {
+    public struct Accounts: Sendable {
         package let contract: DatadogContracts.API
     }
 }
 
-extension Datadog.Path.V2 {
-    public var folders: Datadog.Path.V2.Folders { .init(contract: contract) }
+extension Datadog.Path.V2.IntegrationInterfaces.Snowflake {
+    public var accounts: Datadog.Path.V2.IntegrationInterfaces.Snowflake.Accounts { .init(contract: contract) }
 }
 
-extension Datadog.Path.V2.Folders {
-    public func list(
-        filterFavorited: Bool? = nil,
-        filterQ: String? = nil,
-        filterAuthorId: String? = nil,
-        filterTeamId: String? = nil,
-        filterRootOnly: Bool? = nil,
-        filterResourceId: String? = nil,
-        pageNumber: Int64? = nil,
-        pageSize: Int64? = nil,
-        sort: String? = nil
-    ) async throws(Datadog.Failure) -> Datadog.FolderListResponse {
-        try await self.contract.v2.folders.list(
-            DatadogContracts9.V2.Folders.Request.ListQuery(
-                filterFavorited: filterFavorited,
-                filterQ: filterQ,
-                filterAuthorId: filterAuthorId,
-                filterTeamId: filterTeamId,
-                filterRootOnly: filterRootOnly,
-                filterResourceId: filterResourceId,
-                pageNumber: pageNumber,
-                pageSize: pageSize,
-                sort: sort
-            )
-        )
-    }
+extension Datadog.Path.V2.IntegrationInterfaces.Snowflake.Accounts {
+    public func list() async throws(Datadog.Failure) -> Datadog.SnowflakeIntegrationAccountsResponse { try await self.contract.v2.integrationInterfaces.snowflake.accounts.list() }
 
-    public func create(data: Datadog.FolderCreateData) async throws(Datadog.Failure) -> Datadog.FolderResponse {
-        try await self.contract.v2.folders.create(DatadogContracts9.V2.Folders.Request.Create(data: data))
+    public func create(data: Datadog.SnowflakeIntegrationAccountCreateData) async throws(Datadog.Failure) -> Datadog.SnowflakeIntegrationAccountResponse {
+        try await self.contract.v2.integrationInterfaces.snowflake.accounts.create(DatadogContracts5.V2.IntegrationInterfaces.Snowflake.Accounts.Request.Create(data: data))
     }
 }

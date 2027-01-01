@@ -1,6 +1,6 @@
 public import Coder
 public import Datadog_Types_1
-public import Datadog_Types_7
+public import Datadog_Types_8
 public import IETF_RFC_3339
 public import JSON
 import JSON_IETF_RFC_3339

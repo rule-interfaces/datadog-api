@@ -4,13 +4,11 @@ public import JSON_Macros
 
 extension Datadog {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct SyntheticsApiMultistepSubtestAttributes: Hashable, Sendable, JSON.Coded {
-        public var name: String?
-        public var publicId: String?
+    public struct SyntheticsSuiteOptions: Hashable, Sendable, JSON.Coded {
+        public var alertingThreshold: Double?
 
-        public init(name: String? = nil, publicId: String? = nil) {
-            self.name = name
-            self.publicId = publicId
+        public init(alertingThreshold: Double? = nil) {
+            self.alertingThreshold = alertingThreshold
         }
     }
 }

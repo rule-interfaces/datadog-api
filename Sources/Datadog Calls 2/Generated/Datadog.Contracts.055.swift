@@ -1,19 +1,17 @@
 public import Datadog_Calls_1
-import Datadog_Contracts_9
-public import Datadog_Types_11
+import Datadog_Contracts_6
+public import Datadog_Types_15
 
-extension Datadog.Path.V2.Governance.Detections {
-    public struct Mitigate: Sendable {
+extension Datadog.Path.V2.Integration.Aws {
+    public struct GenerateNewExternalId: Sendable {
         package let contract: DatadogContracts.API
     }
 }
 
-extension Datadog.Path.V2.Governance.Detections {
-    public var mitigate: Datadog.Path.V2.Governance.Detections.Mitigate { .init(contract: contract) }
+extension Datadog.Path.V2.Integration.Aws {
+    public var generateNewExternalId: Datadog.Path.V2.Integration.Aws.GenerateNewExternalId { .init(contract: contract) }
 }
 
-extension Datadog.Path.V2.Governance.Detections.Mitigate {
-    public func callAsFunction(data: Datadog.GovernanceMitigationRequestData) async throws(Datadog.Failure) {
-        try await self.contract.v2.governance.detections.mitigate(DatadogContracts9.V2.Governance.Detections.Mitigate.RequestValues.CallAsFunction(data: data))
-    }
+extension Datadog.Path.V2.Integration.Aws.GenerateNewExternalId {
+    public func callAsFunction() async throws(Datadog.Failure) -> Datadog.AWSNewExternalIDResponse { try await self.contract.v2.integration.aws.generateNewExternalId() }
 }

@@ -4,18 +4,18 @@ public import JSON_Macros
 
 extension Datadog {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct RoutingRuleAppendTransformation: Hashable, Sendable, JSON.Coded {
-        public var field: Datadog.RoutingRuleAppendTransformation.Field
+    public struct RoutingRuleReplaceTransformation: Hashable, Sendable, JSON.Coded {
+        public var field: Datadog.RoutingRuleReplaceTransformation.Field
         public var string: String
-        public let type: Datadog.RoutingRuleAppendTransformation.TypeValue
+        public let type: Datadog.RoutingRuleReplaceTransformation.TypeValue
 
-        public init(field: Datadog.RoutingRuleAppendTransformation.Field, string: String) {
+        public init(field: Datadog.RoutingRuleReplaceTransformation.Field, string: String) {
             self.field = field
             self.string = string
-            self.type = .append
+            self.type = .replace
         }
 
-        private init(field: Datadog.RoutingRuleAppendTransformation.Field, string: String, type: Datadog.RoutingRuleAppendTransformation.TypeValue) {
+        private init(field: Datadog.RoutingRuleReplaceTransformation.Field, string: String, type: Datadog.RoutingRuleReplaceTransformation.TypeValue) {
             self.field = field
             self.string = string
             self.type = type
@@ -23,7 +23,7 @@ extension Datadog {
     }
 }
 
-extension Datadog.RoutingRuleAppendTransformation.Field {
+extension Datadog.RoutingRuleReplaceTransformation.Field {
     public init(rawValue: String) {
         self =
             switch rawValue {
@@ -44,11 +44,11 @@ extension Datadog.RoutingRuleAppendTransformation.Field {
     }
 }
 
-extension Datadog.RoutingRuleAppendTransformation.TypeValue {
+extension Datadog.RoutingRuleReplaceTransformation.TypeValue {
     public var description: String { rawValue }
 }
 
-extension Datadog.RoutingRuleAppendTransformation {
+extension Datadog.RoutingRuleReplaceTransformation {
     public enum Field: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
         case title
         case description
@@ -56,8 +56,8 @@ extension Datadog.RoutingRuleAppendTransformation {
     }
 }
 
-extension Datadog.RoutingRuleAppendTransformation {
+extension Datadog.RoutingRuleReplaceTransformation {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case append
+        case replace
     }
 }

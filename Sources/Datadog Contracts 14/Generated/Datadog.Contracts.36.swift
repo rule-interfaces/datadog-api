@@ -1,38 +1,53 @@
 public import Datadog_Types
-public import Datadog_Types_23
+public import Datadog_Types_4
 public import HTTP
-import HTTP_Router
 public import HTTP_Router_Interface
 public import HTTP_Router_JSON
 import IETF_RFC_9110
 public import Interface
-import JSON
+public import JSON
+public import JSON_Macros
 
-extension DatadogContracts14.V2.Metrics {
+extension DatadogContracts14.V1.Logs.Config {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Assets: Assets.Interface, Sendable {
+    public struct IndexOrder: IndexOrder.Interface, Sendable {
         public protocol Interface {
-            func list(metricName: String) async throws(Datadog.Failure) -> Datadog.MetricAssetsResponse
+            func get() async throws(Datadog.Failure) -> Datadog.LogsIndexesOrder
+            func replace(_ request: DatadogContracts14.V1.Logs.Config.IndexOrder.Request.Replace) async throws(Datadog.Failure) -> Datadog.LogsIndexesOrder
         }
     }
 }
 
-extension DatadogContracts14.V2.Metrics.Assets: HTTP.Interface {}
+extension DatadogContracts14.V1.Logs.Config.IndexOrder: HTTP.Interface {}
 
-extension DatadogContracts14.V2.Metrics.Assets.List: HTTP.Operation {
+extension DatadogContracts14.V1.Logs.Config.IndexOrder.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
-        HTTP.Segments.Except(
-            "api/v2/metrics/agent-filtering-rules/{}",
-            "api/v2/metrics/derived-metrics/{}",
-            "api/v2/metrics/historical-metrics-configurations/{}",
-            "api/v2/metrics/server-filtering-rules/{}",
-            "api/v2/metrics/tag-aggregation-rules/{}",
-            "api/v2/metrics/tag-indexing-rules/{}"
-        )
-        "api/v2/metrics"
-        \.metricName
-        "assets"
+        "api/v1/logs/config/index-order"
+    }
+}
+
+extension DatadogContracts14.V1.Logs.Config.IndexOrder.Replace: HTTP.Operation {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .put
+        "api/v1/logs/config/index-order"
+        HTTP.Body.json(DatadogContracts14.V1.Logs.Config.IndexOrder.Request.Replace.self)
+    }
+}
+
+extension DatadogContracts14.V1.Logs.Config.IndexOrder {
+    public enum Request {}
+}
+
+extension DatadogContracts14.V1.Logs.Config.IndexOrder.Request {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct Replace: Hashable, Sendable, JSON.Coded {
+        public var indexNames: [String]
+
+        public init(indexNames: [String]) {
+            self.indexNames = indexNames
+        }
     }
 }

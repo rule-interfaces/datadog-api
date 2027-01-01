@@ -1,24 +1,23 @@
-import Datadog_Contracts_5
+import Datadog_Contracts_1
 public import Datadog_Types
-public import Datadog_Types_24
+public import Datadog_Types_10
+public import Datadog_Types_16
 
 extension Datadog.Path.V2.Cases {
-    public struct Project: Sendable {
+    public struct CaseType: Sendable {
         package let contract: DatadogContracts.API
-        package let projectId: String
+        package let caseTypeId: String
     }
 }
 
 extension Datadog.Path.V2.Cases {
-    public func project(_ projectId: String) -> Datadog.Path.V2.Cases.Project { .init(contract: contract, projectId: projectId) }
+    public func caseType(_ caseTypeId: String) -> Datadog.Path.V2.Cases.CaseType { .init(contract: contract, caseTypeId: caseTypeId) }
 }
 
-extension Datadog.Path.V2.Cases.Project {
-    public func get() async throws(Datadog.Failure) -> Datadog.ProjectResponse { try await self.contract.v2.casesValue.projects.get(projectId: self.projectId) }
-
-    public func update(data: Datadog.ProjectUpdate) async throws(Datadog.Failure) -> Datadog.ProjectResponse {
-        try await self.contract.v2.casesValue.projects.update(projectId: self.projectId, DatadogContracts5.V2.CasesValue.Projects.Request.Update(data: data))
+extension Datadog.Path.V2.Cases.CaseType {
+    public func replace(data: Datadog.CaseTypeUpdate) async throws(Datadog.Failure) -> Datadog.CaseTypeResponse {
+        try await self.contract.v2.casesValue.types.replace(caseTypeId: self.caseTypeId, DatadogContracts1.V2.CasesValue.Types.Request.Replace(data: data))
     }
 
-    public func delete() async throws(Datadog.Failure) { try await self.contract.v2.casesValue.projects.delete(projectId: self.projectId) }
+    public func delete() async throws(Datadog.Failure) { try await self.contract.v2.casesValue.types.delete(caseTypeId: self.caseTypeId) }
 }

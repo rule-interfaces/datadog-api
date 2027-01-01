@@ -4,26 +4,23 @@ public import JSON_Macros
 
 extension Datadog {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct RoutingRulePrependTransformation: Hashable, Sendable, JSON.Coded {
-        public var field: Datadog.RoutingRulePrependTransformation.Field
-        public var string: String
-        public let type: Datadog.RoutingRulePrependTransformation.TypeValue
+    public struct RoutingRuleUppercaseTransformation: Hashable, Sendable, JSON.Coded {
+        public var field: Datadog.RoutingRuleUppercaseTransformation.Field
+        public let type: Datadog.RoutingRuleUppercaseTransformation.TypeValue
 
-        public init(field: Datadog.RoutingRulePrependTransformation.Field, string: String) {
+        public init(field: Datadog.RoutingRuleUppercaseTransformation.Field) {
             self.field = field
-            self.string = string
-            self.type = .prepend
+            self.type = .uppercase
         }
 
-        private init(field: Datadog.RoutingRulePrependTransformation.Field, string: String, type: Datadog.RoutingRulePrependTransformation.TypeValue) {
+        private init(field: Datadog.RoutingRuleUppercaseTransformation.Field, type: Datadog.RoutingRuleUppercaseTransformation.TypeValue) {
             self.field = field
-            self.string = string
             self.type = type
         }
     }
 }
 
-extension Datadog.RoutingRulePrependTransformation.Field {
+extension Datadog.RoutingRuleUppercaseTransformation.Field {
     public init(rawValue: String) {
         self =
             switch rawValue {
@@ -44,11 +41,11 @@ extension Datadog.RoutingRulePrependTransformation.Field {
     }
 }
 
-extension Datadog.RoutingRulePrependTransformation.TypeValue {
+extension Datadog.RoutingRuleUppercaseTransformation.TypeValue {
     public var description: String { rawValue }
 }
 
-extension Datadog.RoutingRulePrependTransformation {
+extension Datadog.RoutingRuleUppercaseTransformation {
     public enum Field: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
         case title
         case description
@@ -56,8 +53,8 @@ extension Datadog.RoutingRulePrependTransformation {
     }
 }
 
-extension Datadog.RoutingRulePrependTransformation {
+extension Datadog.RoutingRuleUppercaseTransformation {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case prepend
+        case uppercase
     }
 }

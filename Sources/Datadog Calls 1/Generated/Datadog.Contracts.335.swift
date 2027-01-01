@@ -1,26 +1,31 @@
-import Datadog_Contracts_8
+public import Coder
+import Datadog_Contracts_3
 public import Datadog_Types
-public import Datadog_Types_16
-public import Datadog_Types_20
+public import Datadog_Types_11
+public import Datadog_Types_17
+public import IETF_RFC_9562
 
 extension Datadog.Path.V2.Experiments {
-    public struct MetricSqlModels: Sendable {
+    public struct SubjectType: Sendable {
         package let contract: DatadogContracts.API
+        package let subjectTypeId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>
     }
 }
 
 extension Datadog.Path.V2.Experiments {
-    public var metricSqlModels: Datadog.Path.V2.Experiments.MetricSqlModels { .init(contract: contract) }
+    public func subjectType(_ subjectTypeId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>) -> Datadog.Path.V2.Experiments.SubjectType { .init(contract: contract, subjectTypeId: subjectTypeId) }
 }
 
-extension Datadog.Path.V2.Experiments.MetricSqlModels {
-    public func list(include: [String]? = nil, pageLimit: Int64? = nil, pageOffset: Int64? = nil, sort: String? = nil) async throws(Datadog.Failure) -> Datadog.ExperimentsMetricSQLModelV2DTOArray {
-        try await self.contract.v2.experiments.metricSqlModels.list(
-            DatadogContracts8.V2.Experiments.MetricSqlModels.Request.ListQuery(include: include, pageLimit: pageLimit, pageOffset: pageOffset, sort: sort)
-        )
+extension Datadog.Path.V2.Experiments.SubjectType {
+    public func get(include: String? = nil) async throws(Datadog.Failure) -> Datadog.ExperimentsSubjectTypeV2DTO {
+        try await self.contract.v2.experiments.subjectTypes.get(subjectTypeId: self.subjectTypeId, DatadogContracts3.V2.Experiments.SubjectTypes.Request.GetQuery(include: include))
     }
 
-    public func create(data: Datadog.ExperimentsCreateMetricSQLModelV2RequestData) async throws(Datadog.Failure) -> Datadog.ExperimentsMetricSQLModelV2DTO {
-        try await self.contract.v2.experiments.metricSqlModels.create(DatadogContracts8.V2.Experiments.MetricSqlModels.Request.Create(data: data))
+    public func update(data: Datadog.ExperimentsPatchSubjectTypeV2RequestData) async throws(Datadog.Failure) -> Datadog.ExperimentsSubjectTypeV2DTO {
+        try await self.contract.v2.experiments.subjectTypes.update(subjectTypeId: self.subjectTypeId, DatadogContracts3.V2.Experiments.SubjectTypes.Request.Update(data: data))
     }
+
+    public func delete() async throws(Datadog.Failure) { try await self.contract.v2.experiments.subjectTypes.delete(subjectTypeId: self.subjectTypeId) }
+
+    public func `default`() async throws(Datadog.Failure) { try await self.contract.v2.experiments.subjectTypes.`default`(subjectTypeId: self.subjectTypeId) }
 }

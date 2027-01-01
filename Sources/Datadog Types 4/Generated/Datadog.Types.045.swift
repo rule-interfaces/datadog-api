@@ -4,22 +4,24 @@ public import JSON_Macros
 
 extension Datadog {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct LLMObsDeleteAnnotationsDataAttributesRequest: Hashable, Sendable, JSON.Coded {
-        public var annotationIds: [String]
+    public struct JiraAccountsMeta: Hashable, Sendable, JSON.Coded {
+        public var publicKey: String?
 
-        public init(annotationIds: [String]) {
-            self.annotationIds = annotationIds
+        public init(publicKey: String? = nil) {
+            self.publicKey = publicKey
         }
     }
 }
 
 extension Datadog {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct LLMObsDeleteAnnotationQueueInteractionsDataAttributesRequest: Hashable, Sendable, JSON.Coded {
-        public var interactionIds: [String]
+    public struct JiraIssueTemplateUpdateRequestAttributes: Hashable, Sendable, JSON.Coded {
+        public var fields: JSON?
+        public var name: String?
 
-        public init(interactionIds: [String]) {
-            self.interactionIds = interactionIds
+        public init(fields: JSON? = nil, name: String? = nil) {
+            self.fields = fields
+            self.name = name
         }
     }
 }

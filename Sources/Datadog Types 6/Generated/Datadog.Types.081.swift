@@ -4,28 +4,24 @@ public import JSON_Macros
 
 extension Datadog {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct PatchMaintenanceTemplateRequestDataAttributes: Hashable, Sendable, JSON.Coded {
-        public var completedDescription: String?
-        public var componentIds: [String]?
-        public var inProgressDescription: String?
-        public var maintenanceTitle: String?
-        public var name: String?
-        public var scheduledDescription: String?
+    public struct PatchMaintenanceUpdateRequestDataAttributes: Hashable, Sendable, JSON.Coded {
+        public var description: String?
 
-        public init(
-            completedDescription: String? = nil,
-            componentIds: [String]? = nil,
-            inProgressDescription: String? = nil,
-            maintenanceTitle: String? = nil,
-            name: String? = nil,
-            scheduledDescription: String? = nil
-        ) {
-            self.completedDescription = completedDescription
-            self.componentIds = componentIds
-            self.inProgressDescription = inProgressDescription
-            self.maintenanceTitle = maintenanceTitle
+        public init(description: String? = nil) {
+            self.description = description
+        }
+    }
+}
+
+extension Datadog {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct PatchComponentRequestDataAttributes: Hashable, Sendable, JSON.Coded {
+        public var name: String?
+        public var position: Int64?
+
+        public init(name: String? = nil, position: Int64? = nil) {
             self.name = name
-            self.scheduledDescription = scheduledDescription
+            self.position = position
         }
     }
 }

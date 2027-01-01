@@ -4,25 +4,23 @@ public import JSON_Macros
 
 extension Datadog {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct UpdateFlakyTestsRequestTest: Hashable, Sendable, JSON.Coded {
-        public var id: String
-        public var newState: Datadog.UpdateFlakyTestsRequestTest.NewState
+    public struct TimeseriesAnomalyInvestigationQueryStatus: Hashable, Sendable, JSON.Coded {
+        public var name: String
+        public var status: Datadog.TimeseriesAnomalyInvestigationQueryStatus.Status
 
-        public init(id: String, newState: Datadog.UpdateFlakyTestsRequestTest.NewState) {
-            self.id = id
-            self.newState = newState
+        public init(name: String, status: Datadog.TimeseriesAnomalyInvestigationQueryStatus.Status) {
+            self.name = name
+            self.status = status
         }
     }
 }
 
-extension Datadog.UpdateFlakyTestsRequestTest.NewState {
+extension Datadog.TimeseriesAnomalyInvestigationQueryStatus.Status {
     public init(rawValue: String) {
         self =
             switch rawValue {
-            case "active": .active
-            case "quarantined": .quarantined
-            case "disabled": .disabled
-            case "fixed": .fixed
+            case "running": .running
+            case "done": .done
             default: .other(rawValue)
             }
     }
@@ -31,21 +29,17 @@ extension Datadog.UpdateFlakyTestsRequestTest.NewState {
 
     public var description: String {
         switch self {
-        case .active: "active"
-        case .quarantined: "quarantined"
-        case .disabled: "disabled"
-        case .fixed: "fixed"
+        case .running: "running"
+        case .done: "done"
         case .other(let value): value
         }
     }
 }
 
-extension Datadog.UpdateFlakyTestsRequestTest {
-    public enum NewState: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case active
-        case quarantined
-        case disabled
-        case fixed
+extension Datadog.TimeseriesAnomalyInvestigationQueryStatus {
+    public enum Status: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case running
+        case done
         case other(String)
     }
 }

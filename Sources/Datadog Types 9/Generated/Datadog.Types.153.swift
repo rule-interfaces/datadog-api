@@ -4,19 +4,15 @@ public import JSON_Macros
 
 extension Datadog {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct CIAppGitHubAccountAttributes: Hashable, Sendable, JSON.Coded {
-        public var account: String?
-        public var enabled: Bool?
-        public var host: String?
-        public var repoCount: Int64?
-        public var repositories: [Datadog.CIAppGitHubAccountRepository]?
+    public struct AccountFiltersAttributes: Hashable, Sendable, JSON.Coded {
+        public var accountFilters: Datadog.AccountFilteringConfig?
+        public var accountId: String?
+        public var cloud: String?
 
-        public init(account: String? = nil, enabled: Bool? = nil, host: String? = nil, repoCount: Int64? = nil, repositories: [Datadog.CIAppGitHubAccountRepository]? = nil) {
-            self.account = account
-            self.enabled = enabled
-            self.host = host
-            self.repoCount = repoCount
-            self.repositories = repositories
+        public init(accountFilters: Datadog.AccountFilteringConfig? = nil, accountId: String? = nil, cloud: String? = nil) {
+            self.accountFilters = accountFilters
+            self.accountId = accountId
+            self.cloud = cloud
         }
     }
 }

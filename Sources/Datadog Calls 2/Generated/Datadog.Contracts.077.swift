@@ -1,22 +1,36 @@
-public import Coder
 public import Datadog_Calls_1
-import Datadog_Contracts_10
-public import Datadog_Types_21
-public import IETF_RFC_9562
+import Datadog_Contracts_6
+public import Datadog_Types_11
+public import Datadog_Types_17
 
-extension Datadog.Path.V2.Gpu.Benchmarks.Run {
-    public struct Compare: Sendable {
+extension Datadog.Path.V2.Integration.GoogleChat.OrganizationBinding {
+    public struct OrganizationHandle: Sendable {
         package let contract: DatadogContracts.API
-        package let runId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>
+        package let organizationBindingId: String
+        package let handleId: String
     }
 }
 
-extension Datadog.Path.V2.Gpu.Benchmarks.Run {
-    public var compare: Datadog.Path.V2.Gpu.Benchmarks.Run.Compare { .init(contract: contract, runId: runId) }
+extension Datadog.Path.V2.Integration.GoogleChat.OrganizationBinding {
+    public func organizationHandle(_ handleId: String) -> Datadog.Path.V2.Integration.GoogleChat.OrganizationBinding.OrganizationHandle {
+        .init(contract: contract, organizationBindingId: organizationBindingId, handleId: handleId)
+    }
 }
 
-extension Datadog.Path.V2.Gpu.Benchmarks.Run.Compare {
-    public func get(with: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil) async throws(Datadog.Failure) -> Datadog.GpuBenchmarkRunComparisonResponse {
-        try await self.contract.v2.gpu.benchmarks.runs.compare.get(runId: self.runId, DatadogContracts10.V2.Gpu.Benchmarks.Runs.Compare.Request.GetQuery(with: with))
+extension Datadog.Path.V2.Integration.GoogleChat.OrganizationBinding.OrganizationHandle {
+    public func get() async throws(Datadog.Failure) -> Datadog.GoogleChatOrganizationHandleResponse {
+        try await self.contract.v2.integration.googleChat.organizations.organizationHandles.get(organizationBindingId: self.organizationBindingId, handleId: self.handleId)
+    }
+
+    public func update(data: Datadog.GoogleChatUpdateOrganizationHandleRequestData) async throws(Datadog.Failure) -> Datadog.GoogleChatOrganizationHandleResponse {
+        try await self.contract.v2.integration.googleChat.organizations.organizationHandles.update(
+            organizationBindingId: self.organizationBindingId,
+            handleId: self.handleId,
+            DatadogContracts6.V2.Integration.GoogleChat.Organizations.OrganizationHandles.Request.Update(data: data)
+        )
+    }
+
+    public func delete() async throws(Datadog.Failure) {
+        try await self.contract.v2.integration.googleChat.organizations.organizationHandles.delete(organizationBindingId: self.organizationBindingId, handleId: self.handleId)
     }
 }

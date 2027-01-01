@@ -1,96 +1,51 @@
-public import Coder
 public import Datadog_Types
-public import Datadog_Types_16
-public import Datadog_Types_20
-import Form_IETF_RFC_4122
+public import Datadog_Types_17
+public import Datadog_Types_24
 public import HTTP
-import HTTP_Router_Form
 public import HTTP_Router_Interface
 public import HTTP_Router_JSON
+public import HTTP_Router_Reply
 import IETF_RFC_9110
-public import IETF_RFC_9562
 public import Interface
 public import JSON
-import JSON_IETF_RFC_9562
 public import JSON_Macros
 
-extension DatadogContracts7.V2.DataCapture {
+extension DatadogContracts7.V2.LlmObs.V1.Experimentation {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Overrides: Overrides.Interface, Sendable {
+    public struct Search: Search.Interface, Sendable {
         public protocol Interface {
-            func create(_ request: DatadogContracts7.V2.DataCapture.Overrides.Request.Create) async throws(Datadog.Failure) -> Datadog.AiGatewayCaptureOverrideResponse
-            func replace(
-                id: Coder::Coder.Text<IETF.RFC.`9562`.UUID>,
-                _ request: DatadogContracts7.V2.DataCapture.Overrides.Request.Replace
-            ) async throws(Datadog.Failure) -> Datadog.AiGatewayCaptureOverrideResponse
-            func delete(id: Coder::Coder.Text<IETF.RFC.`9562`.UUID>, _ request: DatadogContracts7.V2.DataCapture.Overrides.Request.Delete) async throws(Datadog.Failure)
+            func callAsFunction(
+                _ request: DatadogContracts7.V2.LlmObs.V1.Experimentation.Search.RequestValues.CallAsFunction
+            ) async throws(Datadog.Failure) -> HTTP.Reply.Message<HTTP.Reply.Nothing, Datadog.LLMObsExperimentationSearchResponse>
         }
     }
 }
 
-extension DatadogContracts7.V2.DataCapture.Overrides: HTTP.Interface {}
+extension DatadogContracts7.V2.LlmObs.V1.Experimentation.Search: HTTP.Interface {}
 
-extension DatadogContracts7.V2.DataCapture.Overrides.Create: HTTP.Operation {
+extension DatadogContracts7.V2.LlmObs.V1.Experimentation.Search.Run: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .post
-        "api/v2/data-capture/overrides"
-        HTTP.Body.json(DatadogContracts7.V2.DataCapture.Overrides.Request.Create.self)
+        "api/v2/llm-obs/v1/experimentation/search"
+        HTTP.Body.json(DatadogContracts7.V2.LlmObs.V1.Experimentation.Search.RequestValues.CallAsFunction.self)
+    }
+
+    public static var reply: HTTP.Reply.Answer<HTTP.Reply.Parts<HTTP.Reply.Nothing, HTTP.Reply.JSON<Datadog.LLMObsExperimentationSearchResponse.Codec>>, Datadog.Failure.Refusal> {
+        .init(HTTP.Reply.Parts(HTTP.Reply.Nothing(), HTTP.Reply.JSON(Datadog.LLMObsExperimentationSearchResponse.coder)), or: Datadog.Failure.refusal)
     }
 }
 
-extension DatadogContracts7.V2.DataCapture.Overrides.Replace: HTTP.Operation {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .put
-        "api/v2/data-capture/overrides"
-        HTTP.Segment.form(Coder::Coder.Text<IETF.RFC.`9562`.UUID>.self)
-        HTTP.Body.json(DatadogContracts7.V2.DataCapture.Overrides.Request.Replace.self)
-    }
+extension DatadogContracts7.V2.LlmObs.V1.Experimentation.Search {
+    public enum RequestValues {}
 }
 
-extension DatadogContracts7.V2.DataCapture.Overrides.Delete: HTTP.Acknowledged {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .delete
-        "api/v2/data-capture/overrides"
-        HTTP.Segment.form(Coder::Coder.Text<IETF.RFC.`9562`.UUID>.self)
-        HTTP.Body.json(DatadogContracts7.V2.DataCapture.Overrides.Request.Delete.self)
-    }
-}
-
-extension DatadogContracts7.V2.DataCapture.Overrides {
-    public enum Request {}
-}
-
-extension DatadogContracts7.V2.DataCapture.Overrides.Request {
+extension DatadogContracts7.V2.LlmObs.V1.Experimentation.Search.RequestValues {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct Create: Hashable, Sendable, JSON.Coded {
-        public var data: Datadog.AiGatewayCaptureCreateRequestData
+    public struct CallAsFunction: Hashable, Sendable, JSON.Coded {
+        public var data: Datadog.LLMObsExperimentationSearchDataRequest
 
-        public init(data: Datadog.AiGatewayCaptureCreateRequestData) {
-            self.data = data
-        }
-    }
-}
-
-extension DatadogContracts7.V2.DataCapture.Overrides.Request {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Replace: Hashable, Sendable, JSON.Coded {
-        public var data: Datadog.AiGatewayCaptureUpdateRequestData
-
-        public init(data: Datadog.AiGatewayCaptureUpdateRequestData) {
-            self.data = data
-        }
-    }
-}
-
-extension DatadogContracts7.V2.DataCapture.Overrides.Request {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Delete: Hashable, Sendable, JSON.Coded {
-        public var data: Datadog.AiGatewayCaptureDeleteRequestData
-
-        public init(data: Datadog.AiGatewayCaptureDeleteRequestData) {
+        public init(data: Datadog.LLMObsExperimentationSearchDataRequest) {
             self.data = data
         }
     }

@@ -4,39 +4,25 @@ public import JSON_Macros
 
 extension Datadog {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct SavedFilterConditionRequest: Hashable, Sendable, JSON.Coded {
-        public var attribute: String
-        public var `operator`: Datadog.SavedFilterConditionRequest.Operator
-        public var value: [String]
+    public struct RolloutOptionsRequest: Hashable, Sendable, JSON.Coded {
+        public var strategy: Datadog.RolloutOptionsRequest.Strategy
+        public var autostart: Bool?
+        public var selectionIntervalMs: Int64?
 
-        public init(attribute: String, operator: Datadog.SavedFilterConditionRequest.Operator, value: [String]) {
-            self.attribute = attribute
-            self.`operator` = `operator`
-            self.value = value
+        public init(strategy: Datadog.RolloutOptionsRequest.Strategy, autostart: Bool? = nil, selectionIntervalMs: Int64? = nil) {
+            self.strategy = strategy
+            self.autostart = autostart
+            self.selectionIntervalMs = selectionIntervalMs
         }
     }
 }
 
-extension Datadog.SavedFilterConditionRequest.Operator {
+extension Datadog.RolloutOptionsRequest.Strategy {
     public init(rawValue: String) {
         self =
             switch rawValue {
-            case "LT": .lt
-            case "LTE": .lte
-            case "GT": .gt
-            case "GTE": .gte
-            case "MATCHES": .matches
-            case "NOT_MATCHES": .notMatches
-            case "ONE_OF": .oneOf
-            case "NOT_ONE_OF": .notOneOf
-            case "IS_NULL": .isNull
-            case "EQUALS": .equals
-            case "SEMVER_EQ": .semverEq
-            case "SEMVER_NEQ": .semverNeq
-            case "SEMVER_LT": .semverLt
-            case "SEMVER_LTE": .semverLte
-            case "SEMVER_GT": .semverGt
-            case "SEMVER_GTE": .semverGte
+            case "UNIFORM_INTERVALS": .uniformIntervals
+            case "NO_ROLLOUT": .noRollout
             default: .other(rawValue)
             }
     }
@@ -45,45 +31,17 @@ extension Datadog.SavedFilterConditionRequest.Operator {
 
     public var description: String {
         switch self {
-        case .lt: "LT"
-        case .lte: "LTE"
-        case .gt: "GT"
-        case .gte: "GTE"
-        case .matches: "MATCHES"
-        case .notMatches: "NOT_MATCHES"
-        case .oneOf: "ONE_OF"
-        case .notOneOf: "NOT_ONE_OF"
-        case .isNull: "IS_NULL"
-        case .equals: "EQUALS"
-        case .semverEq: "SEMVER_EQ"
-        case .semverNeq: "SEMVER_NEQ"
-        case .semverLt: "SEMVER_LT"
-        case .semverLte: "SEMVER_LTE"
-        case .semverGt: "SEMVER_GT"
-        case .semverGte: "SEMVER_GTE"
+        case .uniformIntervals: "UNIFORM_INTERVALS"
+        case .noRollout: "NO_ROLLOUT"
         case .other(let value): value
         }
     }
 }
 
-extension Datadog.SavedFilterConditionRequest {
-    public enum Operator: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case lt
-        case lte
-        case gt
-        case gte
-        case matches
-        case notMatches
-        case oneOf
-        case notOneOf
-        case isNull
-        case equals
-        case semverEq
-        case semverNeq
-        case semverLt
-        case semverLte
-        case semverGt
-        case semverGte
+extension Datadog.RolloutOptionsRequest {
+    public enum Strategy: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case uniformIntervals
+        case noRollout
         case other(String)
     }
 }

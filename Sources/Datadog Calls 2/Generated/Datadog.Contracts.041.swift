@@ -1,21 +1,30 @@
 public import Datadog_Calls_1
-import Datadog_Contracts_9
-public import Datadog_Types_17
-public import Datadog_Types_23
+import Datadog_Contracts_5
+public import Datadog_Types_21
+public import Datadog_Types_24
 
-extension Datadog.Path.V2.Fleet {
-    public struct Deployment: Sendable {
+extension Datadog.Path.V2.IntegrationInterfaces.OpenaiUsageAndCosts {
+    public struct Account: Sendable {
         package let contract: DatadogContracts.API
-        package let deploymentId: String
+        package let accountId: String
     }
 }
 
-extension Datadog.Path.V2.Fleet {
-    public func deployment(_ deploymentId: String) -> Datadog.Path.V2.Fleet.Deployment { .init(contract: contract, deploymentId: deploymentId) }
+extension Datadog.Path.V2.IntegrationInterfaces.OpenaiUsageAndCosts {
+    public func account(_ accountId: String) -> Datadog.Path.V2.IntegrationInterfaces.OpenaiUsageAndCosts.Account { .init(contract: contract, accountId: accountId) }
 }
 
-extension Datadog.Path.V2.Fleet.Deployment {
-    public func get() async throws(Datadog.Failure) -> Datadog.FleetDeploymentV2DetailResponse { try await self.contract.v2.fleet.deployments.get(deploymentId: self.deploymentId) }
+extension Datadog.Path.V2.IntegrationInterfaces.OpenaiUsageAndCosts.Account {
+    public func get() async throws(Datadog.Failure) -> Datadog.OpenAIUsageAndCostsIntegrationAccountResponse {
+        try await self.contract.v2.integrationInterfaces.openaiUsageAndCosts.accounts.get(accountId: self.accountId)
+    }
 
-    public func cancel() async throws(Datadog.Failure) -> Datadog.FleetDeploymentV2CancelResponse { try await self.contract.v2.fleet.deployments.cancel(deploymentId: self.deploymentId) }
+    public func update(data: Datadog.OpenAIUsageAndCostsIntegrationAccountUpdateData) async throws(Datadog.Failure) -> Datadog.OpenAIUsageAndCostsIntegrationAccountResponse {
+        try await self.contract.v2.integrationInterfaces.openaiUsageAndCosts.accounts.update(
+            accountId: self.accountId,
+            DatadogContracts5.V2.IntegrationInterfaces.OpenaiUsageAndCosts.Accounts.Request.Update(data: data)
+        )
+    }
+
+    public func delete() async throws(Datadog.Failure) { try await self.contract.v2.integrationInterfaces.openaiUsageAndCosts.accounts.delete(accountId: self.accountId) }
 }

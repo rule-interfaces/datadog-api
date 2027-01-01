@@ -1,20 +1,30 @@
+public import Coder
 public import Datadog_Calls_1
-import Datadog_Contracts_16
-public import Datadog_Types_21
+import Datadog_Contracts_11
+public import Datadog_Types_14
+public import Datadog_Types_23
+public import IETF_RFC_9562
 
-extension Datadog.Path.V2.PostureManagement {
-    public struct Finding: Sendable {
+extension Datadog.Path.V2.SecurityMonitoring.Batch {
+    public struct Resource: Sendable {
         package let contract: DatadogContracts.API
-        package let findingId: String
+        package let batchId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>
+        package let resourceId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>
     }
 }
 
-extension Datadog.Path.V2.PostureManagement {
-    public func finding(_ findingId: String) -> Datadog.Path.V2.PostureManagement.Finding { .init(contract: contract, findingId: findingId) }
+extension Datadog.Path.V2.SecurityMonitoring.Batch {
+    public func resource(_ resourceId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>) -> Datadog.Path.V2.SecurityMonitoring.Batch.Resource {
+        .init(contract: contract, batchId: batchId, resourceId: resourceId)
+    }
 }
 
-extension Datadog.Path.V2.PostureManagement.Finding {
-    public func get(snapshotTimestamp: Int64? = nil) async throws(Datadog.Failure) -> Datadog.GetFindingResponse {
-        try await self.contract.v2.postureManagement.findings.get(findingId: self.findingId, DatadogContracts16.V2.PostureManagement.Findings.Request.GetQuery(snapshotTimestamp: snapshotTimestamp))
+extension Datadog.Path.V2.SecurityMonitoring.Batch.Resource {
+    public func update(data: Datadog.SecurityMonitoringBatchMigrationResourceUpdateData) async throws(Datadog.Failure) -> Datadog.SecurityMonitoringBatchMigrationResourceResponse {
+        try await self.contract.v2.securityMonitoring.batchMigrations.resources.update(
+            batchId: self.batchId,
+            resourceId: self.resourceId,
+            DatadogContracts11.V2.SecurityMonitoring.BatchMigrations.Resources.Request.Update(data: data)
+        )
     }
 }

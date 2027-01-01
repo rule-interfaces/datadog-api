@@ -4,13 +4,24 @@ public import JSON_Macros
 
 extension Datadog {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct LLMObsProjectDataAttributesRequest: Hashable, Sendable, JSON.Coded {
-        public var name: String
-        public var description: String?
+    public struct LLMObsInferenceErrorResponse: Hashable, Sendable, JSON.Coded {
+        public var message: String
+        public var type: String
 
-        public init(name: String, description: String? = nil) {
-            self.name = name
-            self.description = description
+        public init(message: String, type: String) {
+            self.message = message
+            self.type = type
+        }
+    }
+}
+
+extension Datadog {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct LLMObsDeleteProjectsDataAttributesRequest: Hashable, Sendable, JSON.Coded {
+        public var projectIds: [String]
+
+        public init(projectIds: [String]) {
+            self.projectIds = projectIds
         }
     }
 }

@@ -4,11 +4,11 @@ public import JSON_Macros
 
 extension Datadog {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct SnowflakeSecurityLogsIntegrationDataflowSettingsResponse: Hashable, Sendable, JSON.Coded {
-        public var securityLogsIntervalMin: Int64?
+    public struct SnowflakeTaskHistoryLogsIntegrationDataflowSettingsResponse: Hashable, Sendable, JSON.Coded {
+        public var taskHistoryLogsIntervalMin: Int64?
 
-        public init(securityLogsIntervalMin: Int64? = nil) {
-            self.securityLogsIntervalMin = securityLogsIntervalMin
+        public init(taskHistoryLogsIntervalMin: Int64? = nil) {
+            self.taskHistoryLogsIntervalMin = taskHistoryLogsIntervalMin
         }
     }
 }

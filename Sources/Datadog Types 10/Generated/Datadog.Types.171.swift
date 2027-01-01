@@ -1,34 +1,41 @@
+public import Coder
 public import Datadog_Types_1
 public import Datadog_Types_2
+public import IETF_RFC_3339
 public import JSON
+import JSON_IETF_RFC_3339
+public import JSON_Macros
 
 extension Datadog {
-    public enum DORADeploymentPatchByVersionRemediation: Hashable, Sendable, JSON.Coded {
-        indirect case doraDeploymentPatchByVersionRemediationById(Datadog.DORADeploymentPatchByVersionRemediationByID)
-        indirect case doraDeploymentPatchByVersionRemediationByVersion(Datadog.DORADeploymentPatchByVersionRemediationByVersion)
-        case other(JSON)
-    }
-}
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct DORADeploymentObjectAttributes: Hashable, Sendable, JSON.Coded {
+        public var service: String
+        public var startedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>
+        public var customTags: [String]?
+        public var env: String?
+        public var finishedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
+        public var git: Datadog.DORAGitInfoResponse?
+        public var team: String?
+        public var version: String?
 
-extension Datadog.DORADeploymentPatchByVersionRemediation {
-    public static var coder: Datadog.Alternatives<Self> {
-        .init(
-            read: { (json: JSON) throws(JSON.Error) in
-                if json.isObject && Datadog.has(json, ["id", "type"]) {
-                    return .doraDeploymentPatchByVersionRemediationById(try Datadog.DORADeploymentPatchByVersionRemediationByID.coder.parse(json: json))
-                }
-                if json.isObject && Datadog.has(json, ["version", "type"]) {
-                    return .doraDeploymentPatchByVersionRemediationByVersion(try Datadog.DORADeploymentPatchByVersionRemediationByVersion.coder.parse(json: json))
-                }
-                return .other(json)
-            },
-            write: { (value: Self) throws(JSON.Error) in
-                switch value {
-                case .doraDeploymentPatchByVersionRemediationById(let value): try Datadog.DORADeploymentPatchByVersionRemediationByID.coder.json(value)
-                case .doraDeploymentPatchByVersionRemediationByVersion(let value): try Datadog.DORADeploymentPatchByVersionRemediationByVersion.coder.json(value)
-                case .other(let value): value
-                }
-            }
-        )
+        public init(
+            service: String,
+            startedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>,
+            customTags: [String]? = nil,
+            env: String? = nil,
+            finishedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
+            git: Datadog.DORAGitInfoResponse? = nil,
+            team: String? = nil,
+            version: String? = nil
+        ) {
+            self.service = service
+            self.startedAt = startedAt
+            self.customTags = customTags
+            self.env = env
+            self.finishedAt = finishedAt
+            self.git = git
+            self.team = team
+            self.version = version
+        }
     }
 }

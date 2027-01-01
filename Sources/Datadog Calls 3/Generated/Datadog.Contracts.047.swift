@@ -1,18 +1,24 @@
 public import Datadog_Calls_1
-import Datadog_Contracts_13
-public import Datadog_Types_12
+public import Datadog_Calls_2
+import Datadog_Contracts_10
+public import Datadog_Types_13
+public import Datadog_Types_18
 
-extension Datadog.Path.V2.LlmObs.V1.Integration {
-    public struct Accounts: Sendable {
+extension Datadog.Path.V2.Rum.Application.RetentionFilters {
+    public struct Exclusion: Sendable {
         package let contract: DatadogContracts.API
-        package let integration: String
+        package let id: String
     }
 }
 
-extension Datadog.Path.V2.LlmObs.V1.Integration {
-    public var accounts: Datadog.Path.V2.LlmObs.V1.Integration.Accounts { .init(contract: contract, integration: integration) }
+extension Datadog.Path.V2.Rum.Application.RetentionFilters {
+    public var exclusion: Datadog.Path.V2.Rum.Application.RetentionFilters.Exclusion { .init(contract: contract, id: id) }
 }
 
-extension Datadog.Path.V2.LlmObs.V1.Integration.Accounts {
-    public func list() async throws(Datadog.Failure) -> [Datadog.LLMObsIntegrationAccount] { try await self.contract.v2.llmObs.v1.integrations.accounts.list(integration: self.integration) }
+extension Datadog.Path.V2.Rum.Application.RetentionFilters.Exclusion {
+    public func list() async throws(Datadog.Failure) -> Datadog.RUMExclusionFiltersResponse { try await self.contract.v2.rum.applications.retentionFilters.exclusion.list(id: self.id) }
+
+    public func create(data: Datadog.RUMExclusionFilterCreateData) async throws(Datadog.Failure) -> Datadog.RUMExclusionFilterResponse {
+        try await self.contract.v2.rum.applications.retentionFilters.exclusion.create(id: self.id, DatadogContracts10.V2.Rum.Applications.RetentionFilters.Exclusion.Request.Create(data: data))
+    }
 }

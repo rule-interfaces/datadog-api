@@ -1,63 +1,96 @@
-import Coder_Macros
 public import Datadog_Types
-public import Datadog_Types_20
-public import Form
-public import Form_Macros
+public import Datadog_Types_24
 public import HTTP
-import HTTP_Router_Form
 public import HTTP_Router_Interface
 public import HTTP_Router_JSON
 import IETF_RFC_9110
 public import Interface
-import JSON
+public import JSON
+public import JSON_Macros
 
-extension DatadogContracts7.V2.Eudm {
+extension DatadogContracts7.V2.Logs.Config {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Devices: Devices.Interface, Sendable {
+    public struct Archives: Archives.Interface, Sendable {
         public protocol Interface {
-            func list(_ query: DatadogContracts7.V2.Eudm.Devices.Request.ListQuery) async throws(Datadog.Failure) -> Datadog.DeviceBaseArray
-            func get(deviceId: String) async throws(Datadog.Failure) -> Datadog.DeviceDetails
+            var readers: DatadogContracts7.V2.Logs.Config.Archives.Readers { get }
+            func list() async throws(Datadog.Failure) -> Datadog.LogsArchives
+            func create(_ request: DatadogContracts7.V2.Logs.Config.Archives.Request.Create) async throws(Datadog.Failure) -> Datadog.LogsArchive
+            func get(archiveId: String) async throws(Datadog.Failure) -> Datadog.LogsArchive
+            func replace(archiveId: String, _ request: DatadogContracts7.V2.Logs.Config.Archives.Request.Replace) async throws(Datadog.Failure) -> Datadog.LogsArchive
+            func delete(archiveId: String) async throws(Datadog.Failure)
         }
     }
 }
 
-extension DatadogContracts7.V2.Eudm.Devices: HTTP.Interface {}
+extension DatadogContracts7.V2.Logs.Config.Archives: HTTP.Interface {}
 
-extension DatadogContracts7.V2.Eudm.Devices.List: HTTP.Operation {
+extension DatadogContracts7.V2.Logs.Config.Archives.List: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
-        "api/v2/eudm/devices"
-        HTTP.Query.form(DatadogContracts7.V2.Eudm.Devices.Request.ListQuery.self)
+        "api/v2/logs/config/archives"
     }
 }
 
-extension DatadogContracts7.V2.Eudm.Devices.Get: HTTP.Operation {
+extension DatadogContracts7.V2.Logs.Config.Archives.Create: HTTP.Operation {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .post
+        "api/v2/logs/config/archives"
+        HTTP.Body.json(DatadogContracts7.V2.Logs.Config.Archives.Request.Create.self)
+    }
+}
+
+extension DatadogContracts7.V2.Logs.Config.Archives.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
-        "api/v2/eudm/devices"
-        \.deviceId
+        "api/v2/logs/config/archives"
+        \.archiveId
     }
 }
 
-extension DatadogContracts7.V2.Eudm.Devices {
+extension DatadogContracts7.V2.Logs.Config.Archives.Replace: HTTP.Operation {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .put
+        "api/v2/logs/config/archives"
+        \.archiveId
+        HTTP.Body.json(DatadogContracts7.V2.Logs.Config.Archives.Request.Replace.self)
+    }
+}
+
+extension DatadogContracts7.V2.Logs.Config.Archives.Delete: HTTP.Acknowledged {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .delete
+        "api/v2/logs/config/archives"
+        \.archiveId
+    }
+}
+
+extension DatadogContracts7.V2.Logs.Config.Archives {
     public enum Request {}
 }
 
-extension DatadogContracts7.V2.Eudm.Devices.Request {
-    @Form_Macros::Form(keys: .snake, arrays: .repeated)
-    public struct ListQuery: Hashable, Sendable, Form::Form.Coded {
-        public var bssid: [String]?
-        @Named("page[limit]")
-        public var pageLimit: Int64?
-        @Named("page[cursor]")
-        public var pageCursor: String?
+extension DatadogContracts7.V2.Logs.Config.Archives.Request {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct Create: Hashable, Sendable, JSON.Coded {
+        public var data: Datadog.LogsArchiveCreateRequestDefinition?
 
-        public init(bssid: [String]? = nil, pageLimit: Int64? = nil, pageCursor: String? = nil) {
-            self.bssid = bssid
-            self.pageLimit = pageLimit
-            self.pageCursor = pageCursor
+        public init(data: Datadog.LogsArchiveCreateRequestDefinition? = nil) {
+            self.data = data
+        }
+    }
+}
+
+extension DatadogContracts7.V2.Logs.Config.Archives.Request {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct Replace: Hashable, Sendable, JSON.Coded {
+        public var data: Datadog.LogsArchiveCreateRequestDefinition?
+
+        public init(data: Datadog.LogsArchiveCreateRequestDefinition? = nil) {
+            self.data = data
         }
     }
 }

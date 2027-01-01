@@ -4,42 +4,28 @@ public import JSON_Macros
 
 extension Datadog {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct TableResultV2DataAttributesSchemaFieldsItems: Hashable, Sendable, JSON.Coded {
-        public var name: String
-        public var type: Datadog.TableResultV2DataAttributesSchemaFieldsItems.TypeValue
+    public struct StatusPagesComponentDataRelationshipsCreatedByUserData: Hashable, Sendable, JSON.Coded {
+        public var id: String
+        public let type: Datadog.StatusPagesComponentDataRelationshipsCreatedByUserData.TypeValue
 
-        public init(name: String, type: Datadog.TableResultV2DataAttributesSchemaFieldsItems.TypeValue) {
-            self.name = name
+        public init(id: String) {
+            self.id = id
+            self.type = .users
+        }
+
+        private init(id: String, type: Datadog.StatusPagesComponentDataRelationshipsCreatedByUserData.TypeValue) {
+            self.id = id
             self.type = type
         }
     }
 }
 
-extension Datadog.TableResultV2DataAttributesSchemaFieldsItems.TypeValue {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "STRING": .string
-            case "INT32": .int32
-            default: .other(rawValue)
-            }
-    }
-
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .string: "STRING"
-        case .int32: "INT32"
-        case .other(let value): value
-        }
-    }
+extension Datadog.StatusPagesComponentDataRelationshipsCreatedByUserData.TypeValue {
+    public var description: String { rawValue }
 }
 
-extension Datadog.TableResultV2DataAttributesSchemaFieldsItems {
-    public enum TypeValue: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case string
-        case int32
-        case other(String)
+extension Datadog.StatusPagesComponentDataRelationshipsCreatedByUserData {
+    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
+        case users
     }
 }

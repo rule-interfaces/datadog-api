@@ -1,14 +1,26 @@
+public import Datadog_Types
 public import HTTP
 public import HTTP_Router_Interface
+import IETF_RFC_9110
 public import Interface
 
-extension DatadogContracts11.V2.IntegrationInterfaces {
+extension DatadogContracts11.V2.SecurityMonitoring.ContentPacks {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct OpenaiCompliance: OpenaiCompliance.Interface, Sendable {
+    public struct Activate: Activate.Interface, Sendable {
         public protocol Interface {
-            var accounts: DatadogContracts11.V2.IntegrationInterfaces.OpenaiCompliance.Accounts { get }
+            func replace(contentPackId: String) async throws(Datadog.Failure)
         }
     }
 }
 
-extension DatadogContracts11.V2.IntegrationInterfaces.OpenaiCompliance: HTTP.Interface {}
+extension DatadogContracts11.V2.SecurityMonitoring.ContentPacks.Activate: HTTP.Interface {}
+
+extension DatadogContracts11.V2.SecurityMonitoring.ContentPacks.Activate.Replace: HTTP.Acknowledged {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .put
+        "api/v2/security_monitoring/content_packs"
+        \.contentPackId
+        "activate"
+    }
+}

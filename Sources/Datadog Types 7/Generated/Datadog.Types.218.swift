@@ -4,13 +4,11 @@ public import JSON_Macros
 
 extension Datadog {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct SecurityFilterExclusionFilterResponse: Hashable, Sendable, JSON.Coded {
-        public var name: String?
-        public var query: String?
+    public struct SecurityMonitoringIntegrationConfigSentinelOneSecrets: Hashable, Sendable, JSON.Coded {
+        public var apiToken: String
 
-        public init(name: String? = nil, query: String? = nil) {
-            self.name = name
-            self.query = query
+        public init(apiToken: String) {
+            self.apiToken = apiToken
         }
     }
 }

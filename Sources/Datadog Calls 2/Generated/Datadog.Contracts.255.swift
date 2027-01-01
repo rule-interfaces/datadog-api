@@ -1,25 +1,30 @@
 public import Datadog_Calls_1
-import Datadog_Contracts_13
-public import Datadog_Types_10
-public import Datadog_Types_16
+import Datadog_Contracts_7
+public import Datadog_Types_12
+public import Datadog_Types_18
 
-extension Datadog.Path.V2.Integrations.Cloudflare {
-    public struct Account: Sendable {
+extension Datadog.Path.V2.Metrics {
+    public struct TagAggregationRule: Sendable {
         package let contract: DatadogContracts.API
-        package let accountId: String
+        package let id: String
     }
 }
 
-extension Datadog.Path.V2.Integrations.Cloudflare {
-    public func account(_ accountId: String) -> Datadog.Path.V2.Integrations.Cloudflare.Account { .init(contract: contract, accountId: accountId) }
+extension Datadog.Path.V2.Metrics {
+    public func tagAggregationRule(_ id: String) -> Datadog.Path.V2.Metrics.TagAggregationRule { .init(contract: contract, id: id) }
 }
 
-extension Datadog.Path.V2.Integrations.Cloudflare.Account {
-    public func get() async throws(Datadog.Failure) -> Datadog.CloudflareAccountResponse { try await self.contract.v2.integrations.cloudflare.accounts.get(accountId: self.accountId) }
-
-    public func update(data: Datadog.CloudflareAccountUpdateRequestData) async throws(Datadog.Failure) -> Datadog.CloudflareAccountResponse {
-        try await self.contract.v2.integrations.cloudflare.accounts.update(accountId: self.accountId, DatadogContracts13.V2.Integrations.Cloudflare.Accounts.Request.Update(data: data))
+extension Datadog.Path.V2.Metrics.TagAggregationRule {
+    public func get(pageOffset: Int64? = nil, pageLimit: Int64? = nil, filterSearch: String? = nil) async throws(Datadog.Failure) -> Datadog.MetricTagAggregationRuleResponse {
+        try await self.contract.v2.metrics.tagAggregationRules.get(
+            id: self.id,
+            DatadogContracts7.V2.Metrics.TagAggregationRules.Request.GetQuery(pageOffset: pageOffset, pageLimit: pageLimit, filterSearch: filterSearch)
+        )
     }
 
-    public func delete() async throws(Datadog.Failure) { try await self.contract.v2.integrations.cloudflare.accounts.delete(accountId: self.accountId) }
+    public func update(data: Datadog.MetricTagAggregationRuleUpdateData) async throws(Datadog.Failure) -> Datadog.MetricTagAggregationRuleMutationResponse {
+        try await self.contract.v2.metrics.tagAggregationRules.update(id: self.id, DatadogContracts7.V2.Metrics.TagAggregationRules.Request.Update(data: data))
+    }
+
+    public func delete() async throws(Datadog.Failure) { try await self.contract.v2.metrics.tagAggregationRules.delete(id: self.id) }
 }

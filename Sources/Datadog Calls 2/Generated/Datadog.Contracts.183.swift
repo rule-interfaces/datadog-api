@@ -1,17 +1,21 @@
 public import Datadog_Calls_1
-import Datadog_Contracts_12
-public import Datadog_Types_15
+import Datadog_Contracts_7
+public import Datadog_Types_4
 
-extension Datadog.Path.V2.Integration.Aws.IamPermissions {
-    public struct ResourceCollection: Sendable {
+extension Datadog.Path.V2.LlmObs.V1.IntegrationAccount {
+    public struct Models: Sendable {
         package let contract: DatadogContracts.API
+        package let integration: String
+        package let accountId: String
     }
 }
 
-extension Datadog.Path.V2.Integration.Aws.IamPermissions {
-    public var resourceCollection: Datadog.Path.V2.Integration.Aws.IamPermissions.ResourceCollection { .init(contract: contract) }
+extension Datadog.Path.V2.LlmObs.V1.IntegrationAccount {
+    public var models: Datadog.Path.V2.LlmObs.V1.IntegrationAccount.Models { .init(contract: contract, integration: integration, accountId: accountId) }
 }
 
-extension Datadog.Path.V2.Integration.Aws.IamPermissions.ResourceCollection {
-    public func get() async throws(Datadog.Failure) -> Datadog.AWSIntegrationIamPermissionsResponse { try await self.contract.v2.integration.aws.iamPermissions.resourceCollection.get() }
+extension Datadog.Path.V2.LlmObs.V1.IntegrationAccount.Models {
+    public func list() async throws(Datadog.Failure) -> [Datadog.LLMObsIntegrationModel] {
+        try await self.contract.v2.llmObs.v1.integrations.models.list(integration: self.integration, accountId: self.accountId)
+    }
 }

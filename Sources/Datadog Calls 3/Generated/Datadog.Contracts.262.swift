@@ -1,20 +1,37 @@
+public import Coder
 public import Datadog_Calls_1
-import Datadog_Contracts_17
-public import Datadog_Types_22
-public import Datadog_Types_9
+import Datadog_Contracts_12
+public import Datadog_Types_19
+public import IETF_RFC_3339
 
-extension Datadog.Path.V2.ReferenceTables.Queries {
-    public struct BatchRows: Sendable {
+extension Datadog.Path.V2.SiemHistoricalDetections {
+    public struct Histsignals: Sendable {
         package let contract: DatadogContracts.API
     }
 }
 
-extension Datadog.Path.V2.ReferenceTables.Queries {
-    public var batchRows: Datadog.Path.V2.ReferenceTables.Queries.BatchRows { .init(contract: contract) }
+extension Datadog.Path.V2.SiemHistoricalDetections {
+    public var histsignals: Datadog.Path.V2.SiemHistoricalDetections.Histsignals { .init(contract: contract) }
 }
 
-extension Datadog.Path.V2.ReferenceTables.Queries.BatchRows {
-    public func create(data: Datadog.BatchRowsQueryRequestData? = nil) async throws(Datadog.Failure) -> Datadog.BatchRowsQueryResponse {
-        try await self.contract.v2.referenceTables.queries.batchRows.create(DatadogContracts17.V2.ReferenceTables.Queries.BatchRows.Request.Create(data: data))
+extension Datadog.Path.V2.SiemHistoricalDetections.Histsignals {
+    public func list(
+        filterQuery: String? = nil,
+        filterFrom: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
+        filterTo: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
+        sort: String? = nil,
+        pageCursor: String? = nil,
+        pageLimit: Int32? = nil
+    ) async throws(Datadog.Failure) -> Datadog.SecurityMonitoringSignalsListResponse {
+        try await self.contract.v2.siemHistoricalDetections.histsignals.list(
+            DatadogContracts12.V2.SiemHistoricalDetections.Histsignals.Request.ListQuery(
+                filterQuery: filterQuery,
+                filterFrom: filterFrom,
+                filterTo: filterTo,
+                sort: sort,
+                pageCursor: pageCursor,
+                pageLimit: pageLimit
+            )
+        )
     }
 }

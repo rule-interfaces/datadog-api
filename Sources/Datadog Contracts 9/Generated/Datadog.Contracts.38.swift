@@ -1,50 +1,44 @@
 public import Datadog_Types
-public import Datadog_Types_19
-public import Form
-public import Form_Macros
+public import Datadog_Types_24
 public import HTTP
-import HTTP_Router_Form
 public import HTTP_Router_Interface
 public import HTTP_Router_JSON
 import IETF_RFC_9110
 public import Interface
-import JSON
+public import JSON
+public import JSON_Macros
 
-extension DatadogContracts9.V2.Governance.TagRules {
+extension DatadogContracts9.V2.Query {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Score: Score.Interface, Sendable {
+    public struct Scalar: Scalar.Interface, Sendable {
         public protocol Interface {
-            func get(ruleId: String, _ query: DatadogContracts9.V2.Governance.TagRules.Score.Request.GetQuery) async throws(Datadog.Failure) -> Datadog.TagRuleScoreResponse
+            func callAsFunction(_ request: DatadogContracts9.V2.Query.Scalar.RequestValues.CallAsFunction) async throws(Datadog.Failure) -> Datadog.ScalarFormulaQueryResponse
         }
     }
 }
 
-extension DatadogContracts9.V2.Governance.TagRules.Score: HTTP.Interface {}
+extension DatadogContracts9.V2.Query.Scalar: HTTP.Interface {}
 
-extension DatadogContracts9.V2.Governance.TagRules.Score.Get: HTTP.Operation {
+extension DatadogContracts9.V2.Query.Scalar.Run: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
-        .get
-        "api/v2/governance/tag_rules"
-        \.ruleId
-        "score"
-        HTTP.Query.form(DatadogContracts9.V2.Governance.TagRules.Score.Request.GetQuery.self)
+        .post
+        "api/v2/query/scalar"
+        HTTP.Body.json(DatadogContracts9.V2.Query.Scalar.RequestValues.CallAsFunction.self)
     }
 }
 
-extension DatadogContracts9.V2.Governance.TagRules.Score {
-    public enum Request {}
+extension DatadogContracts9.V2.Query.Scalar {
+    public enum RequestValues {}
 }
 
-extension DatadogContracts9.V2.Governance.TagRules.Score.Request {
-    @Form_Macros::Form(keys: .snake, arrays: .repeated)
-    public struct GetQuery: Hashable, Sendable, Form::Form.Coded {
-        public var tsStart: Int64?
-        public var tsEnd: Int64?
+extension DatadogContracts9.V2.Query.Scalar.RequestValues {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct CallAsFunction: Hashable, Sendable, JSON.Coded {
+        public var data: Datadog.ScalarFormulaRequest
 
-        public init(tsStart: Int64? = nil, tsEnd: Int64? = nil) {
-            self.tsStart = tsStart
-            self.tsEnd = tsEnd
+        public init(data: Datadog.ScalarFormulaRequest) {
+            self.data = data
         }
     }
 }

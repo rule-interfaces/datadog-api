@@ -4,13 +4,13 @@ public import JSON_Macros
 
 extension Datadog {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ProductAnalyticsAudienceOccurrenceFilter: Hashable, Sendable, JSON.Coded {
-        public var `operator`: String?
-        public var value: String?
+    public struct SankeyJoinKeys: Hashable, Sendable, JSON.Coded {
+        public var primary: String
+        public var secondary: [String]?
 
-        public init(operator: String? = nil, value: String? = nil) {
-            self.`operator` = `operator`
-            self.value = value
+        public init(primary: String, secondary: [String]? = nil) {
+            self.primary = primary
+            self.secondary = secondary
         }
     }
 }

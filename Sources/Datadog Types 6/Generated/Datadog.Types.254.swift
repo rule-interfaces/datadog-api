@@ -4,7 +4,7 @@ public import JSON_Macros
 
 extension Datadog {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct RulesetRespDataAttributesModified: Hashable, Sendable, JSON.Coded {
+    public struct RulesetRespDataAttributesCreated: Hashable, Sendable, JSON.Coded {
         public var nanos: Int32?
         public var seconds: Int64?
 

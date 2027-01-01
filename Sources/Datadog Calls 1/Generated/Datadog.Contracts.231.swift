@@ -1,19 +1,21 @@
-import Datadog_Contracts_6
+import Datadog_Contracts_2
 public import Datadog_Types
-public import Datadog_Types_16
+public import Datadog_Types_19
+public import Datadog_Types_22
 
-extension Datadog.Path.V2.Csm.Settings {
-    public struct AgentlessHosts: Sendable {
+extension Datadog.Path.V2.Dashboard.Item.Shared {
+    public struct SecureEmbed: Sendable {
         package let contract: DatadogContracts.API
+        package let dashboardId: String
     }
 }
 
-extension Datadog.Path.V2.Csm.Settings {
-    public var agentlessHosts: Datadog.Path.V2.Csm.Settings.AgentlessHosts { .init(contract: contract) }
+extension Datadog.Path.V2.Dashboard.Item.Shared {
+    public var secureEmbed: Datadog.Path.V2.Dashboard.Item.Shared.SecureEmbed { .init(contract: contract, dashboardId: dashboardId) }
 }
 
-extension Datadog.Path.V2.Csm.Settings.AgentlessHosts {
-    public func list(page: Int32? = nil, size: Int32? = nil, query: String? = nil) async throws(Datadog.Failure) -> Datadog.CsmAgentlessHostsResponse {
-        try await self.contract.v2.csm.settings.agentlessHosts.list(DatadogContracts6.V2.Csm.Settings.AgentlessHosts.Request.ListQuery(page: page, size: size, query: query))
+extension Datadog.Path.V2.Dashboard.Item.Shared.SecureEmbed {
+    public func create(data: Datadog.SecureEmbedCreateRequestData) async throws(Datadog.Failure) -> Datadog.SecureEmbedCreateResponse {
+        try await self.contract.v2.dashboard.shared.secureEmbed.create(dashboardId: self.dashboardId, DatadogContracts2.V2.Dashboard.Shared.SecureEmbed.Request.Create(data: data))
     }
 }

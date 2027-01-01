@@ -5,29 +5,29 @@ public import JSON_Macros
 
 extension Datadog {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct SensitiveDataScannerStandardPattern: Hashable, Sendable, JSON.Coded {
-        @Absent(Datadog.SensitiveDataScannerStandardPattern.TypeValue.sensitiveDataScannerStandardPattern)
-        public let type: Datadog.SensitiveDataScannerStandardPattern.TypeValue
+    public struct SensitiveDataScannerGroup: Hashable, Sendable, JSON.Coded {
+        @Absent(Datadog.SensitiveDataScannerGroup.TypeValue.sensitiveDataScannerGroup)
+        public let type: Datadog.SensitiveDataScannerGroup.TypeValue
         public var id: String?
 
         public init(id: String? = nil) {
             self.id = id
-            self.type = .sensitiveDataScannerStandardPattern
+            self.type = .sensitiveDataScannerGroup
         }
 
-        private init(type: Datadog.SensitiveDataScannerStandardPattern.TypeValue, id: String?) {
+        private init(type: Datadog.SensitiveDataScannerGroup.TypeValue, id: String?) {
             self.type = type
             self.id = id
         }
     }
 }
 
-extension Datadog.SensitiveDataScannerStandardPattern.TypeValue {
+extension Datadog.SensitiveDataScannerGroup.TypeValue {
     public var description: String { rawValue }
 }
 
-extension Datadog.SensitiveDataScannerStandardPattern {
+extension Datadog.SensitiveDataScannerGroup {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case sensitiveDataScannerStandardPattern = "sensitive_data_scanner_standard_pattern"
+        case sensitiveDataScannerGroup = "sensitive_data_scanner_group"
     }
 }

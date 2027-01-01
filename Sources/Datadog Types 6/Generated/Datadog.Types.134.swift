@@ -4,13 +4,13 @@ public import JSON_Macros
 
 extension Datadog {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct RoleTemplateDataAttributes: Hashable, Sendable, JSON.Coded {
-        public var description: String?
-        public var name: String?
+    public struct RestrictionPolicyBinding: Hashable, Sendable, JSON.Coded {
+        public var principals: [String]
+        public var relation: String
 
-        public init(description: String? = nil, name: String? = nil) {
-            self.description = description
-            self.name = name
+        public init(principals: [String], relation: String) {
+            self.principals = principals
+            self.relation = relation
         }
     }
 }

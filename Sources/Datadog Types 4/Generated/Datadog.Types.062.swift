@@ -4,24 +4,15 @@ public import JSON_Macros
 
 extension Datadog {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct LLMObsDatasetCloneDataAttributesRequest: Hashable, Sendable, JSON.Coded {
-        public var name: String
+    public struct LLMObsDatasetUpdateDataAttributesRequest: Hashable, Sendable, JSON.Coded {
         public var description: String?
+        public var metadata: JSON?
+        public var name: String?
 
-        public init(name: String, description: String? = nil) {
-            self.name = name
+        public init(description: String? = nil, metadata: JSON? = nil, name: String? = nil) {
             self.description = description
-        }
-    }
-}
-
-extension Datadog {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct LLMObsDatasetRestoreVersionDataAttributesRequest: Hashable, Sendable, JSON.Coded {
-        public var datasetVersion: Int32
-
-        public init(datasetVersion: Int32) {
-            self.datasetVersion = datasetVersion
+            self.metadata = metadata
+            self.name = name
         }
     }
 }

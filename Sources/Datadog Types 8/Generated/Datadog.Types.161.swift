@@ -4,25 +4,13 @@ public import JSON_Macros
 
 extension Datadog {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct TemporalCloudOpenMetricsIntegrationAccountBearerTokenAuthResponse: Hashable, Sendable, JSON.Coded {
-        public let authType: Datadog.TemporalCloudOpenMetricsIntegrationAccountBearerTokenAuthResponse.AuthType
+    public struct TemporalCloudOpenMetricsIntegrationAccountSettingsResponse: Hashable, Sendable, JSON.Coded {
+        public var includeOptInLabels: Bool?
+        public var namespacesToInclude: String?
 
-        public init() {
-            self.authType = .bearerToken
+        public init(includeOptInLabels: Bool? = nil, namespacesToInclude: String? = nil) {
+            self.includeOptInLabels = includeOptInLabels
+            self.namespacesToInclude = namespacesToInclude
         }
-
-        private init(authType: Datadog.TemporalCloudOpenMetricsIntegrationAccountBearerTokenAuthResponse.AuthType) {
-            self.authType = authType
-        }
-    }
-}
-
-extension Datadog.TemporalCloudOpenMetricsIntegrationAccountBearerTokenAuthResponse.AuthType {
-    public var description: String { rawValue }
-}
-
-extension Datadog.TemporalCloudOpenMetricsIntegrationAccountBearerTokenAuthResponse {
-    public enum AuthType: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case bearerToken = "bearer_token"
     }
 }

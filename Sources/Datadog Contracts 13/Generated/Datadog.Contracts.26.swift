@@ -1,73 +1,46 @@
 public import Datadog_Types
+public import Form
+public import Form_Macros
 public import HTTP
+import HTTP_Router_Form
 public import HTTP_Router_Interface
-public import HTTP_Router_JSON
 import IETF_RFC_9110
 public import Interface
-public import JSON
-public import JSON_Macros
 
-extension DatadogContracts13.V2.LlmObs.V1.Evaluators {
+extension DatadogContracts13.V2.Usage.Quotas {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Custom: Custom.Interface, Sendable {
+    public struct Pending: Pending.Interface, Sendable {
         public protocol Interface {
-            func list() async throws(Datadog.Failure) -> Datadog.LLMObsCustomEvalConfigListResponse
-            func get(evalName: String) async throws(Datadog.Failure) -> Datadog.LLMObsCustomEvalConfigResponse
-            func replace(evalName: String, _ request: DatadogContracts13.V2.LlmObs.V1.Evaluators.Custom.Request.Replace) async throws(Datadog.Failure)
-            func delete(evalName: String) async throws(Datadog.Failure)
+            func delete(quotaNamespace: String, id: String, _ query: DatadogContracts13.V2.Usage.Quotas.Pending.Request.DeleteQuery) async throws(Datadog.Failure)
         }
     }
 }
 
-extension DatadogContracts13.V2.LlmObs.V1.Evaluators.Custom: HTTP.Interface {}
+extension DatadogContracts13.V2.Usage.Quotas.Pending: HTTP.Interface {}
 
-extension DatadogContracts13.V2.LlmObs.V1.Evaluators.Custom.List: HTTP.Operation {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .get
-        "api/v2/llm-obs/v1/evaluators/custom"
-    }
-}
-
-extension DatadogContracts13.V2.LlmObs.V1.Evaluators.Custom.Get: HTTP.Operation {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .get
-        "api/v2/llm-obs/v1/evaluators/custom"
-        \.evalName
-    }
-}
-
-extension DatadogContracts13.V2.LlmObs.V1.Evaluators.Custom.Replace: HTTP.Acknowledged {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .put
-        "api/v2/llm-obs/v1/evaluators/custom"
-        \.evalName
-        HTTP.Body.json(DatadogContracts13.V2.LlmObs.V1.Evaluators.Custom.Request.Replace.self)
-    }
-}
-
-extension DatadogContracts13.V2.LlmObs.V1.Evaluators.Custom.Delete: HTTP.Acknowledged {
+extension DatadogContracts13.V2.Usage.Quotas.Pending.Delete: HTTP.Acknowledged {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .delete
-        "api/v2/llm-obs/v1/evaluators/custom"
-        \.evalName
+        "api/v2/usage/quotas"
+        \.quotaNamespace
+        \.id
+        "pending"
+        HTTP.Query.form(DatadogContracts13.V2.Usage.Quotas.Pending.Request.DeleteQuery.self)
     }
 }
 
-extension DatadogContracts13.V2.LlmObs.V1.Evaluators.Custom {
+extension DatadogContracts13.V2.Usage.Quotas.Pending {
     public enum Request {}
 }
 
-extension DatadogContracts13.V2.LlmObs.V1.Evaluators.Custom.Request {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Replace: Hashable, Sendable, JSON.Coded {
-        public var data: Datadog.LLMObsCustomEvalConfigUpdateData
+extension DatadogContracts13.V2.Usage.Quotas.Pending.Request {
+    @Form_Macros::Form(keys: .snake, arrays: .repeated)
+    public struct DeleteQuery: Hashable, Sendable, Form::Form.Coded {
+        public var includeDescendants: Bool?
 
-        public init(data: Datadog.LLMObsCustomEvalConfigUpdateData) {
-            self.data = data
+        public init(includeDescendants: Bool? = nil) {
+            self.includeDescendants = includeDescendants
         }
     }
 }

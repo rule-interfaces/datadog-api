@@ -1,28 +1,30 @@
 public import Datadog_Calls_1
-import Datadog_Contracts_9
-public import Datadog_Types_20
+import Datadog_Contracts_5
+public import Datadog_Types_21
+public import Datadog_Types_24
 
-extension Datadog.Path.V2.Fleet {
-    public struct Agents: Sendable {
+extension Datadog.Path.V2.IntegrationInterfaces.OpenaiCodex {
+    public struct Account: Sendable {
         package let contract: DatadogContracts.API
+        package let accountId: String
     }
 }
 
-extension Datadog.Path.V2.Fleet {
-    public var agents: Datadog.Path.V2.Fleet.Agents { .init(contract: contract) }
+extension Datadog.Path.V2.IntegrationInterfaces.OpenaiCodex {
+    public func account(_ accountId: String) -> Datadog.Path.V2.IntegrationInterfaces.OpenaiCodex.Account { .init(contract: contract, accountId: accountId) }
 }
 
-extension Datadog.Path.V2.Fleet.Agents {
-    public func list(
-        pageNumber: Int64? = nil,
-        pageSize: Int64? = nil,
-        filter: String? = nil,
-        tags: String? = nil,
-        sortAttribute: String? = nil,
-        sortDescending: Bool? = nil
-    ) async throws(Datadog.Failure) -> Datadog.FleetAgentsV2Response {
-        try await self.contract.v2.fleet.agents.list(
-            DatadogContracts9.V2.Fleet.Agents.Request.ListQuery(pageNumber: pageNumber, pageSize: pageSize, filter: filter, tags: tags, sortAttribute: sortAttribute, sortDescending: sortDescending)
+extension Datadog.Path.V2.IntegrationInterfaces.OpenaiCodex.Account {
+    public func get() async throws(Datadog.Failure) -> Datadog.OpenAICodexIntegrationAccountResponse {
+        try await self.contract.v2.integrationInterfaces.openaiCodex.accounts.get(accountId: self.accountId)
+    }
+
+    public func update(data: Datadog.OpenAICodexIntegrationAccountUpdateData) async throws(Datadog.Failure) -> Datadog.OpenAICodexIntegrationAccountResponse {
+        try await self.contract.v2.integrationInterfaces.openaiCodex.accounts.update(
+            accountId: self.accountId,
+            DatadogContracts5.V2.IntegrationInterfaces.OpenaiCodex.Accounts.Request.Update(data: data)
         )
     }
+
+    public func delete() async throws(Datadog.Failure) { try await self.contract.v2.integrationInterfaces.openaiCodex.accounts.delete(accountId: self.accountId) }
 }

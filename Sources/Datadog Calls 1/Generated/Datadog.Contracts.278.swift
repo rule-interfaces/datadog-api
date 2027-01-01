@@ -1,21 +1,24 @@
-public import Datadog_Contracts_7
+import Datadog_Contracts_3
+public import Datadog_Types
+public import Datadog_Types_10
+public import Datadog_Types_20
 
-extension Datadog.Path.V2.Dem.Journeys.Inferred {
-    public struct Search: Sendable {
+extension Datadog.Path.V2.Dora {
+    public struct Deployments: Sendable {
         package let contract: DatadogContracts.API
     }
 }
 
-extension Datadog.Path.V2.Dem.Journeys.Inferred {
-    public var search: Datadog.Path.V2.Dem.Journeys.Inferred.Search { .init(contract: contract) }
+extension Datadog.Path.V2.Dora {
+    public var deployments: Datadog.Path.V2.Dora.Deployments { .init(contract: contract) }
 }
 
-extension Datadog.Path.V2.Dem.Journeys.Inferred.Search {
-    public func callAsFunction(
-        status: DatadogContracts7.V2.Dem.Journeys.Inferred.Search.RequestValues.CallAsFunctionQuery.Status? = nil,
-        q: String? = nil,
-        appId: String? = nil
-    ) async throws(Datadog.Failure) -> Datadog.DemSearchInferredJourneysResponse {
-        try await self.contract.v2.dem.journeys.inferred.search(DatadogContracts7.V2.Dem.Journeys.Inferred.Search.RequestValues.CallAsFunctionQuery(status: status, q: q, appId: appId))
+extension Datadog.Path.V2.Dora.Deployments {
+    public func create(data: Datadog.DORAListDeploymentsRequestData) async throws(Datadog.Failure) -> Datadog.DORADeploymentsListResponse {
+        try await self.contract.v2.dora.deployments.create(DatadogContracts3.V2.Dora.Deployments.Request.Create(data: data))
+    }
+
+    public func update(data: Datadog.DORADeploymentPatchByVersionRequestData) async throws(Datadog.Failure) {
+        try await self.contract.v2.dora.deployments.update(DatadogContracts3.V2.Dora.Deployments.Request.UpdateRequest(data: data))
     }
 }

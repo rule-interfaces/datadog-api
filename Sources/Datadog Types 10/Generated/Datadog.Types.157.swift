@@ -5,37 +5,15 @@ public import JSON_Macros
 
 extension Datadog {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct CustomCostsFileMetadata: Hashable, Sendable, JSON.Coded {
-        public var aiProvider: Bool?
-        public var billedCost: Double?
-        public var billingCurrency: String?
-        public var chargePeriod: Datadog.CustomCostsFileUsageChargePeriod?
-        public var name: String?
-        public var providerNames: [String]?
-        public var status: String?
-        public var uploadedAt: Double?
-        public var uploadedBy: Datadog.CustomCostsUser?
+    public struct CustomForecastEntry: Hashable, Sendable, JSON.Coded {
+        public var amount: Double
+        public var month: Int64
+        public var tagFilters: [Datadog.CustomForecastEntryTagFilter]
 
-        public init(
-            aiProvider: Bool? = nil,
-            billedCost: Double? = nil,
-            billingCurrency: String? = nil,
-            chargePeriod: Datadog.CustomCostsFileUsageChargePeriod? = nil,
-            name: String? = nil,
-            providerNames: [String]? = nil,
-            status: String? = nil,
-            uploadedAt: Double? = nil,
-            uploadedBy: Datadog.CustomCostsUser? = nil
-        ) {
-            self.aiProvider = aiProvider
-            self.billedCost = billedCost
-            self.billingCurrency = billingCurrency
-            self.chargePeriod = chargePeriod
-            self.name = name
-            self.providerNames = providerNames
-            self.status = status
-            self.uploadedAt = uploadedAt
-            self.uploadedBy = uploadedBy
+        public init(amount: Double, month: Int64, tagFilters: [Datadog.CustomForecastEntryTagFilter]) {
+            self.amount = amount
+            self.month = month
+            self.tagFilters = tagFilters
         }
     }
 }

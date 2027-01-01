@@ -1,27 +1,53 @@
+public import Coder
 public import Datadog_Types_1
+public import IETF_RFC_3339
 public import JSON
+import JSON_IETF_RFC_3339
 public import JSON_Macros
 
 extension Datadog {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct MetricTagAggregationRulePagination: Hashable, Sendable, JSON.Coded {
-        public var totalFilteredCount: Int64
+    public struct MetricEstimateAttributes: Hashable, Sendable, JSON.Coded {
+        public var estimateType: Datadog.MetricEstimateAttributes.EstimateType?
+        public var estimatedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
+        public var estimatedOutputSeries: Int64?
 
-        public init(totalFilteredCount: Int64) {
-            self.totalFilteredCount = totalFilteredCount
+        public init(estimateType: Datadog.MetricEstimateAttributes.EstimateType? = nil, estimatedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil, estimatedOutputSeries: Int64? = nil) {
+            self.estimateType = estimateType
+            self.estimatedAt = estimatedAt
+            self.estimatedOutputSeries = estimatedOutputSeries
         }
     }
 }
 
-extension Datadog {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct MetricAllTagsAttributes: Hashable, Sendable, JSON.Coded {
-        public var ingestedTags: [String]?
-        public var tags: [String]?
+extension Datadog.MetricEstimateAttributes.EstimateType {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "count_or_gauge": .countOrGauge
+            case "distribution": .distribution
+            case "percentile": .percentile
+            default: .other(rawValue)
+            }
+    }
 
-        public init(ingestedTags: [String]? = nil, tags: [String]? = nil) {
-            self.ingestedTags = ingestedTags
-            self.tags = tags
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .countOrGauge: "count_or_gauge"
+        case .distribution: "distribution"
+        case .percentile: "percentile"
+        case .other(let value): value
         }
+    }
+}
+
+extension Datadog.MetricEstimateAttributes {
+    public enum EstimateType: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case countOrGauge
+        case distribution
+        case percentile
+        case other(String)
     }
 }

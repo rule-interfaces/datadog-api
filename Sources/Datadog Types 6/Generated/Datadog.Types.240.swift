@@ -1,26 +1,36 @@
 public import Coder
 public import Datadog_Types_1
-public import IETF_RFC_3339
+public import IETF_RFC_9562
 public import JSON
-import JSON_IETF_RFC_3339
+import JSON_IETF_RFC_9562
 public import JSON_Macros
 
 extension Datadog {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct RUMArchiveSessionRecoveryStatus: Hashable, Sendable, JSON.Coded {
-        public var status: Datadog.RUMArchiveSessionRecoveryStatus.Status
-        public var recoveredAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
-        public var requestId: String?
+    public struct RUMRecoveredSession: Hashable, Sendable, JSON.Coded {
+        public var applicationId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>
+        public var eventsRecovered: Int64
+        public var sessionId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>
+        public var status: Datadog.RUMRecoveredSession.Status
+        public var errorMessage: String?
 
-        public init(status: Datadog.RUMArchiveSessionRecoveryStatus.Status, recoveredAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil, requestId: String? = nil) {
+        public init(
+            applicationId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>,
+            eventsRecovered: Int64,
+            sessionId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>,
+            status: Datadog.RUMRecoveredSession.Status,
+            errorMessage: String? = nil
+        ) {
+            self.applicationId = applicationId
+            self.eventsRecovered = eventsRecovered
+            self.sessionId = sessionId
             self.status = status
-            self.recoveredAt = recoveredAt
-            self.requestId = requestId
+            self.errorMessage = errorMessage
         }
     }
 }
 
-extension Datadog.RUMArchiveSessionRecoveryStatus.Status {
+extension Datadog.RUMRecoveredSession.Status {
     public init(rawValue: String) {
         self =
             switch rawValue {
@@ -53,7 +63,7 @@ extension Datadog.RUMArchiveSessionRecoveryStatus.Status {
     }
 }
 
-extension Datadog.RUMArchiveSessionRecoveryStatus {
+extension Datadog.RUMRecoveredSession {
     public enum Status: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
         case available
         case pending

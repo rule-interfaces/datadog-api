@@ -4,17 +4,19 @@ public import JSON_Macros
 
 extension Datadog {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct PatchTableRequestDataAttributesFileMetadataOneOfAccessDetailsGcpDetail: Hashable, Sendable, JSON.Coded {
+    public struct PatchTableRequestDataAttributesFileMetadataOneOfAccessDetailsAzureDetail: Hashable, Sendable, JSON.Coded {
+        public var azureClientId: String?
+        public var azureContainerName: String?
+        public var azureStorageAccountName: String?
+        public var azureTenantId: String?
         public var filePath: String?
-        public var gcpBucketName: String?
-        public var gcpProjectId: String?
-        public var gcpServiceAccountEmail: String?
 
-        public init(filePath: String? = nil, gcpBucketName: String? = nil, gcpProjectId: String? = nil, gcpServiceAccountEmail: String? = nil) {
+        public init(azureClientId: String? = nil, azureContainerName: String? = nil, azureStorageAccountName: String? = nil, azureTenantId: String? = nil, filePath: String? = nil) {
+            self.azureClientId = azureClientId
+            self.azureContainerName = azureContainerName
+            self.azureStorageAccountName = azureStorageAccountName
+            self.azureTenantId = azureTenantId
             self.filePath = filePath
-            self.gcpBucketName = gcpBucketName
-            self.gcpProjectId = gcpProjectId
-            self.gcpServiceAccountEmail = gcpServiceAccountEmail
         }
     }
 }

@@ -4,15 +4,13 @@ public import JSON_Macros
 
 extension Datadog {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ProductAnalyticsElapsedTime: Hashable, Sendable, JSON.Coded {
-        public var avg: Int64
-        public var max: Int64
-        public var min: Int64
+    public struct ProductAnalyticsJourneyFunnelCompute: Hashable, Sendable, JSON.Coded {
+        public var aggregation: String?
+        public var metric: String?
 
-        public init(avg: Int64, max: Int64, min: Int64) {
-            self.avg = avg
-            self.max = max
-            self.min = min
+        public init(aggregation: String? = nil, metric: String? = nil) {
+            self.aggregation = aggregation
+            self.metric = metric
         }
     }
 }

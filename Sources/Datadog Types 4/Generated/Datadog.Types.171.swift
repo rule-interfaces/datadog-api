@@ -4,44 +4,15 @@ public import JSON_Macros
 
 extension Datadog {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct LogsMetricCompute: Hashable, Sendable, JSON.Coded {
-        public var aggregationType: Datadog.LogsMetricCompute.AggregationType
-        public var includePercentiles: Bool?
-        public var path: String?
+    public struct LogsWarning: Hashable, Sendable, JSON.Coded {
+        public var code: String?
+        public var detail: String?
+        public var title: String?
 
-        public init(aggregationType: Datadog.LogsMetricCompute.AggregationType, includePercentiles: Bool? = nil, path: String? = nil) {
-            self.aggregationType = aggregationType
-            self.includePercentiles = includePercentiles
-            self.path = path
+        public init(code: String? = nil, detail: String? = nil, title: String? = nil) {
+            self.code = code
+            self.detail = detail
+            self.title = title
         }
-    }
-}
-
-extension Datadog.LogsMetricCompute.AggregationType {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "count": .count
-            case "distribution": .distribution
-            default: .other(rawValue)
-            }
-    }
-
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .count: "count"
-        case .distribution: "distribution"
-        case .other(let value): value
-        }
-    }
-}
-
-extension Datadog.LogsMetricCompute {
-    public enum AggregationType: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case count
-        case distribution
-        case other(String)
     }
 }

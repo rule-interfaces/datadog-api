@@ -1,16 +1,32 @@
 public import Datadog_Types_1
 public import JSON
-public import JSON_Macros
 
 extension Datadog {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct ScaRequestDataAttributesDependenciesItemsReachableSymbolPropertiesItems: Hashable, Sendable, JSON.Coded {
-        public var name: String?
-        public var value: String?
+    public enum SpansGroupByTotal: Hashable, Sendable, JSON.Coded {
+        indirect case flag(Bool)
+        indirect case text(String)
+        indirect case number(Double)
+        case other(JSON)
+    }
+}
 
-        public init(name: String? = nil, value: String? = nil) {
-            self.name = name
-            self.value = value
-        }
+extension Datadog.SpansGroupByTotal {
+    public static var coder: Datadog.Alternatives<Self> {
+        .init(
+            read: { (json: JSON) throws(JSON.Error) in
+                if json.isBool { return .flag(try Bool.coder.parse(json: json)) }
+                if json.isString { return .text(try String.coder.parse(json: json)) }
+                if json.isNumber { return .number(try Double.coder.parse(json: json)) }
+                return .other(json)
+            },
+            write: { (value: Self) throws(JSON.Error) in
+                switch value {
+                case .flag(let value): try Bool.coder.json(value)
+                case .text(let value): try String.coder.json(value)
+                case .number(let value): try Double.coder.json(value)
+                case .other(let value): value
+                }
+            }
+        )
     }
 }

@@ -1,64 +1,133 @@
+public import Coder
 public import Datadog_Types
-public import Datadog_Types_16
-public import Datadog_Types_20
+public import Datadog_Types_21
+public import Datadog_Types_24
 public import Form
+import Form_IETF_RFC_4122
 public import Form_Macros
 public import HTTP
 import HTTP_Router_Form
 public import HTTP_Router_Interface
 public import HTTP_Router_JSON
 import IETF_RFC_9110
+public import IETF_RFC_9562
 public import Interface
 public import JSON
+import JSON_IETF_RFC_9562
 public import JSON_Macros
 
-extension DatadogContracts5.V2.CasesValue {
+extension DatadogContracts5.V2.Incidents.Config.Global {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Aggregate: Aggregate.Interface, Sendable {
+    public struct IncidentHandles: IncidentHandles.Interface, Sendable {
         public protocol Interface {
-            func callAsFunction(
-                _ query: DatadogContracts5.V2.CasesValue.Aggregate.RequestValues.CallAsFunctionQuery,
-                _ request: DatadogContracts5.V2.CasesValue.Aggregate.RequestValues.CallAsFunction
-            ) async throws(Datadog.Failure) -> Datadog.CaseAggregateResponse
+            func list(_ query: DatadogContracts5.V2.Incidents.Config.Global.IncidentHandles.Request.ListQuery) async throws(Datadog.Failure) -> Datadog.IncidentHandlesResponse
+            func create(
+                _ query: DatadogContracts5.V2.Incidents.Config.Global.IncidentHandles.Request.CreateQuery,
+                _ request: DatadogContracts5.V2.Incidents.Config.Global.IncidentHandles.Request.Create
+            ) async throws(Datadog.Failure) -> Datadog.IncidentHandleResponse
+            func replace(
+                _ query: DatadogContracts5.V2.Incidents.Config.Global.IncidentHandles.Request.ReplaceQuery,
+                _ request: DatadogContracts5.V2.Incidents.Config.Global.IncidentHandles.Request.Replace
+            ) async throws(Datadog.Failure) -> Datadog.IncidentHandleResponse
+            func delete(incidentHandleId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>) async throws(Datadog.Failure)
         }
     }
 }
 
-extension DatadogContracts5.V2.CasesValue.Aggregate: HTTP.Interface {}
+extension DatadogContracts5.V2.Incidents.Config.Global.IncidentHandles: HTTP.Interface {}
 
-extension DatadogContracts5.V2.CasesValue.Aggregate.Run: HTTP.Operation {
+extension DatadogContracts5.V2.Incidents.Config.Global.IncidentHandles.List: HTTP.Operation {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .get
+        "api/v2/incidents/config/global/incident-handles"
+        HTTP.Query.form(DatadogContracts5.V2.Incidents.Config.Global.IncidentHandles.Request.ListQuery.self)
+    }
+}
+
+extension DatadogContracts5.V2.Incidents.Config.Global.IncidentHandles.Create: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .post
-        "api/v2/cases/aggregate"
-        HTTP.Query.form(DatadogContracts5.V2.CasesValue.Aggregate.RequestValues.CallAsFunctionQuery.self)
-        HTTP.Body.json(DatadogContracts5.V2.CasesValue.Aggregate.RequestValues.CallAsFunction.self)
+        "api/v2/incidents/config/global/incident-handles"
+        HTTP.Query.form(DatadogContracts5.V2.Incidents.Config.Global.IncidentHandles.Request.CreateQuery.self)
+        HTTP.Body.json(DatadogContracts5.V2.Incidents.Config.Global.IncidentHandles.Request.Create.self)
     }
 }
 
-extension DatadogContracts5.V2.CasesValue.Aggregate {
-    public enum RequestValues {}
+extension DatadogContracts5.V2.Incidents.Config.Global.IncidentHandles.Replace: HTTP.Operation {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .put
+        "api/v2/incidents/config/global/incident-handles"
+        HTTP.Query.form(DatadogContracts5.V2.Incidents.Config.Global.IncidentHandles.Request.ReplaceQuery.self)
+        HTTP.Body.json(DatadogContracts5.V2.Incidents.Config.Global.IncidentHandles.Request.Replace.self)
+    }
 }
 
-extension DatadogContracts5.V2.CasesValue.Aggregate.RequestValues {
-    @Form_Macros::Form(keys: .snake, arrays: .repeated)
-    public struct CallAsFunctionQuery: Hashable, Sendable, Form::Form.Coded {
-        public var from: Int64?
-        public var to: Int64?
+extension DatadogContracts5.V2.Incidents.Config.Global.IncidentHandles.Delete: HTTP.Acknowledged {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .delete
+        "api/v2/incidents/config/global/incident-handles"
+        HTTP.Segment.form(Coder::Coder.Text<IETF.RFC.`9562`.UUID>.self)
+    }
+}
 
-        public init(from: Int64? = nil, to: Int64? = nil) {
-            self.from = from
-            self.to = to
+extension DatadogContracts5.V2.Incidents.Config.Global.IncidentHandles {
+    public enum Request {}
+}
+
+extension DatadogContracts5.V2.Incidents.Config.Global.IncidentHandles.Request {
+    @Form_Macros::Form(keys: .snake, arrays: .repeated)
+    public struct ListQuery: Hashable, Sendable, Form::Form.Coded {
+        public var include: String?
+
+        public init(include: String? = nil) {
+            self.include = include
         }
     }
 }
 
-extension DatadogContracts5.V2.CasesValue.Aggregate.RequestValues {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct CallAsFunction: Hashable, Sendable, JSON.Coded {
-        public var data: Datadog.CaseAggregateRequestData
+extension DatadogContracts5.V2.Incidents.Config.Global.IncidentHandles.Request {
+    @Form_Macros::Form(keys: .snake, arrays: .repeated)
+    public struct CreateQuery: Hashable, Sendable, Form::Form.Coded {
+        public var include: String?
 
-        public init(data: Datadog.CaseAggregateRequestData) {
+        public init(include: String? = nil) {
+            self.include = include
+        }
+    }
+}
+
+extension DatadogContracts5.V2.Incidents.Config.Global.IncidentHandles.Request {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct Create: Hashable, Sendable, JSON.Coded {
+        public var data: Datadog.IncidentHandleDataRequest
+
+        public init(data: Datadog.IncidentHandleDataRequest) {
+            self.data = data
+        }
+    }
+}
+
+extension DatadogContracts5.V2.Incidents.Config.Global.IncidentHandles.Request {
+    @Form_Macros::Form(keys: .snake, arrays: .repeated)
+    public struct ReplaceQuery: Hashable, Sendable, Form::Form.Coded {
+        public var include: String?
+
+        public init(include: String? = nil) {
+            self.include = include
+        }
+    }
+}
+
+extension DatadogContracts5.V2.Incidents.Config.Global.IncidentHandles.Request {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct Replace: Hashable, Sendable, JSON.Coded {
+        public var data: Datadog.IncidentHandleDataRequest
+
+        public init(data: Datadog.IncidentHandleDataRequest) {
             self.data = data
         }
     }

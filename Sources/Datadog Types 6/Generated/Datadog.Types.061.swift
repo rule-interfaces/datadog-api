@@ -4,15 +4,19 @@ public import JSON_Macros
 
 extension Datadog {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct RUMOperationStrongLinksListResponseMeta: Hashable, Sendable, JSON.Coded {
-        public var limit: Int64?
-        public var offset: Int64?
-        public var total: Int64?
+    public struct RUMOperationsListResponseLinks: Hashable, Sendable, JSON.Coded {
+        public var first: String?
+        public var last: String?
+        public var next: String?
+        public var prev: String?
+        public var `self`: String?
 
-        public init(limit: Int64? = nil, offset: Int64? = nil, total: Int64? = nil) {
-            self.limit = limit
-            self.offset = offset
-            self.total = total
+        public init(first: String? = nil, last: String? = nil, next: String? = nil, prev: String? = nil, self _self: String? = nil) {
+            self.first = first
+            self.last = last
+            self.next = next
+            self.prev = prev
+            self.`self` = _self
         }
     }
 }

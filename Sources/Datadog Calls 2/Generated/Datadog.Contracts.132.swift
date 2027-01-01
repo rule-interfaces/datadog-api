@@ -1,22 +1,23 @@
 public import Datadog_Calls_1
-import Datadog_Contracts_11
-public import Datadog_Types_20
-public import Datadog_Types_24
+import Datadog_Contracts_6
+public import Datadog_Types_11
+public import Datadog_Types_17
 
-extension Datadog.Path.V2.IntegrationInterfaces.ChatgptEnterprise {
-    public struct Accounts: Sendable {
+extension Datadog.Path.V2.Integrations.Fastly.Account {
+    public struct Services: Sendable {
         package let contract: DatadogContracts.API
+        package let accountId: String
     }
 }
 
-extension Datadog.Path.V2.IntegrationInterfaces.ChatgptEnterprise {
-    public var accounts: Datadog.Path.V2.IntegrationInterfaces.ChatgptEnterprise.Accounts { .init(contract: contract) }
+extension Datadog.Path.V2.Integrations.Fastly.Account {
+    public var services: Datadog.Path.V2.Integrations.Fastly.Account.Services { .init(contract: contract, accountId: accountId) }
 }
 
-extension Datadog.Path.V2.IntegrationInterfaces.ChatgptEnterprise.Accounts {
-    public func list() async throws(Datadog.Failure) -> Datadog.ChatGPTEnterpriseIntegrationAccountsResponse { try await self.contract.v2.integrationInterfaces.chatgptEnterprise.accounts.list() }
+extension Datadog.Path.V2.Integrations.Fastly.Account.Services {
+    public func list() async throws(Datadog.Failure) -> Datadog.FastlyServicesResponse { try await self.contract.v2.integrations.fastly.accounts.services.list(accountId: self.accountId) }
 
-    public func create(data: Datadog.ChatGPTEnterpriseIntegrationAccountCreateData) async throws(Datadog.Failure) -> Datadog.ChatGPTEnterpriseIntegrationAccountResponse {
-        try await self.contract.v2.integrationInterfaces.chatgptEnterprise.accounts.create(DatadogContracts11.V2.IntegrationInterfaces.ChatgptEnterprise.Accounts.Request.Create(data: data))
+    public func create(data: Datadog.FastlyServiceData) async throws(Datadog.Failure) -> Datadog.FastlyServiceResponse {
+        try await self.contract.v2.integrations.fastly.accounts.services.create(accountId: self.accountId, DatadogContracts6.V2.Integrations.Fastly.Accounts.Services.Request.Create(data: data))
     }
 }

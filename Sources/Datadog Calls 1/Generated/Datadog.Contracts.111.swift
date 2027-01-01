@@ -1,30 +1,36 @@
-import Datadog_Contracts_5
-public import Datadog_Types
-public import Datadog_Types_16
-public import Datadog_Types_20
+public import Datadog_Contracts_2
+public import Datadog_Types_23
 
-extension Datadog.Path.V2.Cases.CaseType {
-    public struct CustomAttribute: Sendable {
+extension Datadog.Path.V2.Catalog {
+    public struct Relation: Sendable {
         package let contract: DatadogContracts.API
-        package let caseTypeId: String
-        package let customAttributeId: String
     }
 }
 
-extension Datadog.Path.V2.Cases.CaseType {
-    public func customAttribute(_ customAttributeId: String) -> Datadog.Path.V2.Cases.CaseType.CustomAttribute {
-        .init(contract: contract, caseTypeId: caseTypeId, customAttributeId: customAttributeId)
-    }
+extension Datadog.Path.V2.Catalog {
+    public var relation: Datadog.Path.V2.Catalog.Relation { .init(contract: contract) }
 }
 
-extension Datadog.Path.V2.Cases.CaseType.CustomAttribute {
-    public func update(data: Datadog.CustomAttributeConfigUpdate) async throws(Datadog.Failure) -> Datadog.CustomAttributeConfigResponse {
-        try await self.contract.v2.casesValue.types.customAttributes.update(
-            caseTypeId: self.caseTypeId,
-            customAttributeId: self.customAttributeId,
-            DatadogContracts5.V2.CasesValue.Types.CustomAttributes.Request.Update(data: data)
+extension Datadog.Path.V2.Catalog.Relation {
+    public func list(
+        pageOffset: Int64? = nil,
+        pageLimit: Int64? = nil,
+        filterType: DatadogContracts2.V2.Catalog.Relation.Request.ListQuery.FilterType? = nil,
+        filterFromRef: String? = nil,
+        filterToRef: String? = nil,
+        include: DatadogContracts2.V2.Catalog.Relation.Request.ListQuery.Include? = nil,
+        includeDiscovered: Bool? = nil
+    ) async throws(Datadog.Failure) -> Datadog.ListRelationCatalogResponse {
+        try await self.contract.v2.catalog.relation.list(
+            DatadogContracts2.V2.Catalog.Relation.Request.ListQuery(
+                pageOffset: pageOffset,
+                pageLimit: pageLimit,
+                filterType: filterType,
+                filterFromRef: filterFromRef,
+                filterToRef: filterToRef,
+                include: include,
+                includeDiscovered: includeDiscovered
+            )
         )
     }
-
-    public func delete() async throws(Datadog.Failure) { try await self.contract.v2.casesValue.types.customAttributes.delete(caseTypeId: self.caseTypeId, customAttributeId: self.customAttributeId) }
 }

@@ -4,37 +4,52 @@ public import JSON_Macros
 
 extension Datadog {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct TeamHierarchyLinkTeamAttributes: Hashable, Sendable, JSON.Coded {
-        public var handle: String
-        public var name: String
-        public var avatar: String?
-        public var banner: Int64?
-        public var isManaged: Bool?
-        public var isOpenMembership: Bool?
-        public var linkCount: Int64?
-        public var summary: String?
-        public var userCount: Int64?
+    public struct TeamsHierarchyLinksResponseMetaPage: Hashable, Sendable, JSON.Coded {
+        public var firstNumber: Int64?
+        public var firstOffset: Int64?
+        public var lastNumber: Int64?
+        public var lastOffset: Int64?
+        public var limit: Int64?
+        public var nextNumber: Int64?
+        public var nextOffset: Int64?
+        public var number: Int64?
+        public var offset: Int64?
+        public var prevNumber: Int64?
+        public var prevOffset: Int64?
+        public var size: Int64?
+        public var total: Int64?
+        public var type: String?
 
         public init(
-            handle: String,
-            name: String,
-            avatar: String? = nil,
-            banner: Int64? = nil,
-            isManaged: Bool? = nil,
-            isOpenMembership: Bool? = nil,
-            linkCount: Int64? = nil,
-            summary: String? = nil,
-            userCount: Int64? = nil
+            firstNumber: Int64? = nil,
+            firstOffset: Int64? = nil,
+            lastNumber: Int64? = nil,
+            lastOffset: Int64? = nil,
+            limit: Int64? = nil,
+            nextNumber: Int64? = nil,
+            nextOffset: Int64? = nil,
+            number: Int64? = nil,
+            offset: Int64? = nil,
+            prevNumber: Int64? = nil,
+            prevOffset: Int64? = nil,
+            size: Int64? = nil,
+            total: Int64? = nil,
+            type: String? = nil
         ) {
-            self.handle = handle
-            self.name = name
-            self.avatar = avatar
-            self.banner = banner
-            self.isManaged = isManaged
-            self.isOpenMembership = isOpenMembership
-            self.linkCount = linkCount
-            self.summary = summary
-            self.userCount = userCount
+            self.firstNumber = firstNumber
+            self.firstOffset = firstOffset
+            self.lastNumber = lastNumber
+            self.lastOffset = lastOffset
+            self.limit = limit
+            self.nextNumber = nextNumber
+            self.nextOffset = nextOffset
+            self.number = number
+            self.offset = offset
+            self.prevNumber = prevNumber
+            self.prevOffset = prevOffset
+            self.size = size
+            self.total = total
+            self.type = type
         }
     }
 }

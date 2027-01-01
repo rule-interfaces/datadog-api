@@ -4,19 +4,13 @@ public import JSON_Macros
 
 extension Datadog {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct SecurityMonitoringAWSIdentityCenterAWSAccount: Hashable, Sendable, JSON.Coded {
-        public var accountConfigId: String
-        public var accountId: String
-        public var accountName: String
-        public var collectingUsers: Bool
-        public var resourceCollectionEnabled: Bool
+    public struct SecurityMonitoringUser: Hashable, Sendable, JSON.Coded {
+        public var handle: String?
+        public var name: String?
 
-        public init(accountConfigId: String, accountId: String, accountName: String, collectingUsers: Bool, resourceCollectionEnabled: Bool) {
-            self.accountConfigId = accountConfigId
-            self.accountId = accountId
-            self.accountName = accountName
-            self.collectingUsers = collectingUsers
-            self.resourceCollectionEnabled = resourceCollectionEnabled
+        public init(handle: String? = nil, name: String? = nil) {
+            self.handle = handle
+            self.name = name
         }
     }
 }

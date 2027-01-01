@@ -1,12 +1,23 @@
 public import Datadog_Calls_1
+public import Datadog_Calls_2
+import Datadog_Contracts_10
+public import Datadog_Types_19
+public import Datadog_Types_22
 
-extension Datadog.Path.V2.Kubernetes.Autoscaling {
-    public struct Cluster: Sendable {
+extension Datadog.Path.V2.Rum.Config.TeamsOwnership.Mappings {
+    public struct Operations: Sendable {
         package let contract: DatadogContracts.API
-        package let clusterName: String
     }
 }
 
-extension Datadog.Path.V2.Kubernetes.Autoscaling {
-    public func cluster(_ clusterName: String) -> Datadog.Path.V2.Kubernetes.Autoscaling.Cluster { .init(contract: contract, clusterName: clusterName) }
+extension Datadog.Path.V2.Rum.Config.TeamsOwnership.Mappings {
+    public var operations: Datadog.Path.V2.Rum.Config.TeamsOwnership.Mappings.Operations { .init(contract: contract) }
+}
+
+extension Datadog.Path.V2.Rum.Config.TeamsOwnership.Mappings.Operations {
+    public func create(atomicOperations: [Datadog.TeamsOwnershipMappingBatchOperation]) async throws(Datadog.Failure) -> Datadog.TeamsOwnershipMappingBatchResponse {
+        try await self.contract.v2.rum.config.teamsOwnership.mappings.operations.create(
+            DatadogContracts10.V2.Rum.Config.TeamsOwnership.Mappings.Operations.Request.Create(atomicOperations: atomicOperations)
+        )
+    }
 }

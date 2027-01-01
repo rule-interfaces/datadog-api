@@ -1,80 +1,44 @@
 public import Datadog_Types
-public import Datadog_Types_21
-public import Form
-public import Form_Macros
+public import Datadog_Types_6
 public import HTTP
-import HTTP_Router_Form
 public import HTTP_Router_Interface
-public import HTTP_Router_JSON
+import HTTP_Router_JSON
 import IETF_RFC_9110
 public import Interface
-import JSON
+public import JSON
+public import JSON_Macros
 
-extension DatadogContracts1.V2.Security.Ownership {
+extension DatadogContracts1.V2.Apm.Config {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct History: History.Interface, Sendable {
+    public struct RetentionFiltersExecutionOrder: RetentionFiltersExecutionOrder.Interface, Sendable {
         public protocol Interface {
-            func list(resourceId: String, _ query: DatadogContracts1.V2.Security.Ownership.History.Request.ListResourceIdQuery) async throws(Datadog.Failure) -> Datadog.OwnershipHistoryResponse
-            func list(
-                resourceId: String,
-                ownerType: String,
-                _ query: DatadogContracts1.V2.Security.Ownership.History.Request.ListResourceIdOwnerTypeQuery
-            ) async throws(Datadog.Failure) -> Datadog.OwnershipHistoryResponse
+            func replace(_ request: DatadogContracts1.V2.Apm.Config.RetentionFiltersExecutionOrder.Request.Replace) async throws(Datadog.Failure)
         }
     }
 }
 
-extension DatadogContracts1.V2.Security.Ownership.History: HTTP.Interface {}
+extension DatadogContracts1.V2.Apm.Config.RetentionFiltersExecutionOrder: HTTP.Interface {}
 
-extension DatadogContracts1.V2.Security.Ownership.History.ListResourceIdQuery: HTTP.Operation {
+extension DatadogContracts1.V2.Apm.Config.RetentionFiltersExecutionOrder.Replace: HTTP.Acknowledged {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
-        .get
-        "api/v2/security/ownership"
-        \.resourceId
-        "history"
-        HTTP.Query.form(DatadogContracts1.V2.Security.Ownership.History.Request.ListResourceIdQuery.self)
+        .put
+        "api/v2/apm/config/retention-filters-execution-order"
+        HTTP.Body.json(DatadogContracts1.V2.Apm.Config.RetentionFiltersExecutionOrder.Request.Replace.self)
     }
 }
 
-extension DatadogContracts1.V2.Security.Ownership.History.ListResourceIdOwnerType: HTTP.Operation {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .get
-        "api/v2/security/ownership"
-        \.resourceId
-        \.ownerType
-        "history"
-        HTTP.Query.form(DatadogContracts1.V2.Security.Ownership.History.Request.ListResourceIdOwnerTypeQuery.self)
-    }
-}
-
-extension DatadogContracts1.V2.Security.Ownership.History {
+extension DatadogContracts1.V2.Apm.Config.RetentionFiltersExecutionOrder {
     public enum Request {}
 }
 
-extension DatadogContracts1.V2.Security.Ownership.History.Request {
-    @Form_Macros::Form(keys: .snake, arrays: .repeated)
-    public struct ListResourceIdQuery: Hashable, Sendable, Form::Form.Coded {
-        public var cursor: String?
-        public var limit: Int32?
+extension DatadogContracts1.V2.Apm.Config.RetentionFiltersExecutionOrder.Request {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct Replace: Hashable, Sendable, JSON.Coded {
+        public var data: [Datadog.RetentionFilterWithoutAttributes]
 
-        public init(cursor: String? = nil, limit: Int32? = nil) {
-            self.cursor = cursor
-            self.limit = limit
-        }
-    }
-}
-
-extension DatadogContracts1.V2.Security.Ownership.History.Request {
-    @Form_Macros::Form(keys: .snake, arrays: .repeated)
-    public struct ListResourceIdOwnerTypeQuery: Hashable, Sendable, Form::Form.Coded {
-        public var cursor: String?
-        public var limit: Int32?
-
-        public init(cursor: String? = nil, limit: Int32? = nil) {
-            self.cursor = cursor
-            self.limit = limit
+        public init(data: [Datadog.RetentionFilterWithoutAttributes]) {
+            self.data = data
         }
     }
 }

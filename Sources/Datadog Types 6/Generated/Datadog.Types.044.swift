@@ -4,19 +4,47 @@ public import JSON_Macros
 
 extension Datadog {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ReportScheduleListResponseLinks: Hashable, Sendable, JSON.Coded {
-        public var first: String?
-        public var last: String?
-        public var next: String?
-        public var prev: String?
-        public var `self`: String?
+    public struct ProductAnalyticsSankeyResponseMeta: Hashable, Sendable, JSON.Coded {
+        public var autoSampled: Bool?
+        public var requestId: String?
+        public var status: Datadog.ProductAnalyticsSankeyResponseMeta.Status?
 
-        public init(first: String? = nil, last: String? = nil, next: String? = nil, prev: String? = nil, self _self: String? = nil) {
-            self.first = first
-            self.last = last
-            self.next = next
-            self.prev = prev
-            self.`self` = _self
+        public init(autoSampled: Bool? = nil, requestId: String? = nil, status: Datadog.ProductAnalyticsSankeyResponseMeta.Status? = nil) {
+            self.autoSampled = autoSampled
+            self.requestId = requestId
+            self.status = status
         }
+    }
+}
+
+extension Datadog.ProductAnalyticsSankeyResponseMeta.Status {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "done": .done
+            case "running": .running
+            case "timeout": .timeout
+            default: .other(rawValue)
+            }
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .done: "done"
+        case .running: "running"
+        case .timeout: "timeout"
+        case .other(let value): value
+        }
+    }
+}
+
+extension Datadog.ProductAnalyticsSankeyResponseMeta {
+    public enum Status: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case done
+        case running
+        case timeout
+        case other(String)
     }
 }

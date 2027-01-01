@@ -1,20 +1,27 @@
 public import Datadog_Calls_1
-import Datadog_Contracts_15
-public import Datadog_Types_21
+import Datadog_Contracts_11
+public import Datadog_Types_1
+public import Datadog_Types_16
 
-extension Datadog.Path.V2.ModelLabApi.Run {
-    public struct Artifacts: Sendable {
+extension Datadog.Path.V2.SecurityMonitoring.CloudWorkloadSecurity.AgentEvents {
+    public struct Search: Sendable {
         package let contract: DatadogContracts.API
-        package let runId: Int64
     }
 }
 
-extension Datadog.Path.V2.ModelLabApi.Run {
-    public var artifacts: Datadog.Path.V2.ModelLabApi.Run.Artifacts { .init(contract: contract, runId: runId) }
+extension Datadog.Path.V2.SecurityMonitoring.CloudWorkloadSecurity.AgentEvents {
+    public var search: Datadog.Path.V2.SecurityMonitoring.CloudWorkloadSecurity.AgentEvents.Search { .init(contract: contract) }
 }
 
-extension Datadog.Path.V2.ModelLabApi.Run.Artifacts {
-    public func list(path: String? = nil) async throws(Datadog.Failure) -> Datadog.ModelLabRunArtifactsResponse {
-        try await self.contract.v2.modelLabApi.runs.artifacts.list(runId: self.runId, DatadogContracts15.V2.ModelLabApi.Runs.Artifacts.Request.ListQuery(path: path))
+extension Datadog.Path.V2.SecurityMonitoring.CloudWorkloadSecurity.AgentEvents.Search {
+    public func callAsFunction(
+        filter: Datadog.CSMThreatsAgentEventsQueryFilter? = nil,
+        options: Datadog.CSMThreatsAgentEventsQueryOptions? = nil,
+        page: Datadog.CSMThreatsAgentEventsQueryPageOptions? = nil,
+        sort: String? = nil
+    ) async throws(Datadog.Failure) -> Datadog.CSMThreatsAgentEventsResponse {
+        try await self.contract.v2.securityMonitoring.cloudWorkloadSecurity.agentEvents.search(
+            DatadogContracts11.V2.SecurityMonitoring.CloudWorkloadSecurity.AgentEvents.Search.RequestValues.CallAsFunction(filter: filter, options: options, page: page, sort: sort)
+        )
     }
 }

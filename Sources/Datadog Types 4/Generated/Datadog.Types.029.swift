@@ -4,13 +4,17 @@ public import JSON_Macros
 
 extension Datadog {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct IncidentGoogleMeetConfigurationDataAttributesRequest: Hashable, Sendable, JSON.Coded {
-        public var allowManualMeetingCreation: Bool
-        public var autoSummarize: Bool
+    public struct IncidentGoogleChatConfigurationPatchDataAttributesRequest: Hashable, Sendable, JSON.Coded {
+        public var domainId: String?
+        public var spaceNameTemplate: String?
+        public var spaceTargetAudienceId: String?
+        public var spaceTimeZone: String?
 
-        public init(allowManualMeetingCreation: Bool, autoSummarize: Bool) {
-            self.allowManualMeetingCreation = allowManualMeetingCreation
-            self.autoSummarize = autoSummarize
+        public init(domainId: String? = nil, spaceNameTemplate: String? = nil, spaceTargetAudienceId: String? = nil, spaceTimeZone: String? = nil) {
+            self.domainId = domainId
+            self.spaceNameTemplate = spaceNameTemplate
+            self.spaceTargetAudienceId = spaceTargetAudienceId
+            self.spaceTimeZone = spaceTimeZone
         }
     }
 }

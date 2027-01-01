@@ -1,22 +1,39 @@
 public import Datadog_Calls_1
-import Datadog_Contracts_14
-public import Datadog_Types_12
-public import Datadog_Types_18
+public import Datadog_Contracts_10
+public import Datadog_Types_23
 
-extension Datadog.Path.V2.Metrics {
-    public struct TagAggregationRules: Sendable {
+extension Datadog.Path.V2.Security.Siem {
+    public struct IocExplorer: Sendable {
         package let contract: DatadogContracts.API
     }
 }
 
-extension Datadog.Path.V2.Metrics {
-    public var tagAggregationRules: Datadog.Path.V2.Metrics.TagAggregationRules { .init(contract: contract) }
+extension Datadog.Path.V2.Security.Siem {
+    public var iocExplorer: Datadog.Path.V2.Security.Siem.IocExplorer { .init(contract: contract) }
 }
 
-extension Datadog.Path.V2.Metrics.TagAggregationRules {
-    public func list() async throws(Datadog.Failure) -> Datadog.MetricTagAggregationRuleListResponse { try await self.contract.v2.metrics.tagAggregationRules.list() }
-
-    public func create(data: Datadog.MetricTagAggregationRuleCreateData) async throws(Datadog.Failure) -> Datadog.MetricTagAggregationRuleMutationResponse {
-        try await self.contract.v2.metrics.tagAggregationRules.create(DatadogContracts14.V2.Metrics.TagAggregationRules.Request.Create(data: data))
+extension Datadog.Path.V2.Security.Siem.IocExplorer {
+    public func list(
+        limit: Int32? = nil,
+        offset: Int32? = nil,
+        query: String? = nil,
+        sortColumn: String? = nil,
+        sortOrder: String? = nil,
+        ocsf: Bool? = nil,
+        workedBy: String? = nil,
+        triageState: DatadogContracts10.V2.Security.Siem.IocExplorer.Request.ListQuery.TriageState? = nil
+    ) async throws(Datadog.Failure) -> Datadog.IoCExplorerListResponse {
+        try await self.contract.v2.security.siem.iocExplorer.list(
+            DatadogContracts10.V2.Security.Siem.IocExplorer.Request.ListQuery(
+                limit: limit,
+                offset: offset,
+                query: query,
+                sortColumn: sortColumn,
+                sortOrder: sortOrder,
+                ocsf: ocsf,
+                workedBy: workedBy,
+                triageState: triageState
+            )
+        )
     }
 }

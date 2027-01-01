@@ -1,28 +1,20 @@
 public import Datadog_Calls_1
-public import Datadog_Contracts_14
-public import Datadog_Types_20
-public import Datadog_Types_23
-public import HTTP
-public import HTTP_Router_Reply
+import Datadog_Contracts_10
+public import Datadog_Types_19
+public import Datadog_Types_22
 
-extension Datadog.Path.V2.Metrics {
-    public struct DerivedMetrics: Sendable {
+extension Datadog.Path.V2.Security.Findings {
+    public struct Severity: Sendable {
         package let contract: DatadogContracts.API
     }
 }
 
-extension Datadog.Path.V2.Metrics {
-    public var derivedMetrics: Datadog.Path.V2.Metrics.DerivedMetrics { .init(contract: contract) }
+extension Datadog.Path.V2.Security.Findings {
+    public var severity: Datadog.Path.V2.Security.Findings.Severity { .init(contract: contract) }
 }
 
-extension Datadog.Path.V2.Metrics.DerivedMetrics {
-    public func create(data: Datadog.DerivedMetricCreateData) async throws(Datadog.Failure) -> Datadog.DerivedMetricResponse {
-        try await self.contract.v2.metrics.derivedMetrics.create(DatadogContracts14.V2.Metrics.DerivedMetrics.Request.Create(data: data)).body
-    }
-
-    public func createReply(
-        data: Datadog.DerivedMetricCreateData
-    ) async throws(Datadog.Failure) -> HTTP.Reply.Message<DatadogContracts14.V2.Metrics.DerivedMetrics.Reply.CreateHeaders, Datadog.DerivedMetricResponse> {
-        try await self.contract.v2.metrics.derivedMetrics.create(DatadogContracts14.V2.Metrics.DerivedMetrics.Request.Create(data: data))
+extension Datadog.Path.V2.Security.Findings.Severity {
+    public func update(data: Datadog.SeverityOverrideRequestData) async throws(Datadog.Failure) -> Datadog.SeverityOverrideResponse {
+        try await self.contract.v2.security.findings.severity.update(DatadogContracts10.V2.Security.Findings.Severity.Request.Update(data: data))
     }
 }

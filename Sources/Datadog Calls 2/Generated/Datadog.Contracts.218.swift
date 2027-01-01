@@ -1,24 +1,22 @@
 public import Datadog_Calls_1
-import Datadog_Contracts_12
-public import Datadog_Types_18
+import Datadog_Contracts_7
+public import Datadog_Types_12
+public import Datadog_Types_17
 
-extension Datadog.Path.V2.Integration.MsTeams.Configuration {
-    public struct ChannelStep: Sendable {
+extension Datadog.Path.V2.Logs.Config {
+    public struct ArchiveOrder: Sendable {
         package let contract: DatadogContracts.API
-        package let tenantName: String
-        package let teamName: String
-        package let channelName: String
     }
 }
 
-extension Datadog.Path.V2.Integration.MsTeams.Configuration {
-    public func channel(_ tenantName: String, _ teamName: String, _ channelName: String) -> Datadog.Path.V2.Integration.MsTeams.Configuration.ChannelStep {
-        .init(contract: contract, tenantName: tenantName, teamName: teamName, channelName: channelName)
-    }
+extension Datadog.Path.V2.Logs.Config {
+    public var archiveOrder: Datadog.Path.V2.Logs.Config.ArchiveOrder { .init(contract: contract) }
 }
 
-extension Datadog.Path.V2.Integration.MsTeams.Configuration.ChannelStep {
-    public func get() async throws(Datadog.Failure) -> Datadog.MicrosoftTeamsGetChannelByNameResponse {
-        try await self.contract.v2.integration.msTeams.configuration.channel.get(tenantName: self.tenantName, teamName: self.teamName, channelName: self.channelName)
+extension Datadog.Path.V2.Logs.Config.ArchiveOrder {
+    public func get() async throws(Datadog.Failure) -> Datadog.LogsArchiveOrder { try await self.contract.v2.logs.config.archiveOrder.get() }
+
+    public func replace(data: Datadog.LogsArchiveOrderDefinition? = nil) async throws(Datadog.Failure) -> Datadog.LogsArchiveOrder {
+        try await self.contract.v2.logs.config.archiveOrder.replace(DatadogContracts7.V2.Logs.Config.ArchiveOrder.Request.Replace(data: data))
     }
 }

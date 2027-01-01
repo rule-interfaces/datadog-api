@@ -1,19 +1,25 @@
 public import Datadog_Calls_1
-import Datadog_Contracts_9
-public import Datadog_Types_21
+import Datadog_Contracts_5
+public import Datadog_Types_22
+public import Datadog_Types_24
 
-extension Datadog.Path.V2 {
-    public struct GlobalOrgs: Sendable {
+extension Datadog.Path.V2.IntegrationInterfaces.Twilio {
+    public struct Account: Sendable {
         package let contract: DatadogContracts.API
+        package let accountId: String
     }
 }
 
-extension Datadog.Path.V2 {
-    public var globalOrgs: Datadog.Path.V2.GlobalOrgs { .init(contract: contract) }
+extension Datadog.Path.V2.IntegrationInterfaces.Twilio {
+    public func account(_ accountId: String) -> Datadog.Path.V2.IntegrationInterfaces.Twilio.Account { .init(contract: contract, accountId: accountId) }
 }
 
-extension Datadog.Path.V2.GlobalOrgs {
-    public func list(userHandle: String, pageLimit: Int32? = nil, pageCursor: String? = nil) async throws(Datadog.Failure) -> Datadog.GlobalOrgsResponse {
-        try await self.contract.v2.globalOrgs.list(DatadogContracts9.V2.GlobalOrgs.Request.ListQuery(userHandle: userHandle, pageLimit: pageLimit, pageCursor: pageCursor))
+extension Datadog.Path.V2.IntegrationInterfaces.Twilio.Account {
+    public func get() async throws(Datadog.Failure) -> Datadog.TwilioIntegrationAccountResponse { try await self.contract.v2.integrationInterfaces.twilio.accounts.get(accountId: self.accountId) }
+
+    public func update(data: Datadog.TwilioIntegrationAccountUpdateData) async throws(Datadog.Failure) -> Datadog.TwilioIntegrationAccountResponse {
+        try await self.contract.v2.integrationInterfaces.twilio.accounts.update(accountId: self.accountId, DatadogContracts5.V2.IntegrationInterfaces.Twilio.Accounts.Request.Update(data: data))
     }
+
+    public func delete() async throws(Datadog.Failure) { try await self.contract.v2.integrationInterfaces.twilio.accounts.delete(accountId: self.accountId) }
 }

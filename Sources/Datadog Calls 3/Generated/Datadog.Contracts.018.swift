@@ -1,20 +1,32 @@
 public import Datadog_Calls_1
-import Datadog_Contracts_13
-public import Datadog_Types_17
-public import Datadog_Types_24
+public import Datadog_Calls_2
+import Datadog_Contracts_10
+public import Datadog_Types_13
+public import Datadog_Types_18
 
-extension Datadog.Path.V2.LlmObs.V1.Experimentation {
-    public struct SimpleSearch: Sendable {
+extension Datadog.Path.V2.Rum.Operations {
+    public struct StrongLinks: Sendable {
         package let contract: DatadogContracts.API
     }
 }
 
-extension Datadog.Path.V2.LlmObs.V1.Experimentation {
-    public var simpleSearch: Datadog.Path.V2.LlmObs.V1.Experimentation.SimpleSearch { .init(contract: contract) }
+extension Datadog.Path.V2.Rum.Operations {
+    public var strongLinks: Datadog.Path.V2.Rum.Operations.StrongLinks { .init(contract: contract) }
 }
 
-extension Datadog.Path.V2.LlmObs.V1.Experimentation.SimpleSearch {
-    public func callAsFunction(data: Datadog.LLMObsExperimentationSimpleSearchDataRequest) async throws(Datadog.Failure) -> Datadog.LLMObsExperimentationSimpleSearchResponse {
-        try await self.contract.v2.llmObs.v1.experimentation.simpleSearch(DatadogContracts13.V2.LlmObs.V1.Experimentation.SimpleSearch.RequestValues.CallAsFunction(data: data))
+extension Datadog.Path.V2.Rum.Operations.StrongLinks {
+    public func list(
+        operationId: String? = nil,
+        featureId: String? = nil,
+        pageOffset: Int64? = nil,
+        pageLimit: Int64? = nil
+    ) async throws(Datadog.Failure) -> Datadog.RUMOperationStrongLinksListResponse {
+        try await self.contract.v2.rum.operations.strongLinks.list(
+            DatadogContracts10.V2.Rum.Operations.StrongLinks.Request.ListQuery(operationId: operationId, featureId: featureId, pageOffset: pageOffset, pageLimit: pageLimit)
+        )
+    }
+
+    public func create(data: Datadog.RUMOperationStrongLinkCreateRequestData) async throws(Datadog.Failure) -> Datadog.RUMOperationStrongLinkResponse {
+        try await self.contract.v2.rum.operations.strongLinks.create(DatadogContracts10.V2.Rum.Operations.StrongLinks.Request.Create(data: data))
     }
 }

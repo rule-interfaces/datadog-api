@@ -1,35 +1,26 @@
+public import Coder
 public import Datadog_Types_1
 public import Datadog_Types_3
+public import IETF_RFC_3339
 public import JSON
+import JSON_IETF_RFC_3339
 public import JSON_Macros
 
 extension Datadog {
     @Coded(keys: .snake)
-    public struct GovernanceControlParameterDefinition: Hashable, Sendable, JSON.Coded {
-        public var description: String
-        public var displayName: String
-        public var name: String
-        public var required: Bool
-        public var type: String
-        public var defaultValue: JSON?
-        public var supportedValues: [Datadog.GovernanceControlSupportedValue]?
+    public struct FolderNotebookAttributes: Hashable, Sendable, JSON.Coded {
+        public var author: Datadog.FolderAuthor?
+        public var modifiedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
+        public var notebookType: String?
+        public var tags: [String]?
+        public var title: String?
 
-        public init(
-            description: String,
-            displayName: String,
-            name: String,
-            required: Bool,
-            type: String,
-            defaultValue: JSON? = nil,
-            supportedValues: [Datadog.GovernanceControlSupportedValue]? = nil
-        ) {
-            self.description = description
-            self.displayName = displayName
-            self.name = name
-            self.required = required
-            self.type = type
-            self.defaultValue = defaultValue
-            self.supportedValues = supportedValues
+        public init(author: Datadog.FolderAuthor? = nil, modifiedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil, notebookType: String? = nil, tags: [String]? = nil, title: String? = nil) {
+            self.author = author
+            self.modifiedAt = modifiedAt
+            self.notebookType = notebookType
+            self.tags = tags
+            self.title = title
         }
     }
 }

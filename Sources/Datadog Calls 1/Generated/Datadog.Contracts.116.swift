@@ -1,23 +1,19 @@
-import Datadog_Contracts_5
+import Datadog_Contracts_2
 public import Datadog_Types
-public import Datadog_Types_15
-public import Datadog_Types_17
-public import Datadog_Types_19
+public import JSON
 
-extension Datadog.Path.V2.Catalog {
-    public struct Kind: Sendable {
+extension Datadog.Path.V2.Ci {
+    public struct Pipeline: Sendable {
         package let contract: DatadogContracts.API
     }
 }
 
-extension Datadog.Path.V2.Catalog {
-    public var kind: Datadog.Path.V2.Catalog.Kind { .init(contract: contract) }
+extension Datadog.Path.V2.Ci {
+    public var pipeline: Datadog.Path.V2.Ci.Pipeline { .init(contract: contract) }
 }
 
-extension Datadog.Path.V2.Catalog.Kind {
-    public func list(pageOffset: Int64? = nil, pageLimit: Int64? = nil, filterId: String? = nil, filterName: String? = nil) async throws(Datadog.Failure) -> Datadog.ListKindCatalogResponse {
-        try await self.contract.v2.catalog.kind.list(DatadogContracts5.V2.Catalog.Kind.Request.ListQuery(pageOffset: pageOffset, pageLimit: pageLimit, filterId: filterId, filterName: filterName))
+extension Datadog.Path.V2.Ci.Pipeline {
+    public func create(data: Datadog.CIAppCreatePipelineEventRequestDataSingleOrArray? = nil) async throws(Datadog.Failure) -> JSON {
+        try await self.contract.v2.ci.pipeline.create(DatadogContracts2.V2.Ci.Pipeline.Request.Create(data: data))
     }
-
-    public func create(_ request: Datadog.UpsertCatalogKindRequest) async throws(Datadog.Failure) -> Datadog.UpsertCatalogKindResponse { try await self.contract.v2.catalog.kind.create(request) }
 }

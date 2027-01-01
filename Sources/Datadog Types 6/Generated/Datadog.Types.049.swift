@@ -4,15 +4,13 @@ public import JSON_Macros
 
 extension Datadog {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct RUMGroupByHistogram: Hashable, Sendable, JSON.Coded {
-        public var interval: Double
-        public var max: Double
-        public var min: Double
+    public struct RoleCloneAttributes: Hashable, Sendable, JSON.Coded {
+        public var name: String
+        public var receivesPermissionsFrom: [String]?
 
-        public init(interval: Double, max: Double, min: Double) {
-            self.interval = interval
-            self.max = max
-            self.min = min
+        public init(name: String, receivesPermissionsFrom: [String]? = nil) {
+            self.name = name
+            self.receivesPermissionsFrom = receivesPermissionsFrom
         }
     }
 }

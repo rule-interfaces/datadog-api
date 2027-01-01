@@ -1,27 +1,23 @@
-public import Datadog_Contracts_6
-public import Datadog_Types_24
+import Datadog_Contracts_2
+public import Datadog_Types
+public import Datadog_Types_18
+public import Datadog_Types_20
 
-extension Datadog.Path.V2.Cost.Commitments.Coverage {
-    public struct Scalar: Sendable {
+extension Datadog.Path.V2.Cost {
+    public struct Recommendations: Sendable {
         package let contract: DatadogContracts.API
     }
 }
 
-extension Datadog.Path.V2.Cost.Commitments.Coverage {
-    public var scalar: Datadog.Path.V2.Cost.Commitments.Coverage.Scalar { .init(contract: contract) }
+extension Datadog.Path.V2.Cost {
+    public var recommendations: Datadog.Path.V2.Cost.Recommendations { .init(contract: contract) }
 }
 
-extension Datadog.Path.V2.Cost.Commitments.Coverage.Scalar {
-    public func get(
-        provider: DatadogContracts6.V2.Cost.Commitments.Coverage.Scalar.Request.GetQuery.Provider,
-        start: Int64,
-        end: Int64,
-        product: String? = nil,
-        productScope: DatadogContracts6.V2.Cost.Commitments.Coverage.Scalar.Request.GetQuery.ProductScope? = nil,
-        filterBy: String? = nil
-    ) async throws(Datadog.Failure) -> Datadog.CommitmentsCoverageScalarResponse {
-        try await self.contract.v2.cost.commitments.coverage.scalar.get(
-            DatadogContracts6.V2.Cost.Commitments.Coverage.Scalar.Request.GetQuery(provider: provider, start: start, end: end, product: product, productScope: productScope, filterBy: filterBy)
+extension Datadog.Path.V2.Cost.Recommendations {
+    public func create(data: Datadog.RecommendationsFilterRequestData, pageSize: Int32? = nil, pageToken: String? = nil) async throws(Datadog.Failure) -> Datadog.CostRecommendationArray {
+        try await self.contract.v2.cost.recommendations.create(
+            DatadogContracts2.V2.Cost.Recommendations.Request.CreateQuery(pageSize: pageSize, pageToken: pageToken),
+            DatadogContracts2.V2.Cost.Recommendations.Request.Create(data: data)
         )
     }
 }

@@ -1,31 +1,23 @@
-public import Datadog_Contracts_4
-public import Datadog_Types_22
-public import Datadog_Types_24
+import Datadog_Contracts_1
+public import Datadog_Types
+public import Datadog_Types_16
+public import Datadog_Types_20
 
-extension Datadog.Path.V2 {
-    public struct AuthnMappings: Sendable {
+extension Datadog.Path.V2.Cases {
+    public struct Aggregate: Sendable {
         package let contract: DatadogContracts.API
     }
 }
 
-extension Datadog.Path.V2 {
-    public var authnMappings: Datadog.Path.V2.AuthnMappings { .init(contract: contract) }
+extension Datadog.Path.V2.Cases {
+    public var aggregate: Datadog.Path.V2.Cases.Aggregate { .init(contract: contract) }
 }
 
-extension Datadog.Path.V2.AuthnMappings {
-    public func list(
-        pageSize: Int64? = nil,
-        pageNumber: Int64? = nil,
-        sort: String? = nil,
-        filter: String? = nil,
-        resourceType: DatadogContracts4.V2.AuthnMappings.Request.ListQuery.ResourceType? = nil
-    ) async throws(Datadog.Failure) -> Datadog.AuthNMappingsResponse {
-        try await self.contract.v2.authnMappings.list(
-            DatadogContracts4.V2.AuthnMappings.Request.ListQuery(pageSize: pageSize, pageNumber: pageNumber, sort: sort, filter: filter, resourceType: resourceType)
+extension Datadog.Path.V2.Cases.Aggregate {
+    public func callAsFunction(data: Datadog.CaseAggregateRequestData, from: Int64? = nil, to: Int64? = nil) async throws(Datadog.Failure) -> Datadog.CaseAggregateResponse {
+        try await self.contract.v2.casesValue.aggregate(
+            DatadogContracts1.V2.CasesValue.Aggregate.RequestValues.CallAsFunctionQuery(from: from, to: to),
+            DatadogContracts1.V2.CasesValue.Aggregate.RequestValues.CallAsFunction(data: data)
         )
-    }
-
-    public func create(data: Datadog.AuthNMappingCreateData) async throws(Datadog.Failure) -> Datadog.AuthNMappingResponse {
-        try await self.contract.v2.authnMappings.create(DatadogContracts4.V2.AuthnMappings.Request.Create(data: data))
     }
 }

@@ -2,25 +2,25 @@ public import Datadog_Types_1
 public import JSON
 
 extension Datadog {
-    public enum AWSMetricNameFilters: Hashable, Sendable, JSON.Coded {
-        indirect case awsMetricNameFiltersIncludeOnly(Datadog.AWSMetricNameFiltersIncludeOnly)
-        indirect case awsMetricNameFiltersExcludeOnly(Datadog.AWSMetricNameFiltersExcludeOnly)
+    public enum AWSAuthConfig: Hashable, Sendable, JSON.Coded {
+        indirect case awsAuthConfigKeys(Datadog.AWSAuthConfigKeys)
+        indirect case awsAuthConfigRole(Datadog.AWSAuthConfigRole)
         case other(JSON)
     }
 }
 
-extension Datadog.AWSMetricNameFilters {
+extension Datadog.AWSAuthConfig {
     public static var coder: Datadog.Alternatives<Self> {
         .init(
             read: { (json: JSON) throws(JSON.Error) in
-                if json.isObject && Datadog.has(json, ["namespace", "include_only"]) { return .awsMetricNameFiltersIncludeOnly(try Datadog.AWSMetricNameFiltersIncludeOnly.coder.parse(json: json)) }
-                if json.isObject && Datadog.has(json, ["namespace", "exclude_only"]) { return .awsMetricNameFiltersExcludeOnly(try Datadog.AWSMetricNameFiltersExcludeOnly.coder.parse(json: json)) }
+                if json.isObject && Datadog.has(json, ["access_key_id"]) { return .awsAuthConfigKeys(try Datadog.AWSAuthConfigKeys.coder.parse(json: json)) }
+                if json.isObject && Datadog.has(json, ["role_name"]) { return .awsAuthConfigRole(try Datadog.AWSAuthConfigRole.coder.parse(json: json)) }
                 return .other(json)
             },
             write: { (value: Self) throws(JSON.Error) in
                 switch value {
-                case .awsMetricNameFiltersIncludeOnly(let value): try Datadog.AWSMetricNameFiltersIncludeOnly.coder.json(value)
-                case .awsMetricNameFiltersExcludeOnly(let value): try Datadog.AWSMetricNameFiltersExcludeOnly.coder.json(value)
+                case .awsAuthConfigKeys(let value): try Datadog.AWSAuthConfigKeys.coder.json(value)
+                case .awsAuthConfigRole(let value): try Datadog.AWSAuthConfigRole.coder.json(value)
                 case .other(let value): value
                 }
             }

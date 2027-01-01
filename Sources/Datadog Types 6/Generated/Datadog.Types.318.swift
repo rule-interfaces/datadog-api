@@ -4,15 +4,17 @@ public import JSON_Macros
 
 extension Datadog {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct PowerpackTemplateVariableContents: Hashable, Sendable, JSON.Coded {
-        public var name: String
-        public var values: [String]
-        public var prefix: String?
+    public struct ProcessQueryDefinition: Hashable, Sendable, JSON.Coded {
+        public var metric: String
+        public var filterBy: [String]?
+        public var limit: Int64?
+        public var searchBy: String?
 
-        public init(name: String, values: [String], prefix: String? = nil) {
-            self.name = name
-            self.values = values
-            self.prefix = prefix
+        public init(metric: String, filterBy: [String]? = nil, limit: Int64? = nil, searchBy: String? = nil) {
+            self.metric = metric
+            self.filterBy = filterBy
+            self.limit = limit
+            self.searchBy = searchBy
         }
     }
 }

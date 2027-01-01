@@ -1,19 +1,42 @@
 public import Datadog_Calls_1
-import Datadog_Contracts_15
-public import Datadog_Types_21
+public import Datadog_Contracts_10
+public import Datadog_Types_13
+public import Datadog_Types_18
+public import HTTP
+public import HTTP_Router_Reply
 
-extension Datadog.Path.V2.ModelLabApi {
-    public struct ProjectFacetValues: Sendable {
+extension Datadog.Path.V2.Security {
+    public struct OwnershipStep: Sendable {
         package let contract: DatadogContracts.API
+        package let resourceId: String
+        package let ownerType: String
     }
 }
 
-extension Datadog.Path.V2.ModelLabApi {
-    public var projectFacetValues: Datadog.Path.V2.ModelLabApi.ProjectFacetValues { .init(contract: contract) }
+extension Datadog.Path.V2.Security {
+    public func ownership(_ resourceId: String, _ ownerType: String) -> Datadog.Path.V2.Security.OwnershipStep { .init(contract: contract, resourceId: resourceId, ownerType: ownerType) }
 }
 
-extension Datadog.Path.V2.ModelLabApi.ProjectFacetValues {
-    public func list(facetName: String) async throws(Datadog.Failure) -> Datadog.ModelLabFacetValuesResponse {
-        try await self.contract.v2.modelLabApi.projectFacetValues.list(DatadogContracts15.V2.ModelLabApi.ProjectFacetValues.Request.ListQuery(facetName: facetName))
+extension Datadog.Path.V2.Security.OwnershipStep {
+    public func get(ifNoneMatch: String? = nil) async throws(Datadog.Failure) -> Datadog.OwnershipInferenceResponse {
+        try await self.contract.v2.security.ownership.get(
+            resourceId: self.resourceId,
+            ownerType: self.ownerType,
+            DatadogContracts10.V2.Security.Ownership.Request.GetResourceIdOwnerTypeHeaders(ifNoneMatch: ifNoneMatch)
+        ).body
+    }
+
+    public func feedback(data: Datadog.OwnershipFeedbackRequestData) async throws(Datadog.Failure) -> Datadog.OwnershipFeedbackResponse {
+        try await self.contract.v2.security.ownership.feedback(resourceId: self.resourceId, ownerType: self.ownerType, DatadogContracts10.V2.Security.Ownership.Request.Feedback(data: data))
+    }
+
+    public func getReply(
+        ifNoneMatch: String? = nil
+    ) async throws(Datadog.Failure) -> HTTP.Reply.Message<DatadogContracts10.V2.Security.Ownership.Reply.GetResourceIdOwnerTypeHeaders, Datadog.OwnershipInferenceResponse> {
+        try await self.contract.v2.security.ownership.get(
+            resourceId: self.resourceId,
+            ownerType: self.ownerType,
+            DatadogContracts10.V2.Security.Ownership.Request.GetResourceIdOwnerTypeHeaders(ifNoneMatch: ifNoneMatch)
+        )
     }
 }

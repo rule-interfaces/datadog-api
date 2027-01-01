@@ -5,13 +5,11 @@ public import JSON_Macros
 
 extension Datadog {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ExperimentsPatchExperimentV2ResponseDataAttributesDatadogFlagConfigurationEntryPoint: Hashable, Sendable, JSON.Coded {
-        public var filters: [[Datadog.ExperimentsDatadogEntryPointFilter]]
-        public var measureId: String
+    public struct ExperimentsPublicProtocolResponseDataAttributesTargetingRulesItems: Hashable, Sendable, JSON.Coded {
+        public var conditions: [Datadog.ExperimentsPublicProtocolResponseDataAttributesTargetingRulesItemsConditionsItems]?
 
-        public init(filters: [[Datadog.ExperimentsDatadogEntryPointFilter]], measureId: String) {
-            self.filters = filters
-            self.measureId = measureId
+        public init(conditions: [Datadog.ExperimentsPublicProtocolResponseDataAttributesTargetingRulesItemsConditionsItems]? = nil) {
+            self.conditions = conditions
         }
     }
 }

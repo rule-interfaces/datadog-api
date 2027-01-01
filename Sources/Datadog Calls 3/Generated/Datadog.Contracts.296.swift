@@ -1,12 +1,17 @@
 public import Datadog_Calls_1
+import Datadog_Contracts_12
 
-extension Datadog.Path.V2.Reporting {
-    public struct DatasetStep: Sendable {
+extension Datadog.Path.V2.StaticAnalysis.Ai.Memory {
+    public struct Item: Sendable {
         package let contract: DatadogContracts.API
-        package let datasetId: String
+        package let id: String
     }
 }
 
-extension Datadog.Path.V2.Reporting {
-    public func dataset(_ datasetId: String) -> Datadog.Path.V2.Reporting.DatasetStep { .init(contract: contract, datasetId: datasetId) }
+extension Datadog.Path.V2.StaticAnalysis.Ai.Memory {
+    public func callAsFunction(_ id: String) -> Datadog.Path.V2.StaticAnalysis.Ai.Memory.Item { .init(contract: contract, id: id) }
+}
+
+extension Datadog.Path.V2.StaticAnalysis.Ai.Memory.Item {
+    public func delete() async throws(Datadog.Failure) { try await self.contract.v2.staticAnalysis.ai.memory.delete(id: self.id) }
 }

@@ -1,11 +1,21 @@
 public import Datadog_Calls_1
+import Datadog_Contracts_11
+public import Datadog_Types_14
+public import Datadog_Types_22
 
-extension Datadog.Path.V2.ProductAnalytics {
-    public struct Users: Sendable {
+extension Datadog.Path.V2.SecurityMonitoring.Signal {
+    public struct State: Sendable {
         package let contract: DatadogContracts.API
+        package let signalId: String
     }
 }
 
-extension Datadog.Path.V2.ProductAnalytics {
-    public var users: Datadog.Path.V2.ProductAnalytics.Users { .init(contract: contract) }
+extension Datadog.Path.V2.SecurityMonitoring.Signal {
+    public var state: Datadog.Path.V2.SecurityMonitoring.Signal.State { .init(contract: contract, signalId: signalId) }
+}
+
+extension Datadog.Path.V2.SecurityMonitoring.Signal.State {
+    public func update(data: Datadog.SecurityMonitoringSignalStateUpdateData) async throws(Datadog.Failure) -> Datadog.SecurityMonitoringSignalTriageUpdateResponse {
+        try await self.contract.v2.securityMonitoring.signals.state.update(signalId: self.signalId, DatadogContracts11.V2.SecurityMonitoring.Signals.State.Request.Update(data: data))
+    }
 }

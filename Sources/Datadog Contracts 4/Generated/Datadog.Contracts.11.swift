@@ -1,15 +1,27 @@
+public import Datadog_Types
+public import Datadog_Types_17
 public import HTTP
 public import HTTP_Router_Interface
+public import HTTP_Router_JSON
+import IETF_RFC_9110
 public import Interface
+import JSON
 
-extension DatadogContracts4.V2 {
+extension DatadogContracts4.V2.Fleet {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Apm: Apm.Interface, Sendable {
+    public struct AgentVersions: AgentVersions.Interface, Sendable {
         public protocol Interface {
-            var config: DatadogContracts4.V2.Apm.Config { get }
-            var services: DatadogContracts4.V2.Apm.Services { get }
+            func list() async throws(Datadog.Failure) -> Datadog.FleetAgentVersionsV2Response
         }
     }
 }
 
-extension DatadogContracts4.V2.Apm: HTTP.Interface {}
+extension DatadogContracts4.V2.Fleet.AgentVersions: HTTP.Interface {}
+
+extension DatadogContracts4.V2.Fleet.AgentVersions.List: HTTP.Operation {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .get
+        "api/v2/fleet/agent_versions"
+    }
+}

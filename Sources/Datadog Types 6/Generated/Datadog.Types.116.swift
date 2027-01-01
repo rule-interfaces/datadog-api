@@ -7,31 +7,34 @@ public import JSON_Macros
 
 extension Datadog {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct PersonalAccessTokenAttributes: Hashable, Sendable, JSON.Coded {
-        public var createdAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
-        public var expiresAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
-        public var lastUsedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
-        public var modifiedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
+    public struct PermissionAttributes: Hashable, Sendable, JSON.Coded {
+        public var created: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
+        public var description: String?
+        public var displayName: String?
+        public var displayType: String?
+        public var groupName: String?
         public var name: String?
-        public var publicPortion: String?
-        public var scopes: [String]?
+        public var nameAliases: [String]?
+        public var restricted: Bool?
 
         public init(
-            createdAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
-            expiresAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
-            lastUsedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
-            modifiedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
+            created: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
+            description: String? = nil,
+            displayName: String? = nil,
+            displayType: String? = nil,
+            groupName: String? = nil,
             name: String? = nil,
-            publicPortion: String? = nil,
-            scopes: [String]? = nil
+            nameAliases: [String]? = nil,
+            restricted: Bool? = nil
         ) {
-            self.createdAt = createdAt
-            self.expiresAt = expiresAt
-            self.lastUsedAt = lastUsedAt
-            self.modifiedAt = modifiedAt
+            self.created = created
+            self.description = description
+            self.displayName = displayName
+            self.displayType = displayType
+            self.groupName = groupName
             self.name = name
-            self.publicPortion = publicPortion
-            self.scopes = scopes
+            self.nameAliases = nameAliases
+            self.restricted = restricted
         }
     }
 }

@@ -1,23 +1,22 @@
-import Datadog_Contracts_5
+import Datadog_Contracts_1
 public import Datadog_Types
+public import Datadog_Types_10
 public import Datadog_Types_16
-public import Datadog_Types_20
 
 extension Datadog.Path.V2.Cases {
-    public struct Aggregate: Sendable {
+    public struct Types: Sendable {
         package let contract: DatadogContracts.API
     }
 }
 
 extension Datadog.Path.V2.Cases {
-    public var aggregate: Datadog.Path.V2.Cases.Aggregate { .init(contract: contract) }
+    public var types: Datadog.Path.V2.Cases.Types { .init(contract: contract) }
 }
 
-extension Datadog.Path.V2.Cases.Aggregate {
-    public func callAsFunction(data: Datadog.CaseAggregateRequestData, from: Int64? = nil, to: Int64? = nil) async throws(Datadog.Failure) -> Datadog.CaseAggregateResponse {
-        try await self.contract.v2.casesValue.aggregate(
-            DatadogContracts5.V2.CasesValue.Aggregate.RequestValues.CallAsFunctionQuery(from: from, to: to),
-            DatadogContracts5.V2.CasesValue.Aggregate.RequestValues.CallAsFunction(data: data)
-        )
+extension Datadog.Path.V2.Cases.Types {
+    public func list() async throws(Datadog.Failure) -> Datadog.CaseTypesResponse { try await self.contract.v2.casesValue.types.list() }
+
+    public func create(data: Datadog.CaseTypeCreate) async throws(Datadog.Failure) -> Datadog.CaseTypeResponse {
+        try await self.contract.v2.casesValue.types.create(DatadogContracts1.V2.CasesValue.Types.Request.Create(data: data))
     }
 }

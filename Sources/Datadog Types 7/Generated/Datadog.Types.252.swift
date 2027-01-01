@@ -1,18 +1,47 @@
+import Coder_Macros
 public import Datadog_Types_1
 public import JSON
 public import JSON_Macros
 
 extension Datadog {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct SpansGroupByHistogram: Hashable, Sendable, JSON.Coded {
-        public var interval: Double
-        public var max: Double
-        public var min: Double
+    public struct ServiceDefinitionV2Opsgenie: Hashable, Sendable, JSON.Coded {
+        @Named("service-url")
+        public var serviceUrl: String
+        public var region: Datadog.ServiceDefinitionV2Opsgenie.Region?
 
-        public init(interval: Double, max: Double, min: Double) {
-            self.interval = interval
-            self.max = max
-            self.min = min
+        public init(serviceUrl: String, region: Datadog.ServiceDefinitionV2Opsgenie.Region? = nil) {
+            self.serviceUrl = serviceUrl
+            self.region = region
         }
+    }
+}
+
+extension Datadog.ServiceDefinitionV2Opsgenie.Region {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "US": .us
+            case "EU": .eu
+            default: .other(rawValue)
+            }
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .us: "US"
+        case .eu: "EU"
+        case .other(let value): value
+        }
+    }
+}
+
+extension Datadog.ServiceDefinitionV2Opsgenie {
+    public enum Region: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case us
+        case eu
+        case other(String)
     }
 }

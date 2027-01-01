@@ -1,19 +1,22 @@
 public import Datadog_Calls_1
-import Datadog_Contracts_15
-public import Datadog_Types_17
+import Datadog_Contracts_11
+public import Datadog_Types_19
+public import Datadog_Types_22
 
-extension Datadog.Path.V2.Ndm {
-    public struct Interfaces: Sendable {
+extension Datadog.Path.V2.SecurityMonitoring.Configuration {
+    public struct SecurityFilters: Sendable {
         package let contract: DatadogContracts.API
     }
 }
 
-extension Datadog.Path.V2.Ndm {
-    public var interfaces: Datadog.Path.V2.Ndm.Interfaces { .init(contract: contract) }
+extension Datadog.Path.V2.SecurityMonitoring.Configuration {
+    public var securityFilters: Datadog.Path.V2.SecurityMonitoring.Configuration.SecurityFilters { .init(contract: contract) }
 }
 
-extension Datadog.Path.V2.Ndm.Interfaces {
-    public func list(deviceId: String, getIpAddresses: Bool? = nil) async throws(Datadog.Failure) -> Datadog.GetInterfacesResponse {
-        try await self.contract.v2.ndm.interfaces.list(DatadogContracts15.V2.Ndm.Interfaces.Request.ListQuery(deviceId: deviceId, getIpAddresses: getIpAddresses))
+extension Datadog.Path.V2.SecurityMonitoring.Configuration.SecurityFilters {
+    public func list() async throws(Datadog.Failure) -> Datadog.SecurityFiltersResponse { try await self.contract.v2.securityMonitoring.configuration.securityFilters.list() }
+
+    public func create(data: Datadog.SecurityFilterCreateData) async throws(Datadog.Failure) -> Datadog.SecurityFilterResponse {
+        try await self.contract.v2.securityMonitoring.configuration.securityFilters.create(DatadogContracts11.V2.SecurityMonitoring.Configuration.SecurityFilters.Request.Create(data: data))
     }
 }

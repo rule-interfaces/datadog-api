@@ -1,32 +1,30 @@
+public import Coder
 public import Datadog_Calls_1
-import Datadog_Contracts_13
-public import Datadog_Types_11
-public import Datadog_Types_17
+import Datadog_Contracts_8
+public import Datadog_Types_21
+public import IETF_RFC_9562
 
-extension Datadog.Path.V2.Integrations.Fastly.Account {
-    public struct Service: Sendable {
+extension Datadog.Path.V2.ModelLabApi {
+    public struct Projects: Sendable {
         package let contract: DatadogContracts.API
-        package let accountId: String
-        package let serviceId: String
     }
 }
 
-extension Datadog.Path.V2.Integrations.Fastly.Account {
-    public func service(_ serviceId: String) -> Datadog.Path.V2.Integrations.Fastly.Account.Service { .init(contract: contract, accountId: accountId, serviceId: serviceId) }
+extension Datadog.Path.V2.ModelLabApi {
+    public var projects: Datadog.Path.V2.ModelLabApi.Projects { .init(contract: contract) }
 }
 
-extension Datadog.Path.V2.Integrations.Fastly.Account.Service {
-    public func get() async throws(Datadog.Failure) -> Datadog.FastlyServiceResponse {
-        try await self.contract.v2.integrations.fastly.accounts.services.get(accountId: self.accountId, serviceId: self.serviceId)
-    }
-
-    public func update(data: Datadog.FastlyServiceData) async throws(Datadog.Failure) -> Datadog.FastlyServiceResponse {
-        try await self.contract.v2.integrations.fastly.accounts.services.update(
-            accountId: self.accountId,
-            serviceId: self.serviceId,
-            DatadogContracts13.V2.Integrations.Fastly.Accounts.Services.Request.Update(data: data)
+extension Datadog.Path.V2.ModelLabApi.Projects {
+    public func list(
+        filter: String? = nil,
+        filterOwnerId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil,
+        filterTags: String? = nil,
+        sort: String? = nil,
+        pageSize: Int64? = nil,
+        pageNumber: Int64? = nil
+    ) async throws(Datadog.Failure) -> Datadog.ModelLabProjectsResponse {
+        try await self.contract.v2.modelLabApi.projects.list(
+            DatadogContracts8.V2.ModelLabApi.Projects.Request.ListQuery(filter: filter, filterOwnerId: filterOwnerId, filterTags: filterTags, sort: sort, pageSize: pageSize, pageNumber: pageNumber)
         )
     }
-
-    public func delete() async throws(Datadog.Failure) { try await self.contract.v2.integrations.fastly.accounts.services.delete(accountId: self.accountId, serviceId: self.serviceId) }
 }

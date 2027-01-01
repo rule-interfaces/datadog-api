@@ -1,19 +1,20 @@
 public import Datadog_Calls_1
-import Datadog_Contracts_16
-public import Datadog_Types_23
+import Datadog_Contracts_11
+public import Datadog_Types_19
 
-extension Datadog.Path.V2.ProductAnalytics {
-    public struct Sankey: Sendable {
+extension Datadog.Path.V2.SecurityMonitoring.Signal {
+    public struct InvestigationQueries: Sendable {
         package let contract: DatadogContracts.API
+        package let signalId: String
     }
 }
 
-extension Datadog.Path.V2.ProductAnalytics {
-    public var sankey: Datadog.Path.V2.ProductAnalytics.Sankey { .init(contract: contract) }
+extension Datadog.Path.V2.SecurityMonitoring.Signal {
+    public var investigationQueries: Datadog.Path.V2.SecurityMonitoring.Signal.InvestigationQueries { .init(contract: contract, signalId: signalId) }
 }
 
-extension Datadog.Path.V2.ProductAnalytics.Sankey {
-    public func callAsFunction(data: Datadog.ProductAnalyticsSankeyRequestData) async throws(Datadog.Failure) -> Datadog.ProductAnalyticsSankeyResponse {
-        try await self.contract.v2.productAnalytics.sankey(DatadogContracts16.V2.ProductAnalytics.Sankey.RequestValues.CallAsFunction(data: data))
+extension Datadog.Path.V2.SecurityMonitoring.Signal.InvestigationQueries {
+    public func list() async throws(Datadog.Failure) -> Datadog.SecurityMonitoringSignalSuggestedActionsResponse {
+        try await self.contract.v2.securityMonitoring.signals.investigationQueries.list(signalId: self.signalId)
     }
 }

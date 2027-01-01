@@ -5,15 +5,16 @@ public import JSON_Macros
 
 extension Datadog {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct KindMetadata: Hashable, Sendable, JSON.Coded {
-        @Named("createdAt")
-        public var createdAt: String?
-        @Named("modifiedAt")
-        public var modifiedAt: String?
+    public struct KindAttributes: Hashable, Sendable, JSON.Coded {
+        public var description: String?
+        @Named("displayName")
+        public var displayName: String?
+        public var name: String?
 
-        public init(createdAt: String? = nil, modifiedAt: String? = nil) {
-            self.createdAt = createdAt
-            self.modifiedAt = modifiedAt
+        public init(description: String? = nil, displayName: String? = nil, name: String? = nil) {
+            self.description = description
+            self.displayName = displayName
+            self.name = name
         }
     }
 }

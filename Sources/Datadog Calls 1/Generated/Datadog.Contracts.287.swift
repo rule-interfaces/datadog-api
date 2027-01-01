@@ -1,19 +1,22 @@
-import Datadog_Contracts_7
-public import Datadog_Types
-public import Datadog_Types_16
+public import Datadog_Contracts_3
+public import Datadog_Types_23
+public import Form
 
-extension Datadog.Path.V2.Dem.Journey {
-    public struct RecommendedTests: Sendable {
+extension Datadog.Path.V2.ErrorTracking.Ingestion {
+    public struct SkipReasons: Sendable {
         package let contract: DatadogContracts.API
-        package let journeyId: String
     }
 }
 
-extension Datadog.Path.V2.Dem.Journey {
-    public var recommendedTests: Datadog.Path.V2.Dem.Journey.RecommendedTests { .init(contract: contract, journeyId: journeyId) }
+extension Datadog.Path.V2.ErrorTracking.Ingestion {
+    public var skipReasons: Datadog.Path.V2.ErrorTracking.Ingestion.SkipReasons { .init(contract: contract) }
 }
 
-extension Datadog.Path.V2.Dem.Journey.RecommendedTests {
-    @available(*, deprecated, message: "The description marks this call as deprecated.")
-    public func list() async throws(Datadog.Failure) -> Datadog.DemRecommendedTestsResponse { try await self.contract.v2.dem.journeys.recommendedTests.list(journeyId: self.journeyId) }
+extension Datadog.Path.V2.ErrorTracking.Ingestion.SkipReasons {
+    public func list(
+        filterId: Datadog.Joined<String>? = nil,
+        filterSource: Datadog.Joined<DatadogContracts3.V2.ErrorTracking.Ingestion.SkipReasons.Request.ListQuery.FilterSource>? = nil
+    ) async throws(Datadog.Failure) -> Datadog.ErrorTrackingSkipReasonsResponse {
+        try await self.contract.v2.errorTracking.ingestion.skipReasons.list(DatadogContracts3.V2.ErrorTracking.Ingestion.SkipReasons.Request.ListQuery(filterId: filterId, filterSource: filterSource))
+    }
 }

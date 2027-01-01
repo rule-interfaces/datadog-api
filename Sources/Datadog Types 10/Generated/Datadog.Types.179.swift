@@ -1,20 +1,22 @@
 import Coder_Macros
 public import Datadog_Types_1
-public import Datadog_Types_2
 public import JSON
 public import JSON_Macros
 
 extension Datadog {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct CoreWeaveCloudIntegrationDataflowsRequest: Hashable, Sendable, JSON.Coded {
-        @Named("coreweave-cloud-logs")
-        public var coreweaveCloudLogs: Datadog.CoreWeaveCloudLogsIntegrationDataflowRequest?
-        @Named("coreweave-cloud-metrics")
-        public var coreweaveCloudMetrics: Datadog.CoreWeaveCloudMetricsIntegrationDataflowRequest?
+    public struct ChatGPTEnterpriseIntegrationDataflowsRequest: Hashable, Sendable, JSON.Coded {
+        @Named("chatgpt-enterprise-agent-console")
+        public var chatgptEnterpriseAgentConsole: Datadog.ChatGPTEnterpriseAgentConsoleIntegrationDataflowRequest?
+        @Named("chatgpt-enterprise-cloud-cost-data")
+        public var chatgptEnterpriseCloudCostData: Datadog.ChatGPTEnterpriseCloudCostDataIntegrationDataflowRequest?
 
-        public init(coreweaveCloudLogs: Datadog.CoreWeaveCloudLogsIntegrationDataflowRequest? = nil, coreweaveCloudMetrics: Datadog.CoreWeaveCloudMetricsIntegrationDataflowRequest? = nil) {
-            self.coreweaveCloudLogs = coreweaveCloudLogs
-            self.coreweaveCloudMetrics = coreweaveCloudMetrics
+        public init(
+            chatgptEnterpriseAgentConsole: Datadog.ChatGPTEnterpriseAgentConsoleIntegrationDataflowRequest? = nil,
+            chatgptEnterpriseCloudCostData: Datadog.ChatGPTEnterpriseCloudCostDataIntegrationDataflowRequest? = nil
+        ) {
+            self.chatgptEnterpriseAgentConsole = chatgptEnterpriseAgentConsole
+            self.chatgptEnterpriseCloudCostData = chatgptEnterpriseCloudCostData
         }
     }
 }

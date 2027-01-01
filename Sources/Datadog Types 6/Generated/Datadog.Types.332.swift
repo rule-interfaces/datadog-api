@@ -4,13 +4,13 @@ public import JSON_Macros
 
 extension Datadog {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct RulesetRespDataAttributesRulesItemsReferenceTableFieldPairsItems: Hashable, Sendable, JSON.Coded {
-        public var inputColumn: String
-        public var outputKey: String
+    public struct RulesetRespDataAttributesRulesItemsQueryAddition: Hashable, Sendable, JSON.Coded {
+        public var key: String
+        public var value: String
 
-        public init(inputColumn: String, outputKey: String) {
-            self.inputColumn = inputColumn
-            self.outputKey = outputKey
+        public init(key: String, value: String) {
+            self.key = key
+            self.value = value
         }
     }
 }

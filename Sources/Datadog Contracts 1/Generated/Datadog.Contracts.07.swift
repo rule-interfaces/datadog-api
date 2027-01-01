@@ -1,56 +1,16 @@
-import Coder_Macros
-public import Datadog_Types
-public import Datadog_Types_19
-public import Form
-public import Form_Macros
 public import HTTP
-import HTTP_Router_Form
 public import HTTP_Router_Interface
-public import HTTP_Router_JSON
-import IETF_RFC_9110
 public import Interface
-import JSON
 
-extension DatadogContracts1.V2.Security.CodeSecurity.IacCustomRules {
+extension DatadogContracts1.V2 {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Revisions: Revisions.Interface, Sendable {
+    public struct Actions: Actions.Interface, Sendable {
         public protocol Interface {
-            func list(
-                ruleId: String,
-                _ query: DatadogContracts1.V2.Security.CodeSecurity.IacCustomRules.Revisions.Request.ListQuery
-            ) async throws(Datadog.Failure) -> Datadog.SecurityIaCCustomRuleRevisionsResponse
+            var appKeyRegistrations: DatadogContracts1.V2.Actions.AppKeyRegistrations { get }
+            var connections: DatadogContracts1.V2.Actions.Connections { get }
+            var executionPolicies: DatadogContracts1.V2.Actions.ExecutionPolicies { get }
         }
     }
 }
 
-extension DatadogContracts1.V2.Security.CodeSecurity.IacCustomRules.Revisions: HTTP.Interface {}
-
-extension DatadogContracts1.V2.Security.CodeSecurity.IacCustomRules.Revisions.List: HTTP.Operation {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .get
-        "api/v2/security/code_security/iac_custom_rules"
-        \.ruleId
-        "revisions"
-        HTTP.Query.form(DatadogContracts1.V2.Security.CodeSecurity.IacCustomRules.Revisions.Request.ListQuery.self)
-    }
-}
-
-extension DatadogContracts1.V2.Security.CodeSecurity.IacCustomRules.Revisions {
-    public enum Request {}
-}
-
-extension DatadogContracts1.V2.Security.CodeSecurity.IacCustomRules.Revisions.Request {
-    @Form_Macros::Form(keys: .snake, arrays: .repeated)
-    public struct ListQuery: Hashable, Sendable, Form::Form.Coded {
-        @Named("page[size]")
-        public var pageSize: Int64?
-        @Named("page[number]")
-        public var pageNumber: Int64?
-
-        public init(pageSize: Int64? = nil, pageNumber: Int64? = nil) {
-            self.pageSize = pageSize
-            self.pageNumber = pageNumber
-        }
-    }
-}
+extension DatadogContracts1.V2.Actions: HTTP.Interface {}

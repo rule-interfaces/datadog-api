@@ -1,20 +1,19 @@
+public import Coder
 public import Datadog_Types_1
+public import IETF_RFC_3339
 public import JSON
+import JSON_IETF_RFC_3339
 public import JSON_Macros
 
 extension Datadog {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct PowerpackInnerWidgetLayout: Hashable, Sendable, JSON.Coded {
-        public var height: Int64
-        public var width: Int64
-        public var x: Int64
-        public var y: Int64
+    public struct RecommendationsAggregateBucketValueTimeseriesPoint: Hashable, Sendable, JSON.Coded {
+        public var time: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>
+        public var value: Double
 
-        public init(height: Int64, width: Int64, x: Int64, y: Int64) {
-            self.height = height
-            self.width = width
-            self.x = x
-            self.y = y
+        public init(time: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>, value: Double) {
+            self.time = time
+            self.value = value
         }
     }
 }

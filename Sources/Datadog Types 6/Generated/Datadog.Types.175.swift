@@ -1,26 +1,46 @@
+public import Coder
 public import Datadog_Types_1
+public import IETF_RFC_3339
 public import JSON
+import JSON_IETF_RFC_3339
 public import JSON_Macros
 
 extension Datadog {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct SLOReportStatusGetResponseAttributes: Hashable, Sendable, JSON.Coded {
-        public var status: Datadog.SLOReportStatusGetResponseAttributes.Status?
+    public struct SampleLogGenerationSubscriptionAttributes: Hashable, Sendable, JSON.Coded {
+        public var contentPackId: String
+        public var createdAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>
+        public var expiresAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>
+        public var isActive: Bool
+        public var status: Datadog.SampleLogGenerationSubscriptionAttributes.Status
 
-        public init(status: Datadog.SLOReportStatusGetResponseAttributes.Status? = nil) {
+        public init(
+            contentPackId: String,
+            createdAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>,
+            expiresAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>,
+            isActive: Bool,
+            status: Datadog.SampleLogGenerationSubscriptionAttributes.Status
+        ) {
+            self.contentPackId = contentPackId
+            self.createdAt = createdAt
+            self.expiresAt = expiresAt
+            self.isActive = isActive
             self.status = status
         }
     }
 }
 
-extension Datadog.SLOReportStatusGetResponseAttributes.Status {
+extension Datadog.SampleLogGenerationSubscriptionAttributes.Status {
     public init(rawValue: String) {
         self =
             switch rawValue {
-            case "in_progress": .inProgress
-            case "completed": .completed
-            case "completed_with_errors": .completedWithErrors
-            case "failed": .failed
+            case "subscribed": .subscribed
+            case "renewed": .renewed
+            case "unsubscribed": .unsubscribed
+            case "no_active_subscription": .noActiveSubscription
+            case "not_available": .notAvailable
+            case "active": .active
+            case "expired": .expired
             default: .other(rawValue)
             }
     }
@@ -29,21 +49,27 @@ extension Datadog.SLOReportStatusGetResponseAttributes.Status {
 
     public var description: String {
         switch self {
-        case .inProgress: "in_progress"
-        case .completed: "completed"
-        case .completedWithErrors: "completed_with_errors"
-        case .failed: "failed"
+        case .subscribed: "subscribed"
+        case .renewed: "renewed"
+        case .unsubscribed: "unsubscribed"
+        case .noActiveSubscription: "no_active_subscription"
+        case .notAvailable: "not_available"
+        case .active: "active"
+        case .expired: "expired"
         case .other(let value): value
         }
     }
 }
 
-extension Datadog.SLOReportStatusGetResponseAttributes {
+extension Datadog.SampleLogGenerationSubscriptionAttributes {
     public enum Status: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case inProgress
-        case completed
-        case completedWithErrors
-        case failed
+        case subscribed
+        case renewed
+        case unsubscribed
+        case noActiveSubscription
+        case notAvailable
+        case active
+        case expired
         case other(String)
     }
 }

@@ -1,17 +1,24 @@
 public import Datadog_Calls_1
-import Datadog_Contracts_9
-public import Datadog_Types_20
+import Datadog_Contracts_5
+public import Datadog_Types_21
+public import Datadog_Types_24
 
-extension Datadog.Path.V2.Fleet {
-    public struct Schedules: Sendable {
+extension Datadog.Path.V2.IntegrationInterfaces.OpenaiModelInference {
+    public struct Accounts: Sendable {
         package let contract: DatadogContracts.API
     }
 }
 
-extension Datadog.Path.V2.Fleet {
-    public var schedules: Datadog.Path.V2.Fleet.Schedules { .init(contract: contract) }
+extension Datadog.Path.V2.IntegrationInterfaces.OpenaiModelInference {
+    public var accounts: Datadog.Path.V2.IntegrationInterfaces.OpenaiModelInference.Accounts { .init(contract: contract) }
 }
 
-extension Datadog.Path.V2.Fleet.Schedules {
-    public func list() async throws(Datadog.Failure) -> Datadog.FleetSchedulesV2Response { try await self.contract.v2.fleet.schedules.list() }
+extension Datadog.Path.V2.IntegrationInterfaces.OpenaiModelInference.Accounts {
+    public func list() async throws(Datadog.Failure) -> Datadog.OpenAIModelInferenceIntegrationAccountsResponse {
+        try await self.contract.v2.integrationInterfaces.openaiModelInference.accounts.list()
+    }
+
+    public func create(data: Datadog.OpenAIModelInferenceIntegrationAccountCreateData) async throws(Datadog.Failure) -> Datadog.OpenAIModelInferenceIntegrationAccountResponse {
+        try await self.contract.v2.integrationInterfaces.openaiModelInference.accounts.create(DatadogContracts5.V2.IntegrationInterfaces.OpenaiModelInference.Accounts.Request.Create(data: data))
+    }
 }

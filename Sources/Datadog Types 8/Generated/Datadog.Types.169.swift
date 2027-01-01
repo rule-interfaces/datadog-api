@@ -4,11 +4,13 @@ public import JSON_Macros
 
 extension Datadog {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct TwilioMessagesLogsIntegrationDataflowRequest: Hashable, Sendable, JSON.Coded {
+    public struct TenancyProductsDataAttributesProductsItems: Hashable, Sendable, JSON.Coded {
         public var enabled: Bool?
+        public var productKey: String?
 
-        public init(enabled: Bool? = nil) {
+        public init(enabled: Bool? = nil, productKey: String? = nil) {
             self.enabled = enabled
+            self.productKey = productKey
         }
     }
 }

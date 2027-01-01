@@ -4,21 +4,25 @@ public import JSON_Macros
 
 extension Datadog {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct RUMMetricUniqueness: Hashable, Sendable, JSON.Coded {
-        public var when: Datadog.RUMMetricUniqueness.When
+    public struct RUMMetricCompute: Hashable, Sendable, JSON.Coded {
+        public var aggregationType: Datadog.RUMMetricCompute.AggregationType
+        public var includePercentiles: Bool?
+        public var path: String?
 
-        public init(when: Datadog.RUMMetricUniqueness.When) {
-            self.when = when
+        public init(aggregationType: Datadog.RUMMetricCompute.AggregationType, includePercentiles: Bool? = nil, path: String? = nil) {
+            self.aggregationType = aggregationType
+            self.includePercentiles = includePercentiles
+            self.path = path
         }
     }
 }
 
-extension Datadog.RUMMetricUniqueness.When {
+extension Datadog.RUMMetricCompute.AggregationType {
     public init(rawValue: String) {
         self =
             switch rawValue {
-            case "match": .match
-            case "end": .end
+            case "count": .count
+            case "distribution": .distribution
             default: .other(rawValue)
             }
     }
@@ -27,17 +31,17 @@ extension Datadog.RUMMetricUniqueness.When {
 
     public var description: String {
         switch self {
-        case .match: "match"
-        case .end: "end"
+        case .count: "count"
+        case .distribution: "distribution"
         case .other(let value): value
         }
     }
 }
 
-extension Datadog.RUMMetricUniqueness {
-    public enum When: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case match
-        case end
+extension Datadog.RUMMetricCompute {
+    public enum AggregationType: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case count
+        case distribution
         case other(String)
     }
 }

@@ -4,17 +4,13 @@ public import JSON_Macros
 
 extension Datadog {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ProductAnalyticsSankeyDefinition: Hashable, Sendable, JSON.Coded {
-        public var source: String
-        public var target: String
-        public var entriesPerStep: Int64?
-        public var numberOfSteps: Int64?
+    public struct ProductAnalyticsRetentionListResponseAttributes: Hashable, Sendable, JSON.Coded {
+        public var records: [JSON]?
+        public var retentionEntity: String?
 
-        public init(source: String, target: String, entriesPerStep: Int64? = nil, numberOfSteps: Int64? = nil) {
-            self.source = source
-            self.target = target
-            self.entriesPerStep = entriesPerStep
-            self.numberOfSteps = numberOfSteps
+        public init(records: [JSON]? = nil, retentionEntity: String? = nil) {
+            self.records = records
+            self.retentionEntity = retentionEntity
         }
     }
 }

@@ -4,15 +4,17 @@ public import JSON_Macros
 
 extension Datadog {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct WebIntegrationAccountUpdateRequestAttributes: Hashable, Sendable, JSON.Coded {
-        public var name: String?
-        public var secrets: JSON?
-        public var settings: JSON?
+    public struct WidgetSearchMeta: Hashable, Sendable, JSON.Coded {
+        public var createdByAnyoneTotal: Int64?
+        public var createdByYouTotal: Int64?
+        public var favoritedByYouTotal: Int64?
+        public var filteredTotal: Int64?
 
-        public init(name: String? = nil, secrets: JSON? = nil, settings: JSON? = nil) {
-            self.name = name
-            self.secrets = secrets
-            self.settings = settings
+        public init(createdByAnyoneTotal: Int64? = nil, createdByYouTotal: Int64? = nil, favoritedByYouTotal: Int64? = nil, filteredTotal: Int64? = nil) {
+            self.createdByAnyoneTotal = createdByAnyoneTotal
+            self.createdByYouTotal = createdByYouTotal
+            self.favoritedByYouTotal = favoritedByYouTotal
+            self.filteredTotal = filteredTotal
         }
     }
 }

@@ -1,28 +1,30 @@
 public import Datadog_Calls_1
-import Datadog_Contracts_14
-public import Datadog_Types_17
-public import Datadog_Types_3
-public import HTTP
-public import HTTP_Router_Reply
+import Datadog_Contracts_10
+public import Datadog_Types_22
+public import Datadog_Types_23
 
-extension Datadog.Path.V2.Metrics {
-    public struct HistoricalMetricsConfigurations: Sendable {
+extension Datadog.Path.V2.Security.Findings {
+    public struct NotificationRule: Sendable {
         package let contract: DatadogContracts.API
+        package let notificationRuleId: String
     }
 }
 
-extension Datadog.Path.V2.Metrics {
-    public var historicalMetricsConfigurations: Datadog.Path.V2.Metrics.HistoricalMetricsConfigurations { .init(contract: contract) }
+extension Datadog.Path.V2.Security.Findings {
+    public func notificationRule(_ notificationRuleId: String) -> Datadog.Path.V2.Security.Findings.NotificationRule { .init(contract: contract, notificationRuleId: notificationRuleId) }
 }
 
-extension Datadog.Path.V2.Metrics.HistoricalMetricsConfigurations {
-    public func create(data: Datadog.HistoricalMetricsConfigurationCreateData) async throws(Datadog.Failure) -> Datadog.HistoricalMetricsConfigurationResponse {
-        try await self.contract.v2.metrics.historicalMetricsConfigurations.create(DatadogContracts14.V2.Metrics.HistoricalMetricsConfigurations.Request.Create(data: data)).body
+extension Datadog.Path.V2.Security.Findings.NotificationRule {
+    public func get() async throws(Datadog.Failure) -> Datadog.FindingNotificationRuleResponse {
+        try await self.contract.v2.security.findings.notificationRules.get(notificationRuleId: self.notificationRuleId)
     }
 
-    public func createReply(
-        data: Datadog.HistoricalMetricsConfigurationCreateData
-    ) async throws(Datadog.Failure) -> HTTP.Reply.Message<HTTP.Reply.Nothing, Datadog.HistoricalMetricsConfigurationResponse> {
-        try await self.contract.v2.metrics.historicalMetricsConfigurations.create(DatadogContracts14.V2.Metrics.HistoricalMetricsConfigurations.Request.Create(data: data))
+    public func replace(data: Datadog.UpdateFindingNotificationRuleData) async throws(Datadog.Failure) -> Datadog.FindingNotificationRuleResponse {
+        try await self.contract.v2.security.findings.notificationRules.replace(
+            notificationRuleId: self.notificationRuleId,
+            DatadogContracts10.V2.Security.Findings.NotificationRules.Request.Replace(data: data)
+        )
     }
+
+    public func delete() async throws(Datadog.Failure) { try await self.contract.v2.security.findings.notificationRules.delete(notificationRuleId: self.notificationRuleId) }
 }

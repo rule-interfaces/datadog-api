@@ -1,32 +1,30 @@
-public import Coder
 public import Datadog_Calls_1
-import Datadog_Contracts_8
+import Datadog_Contracts_5
 public import Datadog_Types_20
-public import IETF_RFC_3339
-public import IETF_RFC_9562
+public import Datadog_Types_24
 
-extension Datadog.Path.V2.Experiments.Bandit {
-    public struct Policies: Sendable {
+extension Datadog.Path.V2.IntegrationInterfaces.AnthropicUsageAndCosts {
+    public struct Account: Sendable {
         package let contract: DatadogContracts.API
-        package let banditId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>
+        package let accountId: String
     }
 }
 
-extension Datadog.Path.V2.Experiments.Bandit {
-    public var policies: Datadog.Path.V2.Experiments.Bandit.Policies { .init(contract: contract, banditId: banditId) }
+extension Datadog.Path.V2.IntegrationInterfaces.AnthropicUsageAndCosts {
+    public func account(_ accountId: String) -> Datadog.Path.V2.IntegrationInterfaces.AnthropicUsageAndCosts.Account { .init(contract: contract, accountId: accountId) }
 }
 
-extension Datadog.Path.V2.Experiments.Bandit.Policies {
-    public func list(
-        filterFrom: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
-        filterTo: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
-        pageOffset: Int64? = nil,
-        pageLimit: Int64? = nil,
-        sort: String? = nil
-    ) async throws(Datadog.Failure) -> Datadog.ExperimentsBanditPolicyHistoryV2DTOArray {
-        try await self.contract.v2.experiments.bandits.policies.list(
-            banditId: self.banditId,
-            DatadogContracts8.V2.Experiments.Bandits.Policies.Request.ListQuery(filterFrom: filterFrom, filterTo: filterTo, pageOffset: pageOffset, pageLimit: pageLimit, sort: sort)
+extension Datadog.Path.V2.IntegrationInterfaces.AnthropicUsageAndCosts.Account {
+    public func get() async throws(Datadog.Failure) -> Datadog.AnthropicUsageAndCostsIntegrationAccountResponse {
+        try await self.contract.v2.integrationInterfaces.anthropicUsageAndCosts.accounts.get(accountId: self.accountId)
+    }
+
+    public func update(data: Datadog.AnthropicUsageAndCostsIntegrationAccountUpdateData) async throws(Datadog.Failure) -> Datadog.AnthropicUsageAndCostsIntegrationAccountResponse {
+        try await self.contract.v2.integrationInterfaces.anthropicUsageAndCosts.accounts.update(
+            accountId: self.accountId,
+            DatadogContracts5.V2.IntegrationInterfaces.AnthropicUsageAndCosts.Accounts.Request.Update(data: data)
         )
     }
+
+    public func delete() async throws(Datadog.Failure) { try await self.contract.v2.integrationInterfaces.anthropicUsageAndCosts.accounts.delete(accountId: self.accountId) }
 }

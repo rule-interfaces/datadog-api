@@ -1,44 +1,46 @@
 public import Datadog_Types
-public import Datadog_Types_10
+public import Datadog_Types_21
+public import Form
+public import Form_Macros
 public import HTTP
+import HTTP_Router_Form
 public import HTTP_Router_Interface
 public import HTTP_Router_JSON
 import IETF_RFC_9110
 public import Interface
-public import JSON
-public import JSON_Macros
+import JSON
 
-extension DatadogContracts7.V2.Dem.Journeys.Suites {
+extension DatadogContracts7.V2.LlmObs.V1.TopicDiscoveryRuns {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Batch: Batch.Interface, Sendable {
+    public struct Status: Status.Interface, Sendable {
         public protocol Interface {
-            func create(_ request: DatadogContracts7.V2.Dem.Journeys.Suites.Batch.Request.Create) async throws(Datadog.Failure) -> Datadog.DemJourneysListResponse
+            func get(_ query: DatadogContracts7.V2.LlmObs.V1.TopicDiscoveryRuns.Status.Request.GetQuery) async throws(Datadog.Failure) -> Datadog.LLMObsPatternsRunStatusResponse
         }
     }
 }
 
-extension DatadogContracts7.V2.Dem.Journeys.Suites.Batch: HTTP.Interface {}
+extension DatadogContracts7.V2.LlmObs.V1.TopicDiscoveryRuns.Status: HTTP.Interface {}
 
-extension DatadogContracts7.V2.Dem.Journeys.Suites.Batch.Create: HTTP.Operation {
+extension DatadogContracts7.V2.LlmObs.V1.TopicDiscoveryRuns.Status.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
-        .post
-        "api/v2/dem/journeys/suites/batch"
-        HTTP.Body.json(DatadogContracts7.V2.Dem.Journeys.Suites.Batch.Request.Create.self)
+        .get
+        "api/v2/llm-obs/v1/topic-discovery-runs/status"
+        HTTP.Query.form(DatadogContracts7.V2.LlmObs.V1.TopicDiscoveryRuns.Status.Request.GetQuery.self)
     }
 }
 
-extension DatadogContracts7.V2.Dem.Journeys.Suites.Batch {
+extension DatadogContracts7.V2.LlmObs.V1.TopicDiscoveryRuns.Status {
     public enum Request {}
 }
 
-extension DatadogContracts7.V2.Dem.Journeys.Suites.Batch.Request {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Create: Hashable, Sendable, JSON.Coded {
-        public var data: Datadog.DemBatchGetJourneysData
+extension DatadogContracts7.V2.LlmObs.V1.TopicDiscoveryRuns.Status.Request {
+    @Form_Macros::Form(keys: .snake, arrays: .repeated)
+    public struct GetQuery: Hashable, Sendable, Form::Form.Coded {
+        public var configId: String
 
-        public init(data: Datadog.DemBatchGetJourneysData) {
-            self.data = data
+        public init(configId: String) {
+            self.configId = configId
         }
     }
 }

@@ -5,10 +5,10 @@ public import JSON_Macros
 
 extension Datadog {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct AWSCcmConfigResponseAttributes: Hashable, Sendable, JSON.Coded {
-        public var dataExportConfigs: [Datadog.DataExportConfig]?
+    public struct AWSCcmConfig: Hashable, Sendable, JSON.Coded {
+        public var dataExportConfigs: [Datadog.DataExportConfig]
 
-        public init(dataExportConfigs: [Datadog.DataExportConfig]? = nil) {
+        public init(dataExportConfigs: [Datadog.DataExportConfig]) {
             self.dataExportConfigs = dataExportConfigs
         }
     }

@@ -4,21 +4,22 @@ public import JSON_Macros
 
 extension Datadog {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct McpScanRequestDataAttributesLibrariesItems: Hashable, Sendable, JSON.Coded {
-        public var isDev: Bool
-        public var isDirect: Bool
-        public var packageManager: String
-        public var purl: String
-        public var exclusions: [String]?
-        public var targetFrameworks: [String]?
+    public struct McpScanRequestResponseDataAttributes: Hashable, Sendable, JSON.Coded {
+        public var jobId: String
 
-        public init(isDev: Bool, isDirect: Bool, packageManager: String, purl: String, exclusions: [String]? = nil, targetFrameworks: [String]? = nil) {
-            self.isDev = isDev
-            self.isDirect = isDirect
-            self.packageManager = packageManager
-            self.purl = purl
-            self.exclusions = exclusions
-            self.targetFrameworks = targetFrameworks
+        public init(jobId: String) {
+            self.jobId = jobId
+        }
+    }
+}
+
+extension Datadog {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct NodeTypesResponseDataAttributes: Hashable, Sendable, JSON.Coded {
+        public var nodeTypes: [JSON]
+
+        public init(nodeTypes: [JSON]) {
+            self.nodeTypes = nodeTypes
         }
     }
 }

@@ -1,19 +1,20 @@
+public import Byte
 public import Datadog_Calls_1
-import Datadog_Contracts_15
-public import Datadog_Types_19
+import Datadog_Contracts_11
+public import Datadog_Types_14
 
-extension Datadog.Path.V2.ObsPipelines.Pipelines {
-    public struct Validate: Sendable {
+extension Datadog.Path.V2.SecurityMonitoring.Rules {
+    public struct BulkExport: Sendable {
         package let contract: DatadogContracts.API
     }
 }
 
-extension Datadog.Path.V2.ObsPipelines.Pipelines {
-    public var validate: Datadog.Path.V2.ObsPipelines.Pipelines.Validate { .init(contract: contract) }
+extension Datadog.Path.V2.SecurityMonitoring.Rules {
+    public var bulkExport: Datadog.Path.V2.SecurityMonitoring.Rules.BulkExport { .init(contract: contract) }
 }
 
-extension Datadog.Path.V2.ObsPipelines.Pipelines.Validate {
-    public func callAsFunction(data: Datadog.ObservabilityPipelineSpecData) async throws(Datadog.Failure) -> Datadog.ValidationResponse {
-        try await self.contract.v2.obsPipelines.pipelines.validate(DatadogContracts15.V2.ObsPipelines.Pipelines.Validate.RequestValues.CallAsFunction(data: data))
+extension Datadog.Path.V2.SecurityMonitoring.Rules.BulkExport {
+    public func callAsFunction(data: Datadog.SecurityMonitoringRuleBulkExportData) async throws(Datadog.Failure) -> [Byte] {
+        try await self.contract.v2.securityMonitoring.rules.bulkExport(DatadogContracts11.V2.SecurityMonitoring.Rules.BulkExport.RequestValues.CallAsFunction(data: data))
     }
 }

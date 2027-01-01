@@ -1,18 +1,18 @@
 public import Datadog_Calls_1
-import Datadog_Contracts_15
-public import Datadog_Types_21
+import Datadog_Contracts_10
+public import Datadog_Types_23
 
-extension Datadog.Path.V2.ModelLabApi {
-    public struct Project: Sendable {
+extension Datadog.Path.V2.Security {
+    public struct RemediationGroup: Sendable {
         package let contract: DatadogContracts.API
-        package let projectId: Int64
+        package let remediationGroupId: String
     }
 }
 
-extension Datadog.Path.V2.ModelLabApi {
-    public func project(_ projectId: Int64) -> Datadog.Path.V2.ModelLabApi.Project { .init(contract: contract, projectId: projectId) }
+extension Datadog.Path.V2.Security {
+    public func remediationGroup(_ remediationGroupId: String) -> Datadog.Path.V2.Security.RemediationGroup { .init(contract: contract, remediationGroupId: remediationGroupId) }
 }
 
-extension Datadog.Path.V2.ModelLabApi.Project {
-    public func get() async throws(Datadog.Failure) -> Datadog.ModelLabProjectResponse { try await self.contract.v2.modelLabApi.projects.get(projectId: self.projectId) }
+extension Datadog.Path.V2.Security.RemediationGroup {
+    public func get() async throws(Datadog.Failure) -> Datadog.GetRemediationGroupResponse { try await self.contract.v2.security.remediationGroups.get(remediationGroupId: self.remediationGroupId) }
 }

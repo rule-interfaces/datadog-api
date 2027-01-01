@@ -1,36 +1,30 @@
-public import Coder
 public import Datadog_Calls_1
-import Datadog_Contracts_9
-public import Datadog_Types_20
-public import IETF_RFC_9562
+import Datadog_Contracts_5
+public import Datadog_Types_23
+public import Datadog_Types_24
 
-extension Datadog.Path.V2.FeatureFlags {
-    public struct ExposureSchedule: Sendable {
+extension Datadog.Path.V2.IntegrationInterfaces.NebiusCloud {
+    public struct Account: Sendable {
         package let contract: DatadogContracts.API
-        package let exposureScheduleId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>
+        package let accountId: String
     }
 }
 
-extension Datadog.Path.V2.FeatureFlags {
-    public func exposureSchedule(_ exposureScheduleId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>) -> Datadog.Path.V2.FeatureFlags.ExposureSchedule {
-        .init(contract: contract, exposureScheduleId: exposureScheduleId)
-    }
+extension Datadog.Path.V2.IntegrationInterfaces.NebiusCloud {
+    public func account(_ accountId: String) -> Datadog.Path.V2.IntegrationInterfaces.NebiusCloud.Account { .init(contract: contract, accountId: accountId) }
 }
 
-extension Datadog.Path.V2.FeatureFlags.ExposureSchedule {
-    public func pause() async throws(Datadog.Failure) -> Datadog.AllocationExposureScheduleResponse {
-        try await self.contract.v2.featureFlags.exposureSchedules.pause(exposureScheduleId: self.exposureScheduleId)
+extension Datadog.Path.V2.IntegrationInterfaces.NebiusCloud.Account {
+    public func get() async throws(Datadog.Failure) -> Datadog.NebiusCloudIntegrationAccountResponse {
+        try await self.contract.v2.integrationInterfaces.nebiusCloud.accounts.get(accountId: self.accountId)
     }
 
-    public func resume() async throws(Datadog.Failure) -> Datadog.AllocationExposureScheduleResponse {
-        try await self.contract.v2.featureFlags.exposureSchedules.resume(exposureScheduleId: self.exposureScheduleId)
+    public func update(data: Datadog.NebiusCloudIntegrationAccountUpdateData) async throws(Datadog.Failure) -> Datadog.NebiusCloudIntegrationAccountResponse {
+        try await self.contract.v2.integrationInterfaces.nebiusCloud.accounts.update(
+            accountId: self.accountId,
+            DatadogContracts5.V2.IntegrationInterfaces.NebiusCloud.Accounts.Request.Update(data: data)
+        )
     }
 
-    public func start() async throws(Datadog.Failure) -> Datadog.AllocationExposureScheduleResponse {
-        try await self.contract.v2.featureFlags.exposureSchedules.start(exposureScheduleId: self.exposureScheduleId)
-    }
-
-    public func stop() async throws(Datadog.Failure) -> Datadog.AllocationExposureScheduleResponse {
-        try await self.contract.v2.featureFlags.exposureSchedules.stop(exposureScheduleId: self.exposureScheduleId)
-    }
+    public func delete() async throws(Datadog.Failure) { try await self.contract.v2.integrationInterfaces.nebiusCloud.accounts.delete(accountId: self.accountId) }
 }

@@ -4,28 +4,28 @@ public import JSON_Macros
 
 extension Datadog {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct RoutingRuleAddTagsTransformation: Hashable, Sendable, JSON.Coded {
-        public var tags: [String]
-        public let type: Datadog.RoutingRuleAddTagsTransformation.TypeValue
+    public struct OverrideRelationshipsUserData: Hashable, Sendable, JSON.Coded {
+        public var id: String
+        public let type: Datadog.OverrideRelationshipsUserData.TypeValue
 
-        public init(tags: [String]) {
-            self.tags = tags
-            self.type = .addTags
+        public init(id: String) {
+            self.id = id
+            self.type = .users
         }
 
-        private init(tags: [String], type: Datadog.RoutingRuleAddTagsTransformation.TypeValue) {
-            self.tags = tags
+        private init(id: String, type: Datadog.OverrideRelationshipsUserData.TypeValue) {
+            self.id = id
             self.type = type
         }
     }
 }
 
-extension Datadog.RoutingRuleAddTagsTransformation.TypeValue {
+extension Datadog.OverrideRelationshipsUserData.TypeValue {
     public var description: String { rawValue }
 }
 
-extension Datadog.RoutingRuleAddTagsTransformation {
+extension Datadog.OverrideRelationshipsUserData {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case addTags = "add_tags"
+        case users
     }
 }

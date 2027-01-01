@@ -1,6 +1,6 @@
 public import Datadog_Types
 public import Datadog_Types_20
-public import Datadog_Types_23
+public import Datadog_Types_9
 public import HTTP
 public import HTTP_Router_Interface
 public import HTTP_Router_JSON
@@ -9,57 +9,36 @@ public import Interface
 public import JSON
 public import JSON_Macros
 
-extension DatadogContracts1.V2.Security.Findings {
+extension DatadogContracts1.V2 {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct LinearIssues: LinearIssues.Interface, Sendable {
+    public struct AnonymizeUsers: AnonymizeUsers.Interface, Sendable {
         public protocol Interface {
-            func create(_ request: DatadogContracts1.V2.Security.Findings.LinearIssues.Request.Create) async throws(Datadog.Failure) -> Datadog.FindingCaseResponseArray
-            func update(_ request: DatadogContracts1.V2.Security.Findings.LinearIssues.Request.Update) async throws(Datadog.Failure) -> Datadog.FindingCaseResponse
+            func replace(_ request: DatadogContracts1.V2.AnonymizeUsers.Request.Replace) async throws(Datadog.Failure) -> Datadog.AnonymizeUsersResponse
         }
     }
 }
 
-extension DatadogContracts1.V2.Security.Findings.LinearIssues: HTTP.Interface {}
+extension DatadogContracts1.V2.AnonymizeUsers: HTTP.Interface {}
 
-extension DatadogContracts1.V2.Security.Findings.LinearIssues.Create: HTTP.Operation {
+extension DatadogContracts1.V2.AnonymizeUsers.Replace: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
-        .post
-        "api/v2/security/findings/linear_issues"
-        HTTP.Body.json(DatadogContracts1.V2.Security.Findings.LinearIssues.Request.Create.self)
+        .put
+        "api/v2/anonymize_users"
+        HTTP.Body.json(DatadogContracts1.V2.AnonymizeUsers.Request.Replace.self)
     }
 }
 
-extension DatadogContracts1.V2.Security.Findings.LinearIssues.Update: HTTP.Operation {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .patch
-        "api/v2/security/findings/linear_issues"
-        HTTP.Body.json(DatadogContracts1.V2.Security.Findings.LinearIssues.Request.Update.self)
-    }
-}
-
-extension DatadogContracts1.V2.Security.Findings.LinearIssues {
+extension DatadogContracts1.V2.AnonymizeUsers {
     public enum Request {}
 }
 
-extension DatadogContracts1.V2.Security.Findings.LinearIssues.Request {
+extension DatadogContracts1.V2.AnonymizeUsers.Request {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct Create: Hashable, Sendable, JSON.Coded {
-        public var data: [Datadog.CreateLinearIssueRequestData]
+    public struct Replace: Hashable, Sendable, JSON.Coded {
+        public var data: Datadog.AnonymizeUsersRequestData
 
-        public init(data: [Datadog.CreateLinearIssueRequestData]) {
-            self.data = data
-        }
-    }
-}
-
-extension DatadogContracts1.V2.Security.Findings.LinearIssues.Request {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Update: Hashable, Sendable, JSON.Coded {
-        public var data: Datadog.AttachLinearIssueRequestData
-
-        public init(data: Datadog.AttachLinearIssueRequestData) {
+        public init(data: Datadog.AnonymizeUsersRequestData) {
             self.data = data
         }
     }

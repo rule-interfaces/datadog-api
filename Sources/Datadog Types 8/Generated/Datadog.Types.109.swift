@@ -4,22 +4,24 @@ public import JSON_Macros
 
 extension Datadog {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct TeamNotificationRuleAttributesMsTeams: Hashable, Sendable, JSON.Coded {
-        public var connectorName: String?
+    public struct TeamNotificationRuleAttributesServiceNow: Hashable, Sendable, JSON.Coded {
+        public var templates: [String]?
 
-        public init(connectorName: String? = nil) {
-            self.connectorName = connectorName
+        public init(templates: [String]? = nil) {
+            self.templates = templates
         }
     }
 }
 
 extension Datadog {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct TeamNotificationRuleAttributesPagerduty: Hashable, Sendable, JSON.Coded {
-        public var serviceName: String?
+    public struct TeamNotificationRuleAttributesSlack: Hashable, Sendable, JSON.Coded {
+        public var channel: String?
+        public var workspace: String?
 
-        public init(serviceName: String? = nil) {
-            self.serviceName = serviceName
+        public init(channel: String? = nil, workspace: String? = nil) {
+            self.channel = channel
+            self.workspace = workspace
         }
     }
 }

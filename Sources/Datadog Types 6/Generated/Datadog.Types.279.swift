@@ -1,34 +1,31 @@
-public import Coder
 public import Datadog_Types_1
-public import IETF_RFC_9562
 public import JSON
-import JSON_IETF_RFC_9562
 public import JSON_Macros
 
 extension Datadog {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct OrgRelationshipData: Hashable, Sendable, JSON.Coded {
-        public var id: Coder::Coder.Text<IETF.RFC.`9562`.UUID>
-        public let type: Datadog.OrgRelationshipData.TypeValue
+    public struct RoutingRuleRelationshipsPolicyData: Hashable, Sendable, JSON.Coded {
+        public var id: String
+        public let type: Datadog.RoutingRuleRelationshipsPolicyData.TypeValue
 
-        public init(id: Coder::Coder.Text<IETF.RFC.`9562`.UUID>) {
+        public init(id: String) {
             self.id = id
-            self.type = .orgs
+            self.type = .policies
         }
 
-        private init(id: Coder::Coder.Text<IETF.RFC.`9562`.UUID>, type: Datadog.OrgRelationshipData.TypeValue) {
+        private init(id: String, type: Datadog.RoutingRuleRelationshipsPolicyData.TypeValue) {
             self.id = id
             self.type = type
         }
     }
 }
 
-extension Datadog.OrgRelationshipData.TypeValue {
+extension Datadog.RoutingRuleRelationshipsPolicyData.TypeValue {
     public var description: String { rawValue }
 }
 
-extension Datadog.OrgRelationshipData {
+extension Datadog.RoutingRuleRelationshipsPolicyData {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case orgs
+        case policies
     }
 }

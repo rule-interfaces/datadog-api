@@ -1,7 +1,12 @@
+import Coder_Macros
 public import Datadog_Types
-public import Datadog_Types_13
-public import Datadog_Types_18
+public import Datadog_Types_22
+public import Datadog_Types_24
+public import Form
+public import Form_Macros
 public import HTTP
+import HTTP_Router
+import HTTP_Router_Form
 public import HTTP_Router_Interface
 public import HTTP_Router_JSON
 import IETF_RFC_9110
@@ -9,88 +14,172 @@ public import Interface
 public import JSON
 public import JSON_Macros
 
-extension DatadogContracts13.V2.Integrations.Okta {
+extension DatadogContracts13.V2 {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Accounts: Accounts.Interface, Sendable {
+    public struct Team: Team.Interface, Sendable {
         public protocol Interface {
-            func list() async throws(Datadog.Failure) -> Datadog.OktaAccountsResponse
-            func create(_ request: DatadogContracts13.V2.Integrations.Okta.Accounts.Request.Create) async throws(Datadog.Failure) -> Datadog.OktaAccountResponse
-            func get(accountId: String) async throws(Datadog.Failure) -> Datadog.OktaAccountResponse
-            func update(accountId: String, _ request: DatadogContracts13.V2.Integrations.Okta.Accounts.Request.Update) async throws(Datadog.Failure) -> Datadog.OktaAccountResponse
-            func delete(accountId: String) async throws(Datadog.Failure)
+            var connections: DatadogContracts13.V2.Team.Connections { get }
+            var sync: DatadogContracts13.V2.Team.Sync { get }
+            var links: DatadogContracts13.V2.Team.Links { get }
+            var members: DatadogContracts13.V2.Team.Members { get }
+            var memberships: DatadogContracts13.V2.Team.Memberships { get }
+            var notificationRules: DatadogContracts13.V2.Team.NotificationRules { get }
+            var permissionSettings: DatadogContracts13.V2.Team.PermissionSettings { get }
+            var memberTeams: DatadogContracts13.V2.Team.MemberTeams { get }
+            func list(_ query: DatadogContracts13.V2.Team.Request.ListQuery) async throws(Datadog.Failure) -> Datadog.TeamsResponse
+            func create(_ request: DatadogContracts13.V2.Team.Request.Create) async throws(Datadog.Failure) -> Datadog.TeamResponse
+            func get(teamId: String) async throws(Datadog.Failure) -> Datadog.TeamResponse
+            func update(teamId: String, _ request: DatadogContracts13.V2.Team.Request.Update) async throws(Datadog.Failure) -> Datadog.TeamResponse
+            func delete(teamId: String) async throws(Datadog.Failure)
         }
     }
 }
 
-extension DatadogContracts13.V2.Integrations.Okta.Accounts: HTTP.Interface {}
+extension DatadogContracts13.V2.Team: HTTP.Interface {}
 
-extension DatadogContracts13.V2.Integrations.Okta.Accounts.List: HTTP.Operation {
+extension DatadogContracts13.V2.Team.List: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
-        "api/v2/integrations/okta/accounts"
+        "api/v2/team"
+        HTTP.Query.form(DatadogContracts13.V2.Team.Request.ListQuery.self)
     }
 }
 
-extension DatadogContracts13.V2.Integrations.Okta.Accounts.Create: HTTP.Operation {
+extension DatadogContracts13.V2.Team.Create: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .post
-        "api/v2/integrations/okta/accounts"
-        HTTP.Body.json(DatadogContracts13.V2.Integrations.Okta.Accounts.Request.Create.self)
+        "api/v2/team"
+        HTTP.Body.json(DatadogContracts13.V2.Team.Request.Create.self)
     }
 }
 
-extension DatadogContracts13.V2.Integrations.Okta.Accounts.Get: HTTP.Operation {
+extension DatadogContracts13.V2.Team.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
-        "api/v2/integrations/okta/accounts"
-        \.accountId
+        HTTP.Segments.Except("api/v2/team/connections", "api/v2/team/sync")
+        "api/v2/team"
+        \.teamId
     }
 }
 
-extension DatadogContracts13.V2.Integrations.Okta.Accounts.Update: HTTP.Operation {
+extension DatadogContracts13.V2.Team.Update: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .patch
-        "api/v2/integrations/okta/accounts"
-        \.accountId
-        HTTP.Body.json(DatadogContracts13.V2.Integrations.Okta.Accounts.Request.Update.self)
+        "api/v2/team"
+        \.teamId
+        HTTP.Body.json(DatadogContracts13.V2.Team.Request.Update.self)
     }
 }
 
-extension DatadogContracts13.V2.Integrations.Okta.Accounts.Delete: HTTP.Acknowledged {
+extension DatadogContracts13.V2.Team.Delete: HTTP.Acknowledged {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .delete
-        "api/v2/integrations/okta/accounts"
-        \.accountId
+        HTTP.Segments.Except("api/v2/team/connections")
+        "api/v2/team"
+        \.teamId
     }
 }
 
-extension DatadogContracts13.V2.Integrations.Okta.Accounts {
+extension DatadogContracts13.V2.Team {
     public enum Request {}
 }
 
-extension DatadogContracts13.V2.Integrations.Okta.Accounts.Request {
+extension DatadogContracts13.V2.Team.Request {
+    @Form_Macros::Form(keys: .snake, arrays: .repeated)
+    public struct ListQuery: Hashable, Sendable, Form::Form.Coded {
+        @Named("page[number]")
+        public var pageNumber: Int64?
+        @Named("page[size]")
+        public var pageSize: Int64?
+        public var sort: String?
+        public var include: [DatadogContracts13.V2.Team.Request.ListQuery.Include]?
+        @Named("filter[keyword]")
+        public var filterKeyword: String?
+        @Named("filter[me]")
+        public var filterMe: Bool?
+        @Named("fields[team]")
+        public var fieldsTeam: Datadog.Joined<DatadogContracts13.V2.Team.Request.ListQuery.FieldsTeam>?
+
+        public init(
+            pageNumber: Int64? = nil,
+            pageSize: Int64? = nil,
+            sort: String? = nil,
+            include: [DatadogContracts13.V2.Team.Request.ListQuery.Include]? = nil,
+            filterKeyword: String? = nil,
+            filterMe: Bool? = nil,
+            fieldsTeam: Datadog.Joined<DatadogContracts13.V2.Team.Request.ListQuery.FieldsTeam>? = nil
+        ) {
+            self.pageNumber = pageNumber
+            self.pageSize = pageSize
+            self.sort = sort
+            self.include = include
+            self.filterKeyword = filterKeyword
+            self.filterMe = filterMe
+            self.fieldsTeam = fieldsTeam
+        }
+    }
+}
+
+extension DatadogContracts13.V2.Team.Request {
     @Coded(keys: .snake, nulls: .omitted)
     public struct Create: Hashable, Sendable, JSON.Coded {
-        public var data: Datadog.OktaAccount
+        public var data: Datadog.TeamCreate
 
-        public init(data: Datadog.OktaAccount) {
+        public init(data: Datadog.TeamCreate) {
             self.data = data
         }
     }
 }
 
-extension DatadogContracts13.V2.Integrations.Okta.Accounts.Request {
+extension DatadogContracts13.V2.Team.Request {
     @Coded(keys: .snake, nulls: .omitted)
     public struct Update: Hashable, Sendable, JSON.Coded {
-        public var data: Datadog.OktaAccountUpdateRequestData
+        public var data: Datadog.TeamUpdate
 
-        public init(data: Datadog.OktaAccountUpdateRequestData) {
+        public init(data: Datadog.TeamUpdate) {
             self.data = data
         }
+    }
+}
+
+extension DatadogContracts13.V2.Team.Request.ListQuery.Include {
+    public var description: String { rawValue }
+}
+
+extension DatadogContracts13.V2.Team.Request.ListQuery.FieldsTeam {
+    public var description: String { rawValue }
+}
+
+extension DatadogContracts13.V2.Team.Request.ListQuery {
+    public enum Include: String, Hashable, Sendable, Form::Form.Coded, CustomStringConvertible {
+        case teamLinks = "team_links"
+        case userTeamPermissions = "user_team_permissions"
+    }
+}
+
+extension DatadogContracts13.V2.Team.Request.ListQuery {
+    public enum FieldsTeam: String, Hashable, Sendable, Form::Form.Coded, CustomStringConvertible {
+        case id
+        case name
+        case handle
+        case summary
+        case description
+        case avatar
+        case banner
+        case visibleModules = "visible_modules"
+        case hiddenModules = "hidden_modules"
+        case createdAt = "created_at"
+        case modifiedAt = "modified_at"
+        case userCount = "user_count"
+        case linkCount = "link_count"
+        case teamLinks = "team_links"
+        case userTeamPermissions = "user_team_permissions"
+        case isManaged = "is_managed"
+        case provisionedBy = "provisioned_by"
     }
 }

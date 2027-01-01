@@ -6,7 +6,7 @@ public import JSON_Macros
 
 extension Datadog {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct APITrigger: Hashable, Sendable, JSON.Coded {
+    public struct AgentTrigger: Hashable, Sendable, JSON.Coded {
         @Named("rateLimit")
         public var rateLimit: Datadog.TriggerRateLimit?
 

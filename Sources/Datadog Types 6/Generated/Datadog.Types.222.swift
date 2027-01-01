@@ -4,17 +4,13 @@ public import JSON_Macros
 
 extension Datadog {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ProductCatalogSKUAllotment: Hashable, Sendable, JSON.Coded {
-        public var childSkuCode: String
-        public var hourlyQuantity: Double
-        public var monthlyQuantity: Int64
-        public var parentSkuCode: String
+    public struct QueryEventFilteredUsersRequestDataAttributesEventQueryTimeFrame: Hashable, Sendable, JSON.Coded {
+        public var end: Int64?
+        public var start: Int64?
 
-        public init(childSkuCode: String, hourlyQuantity: Double, monthlyQuantity: Int64, parentSkuCode: String) {
-            self.childSkuCode = childSkuCode
-            self.hourlyQuantity = hourlyQuantity
-            self.monthlyQuantity = monthlyQuantity
-            self.parentSkuCode = parentSkuCode
+        public init(end: Int64? = nil, start: Int64? = nil) {
+            self.end = end
+            self.start = start
         }
     }
 }

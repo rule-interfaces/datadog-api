@@ -1,247 +1,55 @@
-public import Coder
 import Coder_Macros
 public import Datadog_Types
-public import Datadog_Types_11
-public import Datadog_Types_20
-public import Datadog_Types_23
+public import Datadog_Types_18
 public import Form
-import Form_IETF_RFC_4122
 public import Form_Macros
 public import HTTP
+import HTTP_Router
 import HTTP_Router_Form
 public import HTTP_Router_Interface
 public import HTTP_Router_JSON
 import IETF_RFC_9110
-public import IETF_RFC_9562
 public import Interface
-public import JSON
-import JSON_IETF_RFC_9562
-public import JSON_Macros
+import JSON
 
-extension DatadogContracts8.V2.Experiments {
+extension DatadogContracts8.V2.Monitor {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Protocols: Protocols.Interface, Sendable {
+    public struct DowntimeMatches: DowntimeMatches.Interface, Sendable {
         public protocol Interface {
-            func list(_ query: DatadogContracts8.V2.Experiments.Protocols.Request.ListQuery) async throws(Datadog.Failure) -> Datadog.ExperimentsPublicProtocolListResponseArray
-            func create(_ request: DatadogContracts8.V2.Experiments.Protocols.Request.Create) async throws(Datadog.Failure) -> Datadog.ExperimentsPublicProtocolResponse
-            func get(protocolId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>) async throws(Datadog.Failure) -> Datadog.ExperimentsPublicProtocolResponse
-            func replace(
-                protocolId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>,
-                _ query: DatadogContracts8.V2.Experiments.Protocols.Request.ReplaceQuery,
-                _ request: DatadogContracts8.V2.Experiments.Protocols.Request.Replace
-            ) async throws(Datadog.Failure) -> Datadog.ExperimentsPublicProtocolResponse
-            func update(
-                protocolId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>,
-                _ request: DatadogContracts8.V2.Experiments.Protocols.Request.Update
-            ) async throws(Datadog.Failure) -> Datadog.ExperimentsPublicProtocolResponse
-            func delete(protocolId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>, _ query: DatadogContracts8.V2.Experiments.Protocols.Request.DeleteQuery) async throws(Datadog.Failure)
-            func archive(
-                protocolId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>,
-                _ query: DatadogContracts8.V2.Experiments.Protocols.Request.ArchiveQuery
-            ) async throws(Datadog.Failure) -> Datadog.ExperimentsPublicProtocolResponse
-            func publish(protocolId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>) async throws(Datadog.Failure) -> Datadog.ExperimentsPublicProtocolResponse
+            func list(monitorId: Int64, _ query: DatadogContracts8.V2.Monitor.DowntimeMatches.Request.ListQuery) async throws(Datadog.Failure) -> Datadog.MonitorDowntimeMatchResponse
         }
     }
 }
 
-extension DatadogContracts8.V2.Experiments.Protocols: HTTP.Interface {}
+extension DatadogContracts8.V2.Monitor.DowntimeMatches: HTTP.Interface {}
 
-extension DatadogContracts8.V2.Experiments.Protocols.List: HTTP.Operation {
+extension DatadogContracts8.V2.Monitor.DowntimeMatches.List: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
-        "api/v2/experiments/protocols"
-        HTTP.Query.form(DatadogContracts8.V2.Experiments.Protocols.Request.ListQuery.self)
+        HTTP.Segments.Except("api/v2/monitor/notification_rule/{}", "api/v2/monitor/policy/{}", "api/v2/monitor/template/{}")
+        "api/v2/monitor"
+        \.monitorId
+        "downtime_matches"
+        HTTP.Query.form(DatadogContracts8.V2.Monitor.DowntimeMatches.Request.ListQuery.self)
     }
 }
 
-extension DatadogContracts8.V2.Experiments.Protocols.Create: HTTP.Operation {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .post
-        "api/v2/experiments/protocols"
-        HTTP.Body.json(DatadogContracts8.V2.Experiments.Protocols.Request.Create.self)
-    }
-}
-
-extension DatadogContracts8.V2.Experiments.Protocols.Get: HTTP.Operation {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .get
-        "api/v2/experiments/protocols"
-        HTTP.Segment.form(Coder::Coder.Text<IETF.RFC.`9562`.UUID>.self)
-    }
-}
-
-extension DatadogContracts8.V2.Experiments.Protocols.Replace: HTTP.Operation {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .put
-        "api/v2/experiments/protocols"
-        HTTP.Segment.form(Coder::Coder.Text<IETF.RFC.`9562`.UUID>.self)
-        HTTP.Query.form(DatadogContracts8.V2.Experiments.Protocols.Request.ReplaceQuery.self)
-        HTTP.Body.json(DatadogContracts8.V2.Experiments.Protocols.Request.Replace.self)
-    }
-}
-
-extension DatadogContracts8.V2.Experiments.Protocols.Update: HTTP.Operation {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .patch
-        "api/v2/experiments/protocols"
-        HTTP.Segment.form(Coder::Coder.Text<IETF.RFC.`9562`.UUID>.self)
-        HTTP.Body.json(DatadogContracts8.V2.Experiments.Protocols.Request.Update.self)
-    }
-}
-
-extension DatadogContracts8.V2.Experiments.Protocols.Delete: HTTP.Acknowledged {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .delete
-        "api/v2/experiments/protocols"
-        HTTP.Segment.form(Coder::Coder.Text<IETF.RFC.`9562`.UUID>.self)
-        HTTP.Query.form(DatadogContracts8.V2.Experiments.Protocols.Request.DeleteQuery.self)
-    }
-}
-
-extension DatadogContracts8.V2.Experiments.Protocols.Archive: HTTP.Operation {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .post
-        "api/v2/experiments/protocols"
-        HTTP.Segment.form(Coder::Coder.Text<IETF.RFC.`9562`.UUID>.self)
-        "archive"
-        HTTP.Query.form(DatadogContracts8.V2.Experiments.Protocols.Request.ArchiveQuery.self)
-    }
-}
-
-extension DatadogContracts8.V2.Experiments.Protocols.Publish: HTTP.Operation {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .post
-        "api/v2/experiments/protocols"
-        HTTP.Segment.form(Coder::Coder.Text<IETF.RFC.`9562`.UUID>.self)
-        "publish"
-    }
-}
-
-extension DatadogContracts8.V2.Experiments.Protocols {
+extension DatadogContracts8.V2.Monitor.DowntimeMatches {
     public enum Request {}
 }
 
-extension DatadogContracts8.V2.Experiments.Protocols.Request {
+extension DatadogContracts8.V2.Monitor.DowntimeMatches.Request {
     @Form_Macros::Form(keys: .snake, arrays: .repeated)
     public struct ListQuery: Hashable, Sendable, Form::Form.Coded {
-        @Named("filter[status]")
-        public var filterStatus: [DatadogContracts8.V2.Experiments.Protocols.Request.ListQuery.FilterStatus]?
-        @Named("filter[primary_metric_id]")
-        public var filterPrimaryMetricId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
-        @Named("filter[query]")
-        public var filterQuery: String?
-        @Named("filter[subject_type_id]")
-        public var filterSubjectTypeId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
-        @Named("page[limit]")
-        public var pageLimit: Int64?
         @Named("page[offset]")
         public var pageOffset: Int64?
-        public var sort: String?
+        @Named("page[limit]")
+        public var pageLimit: Int64?
 
-        public init(
-            filterStatus: [DatadogContracts8.V2.Experiments.Protocols.Request.ListQuery.FilterStatus]? = nil,
-            filterPrimaryMetricId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil,
-            filterQuery: String? = nil,
-            filterSubjectTypeId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil,
-            pageLimit: Int64? = nil,
-            pageOffset: Int64? = nil,
-            sort: String? = nil
-        ) {
-            self.filterStatus = filterStatus
-            self.filterPrimaryMetricId = filterPrimaryMetricId
-            self.filterQuery = filterQuery
-            self.filterSubjectTypeId = filterSubjectTypeId
-            self.pageLimit = pageLimit
+        public init(pageOffset: Int64? = nil, pageLimit: Int64? = nil) {
             self.pageOffset = pageOffset
-            self.sort = sort
+            self.pageLimit = pageLimit
         }
-    }
-}
-
-extension DatadogContracts8.V2.Experiments.Protocols.Request {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Create: Hashable, Sendable, JSON.Coded {
-        public var data: Datadog.ExperimentsCreateExperimentProtocolRequestData
-
-        public init(data: Datadog.ExperimentsCreateExperimentProtocolRequestData) {
-            self.data = data
-        }
-    }
-}
-
-extension DatadogContracts8.V2.Experiments.Protocols.Request {
-    @Form_Macros::Form(keys: .snake, arrays: .repeated)
-    public struct ReplaceQuery: Hashable, Sendable, Form::Form.Coded {
-        public var expectedUpdatedAt: String?
-
-        public init(expectedUpdatedAt: String? = nil) {
-            self.expectedUpdatedAt = expectedUpdatedAt
-        }
-    }
-}
-
-extension DatadogContracts8.V2.Experiments.Protocols.Request {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Replace: Hashable, Sendable, JSON.Coded {
-        public var data: Datadog.ExperimentsReplaceExperimentProtocolRequestData
-
-        @inline(never)
-        public init(data: Datadog.ExperimentsReplaceExperimentProtocolRequestData) {
-            self.data = data
-        }
-    }
-}
-
-extension DatadogContracts8.V2.Experiments.Protocols.Request {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Update: Hashable, Sendable, JSON.Coded {
-        public var data: Datadog.ExperimentsPatchExperimentProtocolRequestData
-
-        @inline(never)
-        public init(data: Datadog.ExperimentsPatchExperimentProtocolRequestData) {
-            self.data = data
-        }
-    }
-}
-
-extension DatadogContracts8.V2.Experiments.Protocols.Request {
-    @Form_Macros::Form(keys: .snake, arrays: .repeated)
-    public struct DeleteQuery: Hashable, Sendable, Form::Form.Coded {
-        public var expectedUpdatedAt: String?
-
-        public init(expectedUpdatedAt: String? = nil) {
-            self.expectedUpdatedAt = expectedUpdatedAt
-        }
-    }
-}
-
-extension DatadogContracts8.V2.Experiments.Protocols.Request {
-    @Form_Macros::Form(keys: .snake, arrays: .repeated)
-    public struct ArchiveQuery: Hashable, Sendable, Form::Form.Coded {
-        public var expectedUpdatedAt: String?
-
-        public init(expectedUpdatedAt: String? = nil) {
-            self.expectedUpdatedAt = expectedUpdatedAt
-        }
-    }
-}
-
-extension DatadogContracts8.V2.Experiments.Protocols.Request.ListQuery.FilterStatus {
-    public var description: String { rawValue }
-}
-
-extension DatadogContracts8.V2.Experiments.Protocols.Request.ListQuery {
-    public enum FilterStatus: String, Hashable, Sendable, Form::Form.Coded, CustomStringConvertible {
-        case draft = "DRAFT"
-        case published = "PUBLISHED"
-        case archived = "ARCHIVED"
     }
 }

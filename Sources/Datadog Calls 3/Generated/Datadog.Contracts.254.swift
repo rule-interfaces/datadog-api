@@ -1,19 +1,21 @@
 public import Datadog_Calls_1
-import Datadog_Contracts_17
-public import Datadog_Types_24
+public import Datadog_Contracts_11
+public import Datadog_Types_23
 
-extension Datadog.Path.V2.Query {
-    public struct Scalar: Sendable {
+extension Datadog.Path.V2.SensitiveDataScanner {
+    public struct Groups: Sendable {
         package let contract: DatadogContracts.API
     }
 }
 
-extension Datadog.Path.V2.Query {
-    public var scalar: Datadog.Path.V2.Query.Scalar { .init(contract: contract) }
+extension Datadog.Path.V2.SensitiveDataScanner {
+    public var groups: Datadog.Path.V2.SensitiveDataScanner.Groups { .init(contract: contract) }
 }
 
-extension Datadog.Path.V2.Query.Scalar {
-    public func callAsFunction(data: Datadog.ScalarFormulaRequest) async throws(Datadog.Failure) -> Datadog.ScalarFormulaQueryResponse {
-        try await self.contract.v2.query.scalar(DatadogContracts17.V2.Query.Scalar.RequestValues.CallAsFunction(data: data))
+extension Datadog.Path.V2.SensitiveDataScanner.Groups {
+    public func list(
+        filterTarget: DatadogContracts11.V2.SensitiveDataScanner.Groups.Request.ListQuery.FilterTarget
+    ) async throws(Datadog.Failure) -> Datadog.SensitiveDataScannerTargetGroupListResponse {
+        try await self.contract.v2.sensitiveDataScanner.groups.list(DatadogContracts11.V2.SensitiveDataScanner.Groups.Request.ListQuery(filterTarget: filterTarget))
     }
 }

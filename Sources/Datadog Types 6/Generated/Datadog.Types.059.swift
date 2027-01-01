@@ -4,22 +4,13 @@ public import JSON_Macros
 
 extension Datadog {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct RUMConfigCreateAttributes: Hashable, Sendable, JSON.Coded {
-        public var enforcedApplicationTags: Bool
+    public struct RUMArchiveConfigUpsertAttributes: Hashable, Sendable, JSON.Coded {
+        public var enabled: Bool
+        public var retentionDays: Int32?
 
-        public init(enforcedApplicationTags: Bool) {
-            self.enforcedApplicationTags = enforcedApplicationTags
-        }
-    }
-}
-
-extension Datadog {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct RUMConfigUpdateAttributes: Hashable, Sendable, JSON.Coded {
-        public var enforcedApplicationTags: Bool
-
-        public init(enforcedApplicationTags: Bool) {
-            self.enforcedApplicationTags = enforcedApplicationTags
+        public init(enabled: Bool, retentionDays: Int32? = nil) {
+            self.enabled = enabled
+            self.retentionDays = retentionDays
         }
     }
 }

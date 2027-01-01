@@ -1,31 +1,19 @@
+import Coder_Macros
 public import Datadog_Types_1
 public import JSON
 public import JSON_Macros
 
 extension Datadog {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct StatusPageDataRelationshipsLastModifiedByUserData: Hashable, Sendable, JSON.Coded {
-        public var id: String
-        public let type: Datadog.StatusPageDataRelationshipsLastModifiedByUserData.TypeValue
+    public struct SelfServiceTriggerWrapper: Hashable, Sendable, JSON.Coded {
+        @Named("selfServiceTrigger")
+        public var selfServiceTrigger: JSON
+        @Named("startStepNames")
+        public var startStepNames: [String]?
 
-        public init(id: String) {
-            self.id = id
-            self.type = .users
+        public init(selfServiceTrigger: JSON, startStepNames: [String]? = nil) {
+            self.selfServiceTrigger = selfServiceTrigger
+            self.startStepNames = startStepNames
         }
-
-        private init(id: String, type: Datadog.StatusPageDataRelationshipsLastModifiedByUserData.TypeValue) {
-            self.id = id
-            self.type = type
-        }
-    }
-}
-
-extension Datadog.StatusPageDataRelationshipsLastModifiedByUserData.TypeValue {
-    public var description: String { rawValue }
-}
-
-extension Datadog.StatusPageDataRelationshipsLastModifiedByUserData {
-    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case users
     }
 }

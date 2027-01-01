@@ -1,25 +1,27 @@
-import Datadog_Contracts_5
+import Datadog_Contracts_2
 public import Datadog_Types
 public import Datadog_Types_15
-public import Datadog_Types_22
-public import Datadog_Types_24
+public import Datadog_Types_17
+public import Datadog_Types_19
 
-extension Datadog.Path.V2.Ci.TestOptimization.Settings {
-    public struct Policies: Sendable {
+extension Datadog.Path.V2.CloudSecurityManagement {
+    public struct ResourceFilters: Sendable {
         package let contract: DatadogContracts.API
     }
 }
 
-extension Datadog.Path.V2.Ci.TestOptimization.Settings {
-    public var policies: Datadog.Path.V2.Ci.TestOptimization.Settings.Policies { .init(contract: contract) }
+extension Datadog.Path.V2.CloudSecurityManagement {
+    public var resourceFilters: Datadog.Path.V2.CloudSecurityManagement.ResourceFilters { .init(contract: contract) }
 }
 
-extension Datadog.Path.V2.Ci.TestOptimization.Settings.Policies {
-    public func create(data: Datadog.TestOptimizationFlakyTestsManagementPoliciesGetRequestData) async throws(Datadog.Failure) -> Datadog.TestOptimizationFlakyTestsManagementPoliciesResponse {
-        try await self.contract.v2.ci.testOptimization.settings.policies.create(DatadogContracts5.V2.Ci.TestOptimization.Settings.Policies.Request.Create(data: data))
+extension Datadog.Path.V2.CloudSecurityManagement.ResourceFilters {
+    public func get(cloudProvider: String? = nil, accountId: String? = nil, skipCache: Bool? = nil) async throws(Datadog.Failure) -> Datadog.GetResourceEvaluationFiltersResponse {
+        try await self.contract.v2.cloudSecurityManagement.resourceFilters.get(
+            DatadogContracts2.V2.CloudSecurityManagement.ResourceFilters.Request.GetQuery(cloudProvider: cloudProvider, accountId: accountId, skipCache: skipCache)
+        )
     }
 
-    public func update(data: Datadog.TestOptimizationFlakyTestsManagementPoliciesUpdateRequestData) async throws(Datadog.Failure) -> Datadog.TestOptimizationFlakyTestsManagementPoliciesResponse {
-        try await self.contract.v2.ci.testOptimization.settings.policies.update(DatadogContracts5.V2.Ci.TestOptimization.Settings.Policies.Request.Update(data: data))
+    public func replace(data: Datadog.UpdateResourceEvaluationFiltersRequestData) async throws(Datadog.Failure) -> Datadog.UpdateResourceEvaluationFiltersResponse {
+        try await self.contract.v2.cloudSecurityManagement.resourceFilters.replace(DatadogContracts2.V2.CloudSecurityManagement.ResourceFilters.Request.Replace(data: data))
     }
 }

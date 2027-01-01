@@ -1,46 +1,33 @@
+import Coder_Macros
 public import Datadog_Types_1
 public import JSON
 public import JSON_Macros
 
 extension Datadog {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct SensitiveDataScannerGroupTarget: Hashable, Sendable, JSON.Coded {
-        public var type: Datadog.SensitiveDataScannerGroupTarget.TypeValue
+    public struct SensitiveDataScannerGroupItem: Hashable, Sendable, JSON.Coded {
+        @Absent(Datadog.SensitiveDataScannerGroupItem.TypeValue.sensitiveDataScannerGroup)
+        public let type: Datadog.SensitiveDataScannerGroupItem.TypeValue
+        public var id: String?
 
-        public init(type: Datadog.SensitiveDataScannerGroupTarget.TypeValue) {
+        public init(id: String? = nil) {
+            self.id = id
+            self.type = .sensitiveDataScannerGroup
+        }
+
+        private init(type: Datadog.SensitiveDataScannerGroupItem.TypeValue, id: String?) {
             self.type = type
+            self.id = id
         }
     }
 }
 
-extension Datadog.SensitiveDataScannerGroupTarget.TypeValue {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "llm_observability": .llmObservability
-            case "ai_guard": .aiGuard
-            case "code": .code
-            default: .other(rawValue)
-            }
-    }
-
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .llmObservability: "llm_observability"
-        case .aiGuard: "ai_guard"
-        case .code: "code"
-        case .other(let value): value
-        }
-    }
+extension Datadog.SensitiveDataScannerGroupItem.TypeValue {
+    public var description: String { rawValue }
 }
 
-extension Datadog.SensitiveDataScannerGroupTarget {
-    public enum TypeValue: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case llmObservability
-        case aiGuard
-        case code
-        case other(String)
+extension Datadog.SensitiveDataScannerGroupItem {
+    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
+        case sensitiveDataScannerGroup = "sensitive_data_scanner_group"
     }
 }

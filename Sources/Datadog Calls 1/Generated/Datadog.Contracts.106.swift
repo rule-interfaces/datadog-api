@@ -1,23 +1,25 @@
-import Datadog_Contracts_5
+import Datadog_Contracts_1
 public import Datadog_Types
-public import Datadog_Types_20
+public import Datadog_Types_10
 public import Datadog_Types_22
 
-extension Datadog.Path.V2.Cases.Project {
-    public struct Rules: Sendable {
+extension Datadog.Path.V2.Cases {
+    public struct View: Sendable {
         package let contract: DatadogContracts.API
-        package let projectId: String
+        package let viewId: String
     }
 }
 
-extension Datadog.Path.V2.Cases.Project {
-    public var rules: Datadog.Path.V2.Cases.Project.Rules { .init(contract: contract, projectId: projectId) }
+extension Datadog.Path.V2.Cases {
+    public func view(_ viewId: String) -> Datadog.Path.V2.Cases.View { .init(contract: contract, viewId: viewId) }
 }
 
-extension Datadog.Path.V2.Cases.Project.Rules {
-    public func list() async throws(Datadog.Failure) -> Datadog.AutomationRulesResponse { try await self.contract.v2.casesValue.projects.rules.list(projectId: self.projectId) }
+extension Datadog.Path.V2.Cases.View {
+    public func get() async throws(Datadog.Failure) -> Datadog.CaseViewResponse { try await self.contract.v2.casesValue.views.get(viewId: self.viewId) }
 
-    public func create(data: Datadog.AutomationRuleCreate) async throws(Datadog.Failure) -> Datadog.AutomationRuleResponse {
-        try await self.contract.v2.casesValue.projects.rules.create(projectId: self.projectId, DatadogContracts5.V2.CasesValue.Projects.Rules.Request.Create(data: data))
+    public func update(data: Datadog.CaseViewUpdate) async throws(Datadog.Failure) -> Datadog.CaseViewResponse {
+        try await self.contract.v2.casesValue.views.update(viewId: self.viewId, DatadogContracts1.V2.CasesValue.Views.Request.Update(data: data))
     }
+
+    public func delete() async throws(Datadog.Failure) { try await self.contract.v2.casesValue.views.delete(viewId: self.viewId) }
 }

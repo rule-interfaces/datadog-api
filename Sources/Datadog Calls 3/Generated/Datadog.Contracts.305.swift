@@ -1,23 +1,17 @@
 public import Datadog_Calls_1
-import Datadog_Contracts_17
-public import Datadog_Types_20
+import Datadog_Contracts_12
+public import Datadog_Types_23
 
-extension Datadog.Path.V2.RoutingRules {
-    public struct Deletion: Sendable {
+extension Datadog.Path.V2.StaticAnalysis.Codegen {
+    public struct Rulesets: Sendable {
         package let contract: DatadogContracts.API
     }
 }
 
-extension Datadog.Path.V2.RoutingRules {
-    public var deletion: Datadog.Path.V2.RoutingRules.Deletion { .init(contract: contract) }
+extension Datadog.Path.V2.StaticAnalysis.Codegen {
+    public var rulesets: Datadog.Path.V2.StaticAnalysis.Codegen.Rulesets { .init(contract: contract) }
 }
 
-extension Datadog.Path.V2.RoutingRules.Deletion {
-    public func get(slug: String) async throws(Datadog.Failure) -> Datadog.AiGatewayDeletionReviewResponse {
-        try await self.contract.v2.routingRules.deletion.get(DatadogContracts17.V2.RoutingRules.Deletion.Request.GetQuery(slug: slug))
-    }
-
-    public func delete(slug: String, version: String) async throws(Datadog.Failure) {
-        try await self.contract.v2.routingRules.deletion.delete(DatadogContracts17.V2.RoutingRules.Deletion.Request.DeleteQuery(slug: slug, version: version))
-    }
+extension Datadog.Path.V2.StaticAnalysis.Codegen.Rulesets {
+    public func list() async throws(Datadog.Failure) -> Datadog.SastRulesetsResponse { try await self.contract.v2.staticAnalysis.codegen.rulesets.list() }
 }

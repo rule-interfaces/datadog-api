@@ -4,16 +4,16 @@ public import JSON_Macros
 
 extension Datadog {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct OrgConnectionUpdateAttributes: Hashable, Sendable, JSON.Coded {
-        public var connectionTypes: [Datadog.OrgConnectionUpdateAttributes.ConnectionTypes]
+    public struct OrgConnectionCreateAttributes: Hashable, Sendable, JSON.Coded {
+        public var connectionTypes: [Datadog.OrgConnectionCreateAttributes.ConnectionTypes]
 
-        public init(connectionTypes: [Datadog.OrgConnectionUpdateAttributes.ConnectionTypes]) {
+        public init(connectionTypes: [Datadog.OrgConnectionCreateAttributes.ConnectionTypes]) {
             self.connectionTypes = connectionTypes
         }
     }
 }
 
-extension Datadog.OrgConnectionUpdateAttributes.ConnectionTypes {
+extension Datadog.OrgConnectionCreateAttributes.ConnectionTypes {
     public init(rawValue: String) {
         self =
             switch rawValue {
@@ -40,7 +40,7 @@ extension Datadog.OrgConnectionUpdateAttributes.ConnectionTypes {
     }
 }
 
-extension Datadog.OrgConnectionUpdateAttributes {
+extension Datadog.OrgConnectionCreateAttributes {
     public enum ConnectionTypes: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
         case logs
         case metrics

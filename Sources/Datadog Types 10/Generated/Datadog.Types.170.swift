@@ -8,34 +8,34 @@ public import JSON_Macros
 
 extension Datadog {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct DORADeploymentObjectAttributes: Hashable, Sendable, JSON.Coded {
+    public struct DeploymentGateResponseDataAttributes: Hashable, Sendable, JSON.Coded {
+        public var createdAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>
+        public var createdBy: Datadog.DeploymentGateResponseDataAttributesCreatedBy
+        public var dryRun: Bool
+        public var env: String
+        public var identifier: String
         public var service: String
-        public var startedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>
-        public var customTags: [String]?
-        public var env: String?
-        public var finishedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
-        public var git: Datadog.DORAGitInfoResponse?
-        public var team: String?
-        public var version: String?
+        public var updatedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
+        public var updatedBy: Datadog.DeploymentGateResponseDataAttributesUpdatedBy?
 
         public init(
+            createdAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>,
+            createdBy: Datadog.DeploymentGateResponseDataAttributesCreatedBy,
+            dryRun: Bool,
+            env: String,
+            identifier: String,
             service: String,
-            startedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>,
-            customTags: [String]? = nil,
-            env: String? = nil,
-            finishedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
-            git: Datadog.DORAGitInfoResponse? = nil,
-            team: String? = nil,
-            version: String? = nil
+            updatedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
+            updatedBy: Datadog.DeploymentGateResponseDataAttributesUpdatedBy? = nil
         ) {
-            self.service = service
-            self.startedAt = startedAt
-            self.customTags = customTags
+            self.createdAt = createdAt
+            self.createdBy = createdBy
+            self.dryRun = dryRun
             self.env = env
-            self.finishedAt = finishedAt
-            self.git = git
-            self.team = team
-            self.version = version
+            self.identifier = identifier
+            self.service = service
+            self.updatedAt = updatedAt
+            self.updatedBy = updatedBy
         }
     }
 }

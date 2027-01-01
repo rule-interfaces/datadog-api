@@ -1,30 +1,77 @@
+public import Coder
 public import Datadog_Calls_1
-import Datadog_Contracts_17
+public import Datadog_Contracts_12
+public import Datadog_Types_19
 public import Datadog_Types_22
-public import Datadog_Types_24
+public import IETF_RFC_9562
 
-extension Datadog.Path.V2.RemoteConfig.Products.Asm.Waf {
-    public struct ExclusionFilter: Sendable {
+extension Datadog.Path.V2 {
+    public struct Sourcemaps: Sendable {
         package let contract: DatadogContracts.API
-        package let exclusionFilterId: String
     }
 }
 
-extension Datadog.Path.V2.RemoteConfig.Products.Asm.Waf {
-    public func exclusionFilter(_ exclusionFilterId: String) -> Datadog.Path.V2.RemoteConfig.Products.Asm.Waf.ExclusionFilter { .init(contract: contract, exclusionFilterId: exclusionFilterId) }
+extension Datadog.Path.V2 {
+    public var sourcemaps: Datadog.Path.V2.Sourcemaps { .init(contract: contract) }
 }
 
-extension Datadog.Path.V2.RemoteConfig.Products.Asm.Waf.ExclusionFilter {
-    public func get() async throws(Datadog.Failure) -> Datadog.ApplicationSecurityWafExclusionFilterResponse {
-        try await self.contract.v2.remoteConfig.products.asm.waf.exclusionFilters.get(exclusionFilterId: self.exclusionFilterId)
+extension Datadog.Path.V2.Sourcemaps {
+    public func get(
+        debugId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil,
+        filename: String? = nil,
+        service: String? = nil,
+        version: String? = nil
+    ) async throws(Datadog.Failure) -> Datadog.SourcemapFileResponse {
+        try await self.contract.v2.sourcemaps.get(DatadogContracts12.V2.Sourcemaps.Request.GetQuery(debugId: debugId, filename: filename, service: service, version: version))
     }
 
-    public func replace(data: Datadog.ApplicationSecurityWafExclusionFilterUpdateData) async throws(Datadog.Failure) -> Datadog.ApplicationSecurityWafExclusionFilterResponse {
-        try await self.contract.v2.remoteConfig.products.asm.waf.exclusionFilters.replace(
-            exclusionFilterId: self.exclusionFilterId,
-            DatadogContracts17.V2.RemoteConfig.Products.Asm.Waf.ExclusionFilters.Request.Replace(data: data)
+    public func delete(
+        mapkind: DatadogContracts12.V2.Sourcemaps.Request.DeleteQuery.Mapkind,
+        dryRun: Bool,
+        symbolType: DatadogContracts12.V2.Sourcemaps.Request.DeleteQuery.SymbolType? = nil,
+        filterService: [String]? = nil,
+        filterVersion: [String]? = nil,
+        filterVariant: [String]? = nil,
+        filterId: [String]? = nil,
+        filterBuildId: [String]? = nil,
+        filterUuid: [String]? = nil,
+        filterPlatform: [String]? = nil,
+        filterBuildNumber: [String]? = nil,
+        filterBundleName: [String]? = nil,
+        filterArch: [String]? = nil,
+        filterSymbolSource: [String]? = nil,
+        filterOrigin: [String]? = nil,
+        filterOriginVersion: [String]? = nil,
+        filterFilename: String? = nil,
+        filterDebugId: String? = nil,
+        filterGnuBuildId: String? = nil,
+        filterGoBuildId: String? = nil,
+        filterFileHash: String? = nil
+    ) async throws(Datadog.Failure) -> Datadog.SourcemapsResponse {
+        try await self.contract.v2.sourcemaps.delete(
+            DatadogContracts12.V2.Sourcemaps.Request.DeleteQuery(
+                mapkind: mapkind,
+                dryRun: dryRun,
+                symbolType: symbolType,
+                filterService: filterService,
+                filterVersion: filterVersion,
+                filterVariant: filterVariant,
+                filterId: filterId,
+                filterBuildId: filterBuildId,
+                filterUuid: filterUuid,
+                filterPlatform: filterPlatform,
+                filterBuildNumber: filterBuildNumber,
+                filterBundleName: filterBundleName,
+                filterArch: filterArch,
+                filterSymbolSource: filterSymbolSource,
+                filterOrigin: filterOrigin,
+                filterOriginVersion: filterOriginVersion,
+                filterFilename: filterFilename,
+                filterDebugId: filterDebugId,
+                filterGnuBuildId: filterGnuBuildId,
+                filterGoBuildId: filterGoBuildId,
+                filterFileHash: filterFileHash
+            )
         )
     }
-
-    public func delete() async throws(Datadog.Failure) { try await self.contract.v2.remoteConfig.products.asm.waf.exclusionFilters.delete(exclusionFilterId: self.exclusionFilterId) }
 }

@@ -2,13 +2,13 @@ public import HTTP
 public import HTTP_Router_Interface
 public import Interface
 
-extension DatadogContracts1.V2.Security {
+extension DatadogContracts1.V2.Agenthealth {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct CodeSecurity: CodeSecurity.Interface, Sendable {
+    public struct Hosts: Hosts.Interface, Sendable {
         public protocol Interface {
-            var iacCustomRules: DatadogContracts1.V2.Security.CodeSecurity.IacCustomRules { get }
+            var issues: DatadogContracts1.V2.Agenthealth.Hosts.Issues { get }
         }
     }
 }
 
-extension DatadogContracts1.V2.Security.CodeSecurity: HTTP.Interface {}
+extension DatadogContracts1.V2.Agenthealth.Hosts: HTTP.Interface {}

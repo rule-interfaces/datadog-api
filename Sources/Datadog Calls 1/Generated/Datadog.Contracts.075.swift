@@ -1,23 +1,22 @@
 public import Coder
-import Datadog_Contracts_4
+import Datadog_Contracts_1
 public import Datadog_Types
-public import Datadog_Types_18
-public import Datadog_Types_19
+public import Datadog_Types_17
 public import IETF_RFC_9562
 
 extension Datadog.Path.V2.AppBuilder.App {
-    public struct Deployment: Sendable {
+    public struct Versions: Sendable {
         package let contract: DatadogContracts.API
         package let appId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>
     }
 }
 
 extension Datadog.Path.V2.AppBuilder.App {
-    public var deployment: Datadog.Path.V2.AppBuilder.App.Deployment { .init(contract: contract, appId: appId) }
+    public var versions: Datadog.Path.V2.AppBuilder.App.Versions { .init(contract: contract, appId: appId) }
 }
 
-extension Datadog.Path.V2.AppBuilder.App.Deployment {
-    public func create() async throws(Datadog.Failure) -> Datadog.PublishAppResponse { try await self.contract.v2.appBuilder.apps.deployment.create(appId: self.appId) }
-
-    public func delete() async throws(Datadog.Failure) -> Datadog.UnpublishAppResponse { try await self.contract.v2.appBuilder.apps.deployment.delete(appId: self.appId) }
+extension Datadog.Path.V2.AppBuilder.App.Versions {
+    public func list(limit: Int64? = nil, page: Int64? = nil) async throws(Datadog.Failure) -> Datadog.ListAppVersionsResponse {
+        try await self.contract.v2.appBuilder.apps.versions.list(appId: self.appId, DatadogContracts1.V2.AppBuilder.Apps.Versions.Request.ListQuery(limit: limit, page: page))
+    }
 }

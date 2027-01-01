@@ -4,31 +4,34 @@ public import JSON_Macros
 
 extension Datadog {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct SeverityModifierRuleShiftAction: Hashable, Sendable, JSON.Coded {
-        public var severityDelta: Datadog.SeverityModifierRuleShiftAction.SeverityDelta
-        public let type: Datadog.SeverityModifierRuleShiftAction.TypeValue
+    public struct SeverityModifierRuleSetAction: Hashable, Sendable, JSON.Coded {
+        public var severity: Datadog.SeverityModifierRuleSetAction.Severity
+        public let type: Datadog.SeverityModifierRuleSetAction.TypeValue
         public var description: String?
 
-        public init(severityDelta: Datadog.SeverityModifierRuleShiftAction.SeverityDelta, description: String? = nil) {
-            self.severityDelta = severityDelta
+        public init(severity: Datadog.SeverityModifierRuleSetAction.Severity, description: String? = nil) {
+            self.severity = severity
             self.description = description
-            self.type = .shift
+            self.type = .set
         }
 
-        private init(severityDelta: Datadog.SeverityModifierRuleShiftAction.SeverityDelta, type: Datadog.SeverityModifierRuleShiftAction.TypeValue, description: String?) {
-            self.severityDelta = severityDelta
+        private init(severity: Datadog.SeverityModifierRuleSetAction.Severity, type: Datadog.SeverityModifierRuleSetAction.TypeValue, description: String?) {
+            self.severity = severity
             self.type = type
             self.description = description
         }
     }
 }
 
-extension Datadog.SeverityModifierRuleShiftAction.SeverityDelta {
+extension Datadog.SeverityModifierRuleSetAction.Severity {
     public init(rawValue: String) {
         self =
             switch rawValue {
-            case "up_one": .upOne
-            case "down_one": .downOne
+            case "info_none": .infoNone
+            case "low": .low
+            case "medium": .medium
+            case "high": .high
+            case "critical": .critical
             default: .other(rawValue)
             }
     }
@@ -37,27 +40,33 @@ extension Datadog.SeverityModifierRuleShiftAction.SeverityDelta {
 
     public var description: String {
         switch self {
-        case .upOne: "up_one"
-        case .downOne: "down_one"
+        case .infoNone: "info_none"
+        case .low: "low"
+        case .medium: "medium"
+        case .high: "high"
+        case .critical: "critical"
         case .other(let value): value
         }
     }
 }
 
-extension Datadog.SeverityModifierRuleShiftAction.TypeValue {
+extension Datadog.SeverityModifierRuleSetAction.TypeValue {
     public var description: String { rawValue }
 }
 
-extension Datadog.SeverityModifierRuleShiftAction {
-    public enum SeverityDelta: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case upOne
-        case downOne
+extension Datadog.SeverityModifierRuleSetAction {
+    public enum Severity: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case infoNone
+        case low
+        case medium
+        case high
+        case critical
         case other(String)
     }
 }
 
-extension Datadog.SeverityModifierRuleShiftAction {
+extension Datadog.SeverityModifierRuleSetAction {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case shift
+        case set
     }
 }

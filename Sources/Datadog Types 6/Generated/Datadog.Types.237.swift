@@ -4,13 +4,17 @@ public import JSON_Macros
 
 extension Datadog {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct RUMTimeseriesColumns: Hashable, Sendable, JSON.Coded {
-        public var timestamps: [String]
-        public var values: [String: [Double]]
+    public struct RUMOperationUser: Hashable, Sendable, JSON.Coded {
+        public var email: String?
+        public var handle: String?
+        public var name: String?
+        public var uuid: String?
 
-        public init(timestamps: [String], values: [String: [Double]]) {
-            self.timestamps = timestamps
-            self.values = values
+        public init(email: String? = nil, handle: String? = nil, name: String? = nil, uuid: String? = nil) {
+            self.email = email
+            self.handle = handle
+            self.name = name
+            self.uuid = uuid
         }
     }
 }

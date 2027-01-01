@@ -1,23 +1,26 @@
 public import Datadog_Calls_1
-import Datadog_Contracts_13
-public import Datadog_Types_12
+public import Datadog_Calls_2
+import Datadog_Contracts_10
+public import Datadog_Types_13
+public import Datadog_Types_23
 
-extension Datadog.Path.V2.LlmObs.V1.AnnotationQueue.Interactions {
-    public struct Delete: Sendable {
+extension Datadog.Path.V2.Rum {
+    public struct Application: Sendable {
         package let contract: DatadogContracts.API
-        package let queueId: String
+        package let id: String
     }
 }
 
-extension Datadog.Path.V2.LlmObs.V1.AnnotationQueue.Interactions {
-    public var delete: Datadog.Path.V2.LlmObs.V1.AnnotationQueue.Interactions.Delete { .init(contract: contract, queueId: queueId) }
+extension Datadog.Path.V2.Rum {
+    public func application(_ id: String) -> Datadog.Path.V2.Rum.Application { .init(contract: contract, id: id) }
 }
 
-extension Datadog.Path.V2.LlmObs.V1.AnnotationQueue.Interactions.Delete {
-    public func callAsFunction(data: Datadog.LLMObsDeleteAnnotationQueueInteractionsDataRequest) async throws(Datadog.Failure) {
-        try await self.contract.v2.llmObs.v1.annotationQueues.interactions.delete(
-            queueId: self.queueId,
-            DatadogContracts13.V2.LlmObs.V1.AnnotationQueues.Interactions.Delete.RequestValues.CallAsFunction(data: data)
-        )
+extension Datadog.Path.V2.Rum.Application {
+    public func get() async throws(Datadog.Failure) -> Datadog.RUMApplicationResponse { try await self.contract.v2.rum.applications.get(id: self.id) }
+
+    public func update(data: Datadog.RUMApplicationUpdate) async throws(Datadog.Failure) -> Datadog.RUMApplicationResponse {
+        try await self.contract.v2.rum.applications.update(id: self.id, DatadogContracts10.V2.Rum.Applications.Request.Update(data: data))
     }
+
+    public func delete() async throws(Datadog.Failure) { try await self.contract.v2.rum.applications.delete(id: self.id) }
 }

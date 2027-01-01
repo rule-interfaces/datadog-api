@@ -1,28 +1,29 @@
 public import Datadog_Types_1
 public import JSON
-public import JSON_Macros
 
 extension Datadog {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct SyntheticsAssertionMCPRespectsSpecification: Hashable, Sendable, JSON.Coded {
-        public let type: Datadog.SyntheticsAssertionMCPRespectsSpecification.TypeValue
-
-        public init() {
-            self.type = .mcpRespectsSpecification
-        }
-
-        private init(type: Datadog.SyntheticsAssertionMCPRespectsSpecification.TypeValue) {
-            self.type = type
-        }
+    public enum SyntheticsTestRequestDNSServerPort: Hashable, Sendable, JSON.Coded {
+        indirect case integer(Int64)
+        indirect case text(String)
+        case other(JSON)
     }
 }
 
-extension Datadog.SyntheticsAssertionMCPRespectsSpecification.TypeValue {
-    public var description: String { rawValue }
-}
-
-extension Datadog.SyntheticsAssertionMCPRespectsSpecification {
-    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case mcpRespectsSpecification
+extension Datadog.SyntheticsTestRequestDNSServerPort {
+    public static var coder: Datadog.Alternatives<Self> {
+        .init(
+            read: { (json: JSON) throws(JSON.Error) in
+                if json.isNumber { return .integer(try Int64.coder.parse(json: json)) }
+                if json.isString { return .text(try String.coder.parse(json: json)) }
+                return .other(json)
+            },
+            write: { (value: Self) throws(JSON.Error) in
+                switch value {
+                case .integer(let value): try Int64.coder.json(value)
+                case .text(let value): try String.coder.json(value)
+                case .other(let value): value
+                }
+            }
+        )
     }
 }

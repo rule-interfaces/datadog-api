@@ -1,54 +1,67 @@
 public import Datadog_Types
-public import Datadog_Types_11
-public import Datadog_Types_17
+public import Datadog_Types_23
+public import Form
+public import Form_Macros
 public import HTTP
+import HTTP_Router_Form
 public import HTTP_Router_Interface
 public import HTTP_Router_JSON
 import IETF_RFC_9110
 public import Interface
-public import JSON
-public import JSON_Macros
+import JSON
 
-extension DatadogContracts9.V2.Governance {
+extension DatadogContracts9.V2 {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct NotificationSettings: NotificationSettings.Interface, Sendable {
+    public struct PrunedTrace: PrunedTrace.Interface, Sendable {
         public protocol Interface {
-            func get() async throws(Datadog.Failure) -> Datadog.GovernanceNotificationSettingsResponse
-            func update(_ request: DatadogContracts9.V2.Governance.NotificationSettings.Request.Update) async throws(Datadog.Failure) -> Datadog.GovernanceNotificationSettingsResponse
+            func get(traceId: String, _ query: DatadogContracts9.V2.PrunedTrace.Request.GetQuery) async throws(Datadog.Failure) -> Datadog.PrunedTraceResponse
         }
     }
 }
 
-extension DatadogContracts9.V2.Governance.NotificationSettings: HTTP.Interface {}
+extension DatadogContracts9.V2.PrunedTrace: HTTP.Interface {}
 
-extension DatadogContracts9.V2.Governance.NotificationSettings.Get: HTTP.Operation {
+extension DatadogContracts9.V2.PrunedTrace.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
-        "api/v2/governance/notification_settings"
+        "api/v2/pruned_trace"
+        \.traceId
+        HTTP.Query.form(DatadogContracts9.V2.PrunedTrace.Request.GetQuery.self)
     }
 }
 
-extension DatadogContracts9.V2.Governance.NotificationSettings.Update: HTTP.Operation {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .patch
-        "api/v2/governance/notification_settings"
-        HTTP.Body.json(DatadogContracts9.V2.Governance.NotificationSettings.Request.Update.self)
-    }
-}
-
-extension DatadogContracts9.V2.Governance.NotificationSettings {
+extension DatadogContracts9.V2.PrunedTrace {
     public enum Request {}
 }
 
-extension DatadogContracts9.V2.Governance.NotificationSettings.Request {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Update: Hashable, Sendable, JSON.Coded {
-        public var data: Datadog.GovernanceNotificationSettingsUpdateData
+extension DatadogContracts9.V2.PrunedTrace.Request {
+    @Form_Macros::Form(keys: .snake, arrays: .repeated)
+    public struct GetQuery: Hashable, Sendable, Form::Form.Coded {
+        public var expandSpanId: Int64?
+        public var timeHint: Int32?
+        public var forceSource: String?
+        public var includePath: [String]?
+        public var tagInclude: [String]?
+        public var tagExclude: [String]?
+        public var onlyServiceEntrySpans: Bool?
 
-        public init(data: Datadog.GovernanceNotificationSettingsUpdateData) {
-            self.data = data
+        public init(
+            expandSpanId: Int64? = nil,
+            timeHint: Int32? = nil,
+            forceSource: String? = nil,
+            includePath: [String]? = nil,
+            tagInclude: [String]? = nil,
+            tagExclude: [String]? = nil,
+            onlyServiceEntrySpans: Bool? = nil
+        ) {
+            self.expandSpanId = expandSpanId
+            self.timeHint = timeHint
+            self.forceSource = forceSource
+            self.includePath = includePath
+            self.tagInclude = tagInclude
+            self.tagExclude = tagExclude
+            self.onlyServiceEntrySpans = onlyServiceEntrySpans
         }
     }
 }

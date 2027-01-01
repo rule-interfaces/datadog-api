@@ -4,15 +4,15 @@ public import JSON_Macros
 
 extension Datadog {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct IncidentNotificationRuleArrayMetaPage: Hashable, Sendable, JSON.Coded {
-        public var nextOffset: Int64?
-        public var offset: Int64?
-        public var size: Int64?
+    public struct IncidentImpactFieldChoice: Hashable, Sendable, JSON.Coded {
+        public var displayName: String
+        public var value: String
+        public var description: String?
 
-        public init(nextOffset: Int64? = nil, offset: Int64? = nil, size: Int64? = nil) {
-            self.nextOffset = nextOffset
-            self.offset = offset
-            self.size = size
+        public init(displayName: String, value: String, description: String? = nil) {
+            self.displayName = displayName
+            self.value = value
+            self.description = description
         }
     }
 }

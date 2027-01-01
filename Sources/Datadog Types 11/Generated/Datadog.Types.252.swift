@@ -5,51 +5,31 @@ public import JSON_Macros
 
 extension Datadog {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct FunnelComparisonDuration: Hashable, Sendable, JSON.Coded {
-        public var type: Datadog.FunnelComparisonDuration.TypeValue
-        public var customTimeframe: Datadog.FunnelComparisonCustomTimeframe?
+    public struct FunnelQuery: Hashable, Sendable, JSON.Coded {
+        public let dataSource: Datadog.FunnelQuery.DataSource
+        public var queryString: String
+        public var steps: [Datadog.FunnelStep]
 
-        public init(type: Datadog.FunnelComparisonDuration.TypeValue, customTimeframe: Datadog.FunnelComparisonCustomTimeframe? = nil) {
-            self.type = type
-            self.customTimeframe = customTimeframe
+        public init(queryString: String, steps: [Datadog.FunnelStep]) {
+            self.queryString = queryString
+            self.steps = steps
+            self.dataSource = .rum
+        }
+
+        private init(dataSource: Datadog.FunnelQuery.DataSource, queryString: String, steps: [Datadog.FunnelStep]) {
+            self.dataSource = dataSource
+            self.queryString = queryString
+            self.steps = steps
         }
     }
 }
 
-extension Datadog.FunnelComparisonDuration.TypeValue {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "previous_timeframe": .previousTimeframe
-            case "custom_timeframe": .customTimeframe
-            case "previous_day": .previousDay
-            case "previous_week": .previousWeek
-            case "previous_month": .previousMonth
-            default: .other(rawValue)
-            }
-    }
-
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .previousTimeframe: "previous_timeframe"
-        case .customTimeframe: "custom_timeframe"
-        case .previousDay: "previous_day"
-        case .previousWeek: "previous_week"
-        case .previousMonth: "previous_month"
-        case .other(let value): value
-        }
-    }
+extension Datadog.FunnelQuery.DataSource {
+    public var description: String { rawValue }
 }
 
-extension Datadog.FunnelComparisonDuration {
-    public enum TypeValue: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case previousTimeframe
-        case customTimeframe
-        case previousDay
-        case previousWeek
-        case previousMonth
-        case other(String)
+extension Datadog.FunnelQuery {
+    public enum DataSource: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
+        case rum
     }
 }

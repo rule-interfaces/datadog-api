@@ -1,12 +1,11 @@
 public import Datadog_Calls_1
 
-extension Datadog.Path.V2.LlmObs.V3 {
-    public struct Experiment: Sendable {
+extension Datadog.Path.V2.Scorecard {
+    public struct Scores: Sendable {
         package let contract: DatadogContracts.API
-        package let experimentId: String
     }
 }
 
-extension Datadog.Path.V2.LlmObs.V3 {
-    public func experiment(_ experimentId: String) -> Datadog.Path.V2.LlmObs.V3.Experiment { .init(contract: contract, experimentId: experimentId) }
+extension Datadog.Path.V2.Scorecard {
+    public var scores: Datadog.Path.V2.Scorecard.Scores { .init(contract: contract) }
 }

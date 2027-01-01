@@ -1,77 +1,79 @@
-import Coder_Macros
+public import Coder
 public import Datadog_Types
-public import Form
-public import Form_Macros
+public import Datadog_Types_18
+public import Datadog_Types_21
+import Form_IETF_RFC_4122
 public import HTTP
-import HTTP_Router
 import HTTP_Router_Form
 public import HTTP_Router_Interface
-public import HTTP_Router_Reply
+public import HTTP_Router_JSON
 import IETF_RFC_9110
+public import IETF_RFC_9562
 public import Interface
+public import JSON
+import JSON_IETF_RFC_9562
+public import JSON_Macros
 
-extension DatadogContracts13.V2.LlmObs.V1.Datasets {
+extension DatadogContracts13.V2.Wif.Oidc {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Export: Export.Interface, Sendable {
+    public struct Provider: Provider.Interface, Sendable {
         public protocol Interface {
-            func callAsFunction(
-                projectId: String,
-                datasetId: String,
-                _ query: DatadogContracts13.V2.LlmObs.V1.Datasets.Export.RequestValues.CallAsFunctionQuery
-            ) async throws(Datadog.Failure) -> String
+            func list() async throws(Datadog.Failure) -> Datadog.OIDCCloudAuthProvidersResponse
+            func create(_ request: DatadogContracts13.V2.Wif.Oidc.Provider.Request.Create) async throws(Datadog.Failure) -> Datadog.OIDCCloudAuthProviderResponse
+            func get(providerId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>) async throws(Datadog.Failure) -> Datadog.OIDCCloudAuthProviderResponse
+            func delete(providerId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>) async throws(Datadog.Failure)
         }
     }
 }
 
-extension DatadogContracts13.V2.LlmObs.V1.Datasets.Export: HTTP.Interface {}
+extension DatadogContracts13.V2.Wif.Oidc.Provider: HTTP.Interface {}
 
-extension DatadogContracts13.V2.LlmObs.V1.Datasets.Export.Run: HTTP.Operation {
+extension DatadogContracts13.V2.Wif.Oidc.Provider.List: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
-        HTTP.Segments.Except("api/v2/llm-obs/v1/annotation-queues/{}/annotated-interactions/{}", "api/v2/llm-obs/v1/prompts/{}/versions/{}")
-        "api/v2/llm-obs/v1"
-        \.projectId
-        "datasets"
-        \.datasetId
-        "export"
-        HTTP.Query.form(DatadogContracts13.V2.LlmObs.V1.Datasets.Export.RequestValues.CallAsFunctionQuery.self)
-    }
-
-    public static var reply: HTTP.Reply.Answer<HTTP.Reply.Text, Datadog.Failure.Refusal> {
-        .init(HTTP.Reply.Text(), or: Datadog.Failure.refusal)
+        "api/v2/wif/oidc/provider"
     }
 }
 
-extension DatadogContracts13.V2.LlmObs.V1.Datasets.Export {
-    public enum RequestValues {}
+extension DatadogContracts13.V2.Wif.Oidc.Provider.Create: HTTP.Operation {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .post
+        "api/v2/wif/oidc/provider"
+        HTTP.Body.json(DatadogContracts13.V2.Wif.Oidc.Provider.Request.Create.self)
+    }
 }
 
-extension DatadogContracts13.V2.LlmObs.V1.Datasets.Export.RequestValues {
-    @Form_Macros::Form(keys: .snake, arrays: .repeated)
-    public struct CallAsFunctionQuery: Hashable, Sendable, Form::Form.Coded {
-        @Absent(DatadogContracts13.V2.LlmObs.V1.Datasets.Export.RequestValues.CallAsFunctionQuery.Format.csv)
-        public let format: DatadogContracts13.V2.LlmObs.V1.Datasets.Export.RequestValues.CallAsFunctionQuery.Format
-        public var version: Int64?
+extension DatadogContracts13.V2.Wif.Oidc.Provider.Get: HTTP.Operation {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .get
+        "api/v2/wif/oidc/provider"
+        HTTP.Segment.form(Coder::Coder.Text<IETF.RFC.`9562`.UUID>.self)
+    }
+}
 
-        public init(version: Int64? = nil) {
-            self.version = version
-            self.format = .csv
+extension DatadogContracts13.V2.Wif.Oidc.Provider.Delete: HTTP.Acknowledged {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .delete
+        "api/v2/wif/oidc/provider"
+        HTTP.Segment.form(Coder::Coder.Text<IETF.RFC.`9562`.UUID>.self)
+    }
+}
+
+extension DatadogContracts13.V2.Wif.Oidc.Provider {
+    public enum Request {}
+}
+
+extension DatadogContracts13.V2.Wif.Oidc.Provider.Request {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct Create: Hashable, Sendable, JSON.Coded {
+        public var data: Datadog.OIDCCloudAuthProviderCreateData
+
+        public init(data: Datadog.OIDCCloudAuthProviderCreateData) {
+            self.data = data
         }
-
-        private init(format: DatadogContracts13.V2.LlmObs.V1.Datasets.Export.RequestValues.CallAsFunctionQuery.Format, version: Int64?) {
-            self.format = format
-            self.version = version
-        }
-    }
-}
-
-extension DatadogContracts13.V2.LlmObs.V1.Datasets.Export.RequestValues.CallAsFunctionQuery.Format {
-    public var description: String { rawValue }
-}
-
-extension DatadogContracts13.V2.LlmObs.V1.Datasets.Export.RequestValues.CallAsFunctionQuery {
-    public enum Format: String, Hashable, Sendable, Form::Form.Coded, CustomStringConvertible {
-        case csv
     }
 }

@@ -4,11 +4,28 @@ public import JSON_Macros
 
 extension Datadog {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct SnowflakeTaskHistoryLogsIntegrationDataflowSettingsResponse: Hashable, Sendable, JSON.Coded {
-        public var taskHistoryLogsIntervalMin: Int64?
+    public struct ScheduleTarget: Hashable, Sendable, JSON.Coded {
+        public var id: String
+        public let type: Datadog.ScheduleTarget.TypeValue
 
-        public init(taskHistoryLogsIntervalMin: Int64? = nil) {
-            self.taskHistoryLogsIntervalMin = taskHistoryLogsIntervalMin
+        public init(id: String) {
+            self.id = id
+            self.type = .schedules
         }
+
+        private init(id: String, type: Datadog.ScheduleTarget.TypeValue) {
+            self.id = id
+            self.type = type
+        }
+    }
+}
+
+extension Datadog.ScheduleTarget.TypeValue {
+    public var description: String { rawValue }
+}
+
+extension Datadog.ScheduleTarget {
+    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
+        case schedules
     }
 }

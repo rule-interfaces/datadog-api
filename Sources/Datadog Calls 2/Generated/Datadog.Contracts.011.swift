@@ -1,14 +1,30 @@
-public import Coder
 public import Datadog_Calls_1
-public import IETF_RFC_9562
+import Datadog_Contracts_5
+public import Datadog_Types_16
+public import Datadog_Types_24
 
-extension Datadog.Path.V2.Experiments.Holdout {
-    public struct Runs: Sendable {
+extension Datadog.Path.V2.IntegrationInterfaces.ClaudeCompliance {
+    public struct Account: Sendable {
         package let contract: DatadogContracts.API
-        package let holdoutId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>
+        package let accountId: String
     }
 }
 
-extension Datadog.Path.V2.Experiments.Holdout {
-    public var runs: Datadog.Path.V2.Experiments.Holdout.Runs { .init(contract: contract, holdoutId: holdoutId) }
+extension Datadog.Path.V2.IntegrationInterfaces.ClaudeCompliance {
+    public func account(_ accountId: String) -> Datadog.Path.V2.IntegrationInterfaces.ClaudeCompliance.Account { .init(contract: contract, accountId: accountId) }
+}
+
+extension Datadog.Path.V2.IntegrationInterfaces.ClaudeCompliance.Account {
+    public func get() async throws(Datadog.Failure) -> Datadog.ClaudeComplianceIntegrationAccountResponse {
+        try await self.contract.v2.integrationInterfaces.claudeCompliance.accounts.get(accountId: self.accountId)
+    }
+
+    public func update(data: Datadog.ClaudeComplianceIntegrationAccountUpdateData) async throws(Datadog.Failure) -> Datadog.ClaudeComplianceIntegrationAccountResponse {
+        try await self.contract.v2.integrationInterfaces.claudeCompliance.accounts.update(
+            accountId: self.accountId,
+            DatadogContracts5.V2.IntegrationInterfaces.ClaudeCompliance.Accounts.Request.Update(data: data)
+        )
+    }
+
+    public func delete() async throws(Datadog.Failure) { try await self.contract.v2.integrationInterfaces.claudeCompliance.accounts.delete(accountId: self.accountId) }
 }

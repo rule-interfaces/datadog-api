@@ -1,30 +1,39 @@
 public import Datadog_Calls_1
-import Datadog_Contracts_12
-public import Datadog_Types_15
-public import Datadog_Types_20
+public import Datadog_Contracts_7
+public import Datadog_Types_18
 
-extension Datadog.Path.V2.Integration.Webhooks.Configuration.AuthMethod {
-    public struct AuthMethod: Sendable {
+extension Datadog.Path.V2.Metrics {
+    public struct AgentFilteringRule: Sendable {
         package let contract: DatadogContracts.API
-        package let authMethodId: String
+        package let id: String
     }
 }
 
-extension Datadog.Path.V2.Integration.Webhooks.Configuration.AuthMethod {
-    public func authMethod(_ authMethodId: String) -> Datadog.Path.V2.Integration.Webhooks.Configuration.AuthMethod.AuthMethod { .init(contract: contract, authMethodId: authMethodId) }
+extension Datadog.Path.V2.Metrics {
+    public func agentFilteringRule(_ id: String) -> Datadog.Path.V2.Metrics.AgentFilteringRule { .init(contract: contract, id: id) }
 }
 
-extension Datadog.Path.V2.Integration.Webhooks.Configuration.AuthMethod.AuthMethod {
-    public func get() async throws(Datadog.Failure) -> Datadog.WebhooksOAuth2ClientCredentialsResponse {
-        try await self.contract.v2.integration.webhooks.configuration.authMethod.oauth2ClientCredentials.get(authMethodId: self.authMethodId)
-    }
-
-    public func update(data: Datadog.WebhooksOAuth2ClientCredentialsUpdateData) async throws(Datadog.Failure) -> Datadog.WebhooksOAuth2ClientCredentialsResponse {
-        try await self.contract.v2.integration.webhooks.configuration.authMethod.oauth2ClientCredentials.update(
-            authMethodId: self.authMethodId,
-            DatadogContracts12.V2.Integration.Webhooks.Configuration.AuthMethod.Oauth2ClientCredentials.Request.Update(data: data)
+extension Datadog.Path.V2.Metrics.AgentFilteringRule {
+    public func get(
+        pageOffset: Int64? = nil,
+        pageLimit: Int64? = nil,
+        filterSearch: String? = nil,
+        filterType: DatadogContracts7.V2.Metrics.AgentFilteringRules.Request.GetQuery.FilterType? = nil,
+        sort: String? = nil
+    ) async throws(Datadog.Failure) -> Datadog.MetricAgentFilteringRuleResponse {
+        try await self.contract.v2.metrics.agentFilteringRules.get(
+            id: self.id,
+            DatadogContracts7.V2.Metrics.AgentFilteringRules.Request.GetQuery(pageOffset: pageOffset, pageLimit: pageLimit, filterSearch: filterSearch, filterType: filterType, sort: sort)
         )
     }
 
-    public func delete() async throws(Datadog.Failure) { try await self.contract.v2.integration.webhooks.configuration.authMethod.oauth2ClientCredentials.delete(authMethodId: self.authMethodId) }
+    public func replace(data: Datadog.MetricAgentFilteringRuleReplaceData) async throws(Datadog.Failure) -> Datadog.MetricAgentFilteringRuleMutationResponse {
+        try await self.contract.v2.metrics.agentFilteringRules.replace(id: self.id, DatadogContracts7.V2.Metrics.AgentFilteringRules.Request.Replace(data: data))
+    }
+
+    public func update(data: Datadog.MetricAgentFilteringRuleUpdateData) async throws(Datadog.Failure) -> Datadog.MetricAgentFilteringRuleMutationResponse {
+        try await self.contract.v2.metrics.agentFilteringRules.update(id: self.id, DatadogContracts7.V2.Metrics.AgentFilteringRules.Request.Update(data: data))
+    }
+
+    public func delete() async throws(Datadog.Failure) { try await self.contract.v2.metrics.agentFilteringRules.delete(id: self.id) }
 }

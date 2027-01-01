@@ -5,13 +5,15 @@ public import JSON_Macros
 
 extension Datadog {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct CustomFrameworkRequirement: Hashable, Sendable, JSON.Coded {
-        public var controls: [Datadog.CustomFrameworkControl]
-        public var name: String
+    public struct EntityResponseIncludedIncident: Hashable, Sendable, JSON.Coded {
+        public var attributes: Datadog.EntityResponseIncludedRelatedIncidentAttributes?
+        public var id: String?
+        public var type: String?
 
-        public init(controls: [Datadog.CustomFrameworkControl], name: String) {
-            self.controls = controls
-            self.name = name
+        public init(attributes: Datadog.EntityResponseIncludedRelatedIncidentAttributes? = nil, id: String? = nil, type: String? = nil) {
+            self.attributes = attributes
+            self.id = id
+            self.type = type
         }
     }
 }

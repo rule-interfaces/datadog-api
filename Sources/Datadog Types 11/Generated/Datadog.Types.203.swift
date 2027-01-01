@@ -1,54 +1,54 @@
 public import Coder
 public import Datadog_Types_1
 public import Datadog_Types_3
-public import IETF_RFC_3339
 public import IETF_RFC_9562
 public import JSON
-import JSON_IETF_RFC_3339
 import JSON_IETF_RFC_9562
 public import JSON_Macros
 
 extension Datadog {
-    @Coded(keys: .snake)
-    public struct ExperimentsBanditPolicyV2: Hashable, Sendable, JSON.Coded {
-        public var appliedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>
-        public var configVersion: Int64
-        public var id: Coder::Coder.Text<IETF.RFC.`9562`.UUID>
-        public var kind: Datadog.ExperimentsBanditPolicyV2.Kind
-        public var policyNumber: Int64
-        public var reason: Datadog.ExperimentsBanditPolicyV2.Reason
-        public var variants: [Datadog.ExperimentsBanditPolicyVariantV2]
-        public var refreshId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct ExperimentsBanditVariantResultV2: Hashable, Sendable, JSON.Coded {
+        public var featureFlagVariantId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>
+        public var matureObservations: Int64
+        public var confidenceInterval: Datadog.ExperimentsBanditNullableConfidenceIntervalV2?
+        public var dataStatus: Datadog.ExperimentsBanditVariantResultV2.DataStatus?
+        public var pointEstimate: Double?
+        public var posteriorUnavailableReason: Datadog.ExperimentsBanditVariantResultV2.PosteriorUnavailableReason?
+        public var probabilityOfBeingOptimal: Double?
+        public var variantKey: String?
 
         public init(
-            appliedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>,
-            configVersion: Int64,
-            id: Coder::Coder.Text<IETF.RFC.`9562`.UUID>,
-            kind: Datadog.ExperimentsBanditPolicyV2.Kind,
-            policyNumber: Int64,
-            reason: Datadog.ExperimentsBanditPolicyV2.Reason,
-            variants: [Datadog.ExperimentsBanditPolicyVariantV2],
-            refreshId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil
+            featureFlagVariantId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>,
+            matureObservations: Int64,
+            confidenceInterval: Datadog.ExperimentsBanditNullableConfidenceIntervalV2? = nil,
+            dataStatus: Datadog.ExperimentsBanditVariantResultV2.DataStatus? = nil,
+            pointEstimate: Double? = nil,
+            posteriorUnavailableReason: Datadog.ExperimentsBanditVariantResultV2.PosteriorUnavailableReason? = nil,
+            probabilityOfBeingOptimal: Double? = nil,
+            variantKey: String? = nil
         ) {
-            self.appliedAt = appliedAt
-            self.configVersion = configVersion
-            self.id = id
-            self.kind = kind
-            self.policyNumber = policyNumber
-            self.reason = reason
-            self.variants = variants
-            self.refreshId = refreshId
+            self.featureFlagVariantId = featureFlagVariantId
+            self.matureObservations = matureObservations
+            self.confidenceInterval = confidenceInterval
+            self.dataStatus = dataStatus
+            self.pointEstimate = pointEstimate
+            self.posteriorUnavailableReason = posteriorUnavailableReason
+            self.probabilityOfBeingOptimal = probabilityOfBeingOptimal
+            self.variantKey = variantKey
         }
     }
 }
 
-extension Datadog.ExperimentsBanditPolicyV2.Kind {
+extension Datadog.ExperimentsBanditVariantResultV2.DataStatus {
     public init(rawValue: String) {
         self =
             switch rawValue {
-            case "WARMUP": .warmup
-            case "ADAPTIVE": .adaptive
-            case "FALLBACK": .fallback
+            case "usable": .usable
+            case "insufficient_data": .insufficientData
+            case "zero_variance": .zeroVariance
+            case "pooled_within_variance": .pooledWithinVariance
+            case "pooled_total_variance": .pooledTotalVariance
             default: .other(rawValue)
             }
     }
@@ -57,23 +57,23 @@ extension Datadog.ExperimentsBanditPolicyV2.Kind {
 
     public var description: String {
         switch self {
-        case .warmup: "WARMUP"
-        case .adaptive: "ADAPTIVE"
-        case .fallback: "FALLBACK"
+        case .usable: "usable"
+        case .insufficientData: "insufficient_data"
+        case .zeroVariance: "zero_variance"
+        case .pooledWithinVariance: "pooled_within_variance"
+        case .pooledTotalVariance: "pooled_total_variance"
         case .other(let value): value
         }
     }
 }
 
-extension Datadog.ExperimentsBanditPolicyV2.Reason {
+extension Datadog.ExperimentsBanditVariantResultV2.PosteriorUnavailableReason {
     public init(rawValue: String) {
         self =
             switch rawValue {
-            case "ACTIVATION": .activation
-            case "REFRESH": .refresh
-            case "ARM_CHANGE": .armChange
-            case "SCHEDULED_END": .scheduledEnd
-            case "STOP": .stop
+            case "no_data": .noData
+            case "insufficient_data": .insufficientData
+            case "zero_variance": .zeroVariance
             default: .other(rawValue)
             }
     }
@@ -82,32 +82,30 @@ extension Datadog.ExperimentsBanditPolicyV2.Reason {
 
     public var description: String {
         switch self {
-        case .activation: "ACTIVATION"
-        case .refresh: "REFRESH"
-        case .armChange: "ARM_CHANGE"
-        case .scheduledEnd: "SCHEDULED_END"
-        case .stop: "STOP"
+        case .noData: "no_data"
+        case .insufficientData: "insufficient_data"
+        case .zeroVariance: "zero_variance"
         case .other(let value): value
         }
     }
 }
 
-extension Datadog.ExperimentsBanditPolicyV2 {
-    public enum Kind: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case warmup
-        case adaptive
-        case fallback
+extension Datadog.ExperimentsBanditVariantResultV2 {
+    public enum DataStatus: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case usable
+        case insufficientData
+        case zeroVariance
+        case pooledWithinVariance
+        case pooledTotalVariance
         case other(String)
     }
 }
 
-extension Datadog.ExperimentsBanditPolicyV2 {
-    public enum Reason: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case activation
-        case refresh
-        case armChange
-        case scheduledEnd
-        case stop
+extension Datadog.ExperimentsBanditVariantResultV2 {
+    public enum PosteriorUnavailableReason: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case noData
+        case insufficientData
+        case zeroVariance
         case other(String)
     }
 }

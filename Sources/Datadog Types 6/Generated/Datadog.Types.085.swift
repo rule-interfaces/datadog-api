@@ -4,24 +4,40 @@ public import JSON_Macros
 
 extension Datadog {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct OrganizationSettingsSaml: Hashable, Sendable, JSON.Coded {
-        public var enabled: Bool?
+    public struct ReferenceTableLogsLookupProcessor: Hashable, Sendable, JSON.Coded {
+        public var lookupEnrichmentTable: String
+        public var source: String
+        public var target: String
+        public let type: Datadog.ReferenceTableLogsLookupProcessor.TypeValue
+        public var isEnabled: Bool?
+        public var name: String?
 
-        public init(enabled: Bool? = nil) {
-            self.enabled = enabled
+        public init(lookupEnrichmentTable: String, source: String, target: String, isEnabled: Bool? = nil, name: String? = nil) {
+            self.lookupEnrichmentTable = lookupEnrichmentTable
+            self.source = source
+            self.target = target
+            self.isEnabled = isEnabled
+            self.name = name
+            self.type = .lookupProcessor
+        }
+
+        private init(lookupEnrichmentTable: String, source: String, target: String, type: Datadog.ReferenceTableLogsLookupProcessor.TypeValue, isEnabled: Bool?, name: String?) {
+            self.lookupEnrichmentTable = lookupEnrichmentTable
+            self.source = source
+            self.target = target
+            self.type = type
+            self.isEnabled = isEnabled
+            self.name = name
         }
     }
 }
 
-extension Datadog {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct OrganizationSettingsSamlAutocreateUsersDomains: Hashable, Sendable, JSON.Coded {
-        public var domains: [String]?
-        public var enabled: Bool?
+extension Datadog.ReferenceTableLogsLookupProcessor.TypeValue {
+    public var description: String { rawValue }
+}
 
-        public init(domains: [String]? = nil, enabled: Bool? = nil) {
-            self.domains = domains
-            self.enabled = enabled
-        }
+extension Datadog.ReferenceTableLogsLookupProcessor {
+    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
+        case lookupProcessor = "lookup-processor"
     }
 }

@@ -1,26 +1,27 @@
-import Datadog_Contracts_6
-public import Datadog_Types
-public import Datadog_Types_20
-public import Datadog_Types_22
-public import Datadog_Types_9
+public import Datadog_Contracts_2
+public import Datadog_Types_24
 
-extension Datadog.Path.V2.Cost.AzureUcConfig {
-    public struct Item: Sendable {
+extension Datadog.Path.V2.Cost.Commitments.OnDemandHotSpots {
+    public struct Scalar: Sendable {
         package let contract: DatadogContracts.API
-        package let cloudAccountId: Int64
     }
 }
 
-extension Datadog.Path.V2.Cost.AzureUcConfig {
-    public func callAsFunction(_ cloudAccountId: Int64) -> Datadog.Path.V2.Cost.AzureUcConfig.Item { .init(contract: contract, cloudAccountId: cloudAccountId) }
+extension Datadog.Path.V2.Cost.Commitments.OnDemandHotSpots {
+    public var scalar: Datadog.Path.V2.Cost.Commitments.OnDemandHotSpots.Scalar { .init(contract: contract) }
 }
 
-extension Datadog.Path.V2.Cost.AzureUcConfig.Item {
-    public func get() async throws(Datadog.Failure) -> Datadog.UCConfigPair { try await self.contract.v2.cost.azureUcConfig.get(cloudAccountId: self.cloudAccountId) }
-
-    public func update(data: Datadog.AzureUCConfigPatchData) async throws(Datadog.Failure) -> Datadog.AzureUCConfigPairsResponse {
-        try await self.contract.v2.cost.azureUcConfig.update(cloudAccountId: self.cloudAccountId, DatadogContracts6.V2.Cost.AzureUcConfig.Request.Update(data: data))
+extension Datadog.Path.V2.Cost.Commitments.OnDemandHotSpots.Scalar {
+    public func get(
+        provider: DatadogContracts2.V2.Cost.Commitments.OnDemandHotSpots.Scalar.Request.GetQuery.Provider,
+        start: Int64,
+        end: Int64,
+        product: String? = nil,
+        productScope: DatadogContracts2.V2.Cost.Commitments.OnDemandHotSpots.Scalar.Request.GetQuery.ProductScope? = nil,
+        filterBy: String? = nil
+    ) async throws(Datadog.Failure) -> Datadog.CommitmentsOnDemandHotspotsScalarResponse {
+        try await self.contract.v2.cost.commitments.onDemandHotSpots.scalar.get(
+            DatadogContracts2.V2.Cost.Commitments.OnDemandHotSpots.Scalar.Request.GetQuery(provider: provider, start: start, end: end, product: product, productScope: productScope, filterBy: filterBy)
+        )
     }
-
-    public func delete() async throws(Datadog.Failure) { try await self.contract.v2.cost.azureUcConfig.delete(cloudAccountId: self.cloudAccountId) }
 }

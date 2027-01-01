@@ -1,22 +1,57 @@
-public import Coder
 public import Datadog_Calls_1
-import Datadog_Contracts_12
-public import Datadog_Types_19
-public import IETF_RFC_9562
+public import Datadog_Contracts_7
+public import Datadog_Types_24
 
-extension Datadog.Path.V2.Integration.Servicenow {
-    public struct AssignmentGroup: Sendable {
+extension Datadog.Path.V2 {
+    public struct Metrics: Sendable {
         package let contract: DatadogContracts.API
-        package let instanceId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>
     }
 }
 
-extension Datadog.Path.V2.Integration.Servicenow {
-    public func assignmentGroup(_ instanceId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>) -> Datadog.Path.V2.Integration.Servicenow.AssignmentGroup { .init(contract: contract, instanceId: instanceId) }
+extension Datadog.Path.V2 {
+    public var metrics: Datadog.Path.V2.Metrics { .init(contract: contract) }
 }
 
-extension Datadog.Path.V2.Integration.Servicenow.AssignmentGroup {
-    public func get() async throws(Datadog.Failure) -> Datadog.ServiceNowAssignmentGroupsResponse {
-        try await self.contract.v2.integration.servicenow.assignmentGroups.get(instanceId: self.instanceId)
+extension Datadog.Path.V2.Metrics {
+    public func list(
+        filterConfigured: Bool? = nil,
+        filterIsConfigurable: Bool? = nil,
+        filterIsCustom: Bool? = nil,
+        filterTagsConfigured: String? = nil,
+        filterMetricType: DatadogContracts7.V2.Metrics.Request.ListQuery.FilterMetricType? = nil,
+        filterIncludePercentiles: Bool? = nil,
+        filterQueried: Bool? = nil,
+        filterQueriedWindowSeconds: Int64? = nil,
+        filterTags: String? = nil,
+        filterRelatedAssets: Bool? = nil,
+        filterMetricsId: String? = nil,
+        filterHistoricalMetrics: Bool? = nil,
+        include: String? = nil,
+        sort: String? = nil,
+        windowSeconds: Int64? = nil,
+        pageSize: Int32? = nil,
+        pageCursor: String? = nil
+    ) async throws(Datadog.Failure) -> Datadog.MetricsAndMetricTagConfigurationsResponse {
+        try await self.contract.v2.metrics.list(
+            DatadogContracts7.V2.Metrics.Request.ListQuery(
+                filterConfigured: filterConfigured,
+                filterIsConfigurable: filterIsConfigurable,
+                filterIsCustom: filterIsCustom,
+                filterTagsConfigured: filterTagsConfigured,
+                filterMetricType: filterMetricType,
+                filterIncludePercentiles: filterIncludePercentiles,
+                filterQueried: filterQueried,
+                filterQueriedWindowSeconds: filterQueriedWindowSeconds,
+                filterTags: filterTags,
+                filterRelatedAssets: filterRelatedAssets,
+                filterMetricsId: filterMetricsId,
+                filterHistoricalMetrics: filterHistoricalMetrics,
+                include: include,
+                sort: sort,
+                windowSeconds: windowSeconds,
+                pageSize: pageSize,
+                pageCursor: pageCursor
+            )
+        )
     }
 }

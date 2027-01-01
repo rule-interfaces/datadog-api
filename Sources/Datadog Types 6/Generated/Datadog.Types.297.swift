@@ -4,28 +4,17 @@ public import JSON_Macros
 
 extension Datadog {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ReportScheduleListResourceRelationshipData: Hashable, Sendable, JSON.Coded {
-        public var id: String
-        public let type: Datadog.ReportScheduleListResourceRelationshipData.TypeValue
+    public struct ReportScheduleIndexTemplateVariable: Hashable, Sendable, JSON.Coded {
+        public var availableValues: [String]?
+        public var defaults: [String]?
+        public var name: String?
+        public var prefix: String?
 
-        public init(id: String) {
-            self.id = id
-            self.type = .resource
+        public init(availableValues: [String]? = nil, defaults: [String]? = nil, name: String? = nil, prefix: String? = nil) {
+            self.availableValues = availableValues
+            self.defaults = defaults
+            self.name = name
+            self.prefix = prefix
         }
-
-        private init(id: String, type: Datadog.ReportScheduleListResourceRelationshipData.TypeValue) {
-            self.id = id
-            self.type = type
-        }
-    }
-}
-
-extension Datadog.ReportScheduleListResourceRelationshipData.TypeValue {
-    public var description: String { rawValue }
-}
-
-extension Datadog.ReportScheduleListResourceRelationshipData {
-    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case resource
     }
 }

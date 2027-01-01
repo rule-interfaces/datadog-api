@@ -1,37 +1,48 @@
-public import Coder
 public import Datadog_Types_1
-public import IETF_RFC_3339
 public import JSON
-import JSON_IETF_RFC_3339
 public import JSON_Macros
 
 extension Datadog {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct IncidentConfigurationDataAttributesResponse: Hashable, Sendable, JSON.Coded {
-        public var createdAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>
-        public var incidentId: String
-        public var modifiedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>
-        public var executeIntegrations: Bool?
-        public var executeNotificationRules: Bool?
-        public var includeInAnalytics: Bool?
-        public var includeInSearch: Bool?
+    public struct IncidentPageTarget: Hashable, Sendable, JSON.Coded {
+        public var identifier: String
+        public var type: Datadog.IncidentPageTarget.TypeValue
 
-        public init(
-            createdAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>,
-            incidentId: String,
-            modifiedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>,
-            executeIntegrations: Bool? = nil,
-            executeNotificationRules: Bool? = nil,
-            includeInAnalytics: Bool? = nil,
-            includeInSearch: Bool? = nil
-        ) {
-            self.createdAt = createdAt
-            self.incidentId = incidentId
-            self.modifiedAt = modifiedAt
-            self.executeIntegrations = executeIntegrations
-            self.executeNotificationRules = executeNotificationRules
-            self.includeInAnalytics = includeInAnalytics
-            self.includeInSearch = includeInSearch
+        public init(identifier: String, type: Datadog.IncidentPageTarget.TypeValue) {
+            self.identifier = identifier
+            self.type = type
         }
+    }
+}
+
+extension Datadog.IncidentPageTarget.TypeValue {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "team_handle": .teamHandle
+            case "team_uuid": .teamUuid
+            case "user_uuid": .userUuid
+            default: .other(rawValue)
+            }
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .teamHandle: "team_handle"
+        case .teamUuid: "team_uuid"
+        case .userUuid: "user_uuid"
+        case .other(let value): value
+        }
+    }
+}
+
+extension Datadog.IncidentPageTarget {
+    public enum TypeValue: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case teamHandle
+        case teamUuid
+        case userUuid
+        case other(String)
     }
 }

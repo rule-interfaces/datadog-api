@@ -1,27 +1,14 @@
-public import Datadog_Types
-public import Datadog_Types_18
 public import HTTP
 public import HTTP_Router_Interface
-public import HTTP_Router_JSON
-import IETF_RFC_9110
 public import Interface
-import JSON
 
-extension DatadogContracts6.V2.Cost {
+extension DatadogContracts6.V2.Integration {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct OciConfig: OciConfig.Interface, Sendable {
+    public struct Slack: Slack.Interface, Sendable {
         public protocol Interface {
-            func list() async throws(Datadog.Failure) -> Datadog.OCIConfigsResponse
+            var userBindings: DatadogContracts6.V2.Integration.Slack.UserBindings { get }
         }
     }
 }
 
-extension DatadogContracts6.V2.Cost.OciConfig: HTTP.Interface {}
-
-extension DatadogContracts6.V2.Cost.OciConfig.List: HTTP.Operation {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .get
-        "api/v2/cost/oci_config"
-    }
-}
+extension DatadogContracts6.V2.Integration.Slack: HTTP.Interface {}

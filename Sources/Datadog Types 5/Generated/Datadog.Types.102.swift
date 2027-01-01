@@ -1,33 +1,33 @@
-public import Coder
 public import Datadog_Types_1
-public import IETF_RFC_3339
 public import JSON
-import JSON_IETF_RFC_3339
 public import JSON_Macros
 
 extension Datadog {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct OrgConnectionAttributes: Hashable, Sendable, JSON.Coded {
-        public var connectionTypes: [Datadog.OrgConnectionAttributes.ConnectionTypes]
-        public var createdAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>
+    public struct MuteRuleAction: Hashable, Sendable, JSON.Coded {
+        public var reason: Datadog.MuteRuleAction.Reason
+        public var expireAt: Int64?
+        public var reasonDescription: String?
 
-        public init(connectionTypes: [Datadog.OrgConnectionAttributes.ConnectionTypes], createdAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>) {
-            self.connectionTypes = connectionTypes
-            self.createdAt = createdAt
+        public init(reason: Datadog.MuteRuleAction.Reason, expireAt: Int64? = nil, reasonDescription: String? = nil) {
+            self.reason = reason
+            self.expireAt = expireAt
+            self.reasonDescription = reasonDescription
         }
     }
 }
 
-extension Datadog.OrgConnectionAttributes.ConnectionTypes {
+extension Datadog.MuteRuleAction.Reason {
     public init(rawValue: String) {
         self =
             switch rawValue {
-            case "logs": .logs
-            case "metrics": .metrics
-            case "audit": .audit
-            case "ci_pipelines": .ciPipelines
-            case "ci_tests": .ciTests
-            default: .other(rawValue)
+            case "duplicate": .duplicate
+            case "false_positive": .falsePositive
+            case "no_fix": .noFix
+            case "other": .other
+            case "pending_fix": .pendingFix
+            case "risk_accepted": .riskAccepted
+            default: .otherValue(rawValue)
             }
     }
 
@@ -35,23 +35,25 @@ extension Datadog.OrgConnectionAttributes.ConnectionTypes {
 
     public var description: String {
         switch self {
-        case .logs: "logs"
-        case .metrics: "metrics"
-        case .audit: "audit"
-        case .ciPipelines: "ci_pipelines"
-        case .ciTests: "ci_tests"
-        case .other(let value): value
+        case .duplicate: "duplicate"
+        case .falsePositive: "false_positive"
+        case .noFix: "no_fix"
+        case .other: "other"
+        case .pendingFix: "pending_fix"
+        case .riskAccepted: "risk_accepted"
+        case .otherValue(let value): value
         }
     }
 }
 
-extension Datadog.OrgConnectionAttributes {
-    public enum ConnectionTypes: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case logs
-        case metrics
-        case audit
-        case ciPipelines
-        case ciTests
-        case other(String)
+extension Datadog.MuteRuleAction {
+    public enum Reason: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case duplicate
+        case falsePositive
+        case noFix
+        case other
+        case pendingFix
+        case riskAccepted
+        case otherValue(String)
     }
 }

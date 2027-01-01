@@ -4,34 +4,75 @@ public import JSON_Macros
 
 extension Datadog {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct WidgetNewFixedSpan: Hashable, Sendable, JSON.Coded {
-        public var from: Int64
-        public var to: Int64
-        public let type: Datadog.WidgetNewFixedSpan.TypeValue
+    public struct WidgetNewLiveSpan: Hashable, Sendable, JSON.Coded {
+        public let type: Datadog.WidgetNewLiveSpan.TypeValue
+        public var unit: Datadog.WidgetNewLiveSpan.Unit
+        public var value: Int64
         public var hideIncompleteCostData: Bool?
 
-        public init(from: Int64, to: Int64, hideIncompleteCostData: Bool? = nil) {
-            self.from = from
-            self.to = to
+        public init(unit: Datadog.WidgetNewLiveSpan.Unit, value: Int64, hideIncompleteCostData: Bool? = nil) {
+            self.unit = unit
+            self.value = value
             self.hideIncompleteCostData = hideIncompleteCostData
-            self.type = .fixed
+            self.type = .live
         }
 
-        private init(from: Int64, to: Int64, type: Datadog.WidgetNewFixedSpan.TypeValue, hideIncompleteCostData: Bool?) {
-            self.from = from
-            self.to = to
+        private init(type: Datadog.WidgetNewLiveSpan.TypeValue, unit: Datadog.WidgetNewLiveSpan.Unit, value: Int64, hideIncompleteCostData: Bool?) {
             self.type = type
+            self.unit = unit
+            self.value = value
             self.hideIncompleteCostData = hideIncompleteCostData
         }
     }
 }
 
-extension Datadog.WidgetNewFixedSpan.TypeValue {
+extension Datadog.WidgetNewLiveSpan.TypeValue {
     public var description: String { rawValue }
 }
 
-extension Datadog.WidgetNewFixedSpan {
+extension Datadog.WidgetNewLiveSpan.Unit {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "minute": .minute
+            case "hour": .hour
+            case "day": .day
+            case "week": .week
+            case "month": .month
+            case "year": .year
+            default: .other(rawValue)
+            }
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .minute: "minute"
+        case .hour: "hour"
+        case .day: "day"
+        case .week: "week"
+        case .month: "month"
+        case .year: "year"
+        case .other(let value): value
+        }
+    }
+}
+
+extension Datadog.WidgetNewLiveSpan {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case fixed
+        case live
+    }
+}
+
+extension Datadog.WidgetNewLiveSpan {
+    public enum Unit: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case minute
+        case hour
+        case day
+        case week
+        case month
+        case year
+        case other(String)
     }
 }

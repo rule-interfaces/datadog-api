@@ -4,24 +4,45 @@ public import JSON_Macros
 
 extension Datadog {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct PatchMaintenanceUpdateRequestDataAttributes: Hashable, Sendable, JSON.Coded {
+    public struct PatchDegradationUpdateRequestDataAttributes: Hashable, Sendable, JSON.Coded {
         public var description: String?
+        public var status: Datadog.PatchDegradationUpdateRequestDataAttributes.Status?
 
-        public init(description: String? = nil) {
+        public init(description: String? = nil, status: Datadog.PatchDegradationUpdateRequestDataAttributes.Status? = nil) {
             self.description = description
+            self.status = status
         }
     }
 }
 
-extension Datadog {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct PatchComponentRequestDataAttributes: Hashable, Sendable, JSON.Coded {
-        public var name: String?
-        public var position: Int64?
+extension Datadog.PatchDegradationUpdateRequestDataAttributes.Status {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "investigating": .investigating
+            case "identified": .identified
+            case "monitoring": .monitoring
+            default: .other(rawValue)
+            }
+    }
 
-        public init(name: String? = nil, position: Int64? = nil) {
-            self.name = name
-            self.position = position
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .investigating: "investigating"
+        case .identified: "identified"
+        case .monitoring: "monitoring"
+        case .other(let value): value
         }
+    }
+}
+
+extension Datadog.PatchDegradationUpdateRequestDataAttributes {
+    public enum Status: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case investigating
+        case identified
+        case monitoring
+        case other(String)
     }
 }

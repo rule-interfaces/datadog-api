@@ -1,20 +1,22 @@
-import Datadog_Contracts_6
+import Datadog_Contracts_2
 public import Datadog_Types
-public import Datadog_Types_21
-public import Datadog_Types_24
+public import Datadog_Types_22
 
-extension Datadog.Path.V2.Cost.Recommendations {
-    public struct Aggregate: Sendable {
+extension Datadog.Path.V2.Cost {
+    public struct BudgetStep: Sendable {
         package let contract: DatadogContracts.API
+        package let budgetId: String
     }
 }
 
-extension Datadog.Path.V2.Cost.Recommendations {
-    public var aggregate: Datadog.Path.V2.Cost.Recommendations.Aggregate { .init(contract: contract) }
+extension Datadog.Path.V2.Cost {
+    public func budget(_ budgetId: String) -> Datadog.Path.V2.Cost.BudgetStep { .init(contract: contract, budgetId: budgetId) }
 }
 
-extension Datadog.Path.V2.Cost.Recommendations.Aggregate {
-    public func callAsFunction(data: Datadog.RecommendationsAggregateRequestData) async throws(Datadog.Failure) -> Datadog.RecommendationsAggregateResponse {
-        try await self.contract.v2.cost.recommendations.aggregate(DatadogContracts6.V2.Cost.Recommendations.Aggregate.RequestValues.CallAsFunction(data: data))
+extension Datadog.Path.V2.Cost.BudgetStep {
+    public func get(actual: Bool? = nil, forecast: Bool? = nil, start: Int64? = nil, end: Int64? = nil) async throws(Datadog.Failure) -> Datadog.BudgetWithEntries {
+        try await self.contract.v2.cost.budget.get(budgetId: self.budgetId, DatadogContracts2.V2.Cost.Budget.Request.GetQuery(actual: actual, forecast: forecast, start: start, end: end))
     }
+
+    public func delete() async throws(Datadog.Failure) { try await self.contract.v2.cost.budget.delete(budgetId: self.budgetId) }
 }

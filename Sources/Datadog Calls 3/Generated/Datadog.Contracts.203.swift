@@ -1,37 +1,35 @@
 public import Datadog_Calls_1
-import Datadog_Contracts_16
-public import Datadog_Types_23
+public import Datadog_Contracts_11
+public import HTTP
+public import HTTP_Router_Reply
 
-extension Datadog.Path.V2 {
-    public struct OrgAuthorizedClients: Sendable {
+extension Datadog.Path.V2.SecurityMonitoring.SecurityAgent {
+    public struct Investigation: Sendable {
         package let contract: DatadogContracts.API
+        package let investigationId: String
     }
 }
 
-extension Datadog.Path.V2 {
-    public var orgAuthorizedClients: Datadog.Path.V2.OrgAuthorizedClients { .init(contract: contract) }
+extension Datadog.Path.V2.SecurityMonitoring.SecurityAgent {
+    public func investigation(_ investigationId: String) -> Datadog.Path.V2.SecurityMonitoring.SecurityAgent.Investigation { .init(contract: contract, investigationId: investigationId) }
 }
 
-extension Datadog.Path.V2.OrgAuthorizedClients {
-    public func list(
-        pageSize: Int64? = nil,
-        pageNumber: Int64? = nil,
-        sort: String? = nil,
-        filter: String? = nil,
-        filterOauth2ClientName: String? = nil,
-        filterDisabled: String? = nil,
-        include: String? = nil
-    ) async throws(Datadog.Failure) -> Datadog.OrgAuthorizedClientsResponse {
-        try await self.contract.v2.orgAuthorizedClients.list(
-            DatadogContracts16.V2.OrgAuthorizedClients.Request.ListQuery(
-                pageSize: pageSize,
-                pageNumber: pageNumber,
-                sort: sort,
-                filter: filter,
-                filterOauth2ClientName: filterOauth2ClientName,
-                filterDisabled: filterDisabled,
-                include: include
-            )
+extension Datadog.Path.V2.SecurityMonitoring.SecurityAgent.Investigation {
+    public func get(
+        fieldsInvestigations: Datadog.Joined<DatadogContracts11.V2.SecurityMonitoring.SecurityAgent.Investigations.Request.GetQuery.FieldsInvestigations>? = nil
+    ) async throws(Datadog.Failure) -> Datadog.SecurityAgentInvestigationResponse {
+        try await self.contract.v2.securityMonitoring.securityAgent.investigations.get(
+            investigationId: self.investigationId,
+            DatadogContracts11.V2.SecurityMonitoring.SecurityAgent.Investigations.Request.GetQuery(fieldsInvestigations: fieldsInvestigations)
+        ).body
+    }
+
+    public func getReply(
+        fieldsInvestigations: Datadog.Joined<DatadogContracts11.V2.SecurityMonitoring.SecurityAgent.Investigations.Request.GetQuery.FieldsInvestigations>? = nil
+    ) async throws(Datadog.Failure) -> HTTP.Reply.Message<DatadogContracts11.V2.SecurityMonitoring.SecurityAgent.Investigations.Reply.GetHeaders, Datadog.SecurityAgentInvestigationResponse> {
+        try await self.contract.v2.securityMonitoring.securityAgent.investigations.get(
+            investigationId: self.investigationId,
+            DatadogContracts11.V2.SecurityMonitoring.SecurityAgent.Investigations.Request.GetQuery(fieldsInvestigations: fieldsInvestigations)
         )
     }
 }

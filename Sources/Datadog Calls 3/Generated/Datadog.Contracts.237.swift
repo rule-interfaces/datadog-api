@@ -1,19 +1,18 @@
 public import Datadog_Calls_1
-import Datadog_Contracts_16
-public import Datadog_Types_23
+import Datadog_Contracts_11
+public import Datadog_Types_19
 
-extension Datadog.Path.V2.ProductAnalytics.Retention {
-    public struct Grid: Sendable {
+extension Datadog.Path.V2.SecurityMonitoring {
+    public struct Signal: Sendable {
         package let contract: DatadogContracts.API
+        package let signalId: String
     }
 }
 
-extension Datadog.Path.V2.ProductAnalytics.Retention {
-    public var grid: Datadog.Path.V2.ProductAnalytics.Retention.Grid { .init(contract: contract) }
+extension Datadog.Path.V2.SecurityMonitoring {
+    public func signal(_ signalId: String) -> Datadog.Path.V2.SecurityMonitoring.Signal { .init(contract: contract, signalId: signalId) }
 }
 
-extension Datadog.Path.V2.ProductAnalytics.Retention.Grid {
-    public func callAsFunction(data: Datadog.ProductAnalyticsRetentionGridRequestData) async throws(Datadog.Failure) -> Datadog.ProductAnalyticsRetentionGridResponse {
-        try await self.contract.v2.productAnalytics.retention.grid(DatadogContracts16.V2.ProductAnalytics.Retention.Grid.RequestValues.CallAsFunction(data: data))
-    }
+extension Datadog.Path.V2.SecurityMonitoring.Signal {
+    public func get() async throws(Datadog.Failure) -> Datadog.SecurityMonitoringSignalResponse { try await self.contract.v2.securityMonitoring.signals.get(signalId: self.signalId) }
 }

@@ -4,19 +4,13 @@ public import JSON_Macros
 
 extension Datadog {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct PowerpackResponseLinks: Hashable, Sendable, JSON.Coded {
-        public var first: String?
-        public var last: String?
-        public var next: String?
-        public var prev: String?
-        public var `self`: String?
+    public struct PersonalAccessTokenUpdateAttributes: Hashable, Sendable, JSON.Coded {
+        public var name: String?
+        public var scopes: [String]?
 
-        public init(first: String? = nil, last: String? = nil, next: String? = nil, prev: String? = nil, self _self: String? = nil) {
-            self.first = first
-            self.last = last
-            self.next = next
-            self.prev = prev
-            self.`self` = _self
+        public init(name: String? = nil, scopes: [String]? = nil) {
+            self.name = name
+            self.scopes = scopes
         }
     }
 }

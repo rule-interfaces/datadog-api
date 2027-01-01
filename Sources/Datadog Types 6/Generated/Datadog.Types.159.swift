@@ -1,68 +1,40 @@
-public import Coder
 public import Datadog_Types_1
-public import IETF_RFC_3339
 public import JSON
-import JSON_IETF_RFC_3339
 public import JSON_Macros
 
 extension Datadog {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct RUMRecoveryCancelResponseAttributes: Hashable, Sendable, JSON.Coded {
-        public var cancelledAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>
-        public var cancelledBy: String
-        public var discoveryStatus: Datadog.RUMRecoveryCancelResponseAttributes.DiscoveryStatus
+    public struct RUMRecoveryBatchCreateAttributes: Hashable, Sendable, JSON.Coded {
+        public var from: Int64
+        public var query: String
+        public let requestType: Datadog.RUMRecoveryBatchCreateAttributes.RequestType
+        public var to: Int64
+        public var estimatedCount: Int64?
 
-        public init(cancelledAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>, cancelledBy: String, discoveryStatus: Datadog.RUMRecoveryCancelResponseAttributes.DiscoveryStatus) {
-            self.cancelledAt = cancelledAt
-            self.cancelledBy = cancelledBy
-            self.discoveryStatus = discoveryStatus
+        public init(from: Int64, query: String, to: Int64, estimatedCount: Int64? = nil) {
+            self.from = from
+            self.query = query
+            self.to = to
+            self.estimatedCount = estimatedCount
+            self.requestType = .batch
+        }
+
+        private init(from: Int64, query: String, requestType: Datadog.RUMRecoveryBatchCreateAttributes.RequestType, to: Int64, estimatedCount: Int64?) {
+            self.from = from
+            self.query = query
+            self.requestType = requestType
+            self.to = to
+            self.estimatedCount = estimatedCount
         }
     }
 }
 
-extension Datadog.RUMRecoveryCancelResponseAttributes.DiscoveryStatus {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "QUEUED": .queued
-            case "PENDING": .pending
-            case "SLICING": .slicing
-            case "DISCOVERED": .discovered
-            case "PROCESSING": .processing
-            case "COMPLETED": .completed
-            case "FAILED": .failed
-            case "CANCELLED": .cancelled
-            default: .other(rawValue)
-            }
-    }
-
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .queued: "QUEUED"
-        case .pending: "PENDING"
-        case .slicing: "SLICING"
-        case .discovered: "DISCOVERED"
-        case .processing: "PROCESSING"
-        case .completed: "COMPLETED"
-        case .failed: "FAILED"
-        case .cancelled: "CANCELLED"
-        case .other(let value): value
-        }
-    }
+extension Datadog.RUMRecoveryBatchCreateAttributes.RequestType {
+    public var description: String { rawValue }
 }
 
-extension Datadog.RUMRecoveryCancelResponseAttributes {
-    public enum DiscoveryStatus: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case queued
-        case pending
-        case slicing
-        case discovered
-        case processing
-        case completed
-        case failed
-        case cancelled
-        case other(String)
+extension Datadog.RUMRecoveryBatchCreateAttributes {
+    public enum RequestType: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
+        case batch
     }
 }

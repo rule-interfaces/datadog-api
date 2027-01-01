@@ -4,16 +4,20 @@ public import JSON_Macros
 
 extension Datadog {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct OpsgenieAccountResponseAttributes: Hashable, Sendable, JSON.Coded {
-        public var region: Datadog.OpsgenieAccountResponseAttributes.Region?
+    public struct OpsgenieServiceResponseAttributes: Hashable, Sendable, JSON.Coded {
+        public var customUrl: String?
+        public var name: String?
+        public var region: Datadog.OpsgenieServiceResponseAttributes.Region?
 
-        public init(region: Datadog.OpsgenieAccountResponseAttributes.Region? = nil) {
+        public init(customUrl: String? = nil, name: String? = nil, region: Datadog.OpsgenieServiceResponseAttributes.Region? = nil) {
+            self.customUrl = customUrl
+            self.name = name
             self.region = region
         }
     }
 }
 
-extension Datadog.OpsgenieAccountResponseAttributes.Region {
+extension Datadog.OpsgenieServiceResponseAttributes.Region {
     public init(rawValue: String) {
         self =
             switch rawValue {
@@ -36,7 +40,7 @@ extension Datadog.OpsgenieAccountResponseAttributes.Region {
     }
 }
 
-extension Datadog.OpsgenieAccountResponseAttributes {
+extension Datadog.OpsgenieServiceResponseAttributes {
     public enum Region: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
         case us
         case eu

@@ -4,18 +4,18 @@ public import JSON_Macros
 
 extension Datadog {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct AiMemoryViolationResultResponseData: Hashable, Sendable, JSON.Coded {
-        public var attributes: Datadog.AiMemoryViolationResultResponseAttributes
+    public struct AiPromptResponseData: Hashable, Sendable, JSON.Coded {
+        public var attributes: Datadog.AiPromptResponseAttributes
         public var id: String
-        public let type: Datadog.AiMemoryViolationResultResponseData.TypeValue
+        public let type: Datadog.AiPromptResponseData.TypeValue
 
-        public init(attributes: Datadog.AiMemoryViolationResultResponseAttributes, id: String) {
+        public init(attributes: Datadog.AiPromptResponseAttributes, id: String) {
             self.attributes = attributes
             self.id = id
-            self.type = .aiMemoryViolationResult
+            self.type = .aiPrompt
         }
 
-        private init(attributes: Datadog.AiMemoryViolationResultResponseAttributes, id: String, type: Datadog.AiMemoryViolationResultResponseData.TypeValue) {
+        private init(attributes: Datadog.AiPromptResponseAttributes, id: String, type: Datadog.AiPromptResponseData.TypeValue) {
             self.attributes = attributes
             self.id = id
             self.type = type
@@ -23,12 +23,12 @@ extension Datadog {
     }
 }
 
-extension Datadog.AiMemoryViolationResultResponseData.TypeValue {
+extension Datadog.AiPromptResponseData.TypeValue {
     public var description: String { rawValue }
 }
 
-extension Datadog.AiMemoryViolationResultResponseData {
+extension Datadog.AiPromptResponseData {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case aiMemoryViolationResult = "ai_memory_violation_result"
+        case aiPrompt = "ai_prompt"
     }
 }

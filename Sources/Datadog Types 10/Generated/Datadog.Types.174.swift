@@ -1,30 +1,37 @@
+import Coder_Macros
 public import Datadog_Types_1
 public import Datadog_Types_2
 public import JSON
+public import JSON_Macros
 
 extension Datadog {
-    public enum DowntimeMonitorIdentifier: Hashable, Sendable, JSON.Coded {
-        indirect case downtimeMonitorIdentifierId(Datadog.DowntimeMonitorIdentifierId)
-        indirect case downtimeMonitorIdentifierTags(Datadog.DowntimeMonitorIdentifierTags)
-        case other(JSON)
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct DowntimeMonitorIncludedItem: Hashable, Sendable, JSON.Coded {
+        @Absent(Datadog.DowntimeMonitorIncludedItem.TypeValue.monitors)
+        public let type: Datadog.DowntimeMonitorIncludedItem.TypeValue
+        public var attributes: Datadog.DowntimeMonitorIncludedAttributes?
+        public var id: Int64?
+
+        public init(attributes: Datadog.DowntimeMonitorIncludedAttributes? = nil, id: Int64? = nil) {
+            self.attributes = attributes
+            self.id = id
+            self.type = .monitors
+        }
+
+        private init(type: Datadog.DowntimeMonitorIncludedItem.TypeValue, attributes: Datadog.DowntimeMonitorIncludedAttributes?, id: Int64?) {
+            self.type = type
+            self.attributes = attributes
+            self.id = id
+        }
     }
 }
 
-extension Datadog.DowntimeMonitorIdentifier {
-    public static var coder: Datadog.Alternatives<Self> {
-        .init(
-            read: { (json: JSON) throws(JSON.Error) in
-                if json.isObject && Datadog.has(json, ["monitor_id"]) { return .downtimeMonitorIdentifierId(try Datadog.DowntimeMonitorIdentifierId.coder.parse(json: json)) }
-                if json.isObject && Datadog.has(json, ["monitor_tags"]) { return .downtimeMonitorIdentifierTags(try Datadog.DowntimeMonitorIdentifierTags.coder.parse(json: json)) }
-                return .other(json)
-            },
-            write: { (value: Self) throws(JSON.Error) in
-                switch value {
-                case .downtimeMonitorIdentifierId(let value): try Datadog.DowntimeMonitorIdentifierId.coder.json(value)
-                case .downtimeMonitorIdentifierTags(let value): try Datadog.DowntimeMonitorIdentifierTags.coder.json(value)
-                case .other(let value): value
-                }
-            }
-        )
+extension Datadog.DowntimeMonitorIncludedItem.TypeValue {
+    public var description: String { rawValue }
+}
+
+extension Datadog.DowntimeMonitorIncludedItem {
+    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
+        case monitors
     }
 }

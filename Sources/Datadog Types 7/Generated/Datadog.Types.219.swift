@@ -4,13 +4,13 @@ public import JSON_Macros
 
 extension Datadog {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct SecurityMonitoringDatasetColumn: Hashable, Sendable, JSON.Coded {
-        public var column: String
-        public var type: String
+    public struct SecurityFilterExclusionFilterResponse: Hashable, Sendable, JSON.Coded {
+        public var name: String?
+        public var query: String?
 
-        public init(column: String, type: String) {
-            self.column = column
-            self.type = type
+        public init(name: String? = nil, query: String? = nil) {
+            self.name = name
+            self.query = query
         }
     }
 }

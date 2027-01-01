@@ -1,18 +1,22 @@
-import Datadog_Contracts_3
+import Datadog_Contracts_1
 public import Datadog_Types
-public import Datadog_Types_22
+public import Datadog_Types_16
+public import Datadog_Types_9
 
-extension Datadog.Path.V2.Agenthealth {
-    public struct Issue: Sendable {
+extension Datadog.Path.V2.AgentlessScanning.Accounts {
+    public struct Aws: Sendable {
         package let contract: DatadogContracts.API
-        package let issueId: String
     }
 }
 
-extension Datadog.Path.V2.Agenthealth {
-    public func issue(_ issueId: String) -> Datadog.Path.V2.Agenthealth.Issue { .init(contract: contract, issueId: issueId) }
+extension Datadog.Path.V2.AgentlessScanning.Accounts {
+    public var aws: Datadog.Path.V2.AgentlessScanning.Accounts.Aws { .init(contract: contract) }
 }
 
-extension Datadog.Path.V2.Agenthealth.Issue {
-    public func get() async throws(Datadog.Failure) -> Datadog.AgentHealthIssueResponse { try await self.contract.v2.agenthealth.issues.get(issueId: self.issueId) }
+extension Datadog.Path.V2.AgentlessScanning.Accounts.Aws {
+    public func list() async throws(Datadog.Failure) -> Datadog.AwsScanOptionsListResponse { try await self.contract.v2.agentlessScanning.accounts.aws.list() }
+
+    public func create(data: Datadog.AwsScanOptionsCreateData) async throws(Datadog.Failure) -> Datadog.AwsScanOptionsResponse {
+        try await self.contract.v2.agentlessScanning.accounts.aws.create(DatadogContracts1.V2.AgentlessScanning.Accounts.Aws.Request.Create(data: data))
+    }
 }

@@ -1,26 +1,17 @@
 public import Datadog_Calls_1
-import Datadog_Contracts_16
-public import Datadog_Types_6
-public import JSON
+import Datadog_Contracts_11
 
-extension Datadog.Path.V2 {
-    public struct Prodlytics: Sendable {
+extension Datadog.Path.V2.SecurityMonitoring.ContentPack {
+    public struct Deactivate: Sendable {
         package let contract: DatadogContracts.API
+        package let contentPackId: String
     }
 }
 
-extension Datadog.Path.V2 {
-    public var prodlytics: Datadog.Path.V2.Prodlytics { .init(contract: contract) }
+extension Datadog.Path.V2.SecurityMonitoring.ContentPack {
+    public var deactivate: Datadog.Path.V2.SecurityMonitoring.ContentPack.Deactivate { .init(contract: contract, contentPackId: contentPackId) }
 }
 
-extension Datadog.Path.V2.Prodlytics {
-    public func create(
-        application: Datadog.ProductAnalyticsServerSideEventItemApplication,
-        event: Datadog.ProductAnalyticsServerSideEventItemEvent,
-        account: Datadog.ProductAnalyticsServerSideEventItemAccount? = nil,
-        session: Datadog.ProductAnalyticsServerSideEventItemSession? = nil,
-        usr: Datadog.ProductAnalyticsServerSideEventItemUsr? = nil
-    ) async throws(Datadog.Failure) -> JSON {
-        try await self.contract.v2.prodlytics.create(DatadogContracts16.V2.Prodlytics.Request.Create(application: application, event: event, account: account, session: session, usr: usr))
-    }
+extension Datadog.Path.V2.SecurityMonitoring.ContentPack.Deactivate {
+    public func replace() async throws(Datadog.Failure) { try await self.contract.v2.securityMonitoring.contentPacks.deactivate.replace(contentPackId: self.contentPackId) }
 }

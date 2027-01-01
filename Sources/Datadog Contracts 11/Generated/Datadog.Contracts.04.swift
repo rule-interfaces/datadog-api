@@ -2,13 +2,13 @@ public import HTTP
 public import HTTP_Router_Interface
 public import Interface
 
-extension DatadogContracts11.V2.IntegrationInterfaces {
+extension DatadogContracts11.V2.SecurityMonitoring.CloudWorkloadSecurity {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct AzureOpenai: AzureOpenai.Interface, Sendable {
+    public struct AgentEvents: AgentEvents.Interface, Sendable {
         public protocol Interface {
-            var accounts: DatadogContracts11.V2.IntegrationInterfaces.AzureOpenai.Accounts { get }
+            var search: DatadogContracts11.V2.SecurityMonitoring.CloudWorkloadSecurity.AgentEvents.Search { get }
         }
     }
 }
 
-extension DatadogContracts11.V2.IntegrationInterfaces.AzureOpenai: HTTP.Interface {}
+extension DatadogContracts11.V2.SecurityMonitoring.CloudWorkloadSecurity.AgentEvents: HTTP.Interface {}

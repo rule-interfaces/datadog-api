@@ -1,19 +1,18 @@
-import Datadog_Contracts_6
+import Datadog_Contracts_2
 public import Datadog_Types
-public import Datadog_Types_10
+public import Datadog_Types_17
 
-extension Datadog.Path.V2.Cost.TagMetadata {
-    public struct Currency: Sendable {
+extension Datadog.Path.V2.Cost.TagDescription {
+    public struct Generate: Sendable {
         package let contract: DatadogContracts.API
+        package let tagKey: String
     }
 }
 
-extension Datadog.Path.V2.Cost.TagMetadata {
-    public var currency: Datadog.Path.V2.Cost.TagMetadata.Currency { .init(contract: contract) }
+extension Datadog.Path.V2.Cost.TagDescription {
+    public var generate: Datadog.Path.V2.Cost.TagDescription.Generate { .init(contract: contract, tagKey: tagKey) }
 }
 
-extension Datadog.Path.V2.Cost.TagMetadata.Currency {
-    public func list(filterMonth: String, filterProvider: String? = nil) async throws(Datadog.Failure) -> Datadog.CostCurrencyResponse {
-        try await self.contract.v2.cost.tagMetadata.currency.list(DatadogContracts6.V2.Cost.TagMetadata.Currency.Request.ListQuery(filterMonth: filterMonth, filterProvider: filterProvider))
-    }
+extension Datadog.Path.V2.Cost.TagDescription.Generate {
+    public func get() async throws(Datadog.Failure) -> Datadog.GenerateCostTagDescriptionResponse { try await self.contract.v2.cost.tagDescriptions.generate.get(tagKey: self.tagKey) }
 }

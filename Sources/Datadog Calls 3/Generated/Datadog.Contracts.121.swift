@@ -1,25 +1,36 @@
 public import Datadog_Calls_1
-import Datadog_Contracts_14
-public import Datadog_Types_20
-public import Datadog_Types_23
+public import Datadog_Contracts_10
 
-extension Datadog.Path.V2.Metrics {
-    public struct DerivedMetric: Sendable {
+extension Datadog.Path.V2.Security.Siem.Entity {
+    public struct Contributors: Sendable {
         package let contract: DatadogContracts.API
-        package let metricName: String
+        package let entityId: String
     }
 }
 
-extension Datadog.Path.V2.Metrics {
-    public func derivedMetric(_ metricName: String) -> Datadog.Path.V2.Metrics.DerivedMetric { .init(contract: contract, metricName: metricName) }
+extension Datadog.Path.V2.Security.Siem.Entity {
+    public var contributors: Datadog.Path.V2.Security.Siem.Entity.Contributors { .init(contract: contract, entityId: entityId) }
 }
 
-extension Datadog.Path.V2.Metrics.DerivedMetric {
-    public func get() async throws(Datadog.Failure) -> Datadog.DerivedMetricResponse { try await self.contract.v2.metrics.derivedMetrics.get(metricName: self.metricName) }
-
-    public func replace(data: Datadog.DerivedMetricCreateData) async throws(Datadog.Failure) -> Datadog.DerivedMetricResponse {
-        try await self.contract.v2.metrics.derivedMetrics.replace(metricName: self.metricName, DatadogContracts14.V2.Metrics.DerivedMetrics.Request.Replace(data: data))
+extension Datadog.Path.V2.Security.Siem.Entity.Contributors {
+    public func get(
+        limit: Int64? = nil,
+        sort: String? = nil,
+        filterType: [DatadogContracts10.V2.Security.Siem.EntityRisks.Contributors.Request.GetQuery.FilterType]? = nil,
+        filterSeverity: [DatadogContracts10.V2.Security.Siem.EntityRisks.Contributors.Request.GetQuery.FilterSeverity]? = nil,
+        filterLogSource: [String]? = nil,
+        filterContributingOnly: Bool? = nil
+    ) async throws(Datadog.Failure) -> Datadog.EntityRiskContributorsResponse {
+        try await self.contract.v2.security.siem.entityRisks.contributors.get(
+            entityId: self.entityId,
+            DatadogContracts10.V2.Security.Siem.EntityRisks.Contributors.Request.GetQuery(
+                limit: limit,
+                sort: sort,
+                filterType: filterType,
+                filterSeverity: filterSeverity,
+                filterLogSource: filterLogSource,
+                filterContributingOnly: filterContributingOnly
+            )
+        )
     }
-
-    public func delete() async throws(Datadog.Failure) { try await self.contract.v2.metrics.derivedMetrics.delete(metricName: self.metricName) }
 }

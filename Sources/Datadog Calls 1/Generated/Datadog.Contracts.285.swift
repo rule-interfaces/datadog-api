@@ -1,23 +1,24 @@
-import Datadog_Contracts_7
+import Datadog_Contracts_3
 public import Datadog_Types
-public import Datadog_Types_20
 public import Datadog_Types_23
+public import Datadog_Types_24
 
-extension Datadog.Path.V2.Dem.Journeys {
-    public struct Variant: Sendable {
+extension Datadog.Path.V2 {
+    public struct Downtime: Sendable {
         package let contract: DatadogContracts.API
-        package let variantId: String
     }
 }
 
-extension Datadog.Path.V2.Dem.Journeys {
-    public func variant(_ variantId: String) -> Datadog.Path.V2.Dem.Journeys.Variant { .init(contract: contract, variantId: variantId) }
+extension Datadog.Path.V2 {
+    public var downtime: Datadog.Path.V2.Downtime { .init(contract: contract) }
 }
 
-extension Datadog.Path.V2.Dem.Journeys.Variant {
-    public func replace(data: Datadog.DemVariantRequestData) async throws(Datadog.Failure) -> Datadog.DemVariantResponse {
-        try await self.contract.v2.dem.journeys.variants.replace(variantId: self.variantId, DatadogContracts7.V2.Dem.Journeys.Variants.Request.Replace(data: data))
+extension Datadog.Path.V2.Downtime {
+    public func list(currentOnly: Bool? = nil, include: String? = nil, pageOffset: Int64? = nil, pageLimit: Int64? = nil) async throws(Datadog.Failure) -> Datadog.ListDowntimesResponse {
+        try await self.contract.v2.downtime.list(DatadogContracts3.V2.Downtime.Request.ListQuery(currentOnly: currentOnly, include: include, pageOffset: pageOffset, pageLimit: pageLimit))
     }
 
-    public func delete() async throws(Datadog.Failure) { try await self.contract.v2.dem.journeys.variants.delete(variantId: self.variantId) }
+    public func create(data: Datadog.DowntimeCreateRequestData) async throws(Datadog.Failure) -> Datadog.DowntimeResponse {
+        try await self.contract.v2.downtime.create(DatadogContracts3.V2.Downtime.Request.Create(data: data))
+    }
 }

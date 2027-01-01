@@ -1,27 +1,25 @@
 public import Datadog_Calls_1
-import Datadog_Contracts_12
-public import Datadog_Types_13
+import Datadog_Contracts_7
 public import Datadog_Types_18
+public import Datadog_Types_21
 
-extension Datadog.Path.V2.Integration.Opsgenie {
-    public struct IntegrationService: Sendable {
+extension Datadog.Path.V2.Logs.Config {
+    public struct Metric: Sendable {
         package let contract: DatadogContracts.API
-        package let integrationServiceId: String
+        package let metricId: String
     }
 }
 
-extension Datadog.Path.V2.Integration.Opsgenie {
-    public func integrationService(_ integrationServiceId: String) -> Datadog.Path.V2.Integration.Opsgenie.IntegrationService { .init(contract: contract, integrationServiceId: integrationServiceId) }
+extension Datadog.Path.V2.Logs.Config {
+    public func metric(_ metricId: String) -> Datadog.Path.V2.Logs.Config.Metric { .init(contract: contract, metricId: metricId) }
 }
 
-extension Datadog.Path.V2.Integration.Opsgenie.IntegrationService {
-    public func get() async throws(Datadog.Failure) -> Datadog.OpsgenieServiceResponse {
-        try await self.contract.v2.integration.opsgenie.services.get(integrationServiceId: self.integrationServiceId)
+extension Datadog.Path.V2.Logs.Config.Metric {
+    public func get() async throws(Datadog.Failure) -> Datadog.LogsMetricResponse { try await self.contract.v2.logs.config.metrics.get(metricId: self.metricId) }
+
+    public func update(data: Datadog.LogsMetricUpdateData) async throws(Datadog.Failure) -> Datadog.LogsMetricResponse {
+        try await self.contract.v2.logs.config.metrics.update(metricId: self.metricId, DatadogContracts7.V2.Logs.Config.Metrics.Request.Update(data: data))
     }
 
-    public func update(data: Datadog.OpsgenieServiceUpdateData) async throws(Datadog.Failure) -> Datadog.OpsgenieServiceResponse {
-        try await self.contract.v2.integration.opsgenie.services.update(integrationServiceId: self.integrationServiceId, DatadogContracts12.V2.Integration.Opsgenie.Services.Request.Update(data: data))
-    }
-
-    public func delete() async throws(Datadog.Failure) { try await self.contract.v2.integration.opsgenie.services.delete(integrationServiceId: self.integrationServiceId) }
+    public func delete() async throws(Datadog.Failure) { try await self.contract.v2.logs.config.metrics.delete(metricId: self.metricId) }
 }

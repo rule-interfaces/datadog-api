@@ -1,101 +1,101 @@
+import Coder_Macros
 public import Datadog_Types
-public import Datadog_Types_19
-public import Datadog_Types_24
+public import Datadog_Types_21
+public import Form
+public import Form_Macros
 public import HTTP
+import HTTP_Router_Form
 public import HTTP_Router_Interface
 public import HTTP_Router_JSON
 import IETF_RFC_9110
 public import Interface
-public import JSON
-public import JSON_Macros
+import JSON
 
-extension DatadogContracts11.V2.IntegrationInterfaces.TemporalCloudOpenmetrics {
+extension DatadogContracts11.V2.SecurityMonitoring.EntityContext {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Accounts: Accounts.Interface, Sendable {
+    public struct RecentlyUpdated: RecentlyUpdated.Interface, Sendable {
         public protocol Interface {
-            func list() async throws(Datadog.Failure) -> Datadog.TemporalCloudOpenMetricsIntegrationAccountsResponse
-            func create(
-                _ request: DatadogContracts11.V2.IntegrationInterfaces.TemporalCloudOpenmetrics.Accounts.Request.Create
-            ) async throws(Datadog.Failure) -> Datadog.TemporalCloudOpenMetricsIntegrationAccountResponse
-            func get(accountId: String) async throws(Datadog.Failure) -> Datadog.TemporalCloudOpenMetricsIntegrationAccountResponse
-            func update(
-                accountId: String,
-                _ request: DatadogContracts11.V2.IntegrationInterfaces.TemporalCloudOpenmetrics.Accounts.Request.Update
-            ) async throws(Datadog.Failure) -> Datadog.TemporalCloudOpenMetricsIntegrationAccountResponse
-            func delete(accountId: String) async throws(Datadog.Failure)
+            func list(_ query: DatadogContracts11.V2.SecurityMonitoring.EntityContext.RecentlyUpdated.Request.ListQuery) async throws(Datadog.Failure) -> Datadog.RecentlyUpdatedEntitiesResponse
         }
     }
 }
 
-extension DatadogContracts11.V2.IntegrationInterfaces.TemporalCloudOpenmetrics.Accounts: HTTP.Interface {}
+extension DatadogContracts11.V2.SecurityMonitoring.EntityContext.RecentlyUpdated: HTTP.Interface {}
 
-extension DatadogContracts11.V2.IntegrationInterfaces.TemporalCloudOpenmetrics.Accounts.List: HTTP.Operation {
+extension DatadogContracts11.V2.SecurityMonitoring.EntityContext.RecentlyUpdated.List: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
-        "api/v2/integration-interfaces/temporal-cloud-openmetrics/accounts"
+        "api/v2/security_monitoring/entity_context/recently_updated"
+        HTTP.Query.form(DatadogContracts11.V2.SecurityMonitoring.EntityContext.RecentlyUpdated.Request.ListQuery.self)
     }
 }
 
-extension DatadogContracts11.V2.IntegrationInterfaces.TemporalCloudOpenmetrics.Accounts.Create: HTTP.Operation {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .post
-        "api/v2/integration-interfaces/temporal-cloud-openmetrics/accounts"
-        HTTP.Body.json(DatadogContracts11.V2.IntegrationInterfaces.TemporalCloudOpenmetrics.Accounts.Request.Create.self)
-    }
-}
-
-extension DatadogContracts11.V2.IntegrationInterfaces.TemporalCloudOpenmetrics.Accounts.Get: HTTP.Operation {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .get
-        "api/v2/integration-interfaces/temporal-cloud-openmetrics/accounts"
-        \.accountId
-    }
-}
-
-extension DatadogContracts11.V2.IntegrationInterfaces.TemporalCloudOpenmetrics.Accounts.Update: HTTP.Operation {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .patch
-        "api/v2/integration-interfaces/temporal-cloud-openmetrics/accounts"
-        \.accountId
-        HTTP.Body.json(DatadogContracts11.V2.IntegrationInterfaces.TemporalCloudOpenmetrics.Accounts.Request.Update.self)
-    }
-}
-
-extension DatadogContracts11.V2.IntegrationInterfaces.TemporalCloudOpenmetrics.Accounts.Delete: HTTP.Acknowledged {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .delete
-        "api/v2/integration-interfaces/temporal-cloud-openmetrics/accounts"
-        \.accountId
-    }
-}
-
-extension DatadogContracts11.V2.IntegrationInterfaces.TemporalCloudOpenmetrics.Accounts {
+extension DatadogContracts11.V2.SecurityMonitoring.EntityContext.RecentlyUpdated {
     public enum Request {}
 }
 
-extension DatadogContracts11.V2.IntegrationInterfaces.TemporalCloudOpenmetrics.Accounts.Request {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Create: Hashable, Sendable, JSON.Coded {
-        public var data: Datadog.TemporalCloudOpenMetricsIntegrationAccountCreateData
+extension DatadogContracts11.V2.SecurityMonitoring.EntityContext.RecentlyUpdated.Request {
+    @Form_Macros::Form(keys: .snake, arrays: .repeated)
+    public struct ListQuery: Hashable, Sendable, Form::Form.Coded {
+        @Absent(DatadogContracts11.V2.SecurityMonitoring.EntityContext.RecentlyUpdated.Request.ListQuery.EntityType.siemEntityIdentity)
+        public let entityType: DatadogContracts11.V2.SecurityMonitoring.EntityContext.RecentlyUpdated.Request.ListQuery.EntityType
+        public var query: String?
+        public var from: String?
+        public var to: String?
+        public var limit: Int64?
+        public var revisions: DatadogContracts11.V2.SecurityMonitoring.EntityContext.RecentlyUpdated.Request.ListQuery.Revisions?
 
-        public init(data: Datadog.TemporalCloudOpenMetricsIntegrationAccountCreateData) {
-            self.data = data
+        public init(
+            query: String? = nil,
+            from: String? = nil,
+            to: String? = nil,
+            limit: Int64? = nil,
+            revisions: DatadogContracts11.V2.SecurityMonitoring.EntityContext.RecentlyUpdated.Request.ListQuery.Revisions? = nil
+        ) {
+            self.query = query
+            self.from = from
+            self.to = to
+            self.limit = limit
+            self.revisions = revisions
+            self.entityType = .siemEntityIdentity
+        }
+
+        private init(
+            entityType: DatadogContracts11.V2.SecurityMonitoring.EntityContext.RecentlyUpdated.Request.ListQuery.EntityType,
+            query: String?,
+            from: String?,
+            to: String?,
+            limit: Int64?,
+            revisions: DatadogContracts11.V2.SecurityMonitoring.EntityContext.RecentlyUpdated.Request.ListQuery.Revisions?
+        ) {
+            self.entityType = entityType
+            self.query = query
+            self.from = from
+            self.to = to
+            self.limit = limit
+            self.revisions = revisions
         }
     }
 }
 
-extension DatadogContracts11.V2.IntegrationInterfaces.TemporalCloudOpenmetrics.Accounts.Request {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Update: Hashable, Sendable, JSON.Coded {
-        public var data: Datadog.TemporalCloudOpenMetricsIntegrationAccountUpdateData
+extension DatadogContracts11.V2.SecurityMonitoring.EntityContext.RecentlyUpdated.Request.ListQuery.EntityType {
+    public var description: String { rawValue }
+}
 
-        public init(data: Datadog.TemporalCloudOpenMetricsIntegrationAccountUpdateData) {
-            self.data = data
-        }
+extension DatadogContracts11.V2.SecurityMonitoring.EntityContext.RecentlyUpdated.Request.ListQuery.Revisions {
+    public var description: String { rawValue }
+}
+
+extension DatadogContracts11.V2.SecurityMonitoring.EntityContext.RecentlyUpdated.Request.ListQuery {
+    public enum EntityType: String, Hashable, Sendable, Form::Form.Coded, CustomStringConvertible {
+        case siemEntityIdentity = "siem_entity_identity"
+    }
+}
+
+extension DatadogContracts11.V2.SecurityMonitoring.EntityContext.RecentlyUpdated.Request.ListQuery {
+    public enum Revisions: String, Hashable, Sendable, Form::Form.Coded, CustomStringConvertible {
+        case latest
+        case all
     }
 }

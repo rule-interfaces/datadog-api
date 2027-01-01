@@ -1,50 +1,14 @@
-public import Datadog_Types
-public import Datadog_Types_17
-public import Form
-public import Form_Macros
 public import HTTP
-import HTTP_Router_Form
 public import HTTP_Router_Interface
-public import HTTP_Router_JSON
-import IETF_RFC_9110
 public import Interface
-import JSON
 
-extension DatadogContracts4.V2.AppBuilder {
+extension DatadogContracts4.V2.Folders {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Blueprints: Blueprints.Interface, Sendable {
+    public struct Relationships: Relationships.Interface, Sendable {
         public protocol Interface {
-            var integrationId: DatadogContracts4.V2.AppBuilder.Blueprints.IntegrationId { get }
-            var slugs: DatadogContracts4.V2.AppBuilder.Blueprints.Slugs { get }
-            func list(_ query: DatadogContracts4.V2.AppBuilder.Blueprints.Request.ListQuery) async throws(Datadog.Failure) -> Datadog.ListBlueprintsResponse
+            var items: DatadogContracts4.V2.Folders.Relationships.Items { get }
         }
     }
 }
 
-extension DatadogContracts4.V2.AppBuilder.Blueprints: HTTP.Interface {}
-
-extension DatadogContracts4.V2.AppBuilder.Blueprints.List: HTTP.Operation {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .get
-        "api/v2/app-builder/blueprints"
-        HTTP.Query.form(DatadogContracts4.V2.AppBuilder.Blueprints.Request.ListQuery.self)
-    }
-}
-
-extension DatadogContracts4.V2.AppBuilder.Blueprints {
-    public enum Request {}
-}
-
-extension DatadogContracts4.V2.AppBuilder.Blueprints.Request {
-    @Form_Macros::Form(keys: .snake, arrays: .repeated)
-    public struct ListQuery: Hashable, Sendable, Form::Form.Coded {
-        public var limit: Int64?
-        public var page: Int64?
-
-        public init(limit: Int64? = nil, page: Int64? = nil) {
-            self.limit = limit
-            self.page = page
-        }
-    }
-}
+extension DatadogContracts4.V2.Folders.Relationships: HTTP.Interface {}

@@ -1,29 +1,24 @@
 public import Datadog_Calls_1
-import Datadog_Contracts_18
-public import Datadog_Types_13
+import Datadog_Contracts_12
+public import Datadog_Types_10
 public import Datadog_Types_23
-public import Datadog_Types_6
 
-extension Datadog.Path.V2.Rum.Analytics {
-    public struct Aggregate: Sendable {
+extension Datadog.Path.V2.StaticAnalysis.Custom.Ruleset {
+    public struct Rules: Sendable {
         package let contract: DatadogContracts.API
+        package let rulesetName: String
     }
 }
 
-extension Datadog.Path.V2.Rum.Analytics {
-    public var aggregate: Datadog.Path.V2.Rum.Analytics.Aggregate { .init(contract: contract) }
+extension Datadog.Path.V2.StaticAnalysis.Custom.Ruleset {
+    public var rules: Datadog.Path.V2.StaticAnalysis.Custom.Ruleset.Rules { .init(contract: contract, rulesetName: rulesetName) }
 }
 
-extension Datadog.Path.V2.Rum.Analytics.Aggregate {
-    public func callAsFunction(
-        compute: [Datadog.RUMCompute]? = nil,
-        filter: Datadog.RUMQueryFilter? = nil,
-        groupBy: [Datadog.RUMGroupBy]? = nil,
-        options: Datadog.RUMQueryOptions? = nil,
-        page: Datadog.RUMQueryPageOptions? = nil
-    ) async throws(Datadog.Failure) -> Datadog.RUMAnalyticsAggregateResponse {
-        try await self.contract.v2.rum.analytics.aggregate(
-            DatadogContracts18.V2.Rum.Analytics.Aggregate.RequestValues.CallAsFunction(compute: compute, filter: filter, groupBy: groupBy, options: options, page: page)
+extension Datadog.Path.V2.StaticAnalysis.Custom.Ruleset.Rules {
+    public func update(authenticationToken: String? = nil, data: Datadog.CustomRuleRequestData? = nil) async throws(Datadog.Failure) -> Datadog.CustomRuleResponse {
+        try await self.contract.v2.staticAnalysis.custom.rulesets.rules.update(
+            rulesetName: self.rulesetName,
+            DatadogContracts12.V2.StaticAnalysis.Custom.Rulesets.Rules.Request.Update(authenticationToken: authenticationToken, data: data)
         )
     }
 }

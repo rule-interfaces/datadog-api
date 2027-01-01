@@ -5,29 +5,23 @@ public import JSON_Macros
 
 extension Datadog {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct SensitiveDataScannerConfiguration: Hashable, Sendable, JSON.Coded {
-        @Absent(Datadog.SensitiveDataScannerConfiguration.TypeValue.sensitiveDataScannerConfiguration)
-        public let type: Datadog.SensitiveDataScannerConfiguration.TypeValue
+    public struct SecurityMonitoringSignalCase: Hashable, Sendable, JSON.Coded {
+        @Named("assigneeId")
+        public var assigneeId: String?
+        @Named("assigneeName")
+        public var assigneeName: String?
         public var id: String?
+        public var key: String?
+        public var status: String?
+        public var title: String?
 
-        public init(id: String? = nil) {
+        public init(assigneeId: String? = nil, assigneeName: String? = nil, id: String? = nil, key: String? = nil, status: String? = nil, title: String? = nil) {
+            self.assigneeId = assigneeId
+            self.assigneeName = assigneeName
             self.id = id
-            self.type = .sensitiveDataScannerConfiguration
+            self.key = key
+            self.status = status
+            self.title = title
         }
-
-        private init(type: Datadog.SensitiveDataScannerConfiguration.TypeValue, id: String?) {
-            self.type = type
-            self.id = id
-        }
-    }
-}
-
-extension Datadog.SensitiveDataScannerConfiguration.TypeValue {
-    public var description: String { rawValue }
-}
-
-extension Datadog.SensitiveDataScannerConfiguration {
-    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case sensitiveDataScannerConfiguration = "sensitive_data_scanner_configuration"
     }
 }

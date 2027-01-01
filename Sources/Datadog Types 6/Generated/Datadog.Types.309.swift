@@ -4,10 +4,10 @@ public import JSON_Macros
 
 extension Datadog {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct SBOMMetadataAuthor: Hashable, Sendable, JSON.Coded {
-        public var name: String?
+    public struct SBOMComponentSupplier: Hashable, Sendable, JSON.Coded {
+        public var name: String
 
-        public init(name: String? = nil) {
+        public init(name: String) {
             self.name = name
         }
     }

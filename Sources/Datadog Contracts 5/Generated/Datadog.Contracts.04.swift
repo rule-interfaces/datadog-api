@@ -1,82 +1,75 @@
+public import Coder
 public import Datadog_Types
-public import Datadog_Types_10
-public import Datadog_Types_16
-public import Form
-public import Form_Macros
+public import Datadog_Types_11
+public import Datadog_Types_21
+public import Datadog_Types_23
+import Form_IETF_RFC_4122
 public import HTTP
 import HTTP_Router_Form
 public import HTTP_Router_Interface
 public import HTTP_Router_JSON
 import IETF_RFC_9110
+public import IETF_RFC_9562
 public import Interface
 public import JSON
+import JSON_IETF_RFC_9562
 public import JSON_Macros
 
-extension DatadogContracts5.V2.CasesValue {
+extension DatadogContracts5.V2.Incidents.Config {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Link: Link.Interface, Sendable {
+    public struct GoogleChatConfigurations: GoogleChatConfigurations.Interface, Sendable {
         public protocol Interface {
-            func list(_ query: DatadogContracts5.V2.CasesValue.Link.Request.ListQuery) async throws(Datadog.Failure) -> Datadog.CaseLinksResponse
-            func create(_ request: DatadogContracts5.V2.CasesValue.Link.Request.Create) async throws(Datadog.Failure) -> Datadog.CaseLinkResponse
-            func delete(linkId: String) async throws(Datadog.Failure)
+            func create(_ request: DatadogContracts5.V2.Incidents.Config.GoogleChatConfigurations.Request.Create) async throws(Datadog.Failure) -> Datadog.IncidentGoogleChatConfigurationResponse
+            func update(
+                id: Coder::Coder.Text<IETF.RFC.`9562`.UUID>,
+                _ request: DatadogContracts5.V2.Incidents.Config.GoogleChatConfigurations.Request.Update
+            ) async throws(Datadog.Failure) -> Datadog.IncidentGoogleChatConfigurationResponse
         }
     }
 }
 
-extension DatadogContracts5.V2.CasesValue.Link: HTTP.Interface {}
+extension DatadogContracts5.V2.Incidents.Config.GoogleChatConfigurations: HTTP.Interface {}
 
-extension DatadogContracts5.V2.CasesValue.Link.List: HTTP.Operation {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .get
-        "api/v2/cases/link"
-        HTTP.Query.form(DatadogContracts5.V2.CasesValue.Link.Request.ListQuery.self)
-    }
-}
-
-extension DatadogContracts5.V2.CasesValue.Link.Create: HTTP.Operation {
+extension DatadogContracts5.V2.Incidents.Config.GoogleChatConfigurations.Create: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .post
-        "api/v2/cases/link"
-        HTTP.Body.json(DatadogContracts5.V2.CasesValue.Link.Request.Create.self)
+        "api/v2/incidents/config/google-chat-configurations"
+        HTTP.Body.json(DatadogContracts5.V2.Incidents.Config.GoogleChatConfigurations.Request.Create.self)
     }
 }
 
-extension DatadogContracts5.V2.CasesValue.Link.Delete: HTTP.Acknowledged {
+extension DatadogContracts5.V2.Incidents.Config.GoogleChatConfigurations.Update: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
-        .delete
-        "api/v2/cases/link"
-        \.linkId
+        .patch
+        "api/v2/incidents/config/google-chat-configurations"
+        HTTP.Segment.form(Coder::Coder.Text<IETF.RFC.`9562`.UUID>.self)
+        HTTP.Body.json(DatadogContracts5.V2.Incidents.Config.GoogleChatConfigurations.Request.Update.self)
     }
 }
 
-extension DatadogContracts5.V2.CasesValue.Link {
+extension DatadogContracts5.V2.Incidents.Config.GoogleChatConfigurations {
     public enum Request {}
 }
 
-extension DatadogContracts5.V2.CasesValue.Link.Request {
-    @Form_Macros::Form(keys: .snake, arrays: .repeated)
-    public struct ListQuery: Hashable, Sendable, Form::Form.Coded {
-        public var entityType: String
-        public var entityId: String
-        public var relationship: String?
+extension DatadogContracts5.V2.Incidents.Config.GoogleChatConfigurations.Request {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct Create: Hashable, Sendable, JSON.Coded {
+        public var data: Datadog.IncidentGoogleChatConfigurationDataRequest
 
-        public init(entityType: String, entityId: String, relationship: String? = nil) {
-            self.entityType = entityType
-            self.entityId = entityId
-            self.relationship = relationship
+        public init(data: Datadog.IncidentGoogleChatConfigurationDataRequest) {
+            self.data = data
         }
     }
 }
 
-extension DatadogContracts5.V2.CasesValue.Link.Request {
+extension DatadogContracts5.V2.Incidents.Config.GoogleChatConfigurations.Request {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct Create: Hashable, Sendable, JSON.Coded {
-        public var data: Datadog.CaseLinkCreate
+    public struct Update: Hashable, Sendable, JSON.Coded {
+        public var data: Datadog.IncidentGoogleChatConfigurationPatchDataRequest
 
-        public init(data: Datadog.CaseLinkCreate) {
+        public init(data: Datadog.IncidentGoogleChatConfigurationPatchDataRequest) {
             self.data = data
         }
     }

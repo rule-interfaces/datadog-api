@@ -4,15 +4,13 @@ public import JSON_Macros
 
 extension Datadog {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct RelationEntity: Hashable, Sendable, JSON.Coded {
-        public var kind: String?
-        public var name: String?
-        public var namespace: String?
+    public struct SAMLAssertionAttributeAttributes: Hashable, Sendable, JSON.Coded {
+        public var attributeKey: String?
+        public var attributeValue: String?
 
-        public init(kind: String? = nil, name: String? = nil, namespace: String? = nil) {
-            self.kind = kind
-            self.name = name
-            self.namespace = namespace
+        public init(attributeKey: String? = nil, attributeValue: String? = nil) {
+            self.attributeKey = attributeKey
+            self.attributeValue = attributeValue
         }
     }
 }

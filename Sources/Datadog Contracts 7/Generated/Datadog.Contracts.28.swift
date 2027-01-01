@@ -1,4 +1,5 @@
 public import Datadog_Types
+public import Datadog_Types_21
 public import Form
 public import Form_Macros
 public import HTTP
@@ -9,52 +10,41 @@ import IETF_RFC_9110
 public import Interface
 import JSON
 
-extension DatadogContracts7.V2.Dem.Journeys.Inferred {
+extension DatadogContracts7.V2.LlmObs.V1 {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Search: Search.Interface, Sendable {
+    public struct TopicDiscoveryClusteredPoints: TopicDiscoveryClusteredPoints.Interface, Sendable {
         public protocol Interface {
-            func callAsFunction(_ query: DatadogContracts7.V2.Dem.Journeys.Inferred.Search.RequestValues.CallAsFunctionQuery) async throws(Datadog.Failure) -> Datadog.DemSearchInferredJourneysResponse
+            func list(_ query: DatadogContracts7.V2.LlmObs.V1.TopicDiscoveryClusteredPoints.Request.ListQuery) async throws(Datadog.Failure) -> Datadog.LLMObsPatternsClusteredPointsResponse
         }
     }
 }
 
-extension DatadogContracts7.V2.Dem.Journeys.Inferred.Search: HTTP.Interface {}
+extension DatadogContracts7.V2.LlmObs.V1.TopicDiscoveryClusteredPoints: HTTP.Interface {}
 
-extension DatadogContracts7.V2.Dem.Journeys.Inferred.Search.Run: HTTP.Operation {
+extension DatadogContracts7.V2.LlmObs.V1.TopicDiscoveryClusteredPoints.List: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
-        "api/v2/dem/journeys/inferred/search"
-        HTTP.Query.form(DatadogContracts7.V2.Dem.Journeys.Inferred.Search.RequestValues.CallAsFunctionQuery.self)
+        "api/v2/llm-obs/v1/topic-discovery-clustered-points"
+        HTTP.Query.form(DatadogContracts7.V2.LlmObs.V1.TopicDiscoveryClusteredPoints.Request.ListQuery.self)
     }
 }
 
-extension DatadogContracts7.V2.Dem.Journeys.Inferred.Search {
-    public enum RequestValues {}
+extension DatadogContracts7.V2.LlmObs.V1.TopicDiscoveryClusteredPoints {
+    public enum Request {}
 }
 
-extension DatadogContracts7.V2.Dem.Journeys.Inferred.Search.RequestValues {
+extension DatadogContracts7.V2.LlmObs.V1.TopicDiscoveryClusteredPoints.Request {
     @Form_Macros::Form(keys: .snake, arrays: .repeated)
-    public struct CallAsFunctionQuery: Hashable, Sendable, Form::Form.Coded {
-        public var status: DatadogContracts7.V2.Dem.Journeys.Inferred.Search.RequestValues.CallAsFunctionQuery.Status?
-        public var q: String?
-        public var appId: String?
+    public struct ListQuery: Hashable, Sendable, Form::Form.Coded {
+        public var topicId: String
+        public var pageSize: Int64?
+        public var pageToken: String?
 
-        public init(status: DatadogContracts7.V2.Dem.Journeys.Inferred.Search.RequestValues.CallAsFunctionQuery.Status? = nil, q: String? = nil, appId: String? = nil) {
-            self.status = status
-            self.q = q
-            self.appId = appId
+        public init(topicId: String, pageSize: Int64? = nil, pageToken: String? = nil) {
+            self.topicId = topicId
+            self.pageSize = pageSize
+            self.pageToken = pageToken
         }
-    }
-}
-
-extension DatadogContracts7.V2.Dem.Journeys.Inferred.Search.RequestValues.CallAsFunctionQuery.Status {
-    public var description: String { rawValue }
-}
-
-extension DatadogContracts7.V2.Dem.Journeys.Inferred.Search.RequestValues.CallAsFunctionQuery {
-    public enum Status: String, Hashable, Sendable, Form::Form.Coded, CustomStringConvertible {
-        case candidate
-        case ignored
     }
 }

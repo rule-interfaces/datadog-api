@@ -1,22 +1,27 @@
 public import Datadog_Calls_1
-import Datadog_Contracts_12
-public import Datadog_Types_15
-public import Datadog_Types_19
+public import Datadog_Contracts_7
+public import Datadog_Types_18
 
-extension Datadog.Path.V2.Integration.Statuspage {
-    public struct UrlSettings: Sendable {
+extension Datadog.Path.V2.Metrics {
+    public struct ServerFilteringEntries: Sendable {
         package let contract: DatadogContracts.API
     }
 }
 
-extension Datadog.Path.V2.Integration.Statuspage {
-    public var urlSettings: Datadog.Path.V2.Integration.Statuspage.UrlSettings { .init(contract: contract) }
+extension Datadog.Path.V2.Metrics {
+    public var serverFilteringEntries: Datadog.Path.V2.Metrics.ServerFilteringEntries { .init(contract: contract) }
 }
 
-extension Datadog.Path.V2.Integration.Statuspage.UrlSettings {
-    public func list() async throws(Datadog.Failure) -> Datadog.StatuspageUrlSettingsResponse { try await self.contract.v2.integration.statuspage.urlSettings.list() }
-
-    public func create(data: Datadog.StatuspageUrlSettingCreateData) async throws(Datadog.Failure) -> Datadog.StatuspageUrlSettingResponse {
-        try await self.contract.v2.integration.statuspage.urlSettings.create(DatadogContracts12.V2.Integration.Statuspage.UrlSettings.Request.Create(data: data))
+extension Datadog.Path.V2.Metrics.ServerFilteringEntries {
+    public func list(
+        pageOffset: Int64? = nil,
+        pageLimit: Int64? = nil,
+        filterSearch: String? = nil,
+        filterType: DatadogContracts7.V2.Metrics.ServerFilteringEntries.Request.ListQuery.FilterType? = nil,
+        sort: String? = nil
+    ) async throws(Datadog.Failure) -> Datadog.MetricServerFilteringEntryListResponse {
+        try await self.contract.v2.metrics.serverFilteringEntries.list(
+            DatadogContracts7.V2.Metrics.ServerFilteringEntries.Request.ListQuery(pageOffset: pageOffset, pageLimit: pageLimit, filterSearch: filterSearch, filterType: filterType, sort: sort)
+        )
     }
 }

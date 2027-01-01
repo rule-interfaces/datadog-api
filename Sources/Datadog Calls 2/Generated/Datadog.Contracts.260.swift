@@ -1,32 +1,19 @@
+public import Byte
 public import Datadog_Calls_1
-import Datadog_Contracts_13
-public import Datadog_Types_10
-public import Datadog_Types_16
+import Datadog_Contracts_8
 
-extension Datadog.Path.V2.Integrations.ConfluentCloud.Account {
-    public struct Resource: Sendable {
+extension Datadog.Path.V2.ModelLabApi.Artifacts {
+    public struct Content: Sendable {
         package let contract: DatadogContracts.API
-        package let accountId: String
-        package let resourceId: String
     }
 }
 
-extension Datadog.Path.V2.Integrations.ConfluentCloud.Account {
-    public func resource(_ resourceId: String) -> Datadog.Path.V2.Integrations.ConfluentCloud.Account.Resource { .init(contract: contract, accountId: accountId, resourceId: resourceId) }
+extension Datadog.Path.V2.ModelLabApi.Artifacts {
+    public var content: Datadog.Path.V2.ModelLabApi.Artifacts.Content { .init(contract: contract) }
 }
 
-extension Datadog.Path.V2.Integrations.ConfluentCloud.Account.Resource {
-    public func get() async throws(Datadog.Failure) -> Datadog.ConfluentResourceResponse {
-        try await self.contract.v2.integrations.confluentCloud.accounts.resources.get(accountId: self.accountId, resourceId: self.resourceId)
+extension Datadog.Path.V2.ModelLabApi.Artifacts.Content {
+    public func get(projectId: String, artifactPath: String) async throws(Datadog.Failure) -> [Byte] {
+        try await self.contract.v2.modelLabApi.artifacts.content.get(DatadogContracts8.V2.ModelLabApi.Artifacts.Content.Request.GetQuery(projectId: projectId, artifactPath: artifactPath))
     }
-
-    public func update(data: Datadog.ConfluentResourceRequestData) async throws(Datadog.Failure) -> Datadog.ConfluentResourceResponse {
-        try await self.contract.v2.integrations.confluentCloud.accounts.resources.update(
-            accountId: self.accountId,
-            resourceId: self.resourceId,
-            DatadogContracts13.V2.Integrations.ConfluentCloud.Accounts.Resources.Request.Update(data: data)
-        )
-    }
-
-    public func delete() async throws(Datadog.Failure) { try await self.contract.v2.integrations.confluentCloud.accounts.resources.delete(accountId: self.accountId, resourceId: self.resourceId) }
 }

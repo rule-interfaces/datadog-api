@@ -1,53 +1,41 @@
+public import Coder
 public import Datadog_Calls_1
-public import Datadog_Contracts_16
-public import Datadog_Types_21
+import Datadog_Contracts_11
+public import Datadog_Types_14
+public import Datadog_Types_19
+public import Datadog_Types_23
+public import IETF_RFC_9562
 
-extension Datadog.Path.V2.PostureManagement {
-    public struct Findings: Sendable {
+extension Datadog.Path.V2.SecurityMonitoring.Batch {
+    public struct Resources: Sendable {
         package let contract: DatadogContracts.API
+        package let batchId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>
     }
 }
 
-extension Datadog.Path.V2.PostureManagement {
-    public var findings: Datadog.Path.V2.PostureManagement.Findings { .init(contract: contract) }
+extension Datadog.Path.V2.SecurityMonitoring.Batch {
+    public var resources: Datadog.Path.V2.SecurityMonitoring.Batch.Resources { .init(contract: contract, batchId: batchId) }
 }
 
-extension Datadog.Path.V2.PostureManagement.Findings {
-    public func list(
-        pageLimit: Int64? = nil,
-        snapshotTimestamp: Int64? = nil,
-        pageCursor: String? = nil,
-        filterTags: String? = nil,
-        filterEvaluationChangedAt: String? = nil,
-        filterMuted: Bool? = nil,
-        filterRuleId: String? = nil,
-        filterRuleName: String? = nil,
-        filterResourceType: String? = nil,
-        filterResourceId: String? = nil,
-        filterDiscoveryTimestamp: String? = nil,
-        filterEvaluation: DatadogContracts16.V2.PostureManagement.Findings.Request.ListQuery.FilterEvaluation? = nil,
-        filterStatus: DatadogContracts16.V2.PostureManagement.Findings.Request.ListQuery.FilterStatus? = nil,
-        filterVulnerabilityType: [DatadogContracts16.V2.PostureManagement.Findings.Request.ListQuery.FilterVulnerabilityType]? = nil,
-        detailedFindings: Bool? = nil
-    ) async throws(Datadog.Failure) -> Datadog.ListFindingsResponse {
-        try await self.contract.v2.postureManagement.findings.list(
-            DatadogContracts16.V2.PostureManagement.Findings.Request.ListQuery(
-                pageLimit: pageLimit,
-                snapshotTimestamp: snapshotTimestamp,
-                pageCursor: pageCursor,
-                filterTags: filterTags,
-                filterEvaluationChangedAt: filterEvaluationChangedAt,
-                filterMuted: filterMuted,
-                filterRuleId: filterRuleId,
-                filterRuleName: filterRuleName,
-                filterResourceType: filterResourceType,
-                filterResourceId: filterResourceId,
-                filterDiscoveryTimestamp: filterDiscoveryTimestamp,
-                filterEvaluation: filterEvaluation,
-                filterStatus: filterStatus,
-                filterVulnerabilityType: filterVulnerabilityType,
-                detailedFindings: detailedFindings
-            )
+extension Datadog.Path.V2.SecurityMonitoring.Batch.Resources {
+    public func list(pageSize: Int64? = nil, pageNumber: Int64? = nil, filterQuery: String? = nil) async throws(Datadog.Failure) -> Datadog.SecurityMonitoringBatchMigrationResourcesListResponse {
+        try await self.contract.v2.securityMonitoring.batchMigrations.resources.list(
+            batchId: self.batchId,
+            DatadogContracts11.V2.SecurityMonitoring.BatchMigrations.Resources.Request.ListQuery(pageSize: pageSize, pageNumber: pageNumber, filterQuery: filterQuery)
+        )
+    }
+
+    public func create(data: Datadog.SecurityMonitoringBatchMigrationResourcesCreateData) async throws(Datadog.Failure) -> Datadog.SecurityMonitoringBatchMigrationResourcesCreateResponse {
+        try await self.contract.v2.securityMonitoring.batchMigrations.resources.create(
+            batchId: self.batchId,
+            DatadogContracts11.V2.SecurityMonitoring.BatchMigrations.Resources.Request.Create(data: data)
+        )
+    }
+
+    public func delete(data: Datadog.SecurityMonitoringBatchMigrationResourcesDeleteData) async throws(Datadog.Failure) {
+        try await self.contract.v2.securityMonitoring.batchMigrations.resources.delete(
+            batchId: self.batchId,
+            DatadogContracts11.V2.SecurityMonitoring.BatchMigrations.Resources.Request.Delete(data: data)
         )
     }
 }

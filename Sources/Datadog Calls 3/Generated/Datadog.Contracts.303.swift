@@ -1,17 +1,22 @@
 public import Datadog_Calls_1
-import Datadog_Contracts_17
-public import Datadog_Types_23
+import Datadog_Contracts_12
+public import Datadog_Types_15
 
-extension Datadog.Path.V2.Roles {
-    public struct Templates: Sendable {
+extension Datadog.Path.V2.StaticAnalysis.Ai.Ruleset.Rule {
+    public struct Revision: Sendable {
         package let contract: DatadogContracts.API
+        package let rulesetName: String
+        package let ruleName: String
+        package let id: String
     }
 }
 
-extension Datadog.Path.V2.Roles {
-    public var templates: Datadog.Path.V2.Roles.Templates { .init(contract: contract) }
+extension Datadog.Path.V2.StaticAnalysis.Ai.Ruleset.Rule {
+    public func revision(_ id: String) -> Datadog.Path.V2.StaticAnalysis.Ai.Ruleset.Rule.Revision { .init(contract: contract, rulesetName: rulesetName, ruleName: ruleName, id: id) }
 }
 
-extension Datadog.Path.V2.Roles.Templates {
-    public func list() async throws(Datadog.Failure) -> Datadog.RoleTemplateArray { try await self.contract.v2.roles.templates.list() }
+extension Datadog.Path.V2.StaticAnalysis.Ai.Ruleset.Rule.Revision {
+    public func get() async throws(Datadog.Failure) -> Datadog.AiCustomRuleRevisionResponse {
+        try await self.contract.v2.staticAnalysis.ai.rulesets.rules.revisions.get(rulesetName: self.rulesetName, ruleName: self.ruleName, id: self.id)
+    }
 }

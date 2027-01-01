@@ -4,40 +4,28 @@ public import JSON_Macros
 
 extension Datadog {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct PointPlotWidgetLegend: Hashable, Sendable, JSON.Coded {
-        public var type: Datadog.PointPlotWidgetLegend.TypeValue
+    public struct RelationshipToTeamLinkData: Hashable, Sendable, JSON.Coded {
+        public var id: String
+        public let type: Datadog.RelationshipToTeamLinkData.TypeValue
 
-        public init(type: Datadog.PointPlotWidgetLegend.TypeValue) {
+        public init(id: String) {
+            self.id = id
+            self.type = .teamLinks
+        }
+
+        private init(id: String, type: Datadog.RelationshipToTeamLinkData.TypeValue) {
+            self.id = id
             self.type = type
         }
     }
 }
 
-extension Datadog.PointPlotWidgetLegend.TypeValue {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "automatic": .automatic
-            case "none": .none
-            default: .other(rawValue)
-            }
-    }
-
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .automatic: "automatic"
-        case .none: "none"
-        case .other(let value): value
-        }
-    }
+extension Datadog.RelationshipToTeamLinkData.TypeValue {
+    public var description: String { rawValue }
 }
 
-extension Datadog.PointPlotWidgetLegend {
-    public enum TypeValue: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case automatic
-        case none
-        case other(String)
+extension Datadog.RelationshipToTeamLinkData {
+    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
+        case teamLinks = "team_links"
     }
 }

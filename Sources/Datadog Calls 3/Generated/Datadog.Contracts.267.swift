@@ -1,23 +1,19 @@
 public import Datadog_Calls_1
-import Datadog_Contracts_17
-public import Datadog_Types_17
+import Datadog_Contracts_12
 
-extension Datadog.Path.V2.ReferenceTables.Table.Rows {
-    public struct List: Sendable {
+extension Datadog.Path.V2.SiemHistoricalDetections {
+    public struct Job: Sendable {
         package let contract: DatadogContracts.API
-        package let id: String
+        package let jobId: String
     }
 }
 
-extension Datadog.Path.V2.ReferenceTables.Table.Rows {
-    public var list: Datadog.Path.V2.ReferenceTables.Table.Rows.List { .init(contract: contract, id: id) }
+extension Datadog.Path.V2.SiemHistoricalDetections {
+    public func job(_ jobId: String) -> Datadog.Path.V2.SiemHistoricalDetections.Job { .init(contract: contract, jobId: jobId) }
 }
 
-extension Datadog.Path.V2.ReferenceTables.Table.Rows.List {
-    public func callAsFunction(pageLimit: Int64? = nil, pageContinuationToken: String? = nil) async throws(Datadog.Failure) -> Datadog.ListRowsResponse {
-        try await self.contract.v2.referenceTables.tables.rows.list(
-            id: self.id,
-            DatadogContracts17.V2.ReferenceTables.Tables.Rows.List.RequestValues.CallAsFunctionQuery(pageLimit: pageLimit, pageContinuationToken: pageContinuationToken)
-        )
-    }
+extension Datadog.Path.V2.SiemHistoricalDetections.Job {
+    public func get() async throws(Datadog.Failure) -> Datadog.HistoricalJobResponse { try await self.contract.v2.siemHistoricalDetections.jobs.get(jobId: self.jobId) }
+
+    public func delete() async throws(Datadog.Failure) { try await self.contract.v2.siemHistoricalDetections.jobs.delete(jobId: self.jobId) }
 }

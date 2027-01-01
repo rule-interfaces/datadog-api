@@ -1,22 +1,20 @@
 public import Datadog_Calls_1
-import Datadog_Contracts_14
-public import Datadog_Types_18
-public import Datadog_Types_21
+import Datadog_Contracts_10
+public import Datadog_Types_12
+public import Datadog_Types_5
 
-extension Datadog.Path.V2.Logs.Config {
-    public struct Metrics: Sendable {
+extension Datadog.Path.V2.Security.Findings.Automation.MuteRules {
+    public struct Reorder: Sendable {
         package let contract: DatadogContracts.API
     }
 }
 
-extension Datadog.Path.V2.Logs.Config {
-    public var metrics: Datadog.Path.V2.Logs.Config.Metrics { .init(contract: contract) }
+extension Datadog.Path.V2.Security.Findings.Automation.MuteRules {
+    public var reorder: Datadog.Path.V2.Security.Findings.Automation.MuteRules.Reorder { .init(contract: contract) }
 }
 
-extension Datadog.Path.V2.Logs.Config.Metrics {
-    public func list() async throws(Datadog.Failure) -> Datadog.LogsMetricsResponse { try await self.contract.v2.logs.config.metrics.list() }
-
-    public func create(data: Datadog.LogsMetricCreateData) async throws(Datadog.Failure) -> Datadog.LogsMetricResponse {
-        try await self.contract.v2.logs.config.metrics.create(DatadogContracts14.V2.Logs.Config.Metrics.Request.Create(data: data))
+extension Datadog.Path.V2.Security.Findings.Automation.MuteRules.Reorder {
+    public func callAsFunction(data: [Datadog.MuteRuleReorderItem]) async throws(Datadog.Failure) -> Datadog.MuteRuleReorderResponse {
+        try await self.contract.v2.security.findings.automation.muteRules.reorder(DatadogContracts10.V2.Security.Findings.Automation.MuteRules.Reorder.RequestValues.CallAsFunction(data: data))
     }
 }

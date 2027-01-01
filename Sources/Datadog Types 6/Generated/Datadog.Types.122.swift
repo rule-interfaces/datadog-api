@@ -4,13 +4,13 @@ public import JSON_Macros
 
 extension Datadog {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct QueryAccountRequestDataAttributesSort: Hashable, Sendable, JSON.Coded {
-        public var field: String?
-        public var order: String?
+    public struct ProcessSummariesMetaPage: Hashable, Sendable, JSON.Coded {
+        public var after: String?
+        public var size: Int32?
 
-        public init(field: String? = nil, order: String? = nil) {
-            self.field = field
-            self.order = order
+        public init(after: String? = nil, size: Int32? = nil) {
+            self.after = after
+            self.size = size
         }
     }
 }

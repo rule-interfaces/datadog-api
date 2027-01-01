@@ -1,31 +1,30 @@
-public import Coder
 public import Datadog_Calls_1
-import Datadog_Contracts_8
-public import Datadog_Types_11
-public import Datadog_Types_17
-public import IETF_RFC_9562
+import Datadog_Contracts_5
+public import Datadog_Types_23
+public import Datadog_Types_24
 
-extension Datadog.Path.V2.Experiments {
-    public struct SubjectType: Sendable {
+extension Datadog.Path.V2.IntegrationInterfaces.Databricks {
+    public struct Account: Sendable {
         package let contract: DatadogContracts.API
-        package let subjectTypeId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>
+        package let accountId: String
     }
 }
 
-extension Datadog.Path.V2.Experiments {
-    public func subjectType(_ subjectTypeId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>) -> Datadog.Path.V2.Experiments.SubjectType { .init(contract: contract, subjectTypeId: subjectTypeId) }
+extension Datadog.Path.V2.IntegrationInterfaces.Databricks {
+    public func account(_ accountId: String) -> Datadog.Path.V2.IntegrationInterfaces.Databricks.Account { .init(contract: contract, accountId: accountId) }
 }
 
-extension Datadog.Path.V2.Experiments.SubjectType {
-    public func get(include: String? = nil) async throws(Datadog.Failure) -> Datadog.ExperimentsSubjectTypeV2DTO {
-        try await self.contract.v2.experiments.subjectTypes.get(subjectTypeId: self.subjectTypeId, DatadogContracts8.V2.Experiments.SubjectTypes.Request.GetQuery(include: include))
+extension Datadog.Path.V2.IntegrationInterfaces.Databricks.Account {
+    public func get() async throws(Datadog.Failure) -> Datadog.DatabricksIntegrationAccountResponse {
+        try await self.contract.v2.integrationInterfaces.databricks.accounts.get(accountId: self.accountId)
     }
 
-    public func update(data: Datadog.ExperimentsPatchSubjectTypeV2RequestData) async throws(Datadog.Failure) -> Datadog.ExperimentsSubjectTypeV2DTO {
-        try await self.contract.v2.experiments.subjectTypes.update(subjectTypeId: self.subjectTypeId, DatadogContracts8.V2.Experiments.SubjectTypes.Request.Update(data: data))
+    public func update(data: Datadog.DatabricksIntegrationAccountUpdateData) async throws(Datadog.Failure) -> Datadog.DatabricksIntegrationAccountResponse {
+        try await self.contract.v2.integrationInterfaces.databricks.accounts.update(
+            accountId: self.accountId,
+            DatadogContracts5.V2.IntegrationInterfaces.Databricks.Accounts.Request.Update(data: data)
+        )
     }
 
-    public func delete() async throws(Datadog.Failure) { try await self.contract.v2.experiments.subjectTypes.delete(subjectTypeId: self.subjectTypeId) }
-
-    public func `default`() async throws(Datadog.Failure) { try await self.contract.v2.experiments.subjectTypes.`default`(subjectTypeId: self.subjectTypeId) }
+    public func delete() async throws(Datadog.Failure) { try await self.contract.v2.integrationInterfaces.databricks.accounts.delete(accountId: self.accountId) }
 }

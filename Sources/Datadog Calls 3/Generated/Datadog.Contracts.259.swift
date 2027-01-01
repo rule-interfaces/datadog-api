@@ -1,17 +1,27 @@
 public import Datadog_Calls_1
-import Datadog_Contracts_17
-public import Datadog_Types_16
+public import Datadog_Contracts_11
+public import Datadog_Types_22
 
-extension Datadog.Path.V2.RateLimits {
-    public struct Usage: Sendable {
+extension Datadog.Path.V2.Services {
+    public struct Definitions: Sendable {
         package let contract: DatadogContracts.API
     }
 }
 
-extension Datadog.Path.V2.RateLimits {
-    public var usage: Datadog.Path.V2.RateLimits.Usage { .init(contract: contract) }
+extension Datadog.Path.V2.Services {
+    public var definitions: Datadog.Path.V2.Services.Definitions { .init(contract: contract) }
 }
 
-extension Datadog.Path.V2.RateLimits.Usage {
-    public func list() async throws(Datadog.Failure) -> Datadog.AiGatewayRateLimitUsageListResponse { try await self.contract.v2.rateLimits.usage.list() }
+extension Datadog.Path.V2.Services.Definitions {
+    public func list(
+        pageSize: Int64? = nil,
+        pageNumber: Int64? = nil,
+        schemaVersion: DatadogContracts11.V2.Services.Definitions.Request.ListQuery.SchemaVersion? = nil
+    ) async throws(Datadog.Failure) -> Datadog.ServiceDefinitionsListResponse {
+        try await self.contract.v2.services.definitions.list(DatadogContracts11.V2.Services.Definitions.Request.ListQuery(pageSize: pageSize, pageNumber: pageNumber, schemaVersion: schemaVersion))
+    }
+
+    public func create(_ request: Datadog.ServiceDefinitionsCreateRequest) async throws(Datadog.Failure) -> Datadog.ServiceDefinitionCreateResponse {
+        try await self.contract.v2.services.definitions.create(request)
+    }
 }

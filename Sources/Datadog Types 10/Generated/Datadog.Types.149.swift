@@ -5,15 +5,11 @@ public import JSON_Macros
 
 extension Datadog {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct EntityResponseIncludedRawSchema: Hashable, Sendable, JSON.Coded {
-        public var attributes: Datadog.EntityResponseIncludedRawSchemaAttributes?
-        public var id: String?
-        public var type: String?
+    public struct CustomAttributeTypeData: Hashable, Sendable, JSON.Coded {
+        public var options: [Datadog.CustomAttributeSelectOption]?
 
-        public init(attributes: Datadog.EntityResponseIncludedRawSchemaAttributes? = nil, id: String? = nil, type: String? = nil) {
-            self.attributes = attributes
-            self.id = id
-            self.type = type
+        public init(options: [Datadog.CustomAttributeSelectOption]? = nil) {
+            self.options = options
         }
     }
 }

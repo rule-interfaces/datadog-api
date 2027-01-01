@@ -4,10 +4,10 @@ public import JSON_Macros
 
 extension Datadog {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct CaseManagementIntegrationTemplate: Hashable, Sendable, JSON.Coded {
-        public var data: Datadog.CaseManagementIntegrationTemplateData
+    public struct CaseManagementProject: Hashable, Sendable, JSON.Coded {
+        public var data: Datadog.CaseManagementProjectData
 
-        public init(data: Datadog.CaseManagementIntegrationTemplateData) {
+        public init(data: Datadog.CaseManagementProjectData) {
             self.data = data
         }
     }

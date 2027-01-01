@@ -4,13 +4,11 @@ public import JSON_Macros
 
 extension Datadog {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct SnowflakeQueryHistoryLogsIntegrationDataflowSettingsResponse: Hashable, Sendable, JSON.Coded {
-        public var joinQueryHistoryWithAccessHistoryEnabled: Bool?
-        public var queryHistoryLogsIntervalMin: Int64?
+    public struct SnowflakeSecurityLogsIntegrationDataflowSettingsResponse: Hashable, Sendable, JSON.Coded {
+        public var securityLogsIntervalMin: Int64?
 
-        public init(joinQueryHistoryWithAccessHistoryEnabled: Bool? = nil, queryHistoryLogsIntervalMin: Int64? = nil) {
-            self.joinQueryHistoryWithAccessHistoryEnabled = joinQueryHistoryWithAccessHistoryEnabled
-            self.queryHistoryLogsIntervalMin = queryHistoryLogsIntervalMin
+        public init(securityLogsIntervalMin: Int64? = nil) {
+            self.securityLogsIntervalMin = securityLogsIntervalMin
         }
     }
 }

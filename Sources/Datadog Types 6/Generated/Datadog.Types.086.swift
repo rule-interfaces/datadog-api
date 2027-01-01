@@ -4,7 +4,7 @@ public import JSON_Macros
 
 extension Datadog {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct OrganizationSettingsSamlIdpInitiatedLogin: Hashable, Sendable, JSON.Coded {
+    public struct OrganizationSettingsSaml: Hashable, Sendable, JSON.Coded {
         public var enabled: Bool?
 
         public init(enabled: Bool? = nil) {
@@ -15,10 +15,12 @@ extension Datadog {
 
 extension Datadog {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct OrganizationSettingsSamlStrictMode: Hashable, Sendable, JSON.Coded {
+    public struct OrganizationSettingsSamlAutocreateUsersDomains: Hashable, Sendable, JSON.Coded {
+        public var domains: [String]?
         public var enabled: Bool?
 
-        public init(enabled: Bool? = nil) {
+        public init(domains: [String]? = nil, enabled: Bool? = nil) {
+            self.domains = domains
             self.enabled = enabled
         }
     }

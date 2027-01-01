@@ -1,26 +1,22 @@
-public import Coder
 public import Datadog_Types_1
-import Form_IETF_RFC_4122
-public import IETF_RFC_9562
 public import JSON
-import JSON_IETF_RFC_9562
 public import JSON_Macros
 
 extension Datadog {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct JiraIssueCreateAttributes: Hashable, Sendable, JSON.Coded {
-        public var fields: JSON?
-        public var issueTypeId: String?
-        public var jiraAccountId: String?
-        public var projectId: String?
-        public var templateId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
+    public struct ListInvestigationsResponseLinks: Hashable, Sendable, JSON.Coded {
+        public var first: String
+        public var next: String
+        public var `self`: String
+        public var last: String?
+        public var prev: String?
 
-        public init(fields: JSON? = nil, issueTypeId: String? = nil, jiraAccountId: String? = nil, projectId: String? = nil, templateId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil) {
-            self.fields = fields
-            self.issueTypeId = issueTypeId
-            self.jiraAccountId = jiraAccountId
-            self.projectId = projectId
-            self.templateId = templateId
+        public init(first: String, next: String, self _self: String, last: String? = nil, prev: String? = nil) {
+            self.first = first
+            self.next = next
+            self.`self` = _self
+            self.last = last
+            self.prev = prev
         }
     }
 }

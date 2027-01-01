@@ -1,47 +1,34 @@
-public import Coder
 public import Datadog_Types_1
 public import Datadog_Types_2
-public import IETF_RFC_3339
 public import JSON
-import JSON_IETF_RFC_3339
-public import JSON_Macros
 
 extension Datadog {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct DORAIncidentObjectAttributes: Hashable, Sendable, JSON.Coded {
-        public var customTags: [String]?
-        public var env: String?
-        public var finishedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
-        public var git: Datadog.DORAGitInfo?
-        public var name: String?
-        public var services: [String]?
-        public var severity: String?
-        public var startedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
-        public var team: String?
-        public var version: String?
+    public enum DORADeploymentPatchByVersionRemediation: Hashable, Sendable, JSON.Coded {
+        indirect case doraDeploymentPatchByVersionRemediationById(Datadog.DORADeploymentPatchByVersionRemediationByID)
+        indirect case doraDeploymentPatchByVersionRemediationByVersion(Datadog.DORADeploymentPatchByVersionRemediationByVersion)
+        case other(JSON)
+    }
+}
 
-        public init(
-            customTags: [String]? = nil,
-            env: String? = nil,
-            finishedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
-            git: Datadog.DORAGitInfo? = nil,
-            name: String? = nil,
-            services: [String]? = nil,
-            severity: String? = nil,
-            startedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
-            team: String? = nil,
-            version: String? = nil
-        ) {
-            self.customTags = customTags
-            self.env = env
-            self.finishedAt = finishedAt
-            self.git = git
-            self.name = name
-            self.services = services
-            self.severity = severity
-            self.startedAt = startedAt
-            self.team = team
-            self.version = version
-        }
+extension Datadog.DORADeploymentPatchByVersionRemediation {
+    public static var coder: Datadog.Alternatives<Self> {
+        .init(
+            read: { (json: JSON) throws(JSON.Error) in
+                if json.isObject && Datadog.has(json, ["id", "type"]) {
+                    return .doraDeploymentPatchByVersionRemediationById(try Datadog.DORADeploymentPatchByVersionRemediationByID.coder.parse(json: json))
+                }
+                if json.isObject && Datadog.has(json, ["version", "type"]) {
+                    return .doraDeploymentPatchByVersionRemediationByVersion(try Datadog.DORADeploymentPatchByVersionRemediationByVersion.coder.parse(json: json))
+                }
+                return .other(json)
+            },
+            write: { (value: Self) throws(JSON.Error) in
+                switch value {
+                case .doraDeploymentPatchByVersionRemediationById(let value): try Datadog.DORADeploymentPatchByVersionRemediationByID.coder.json(value)
+                case .doraDeploymentPatchByVersionRemediationByVersion(let value): try Datadog.DORADeploymentPatchByVersionRemediationByVersion.coder.json(value)
+                case .other(let value): value
+                }
+            }
+        )
     }
 }

@@ -1,22 +1,27 @@
-import Datadog_Contracts_6
-public import Datadog_Types
-public import Datadog_Types_16
-public import Datadog_Types_20
+public import Datadog_Contracts_2
+public import Datadog_Types_24
 
-extension Datadog.Path.V2.Cost {
-    public struct AwsCurConfig: Sendable {
+extension Datadog.Path.V2.Cost.Commitments.Coverage {
+    public struct Scalar: Sendable {
         package let contract: DatadogContracts.API
     }
 }
 
-extension Datadog.Path.V2.Cost {
-    public var awsCurConfig: Datadog.Path.V2.Cost.AwsCurConfig { .init(contract: contract) }
+extension Datadog.Path.V2.Cost.Commitments.Coverage {
+    public var scalar: Datadog.Path.V2.Cost.Commitments.Coverage.Scalar { .init(contract: contract) }
 }
 
-extension Datadog.Path.V2.Cost.AwsCurConfig {
-    public func list() async throws(Datadog.Failure) -> Datadog.AwsCURConfigsResponse { try await self.contract.v2.cost.awsCurConfig.list() }
-
-    public func create(data: Datadog.AwsCURConfigPostData) async throws(Datadog.Failure) -> Datadog.AwsCurConfigResponse {
-        try await self.contract.v2.cost.awsCurConfig.create(DatadogContracts6.V2.Cost.AwsCurConfig.Request.Create(data: data))
+extension Datadog.Path.V2.Cost.Commitments.Coverage.Scalar {
+    public func get(
+        provider: DatadogContracts2.V2.Cost.Commitments.Coverage.Scalar.Request.GetQuery.Provider,
+        start: Int64,
+        end: Int64,
+        product: String? = nil,
+        productScope: DatadogContracts2.V2.Cost.Commitments.Coverage.Scalar.Request.GetQuery.ProductScope? = nil,
+        filterBy: String? = nil
+    ) async throws(Datadog.Failure) -> Datadog.CommitmentsCoverageScalarResponse {
+        try await self.contract.v2.cost.commitments.coverage.scalar.get(
+            DatadogContracts2.V2.Cost.Commitments.Coverage.Scalar.Request.GetQuery(provider: provider, start: start, end: end, product: product, productScope: productScope, filterBy: filterBy)
+        )
     }
 }

@@ -1,34 +1,36 @@
+import Coder_Macros
 public import Datadog_Types_1
 public import JSON
 public import JSON_Macros
 
 extension Datadog {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct CampaignResponseData: Hashable, Sendable, JSON.Coded {
-        public var attributes: Datadog.CampaignResponseAttributes
-        public var id: String
-        public let type: Datadog.CampaignResponseData.TypeValue
+    public struct AssignSeatsUserResponseData: Hashable, Sendable, JSON.Coded {
+        @Absent(Datadog.AssignSeatsUserResponseData.TypeValue.seatAssignments)
+        public let type: Datadog.AssignSeatsUserResponseData.TypeValue
+        public var attributes: Datadog.AssignSeatsUserResponseDataAttributes?
+        public var id: String?
 
-        public init(attributes: Datadog.CampaignResponseAttributes, id: String) {
+        public init(attributes: Datadog.AssignSeatsUserResponseDataAttributes? = nil, id: String? = nil) {
             self.attributes = attributes
             self.id = id
-            self.type = .campaign
+            self.type = .seatAssignments
         }
 
-        private init(attributes: Datadog.CampaignResponseAttributes, id: String, type: Datadog.CampaignResponseData.TypeValue) {
+        private init(type: Datadog.AssignSeatsUserResponseData.TypeValue, attributes: Datadog.AssignSeatsUserResponseDataAttributes?, id: String?) {
+            self.type = type
             self.attributes = attributes
             self.id = id
-            self.type = type
         }
     }
 }
 
-extension Datadog.CampaignResponseData.TypeValue {
+extension Datadog.AssignSeatsUserResponseData.TypeValue {
     public var description: String { rawValue }
 }
 
-extension Datadog.CampaignResponseData {
+extension Datadog.AssignSeatsUserResponseData {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case campaign
+        case seatAssignments = "seat-assignments"
     }
 }

@@ -1,18 +1,21 @@
-import Datadog_Contracts_7
+import Datadog_Contracts_3
 public import Datadog_Types
-public import Datadog_Types_20
+public import Datadog_Types_10
+public import Datadog_Types_16
 
-extension Datadog.Path.V2.Dashboards.Item {
-    public struct Usage: Sendable {
+extension Datadog.Path.V2.Deletion {
+    public struct Product: Sendable {
         package let contract: DatadogContracts.API
-        package let dashboardId: String
+        package let product: String
     }
 }
 
-extension Datadog.Path.V2.Dashboards.Item {
-    public var usage: Datadog.Path.V2.Dashboards.Item.Usage { .init(contract: contract, dashboardId: dashboardId) }
+extension Datadog.Path.V2.Deletion {
+    public func product(_ product: String) -> Datadog.Path.V2.Deletion.Product { .init(contract: contract, product: product) }
 }
 
-extension Datadog.Path.V2.Dashboards.Item.Usage {
-    public func get() async throws(Datadog.Failure) -> Datadog.DashboardUsageResponse { try await self.contract.v2.dashboards.usage.get(dashboardId: self.dashboardId) }
+extension Datadog.Path.V2.Deletion.Product {
+    public func update(data: Datadog.CreateDataDeletionRequestBodyData) async throws(Datadog.Failure) -> Datadog.CreateDataDeletionResponseBody {
+        try await self.contract.v2.deletion.data.update(product: self.product, DatadogContracts3.V2.Deletion.Data.Request.Update(data: data))
+    }
 }

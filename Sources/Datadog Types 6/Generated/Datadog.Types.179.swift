@@ -1,28 +1,31 @@
+public import Coder
 public import Datadog_Types_1
+public import IETF_RFC_9562
 public import JSON
+import JSON_IETF_RFC_9562
 public import JSON_Macros
 
 extension Datadog {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct PatchDegradationTemplateRequestDataAttributesUpdatesItems: Hashable, Sendable, JSON.Coded {
-        public var status: Datadog.PatchDegradationTemplateRequestDataAttributesUpdatesItems.Status
-        public var message: String?
+    public struct PatchMaintenanceRequestDataAttributesComponentsAffectedItems: Hashable, Sendable, JSON.Coded {
+        public var id: Coder::Coder.Text<IETF.RFC.`9562`.UUID>
+        public var status: Datadog.PatchMaintenanceRequestDataAttributesComponentsAffectedItems.Status
+        public var name: String?
 
-        public init(status: Datadog.PatchDegradationTemplateRequestDataAttributesUpdatesItems.Status, message: String? = nil) {
+        public init(id: Coder::Coder.Text<IETF.RFC.`9562`.UUID>, status: Datadog.PatchMaintenanceRequestDataAttributesComponentsAffectedItems.Status, name: String? = nil) {
+            self.id = id
             self.status = status
-            self.message = message
+            self.name = name
         }
     }
 }
 
-extension Datadog.PatchDegradationTemplateRequestDataAttributesUpdatesItems.Status {
+extension Datadog.PatchMaintenanceRequestDataAttributesComponentsAffectedItems.Status {
     public init(rawValue: String) {
         self =
             switch rawValue {
-            case "investigating": .investigating
-            case "identified": .identified
-            case "monitoring": .monitoring
-            case "resolved": .resolved
+            case "operational": .operational
+            case "maintenance": .maintenance
             default: .other(rawValue)
             }
     }
@@ -31,21 +34,17 @@ extension Datadog.PatchDegradationTemplateRequestDataAttributesUpdatesItems.Stat
 
     public var description: String {
         switch self {
-        case .investigating: "investigating"
-        case .identified: "identified"
-        case .monitoring: "monitoring"
-        case .resolved: "resolved"
+        case .operational: "operational"
+        case .maintenance: "maintenance"
         case .other(let value): value
         }
     }
 }
 
-extension Datadog.PatchDegradationTemplateRequestDataAttributesUpdatesItems {
+extension Datadog.PatchMaintenanceRequestDataAttributesComponentsAffectedItems {
     public enum Status: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case investigating
-        case identified
-        case monitoring
-        case resolved
+        case operational
+        case maintenance
         case other(String)
     }
 }

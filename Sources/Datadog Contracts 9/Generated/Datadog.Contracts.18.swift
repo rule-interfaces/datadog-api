@@ -1,19 +1,44 @@
+public import Datadog_Types
+public import Datadog_Types_23
 public import HTTP
 public import HTTP_Router_Interface
+public import HTTP_Router_JSON
+import IETF_RFC_9110
 public import Interface
+public import JSON
+public import JSON_Macros
 
-extension DatadogContracts9.V2 {
+extension DatadogContracts9.V2.ProductAnalytics {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Fleet: Fleet.Interface, Sendable {
+    public struct Sankey: Sankey.Interface, Sendable {
         public protocol Interface {
-            var accessScopes: DatadogContracts9.V2.Fleet.AccessScopes { get }
-            var agentVersions: DatadogContracts9.V2.Fleet.AgentVersions { get }
-            var agents: DatadogContracts9.V2.Fleet.Agents { get }
-            var configPolicies: DatadogContracts9.V2.Fleet.ConfigPolicies { get }
-            var deployments: DatadogContracts9.V2.Fleet.Deployments { get }
-            var schedules: DatadogContracts9.V2.Fleet.Schedules { get }
+            func callAsFunction(_ request: DatadogContracts9.V2.ProductAnalytics.Sankey.RequestValues.CallAsFunction) async throws(Datadog.Failure) -> Datadog.ProductAnalyticsSankeyResponse
         }
     }
 }
 
-extension DatadogContracts9.V2.Fleet: HTTP.Interface {}
+extension DatadogContracts9.V2.ProductAnalytics.Sankey: HTTP.Interface {}
+
+extension DatadogContracts9.V2.ProductAnalytics.Sankey.Run: HTTP.Operation {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .post
+        "api/v2/product-analytics/sankey"
+        HTTP.Body.json(DatadogContracts9.V2.ProductAnalytics.Sankey.RequestValues.CallAsFunction.self)
+    }
+}
+
+extension DatadogContracts9.V2.ProductAnalytics.Sankey {
+    public enum RequestValues {}
+}
+
+extension DatadogContracts9.V2.ProductAnalytics.Sankey.RequestValues {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct CallAsFunction: Hashable, Sendable, JSON.Coded {
+        public var data: Datadog.ProductAnalyticsSankeyRequestData
+
+        public init(data: Datadog.ProductAnalyticsSankeyRequestData) {
+            self.data = data
+        }
+    }
+}

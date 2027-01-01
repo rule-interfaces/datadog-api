@@ -1,59 +1,15 @@
-public import Datadog_Types
-public import Datadog_Types_20
 public import HTTP
 public import HTTP_Router_Interface
-public import HTTP_Router_JSON
-import IETF_RFC_9110
 public import Interface
-import JSON
 
-extension DatadogContracts1.V2.Security.Findings.Automation {
+extension DatadogContracts1.V2 {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct DefaultInboxRules: DefaultInboxRules.Interface, Sendable {
+    public struct Agenthealth: Agenthealth.Interface, Sendable {
         public protocol Interface {
-            func list() async throws(Datadog.Failure) -> Datadog.DefaultInboxRulesResponse
-            func get(ruleId: String) async throws(Datadog.Failure) -> Datadog.DefaultInboxRuleResponse
-            func disable(ruleId: String) async throws(Datadog.Failure) -> Datadog.DefaultInboxRuleResponse
-            func enable(ruleId: String) async throws(Datadog.Failure) -> Datadog.DefaultInboxRuleResponse
+            var hosts: DatadogContracts1.V2.Agenthealth.Hosts { get }
+            var issues: DatadogContracts1.V2.Agenthealth.Issues { get }
         }
     }
 }
 
-extension DatadogContracts1.V2.Security.Findings.Automation.DefaultInboxRules: HTTP.Interface {}
-
-extension DatadogContracts1.V2.Security.Findings.Automation.DefaultInboxRules.List: HTTP.Operation {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .get
-        "api/v2/security/findings/automation/default_inbox_rules"
-    }
-}
-
-extension DatadogContracts1.V2.Security.Findings.Automation.DefaultInboxRules.Get: HTTP.Operation {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .get
-        "api/v2/security/findings/automation/default_inbox_rules"
-        \.ruleId
-    }
-}
-
-extension DatadogContracts1.V2.Security.Findings.Automation.DefaultInboxRules.Disable: HTTP.Operation {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .post
-        "api/v2/security/findings/automation/default_inbox_rules"
-        \.ruleId
-        "disable"
-    }
-}
-
-extension DatadogContracts1.V2.Security.Findings.Automation.DefaultInboxRules.Enable: HTTP.Operation {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .post
-        "api/v2/security/findings/automation/default_inbox_rules"
-        \.ruleId
-        "enable"
-    }
-}
+extension DatadogContracts1.V2.Agenthealth: HTTP.Interface {}

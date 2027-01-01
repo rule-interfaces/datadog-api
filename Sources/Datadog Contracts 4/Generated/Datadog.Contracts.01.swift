@@ -1,164 +1,177 @@
-import Coder_Macros
+public import Coder
 public import Datadog_Types
-public import Datadog_Types_24
-public import Datadog_Types_9
+public import Datadog_Types_20
+public import Datadog_Types_22
+public import Datadog_Types_23
 public import Form
+import Form_IETF_RFC_4122
 public import Form_Macros
 public import HTTP
+import HTTP_Router
 import HTTP_Router_Form
 public import HTTP_Router_Interface
-public import HTTP_Router_JSON
+import HTTP_Router_JSON
+public import HTTP_Router_Reply
 import IETF_RFC_9110
+public import IETF_RFC_9562
 public import Interface
 public import JSON
+import JSON_IETF_RFC_9562
 public import JSON_Macros
 
-extension DatadogContracts4.V2 {
+extension DatadogContracts4.V2.FeatureFlags.Environments {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct ApiKeys: ApiKeys.Interface, Sendable {
+    public struct Allocations: Allocations.Interface, Sendable {
         public protocol Interface {
-            func list(_ query: DatadogContracts4.V2.ApiKeys.Request.ListQuery) async throws(Datadog.Failure) -> Datadog.APIKeysResponse
-            func create(_ request: DatadogContracts4.V2.ApiKeys.Request.Create) async throws(Datadog.Failure) -> Datadog.APIKeyResponse
-            func get(apiKeyId: String, _ query: DatadogContracts4.V2.ApiKeys.Request.GetQuery) async throws(Datadog.Failure) -> Datadog.APIKeyResponse
-            func update(apiKeyId: String, _ request: DatadogContracts4.V2.ApiKeys.Request.Update) async throws(Datadog.Failure) -> Datadog.APIKeyResponse
-            func delete(apiKeyId: String) async throws(Datadog.Failure)
+            func create(
+                featureFlagId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>,
+                environmentId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>,
+                _ request: DatadogContracts4.V2.FeatureFlags.Environments.Allocations.Request.Create
+            ) async throws(Datadog.Failure) -> HTTP.Reply.Message<HTTP.Reply.Nothing, DatadogContracts4.V2.FeatureFlags.Environments.Allocations.Reply.CreateReply>
+            func replace(
+                featureFlagId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>,
+                environmentId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>,
+                _ query: DatadogContracts4.V2.FeatureFlags.Environments.Allocations.Request.ReplaceQuery,
+                _ request: DatadogContracts4.V2.FeatureFlags.Environments.Allocations.Request.Replace
+            ) async throws(Datadog.Failure) -> HTTP.Reply.Message<HTTP.Reply.Nothing, DatadogContracts4.V2.FeatureFlags.Environments.Allocations.Reply.ReplaceReply>
         }
     }
 }
 
-extension DatadogContracts4.V2.ApiKeys: HTTP.Interface {}
+extension DatadogContracts4.V2.FeatureFlags.Environments.Allocations: HTTP.Interface {}
 
-extension DatadogContracts4.V2.ApiKeys.List: HTTP.Operation {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .get
-        "api/v2/api_keys"
-        HTTP.Query.form(DatadogContracts4.V2.ApiKeys.Request.ListQuery.self)
-    }
-}
-
-extension DatadogContracts4.V2.ApiKeys.Create: HTTP.Operation {
+extension DatadogContracts4.V2.FeatureFlags.Environments.Allocations.Create: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .post
-        "api/v2/api_keys"
-        HTTP.Body.json(DatadogContracts4.V2.ApiKeys.Request.Create.self)
+        "api/v2/feature-flags"
+        HTTP.Segment.form(Coder::Coder.Text<IETF.RFC.`9562`.UUID>.self)
+        "environments"
+        HTTP.Segment.form(Coder::Coder.Text<IETF.RFC.`9562`.UUID>.self)
+        "allocations"
+        HTTP.Body.json(DatadogContracts4.V2.FeatureFlags.Environments.Allocations.Request.Create.self)
+    }
+
+    public static var reply:
+        HTTP.Reply.Answer<HTTP.Reply.Parts<HTTP.Reply.Nothing, HTTP.Reply.Cases<DatadogContracts4.V2.FeatureFlags.Environments.Allocations.Reply.CreateReply>>, Datadog.Failure.Refusal>
+    {
+        .init(HTTP.Reply.Parts(HTTP.Reply.Nothing(), DatadogContracts4.V2.FeatureFlags.Environments.Allocations.Reply.CreateReply.coder), or: Datadog.Failure.refusal)
     }
 }
 
-extension DatadogContracts4.V2.ApiKeys.Get: HTTP.Operation {
+extension DatadogContracts4.V2.FeatureFlags.Environments.Allocations.Replace: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
-        .get
-        "api/v2/api_keys"
-        \.apiKeyId
-        HTTP.Query.form(DatadogContracts4.V2.ApiKeys.Request.GetQuery.self)
+        .put
+        "api/v2/feature-flags"
+        HTTP.Segment.form(Coder::Coder.Text<IETF.RFC.`9562`.UUID>.self)
+        "environments"
+        HTTP.Segment.form(Coder::Coder.Text<IETF.RFC.`9562`.UUID>.self)
+        "allocations"
+        HTTP.Query.form(DatadogContracts4.V2.FeatureFlags.Environments.Allocations.Request.ReplaceQuery.self)
+        HTTP.Body.json(DatadogContracts4.V2.FeatureFlags.Environments.Allocations.Request.Replace.self)
+    }
+
+    public static var reply:
+        HTTP.Reply.Answer<HTTP.Reply.Parts<HTTP.Reply.Nothing, HTTP.Reply.Cases<DatadogContracts4.V2.FeatureFlags.Environments.Allocations.Reply.ReplaceReply>>, Datadog.Failure.Refusal>
+    {
+        .init(HTTP.Reply.Parts(HTTP.Reply.Nothing(), DatadogContracts4.V2.FeatureFlags.Environments.Allocations.Reply.ReplaceReply.coder), or: Datadog.Failure.refusal)
     }
 }
 
-extension DatadogContracts4.V2.ApiKeys.Update: HTTP.Operation {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .patch
-        "api/v2/api_keys"
-        \.apiKeyId
-        HTTP.Body.json(DatadogContracts4.V2.ApiKeys.Request.Update.self)
-    }
-}
-
-extension DatadogContracts4.V2.ApiKeys.Delete: HTTP.Acknowledged {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .delete
-        "api/v2/api_keys"
-        \.apiKeyId
-    }
-}
-
-extension DatadogContracts4.V2.ApiKeys {
+extension DatadogContracts4.V2.FeatureFlags.Environments.Allocations {
     public enum Request {}
 }
 
-extension DatadogContracts4.V2.ApiKeys.Request {
-    @Form_Macros::Form(keys: .snake, arrays: .repeated)
-    public struct ListQuery: Hashable, Sendable, Form::Form.Coded {
-        @Named("page[size]")
-        public var pageSize: Int64?
-        @Named("page[number]")
-        public var pageNumber: Int64?
-        public var sort: String?
-        public var filter: String?
-        @Named("filter[created_at][start]")
-        public var filterCreatedAtStart: String?
-        @Named("filter[created_at][end]")
-        public var filterCreatedAtEnd: String?
-        @Named("filter[modified_at][start]")
-        public var filterModifiedAtStart: String?
-        @Named("filter[modified_at][end]")
-        public var filterModifiedAtEnd: String?
-        public var include: String?
-        @Named("filter[remote_config_read_enabled]")
-        public var filterRemoteConfigReadEnabled: Bool?
-        @Named("filter[category]")
-        public var filterCategory: String?
-
-        public init(
-            pageSize: Int64? = nil,
-            pageNumber: Int64? = nil,
-            sort: String? = nil,
-            filter: String? = nil,
-            filterCreatedAtStart: String? = nil,
-            filterCreatedAtEnd: String? = nil,
-            filterModifiedAtStart: String? = nil,
-            filterModifiedAtEnd: String? = nil,
-            include: String? = nil,
-            filterRemoteConfigReadEnabled: Bool? = nil,
-            filterCategory: String? = nil
-        ) {
-            self.pageSize = pageSize
-            self.pageNumber = pageNumber
-            self.sort = sort
-            self.filter = filter
-            self.filterCreatedAtStart = filterCreatedAtStart
-            self.filterCreatedAtEnd = filterCreatedAtEnd
-            self.filterModifiedAtStart = filterModifiedAtStart
-            self.filterModifiedAtEnd = filterModifiedAtEnd
-            self.include = include
-            self.filterRemoteConfigReadEnabled = filterRemoteConfigReadEnabled
-            self.filterCategory = filterCategory
-        }
-    }
-}
-
-extension DatadogContracts4.V2.ApiKeys.Request {
+extension DatadogContracts4.V2.FeatureFlags.Environments.Allocations.Request {
     @Coded(keys: .snake, nulls: .omitted)
     public struct Create: Hashable, Sendable, JSON.Coded {
-        public var data: Datadog.APIKeyCreateData
+        public var data: Datadog.AllocationDataRequest
 
-        public init(data: Datadog.APIKeyCreateData) {
+        public init(data: Datadog.AllocationDataRequest) {
             self.data = data
         }
     }
 }
 
-extension DatadogContracts4.V2.ApiKeys.Request {
+extension DatadogContracts4.V2.FeatureFlags.Environments.Allocations.Request {
     @Form_Macros::Form(keys: .snake, arrays: .repeated)
-    public struct GetQuery: Hashable, Sendable, Form::Form.Coded {
-        public var include: String?
+    public struct ReplaceQuery: Hashable, Sendable, Form::Form.Coded {
+        public var defaultVariantKey: String?
 
-        public init(include: String? = nil) {
-            self.include = include
+        public init(defaultVariantKey: String? = nil) {
+            self.defaultVariantKey = defaultVariantKey
         }
     }
 }
 
-extension DatadogContracts4.V2.ApiKeys.Request {
+extension DatadogContracts4.V2.FeatureFlags.Environments.Allocations.Request {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct Update: Hashable, Sendable, JSON.Coded {
-        public var data: Datadog.APIKeyUpdateData
+    public struct Replace: Hashable, Sendable, JSON.Coded {
+        public var data: [Datadog.AllocationDataRequest]
 
-        public init(data: Datadog.APIKeyUpdateData) {
+        public init(data: [Datadog.AllocationDataRequest]) {
             self.data = data
         }
+    }
+}
+
+extension DatadogContracts4.V2.FeatureFlags.Environments.Allocations {
+    public enum Reply {}
+}
+
+extension DatadogContracts4.V2.FeatureFlags.Environments.Allocations.Reply {
+    public enum CreateReply: Hashable, Sendable {
+        case created(Datadog.AllocationResponse)
+        case accepted(Datadog.FeatureFlagApprovalRequiredResponse)
+    }
+}
+
+extension DatadogContracts4.V2.FeatureFlags.Environments.Allocations.Reply {
+    public enum ReplaceReply: Hashable, Sendable {
+        case ok(Datadog.ListAllocationsResponse)
+        case created(Datadog.FeatureFlagSuggestionResponse)
+    }
+}
+
+extension DatadogContracts4.V2.FeatureFlags.Environments.Allocations.Reply.CreateReply {
+    static var coder: HTTP.Reply.Cases<DatadogContracts4.V2.FeatureFlags.Environments.Allocations.Reply.CreateReply> {
+        .init(
+            reading: { (status: HTTP.Status, reply: inout HTTP.Router.Response) throws(HTTP.Router.Error) in
+                switch status.code {
+                case 201: .created(try HTTP.Reply.JSON(Datadog.AllocationResponse.coder).parse(&reply))
+                case 202: .accepted(try HTTP.Reply.JSON(Datadog.FeatureFlagApprovalRequiredResponse.coder).parse(&reply))
+                default: throw .malformed
+                }
+            },
+            writing: { (value: DatadogContracts4.V2.FeatureFlags.Environments.Allocations.Reply.CreateReply, status: HTTP.Status, reply: inout HTTP.Router.Response) throws(HTTP.Router.Error) in
+                switch (value, status.code) {
+                case (.created(let value), 201): try HTTP.Reply.JSON(Datadog.AllocationResponse.coder).serialize(value, into: &reply)
+                case (.accepted(let value), 202): try HTTP.Reply.JSON(Datadog.FeatureFlagApprovalRequiredResponse.coder).serialize(value, into: &reply)
+                default: throw .unprintable
+                }
+            }
+        )
+    }
+}
+
+extension DatadogContracts4.V2.FeatureFlags.Environments.Allocations.Reply.ReplaceReply {
+    static var coder: HTTP.Reply.Cases<DatadogContracts4.V2.FeatureFlags.Environments.Allocations.Reply.ReplaceReply> {
+        .init(
+            reading: { (status: HTTP.Status, reply: inout HTTP.Router.Response) throws(HTTP.Router.Error) in
+                switch status.code {
+                case 200: .ok(try HTTP.Reply.JSON(Datadog.ListAllocationsResponse.coder).parse(&reply))
+                case 201: .created(try HTTP.Reply.JSON(Datadog.FeatureFlagSuggestionResponse.coder).parse(&reply))
+                default: throw .malformed
+                }
+            },
+            writing: { (value: DatadogContracts4.V2.FeatureFlags.Environments.Allocations.Reply.ReplaceReply, status: HTTP.Status, reply: inout HTTP.Router.Response) throws(HTTP.Router.Error) in
+                switch (value, status.code) {
+                case (.ok(let value), 200): try HTTP.Reply.JSON(Datadog.ListAllocationsResponse.coder).serialize(value, into: &reply)
+                case (.created(let value), 201): try HTTP.Reply.JSON(Datadog.FeatureFlagSuggestionResponse.coder).serialize(value, into: &reply)
+                default: throw .unprintable
+                }
+            }
+        )
     }
 }

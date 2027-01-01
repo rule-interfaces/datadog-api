@@ -1,39 +1,20 @@
 public import Datadog_Calls_1
-import Datadog_Contracts_17
+import Datadog_Contracts_12
 public import Datadog_Types_22
-public import Datadog_Types_24
+public import Datadog_Types_23
 
-extension Datadog.Path.V2.RemoteConfig.Products.Cws {
-    public struct AgentRule: Sendable {
+extension Datadog.Path.V2.Spans.Analytics {
+    public struct Aggregate: Sendable {
         package let contract: DatadogContracts.API
-        package let agentRuleId: String
     }
 }
 
-extension Datadog.Path.V2.RemoteConfig.Products.Cws {
-    public func agentRule(_ agentRuleId: String) -> Datadog.Path.V2.RemoteConfig.Products.Cws.AgentRule { .init(contract: contract, agentRuleId: agentRuleId) }
+extension Datadog.Path.V2.Spans.Analytics {
+    public var aggregate: Datadog.Path.V2.Spans.Analytics.Aggregate { .init(contract: contract) }
 }
 
-extension Datadog.Path.V2.RemoteConfig.Products.Cws.AgentRule {
-    public func get(policyId: String? = nil) async throws(Datadog.Failure) -> Datadog.CloudWorkloadSecurityAgentRuleResponse {
-        try await self.contract.v2.remoteConfig.products.cws.agentRules.get(
-            agentRuleId: self.agentRuleId,
-            DatadogContracts17.V2.RemoteConfig.Products.Cws.AgentRules.Request.GetQuery(policyId: policyId)
-        )
-    }
-
-    public func update(data: Datadog.CloudWorkloadSecurityAgentRuleUpdateData, policyId: String? = nil) async throws(Datadog.Failure) -> Datadog.CloudWorkloadSecurityAgentRuleResponse {
-        try await self.contract.v2.remoteConfig.products.cws.agentRules.update(
-            agentRuleId: self.agentRuleId,
-            DatadogContracts17.V2.RemoteConfig.Products.Cws.AgentRules.Request.UpdateQuery(policyId: policyId),
-            DatadogContracts17.V2.RemoteConfig.Products.Cws.AgentRules.Request.Update(data: data)
-        )
-    }
-
-    public func delete(policyId: String? = nil) async throws(Datadog.Failure) {
-        try await self.contract.v2.remoteConfig.products.cws.agentRules.delete(
-            agentRuleId: self.agentRuleId,
-            DatadogContracts17.V2.RemoteConfig.Products.Cws.AgentRules.Request.DeleteQuery(policyId: policyId)
-        )
+extension Datadog.Path.V2.Spans.Analytics.Aggregate {
+    public func callAsFunction(data: Datadog.SpansAggregateData? = nil) async throws(Datadog.Failure) -> Datadog.SpansAggregateResponse {
+        try await self.contract.v2.spans.analytics.aggregate(DatadogContracts12.V2.Spans.Analytics.Aggregate.RequestValues.CallAsFunction(data: data))
     }
 }

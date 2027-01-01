@@ -1,17 +1,25 @@
 public import Datadog_Calls_1
-import Datadog_Contracts_12
-public import Datadog_Types_19
+import Datadog_Contracts_7
+public import Datadog_Types_16
+public import Datadog_Types_20
 
-extension Datadog.Path.V2.Integration.Servicenow {
-    public struct Instances: Sendable {
+extension Datadog.Path.V2.Logs {
+    public struct ArchiveSearch: Sendable {
         package let contract: DatadogContracts.API
+        package let archiveSearchId: String
     }
 }
 
-extension Datadog.Path.V2.Integration.Servicenow {
-    public var instances: Datadog.Path.V2.Integration.Servicenow.Instances { .init(contract: contract) }
+extension Datadog.Path.V2.Logs {
+    public func archiveSearch(_ archiveSearchId: String) -> Datadog.Path.V2.Logs.ArchiveSearch { .init(contract: contract, archiveSearchId: archiveSearchId) }
 }
 
-extension Datadog.Path.V2.Integration.Servicenow.Instances {
-    public func list() async throws(Datadog.Failure) -> Datadog.ServiceNowInstancesResponse { try await self.contract.v2.integration.servicenow.instances.list() }
+extension Datadog.Path.V2.Logs.ArchiveSearch {
+    public func get() async throws(Datadog.Failure) -> Datadog.ArchiveSearchResponse { try await self.contract.v2.logs.archiveSearches.get(archiveSearchId: self.archiveSearchId) }
+
+    public func update(data: Datadog.ArchiveSearchRehydrateRequestData) async throws(Datadog.Failure) -> Datadog.ArchiveSearchResponse {
+        try await self.contract.v2.logs.archiveSearches.update(archiveSearchId: self.archiveSearchId, DatadogContracts7.V2.Logs.ArchiveSearches.Request.Update(data: data))
+    }
+
+    public func cancel() async throws(Datadog.Failure) -> Datadog.ArchiveSearchResponse { try await self.contract.v2.logs.archiveSearches.cancel(archiveSearchId: self.archiveSearchId) }
 }

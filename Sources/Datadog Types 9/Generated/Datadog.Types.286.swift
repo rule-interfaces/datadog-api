@@ -4,13 +4,13 @@ public import JSON_Macros
 
 extension Datadog {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ActionQueryMockedOutputsObject: Hashable, Sendable, JSON.Coded {
-        public var enabled: Datadog.ActionQueryMockedOutputsEnabled
-        public var outputs: String?
+    public struct WidgetFormulaStyle: Hashable, Sendable, JSON.Coded {
+        public var palette: String?
+        public var paletteIndex: Int64?
 
-        public init(enabled: Datadog.ActionQueryMockedOutputsEnabled, outputs: String? = nil) {
-            self.enabled = enabled
-            self.outputs = outputs
+        public init(palette: String? = nil, paletteIndex: Int64? = nil) {
+            self.palette = palette
+            self.paletteIndex = paletteIndex
         }
     }
 }

@@ -4,28 +4,28 @@ public import JSON_Macros
 
 extension Datadog {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct PatchMaintenanceRequestDataRelationshipsTemplateData: Hashable, Sendable, JSON.Coded {
+    public struct PatchDegradationRequestDataRelationshipsTemplateData: Hashable, Sendable, JSON.Coded {
         public var id: String
-        public let type: Datadog.PatchMaintenanceRequestDataRelationshipsTemplateData.TypeValue
+        public let type: Datadog.PatchDegradationRequestDataRelationshipsTemplateData.TypeValue
 
         public init(id: String) {
             self.id = id
-            self.type = .maintenanceTemplates
+            self.type = .degradationTemplates
         }
 
-        private init(id: String, type: Datadog.PatchMaintenanceRequestDataRelationshipsTemplateData.TypeValue) {
+        private init(id: String, type: Datadog.PatchDegradationRequestDataRelationshipsTemplateData.TypeValue) {
             self.id = id
             self.type = type
         }
     }
 }
 
-extension Datadog.PatchMaintenanceRequestDataRelationshipsTemplateData.TypeValue {
+extension Datadog.PatchDegradationRequestDataRelationshipsTemplateData.TypeValue {
     public var description: String { rawValue }
 }
 
-extension Datadog.PatchMaintenanceRequestDataRelationshipsTemplateData {
+extension Datadog.PatchDegradationRequestDataRelationshipsTemplateData {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case maintenanceTemplates = "maintenance_templates"
+        case degradationTemplates = "degradation_templates"
     }
 }

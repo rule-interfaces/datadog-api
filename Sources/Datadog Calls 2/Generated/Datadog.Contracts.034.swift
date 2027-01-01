@@ -1,27 +1,22 @@
 public import Datadog_Calls_1
-import Datadog_Contracts_9
-public import Datadog_Types_20
+import Datadog_Contracts_5
+public import Datadog_Types_21
+public import Datadog_Types_24
 
-extension Datadog.Path.V2.Fleet {
-    public struct Deployments: Sendable {
+extension Datadog.Path.V2.IntegrationInterfaces.OpenaiCompliance {
+    public struct Accounts: Sendable {
         package let contract: DatadogContracts.API
     }
 }
 
-extension Datadog.Path.V2.Fleet {
-    public var deployments: Datadog.Path.V2.Fleet.Deployments { .init(contract: contract) }
+extension Datadog.Path.V2.IntegrationInterfaces.OpenaiCompliance {
+    public var accounts: Datadog.Path.V2.IntegrationInterfaces.OpenaiCompliance.Accounts { .init(contract: contract) }
 }
 
-extension Datadog.Path.V2.Fleet.Deployments {
-    public func list(
-        pageSize: Int64? = nil,
-        pageNumber: Int64? = nil,
-        sort: String? = nil,
-        ascending: Bool? = nil,
-        filter: String? = nil
-    ) async throws(Datadog.Failure) -> Datadog.FleetDeploymentsV2Response {
-        try await self.contract.v2.fleet.deployments.list(
-            DatadogContracts9.V2.Fleet.Deployments.Request.ListQuery(pageSize: pageSize, pageNumber: pageNumber, sort: sort, ascending: ascending, filter: filter)
-        )
+extension Datadog.Path.V2.IntegrationInterfaces.OpenaiCompliance.Accounts {
+    public func list() async throws(Datadog.Failure) -> Datadog.OpenAIComplianceIntegrationAccountsResponse { try await self.contract.v2.integrationInterfaces.openaiCompliance.accounts.list() }
+
+    public func create(data: Datadog.OpenAIComplianceIntegrationAccountCreateData) async throws(Datadog.Failure) -> Datadog.OpenAIComplianceIntegrationAccountResponse {
+        try await self.contract.v2.integrationInterfaces.openaiCompliance.accounts.create(DatadogContracts5.V2.IntegrationInterfaces.OpenaiCompliance.Accounts.Request.Create(data: data))
     }
 }

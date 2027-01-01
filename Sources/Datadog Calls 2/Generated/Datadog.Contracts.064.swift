@@ -1,29 +1,28 @@
 public import Datadog_Calls_1
-import Datadog_Contracts_9
-public import Datadog_Types_15
+import Datadog_Contracts_6
+public import Datadog_Types_20
 public import Datadog_Types_24
 
-extension Datadog.Path.V2.Governance {
-    public struct TagRule: Sendable {
+extension Datadog.Path.V2.Integration.Aws.AwsAccountConfig {
+    public struct MetricNameFilterPreview: Sendable {
         package let contract: DatadogContracts.API
-        package let ruleId: String
+        package let awsAccountConfigId: String
     }
 }
 
-extension Datadog.Path.V2.Governance {
-    public func tagRule(_ ruleId: String) -> Datadog.Path.V2.Governance.TagRule { .init(contract: contract, ruleId: ruleId) }
+extension Datadog.Path.V2.Integration.Aws.AwsAccountConfig {
+    public var metricNameFilterPreview: Datadog.Path.V2.Integration.Aws.AwsAccountConfig.MetricNameFilterPreview { .init(contract: contract, awsAccountConfigId: awsAccountConfigId) }
 }
 
-extension Datadog.Path.V2.Governance.TagRule {
-    public func get(include: String? = nil, tsStart: Int64? = nil, tsEnd: Int64? = nil) async throws(Datadog.Failure) -> Datadog.TagRuleResponse {
-        try await self.contract.v2.governance.tagRules.get(ruleId: self.ruleId, DatadogContracts9.V2.Governance.TagRules.Request.GetQuery(include: include, tsStart: tsStart, tsEnd: tsEnd))
+extension Datadog.Path.V2.Integration.Aws.AwsAccountConfig.MetricNameFilterPreview {
+    public func get() async throws(Datadog.Failure) -> Datadog.AWSMetricNameFilterPreviewResponse {
+        try await self.contract.v2.integration.aws.accounts.metricNameFilterPreview.get(awsAccountConfigId: self.awsAccountConfigId)
     }
 
-    public func update(data: Datadog.TagRuleUpdateData) async throws(Datadog.Failure) -> Datadog.TagRuleResponse {
-        try await self.contract.v2.governance.tagRules.update(ruleId: self.ruleId, DatadogContracts9.V2.Governance.TagRules.Request.Update(data: data))
-    }
-
-    public func delete(hardDelete: Bool? = nil) async throws(Datadog.Failure) {
-        try await self.contract.v2.governance.tagRules.delete(ruleId: self.ruleId, DatadogContracts9.V2.Governance.TagRules.Request.DeleteQuery(hardDelete: hardDelete))
+    public func create(data: Datadog.AWSMetricNameFilterPreviewRequestData) async throws(Datadog.Failure) -> Datadog.AWSMetricNameFilterPreviewResponse {
+        try await self.contract.v2.integration.aws.accounts.metricNameFilterPreview.create(
+            awsAccountConfigId: self.awsAccountConfigId,
+            DatadogContracts6.V2.Integration.Aws.Accounts.MetricNameFilterPreview.Request.Create(data: data)
+        )
     }
 }

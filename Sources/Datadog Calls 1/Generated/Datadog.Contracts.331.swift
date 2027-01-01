@@ -1,44 +1,31 @@
 public import Coder
-import Datadog_Contracts_8
+import Datadog_Contracts_3
 public import Datadog_Types
-public import Datadog_Types_16
-public import Datadog_Types_24
+public import Datadog_Types_17
+public import Datadog_Types_20
 public import IETF_RFC_9562
 
 extension Datadog.Path.V2.Experiments {
-    public struct Bandits: Sendable {
+    public struct MetricCollection: Sendable {
         package let contract: DatadogContracts.API
+        package let metricCollectionId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>
     }
 }
 
 extension Datadog.Path.V2.Experiments {
-    public var bandits: Datadog.Path.V2.Experiments.Bandits { .init(contract: contract) }
+    public func metricCollection(_ metricCollectionId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>) -> Datadog.Path.V2.Experiments.MetricCollection {
+        .init(contract: contract, metricCollectionId: metricCollectionId)
+    }
 }
 
-extension Datadog.Path.V2.Experiments.Bandits {
-    public func list(
-        pageOffset: Int64? = nil,
-        pageLimit: Int64? = nil,
-        filterQuery: String? = nil,
-        sort: String? = nil,
-        filterStatus: [String]? = nil,
-        filterSubjectTypeId: [Coder::Coder.Text<IETF.RFC.`9562`.UUID>]? = nil,
-        filterTags: [String]? = nil
-    ) async throws(Datadog.Failure) -> Datadog.ExperimentsBanditV2ListDTOArray {
-        try await self.contract.v2.experiments.bandits.list(
-            DatadogContracts8.V2.Experiments.Bandits.Request.ListQuery(
-                pageOffset: pageOffset,
-                pageLimit: pageLimit,
-                filterQuery: filterQuery,
-                sort: sort,
-                filterStatus: filterStatus,
-                filterSubjectTypeId: filterSubjectTypeId,
-                filterTags: filterTags
-            )
-        )
+extension Datadog.Path.V2.Experiments.MetricCollection {
+    public func get() async throws(Datadog.Failure) -> Datadog.ExperimentsMetricCollectionV2DTO {
+        try await self.contract.v2.experiments.metricCollections.get(metricCollectionId: self.metricCollectionId)
     }
 
-    public func create(data: Datadog.ExperimentsCreateBanditV2RequestData) async throws(Datadog.Failure) -> Datadog.ExperimentsBanditV2DTO {
-        try await self.contract.v2.experiments.bandits.create(DatadogContracts8.V2.Experiments.Bandits.Request.Create(data: data))
+    public func update(data: Datadog.ExperimentsPatchMetricCollectionV2RequestData) async throws(Datadog.Failure) -> Datadog.ExperimentsMetricCollectionV2DTO {
+        try await self.contract.v2.experiments.metricCollections.update(metricCollectionId: self.metricCollectionId, DatadogContracts3.V2.Experiments.MetricCollections.Request.Update(data: data))
     }
+
+    public func delete() async throws(Datadog.Failure) { try await self.contract.v2.experiments.metricCollections.delete(metricCollectionId: self.metricCollectionId) }
 }

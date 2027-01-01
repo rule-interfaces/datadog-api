@@ -1,19 +1,20 @@
 public import Datadog_Calls_1
-import Datadog_Contracts_16
-public import Datadog_Types_18
+import Datadog_Contracts_11
+public import Datadog_Types_19
+public import Datadog_Types_23
 
-extension Datadog.Path.V2 {
-    public struct Permissions: Sendable {
+extension Datadog.Path.V2.SecurityMonitoring.Signals.Bulk {
+    public struct Update: Sendable {
         package let contract: DatadogContracts.API
     }
 }
 
-extension Datadog.Path.V2 {
-    public var permissions: Datadog.Path.V2.Permissions { .init(contract: contract) }
+extension Datadog.Path.V2.SecurityMonitoring.Signals.Bulk {
+    public var update: Datadog.Path.V2.SecurityMonitoring.Signals.Bulk.Update { .init(contract: contract) }
 }
 
-extension Datadog.Path.V2.Permissions {
-    public func list(includeScopes: Bool? = nil) async throws(Datadog.Failure) -> Datadog.PermissionsResponse {
-        try await self.contract.v2.permissions.list(DatadogContracts16.V2.Permissions.Request.ListQuery(includeScopes: includeScopes))
+extension Datadog.Path.V2.SecurityMonitoring.Signals.Bulk.Update {
+    public func update(data: [Datadog.SecurityMonitoringSignalsBulkUpdateData]) async throws(Datadog.Failure) -> Datadog.SecurityMonitoringSignalsBulkTriageUpdateResponse {
+        try await self.contract.v2.securityMonitoring.signals.bulk.update.update(DatadogContracts11.V2.SecurityMonitoring.Signals.Bulk.Update.Request.Update(data: data))
     }
 }

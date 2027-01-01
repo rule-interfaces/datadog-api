@@ -5,11 +5,11 @@ public import JSON_Macros
 
 extension Datadog {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct EscalationRelationshipsResponders: Hashable, Sendable, JSON.Coded {
-        public var data: [Datadog.EscalationRelationshipsRespondersDataItems]?
+    public struct EscalationPolicyStepTargetConfig: Hashable, Sendable, JSON.Coded {
+        public var schedule: Datadog.EscalationPolicyStepTargetConfigSchedule?
 
-        public init(data: [Datadog.EscalationRelationshipsRespondersDataItems]? = nil) {
-            self.data = data
+        public init(schedule: Datadog.EscalationPolicyStepTargetConfigSchedule? = nil) {
+            self.schedule = schedule
         }
     }
 }

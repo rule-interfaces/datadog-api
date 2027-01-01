@@ -4,20 +4,18 @@ public import JSON_Macros
 
 extension Datadog {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ProductAnalyticsSankeyResponseMeta: Hashable, Sendable, JSON.Coded {
-        public var autoSampled: Bool?
+    public struct ProductAnalyticsResponseMeta: Hashable, Sendable, JSON.Coded {
         public var requestId: String?
-        public var status: Datadog.ProductAnalyticsSankeyResponseMeta.Status?
+        public var status: Datadog.ProductAnalyticsResponseMeta.Status?
 
-        public init(autoSampled: Bool? = nil, requestId: String? = nil, status: Datadog.ProductAnalyticsSankeyResponseMeta.Status? = nil) {
-            self.autoSampled = autoSampled
+        public init(requestId: String? = nil, status: Datadog.ProductAnalyticsResponseMeta.Status? = nil) {
             self.requestId = requestId
             self.status = status
         }
     }
 }
 
-extension Datadog.ProductAnalyticsSankeyResponseMeta.Status {
+extension Datadog.ProductAnalyticsResponseMeta.Status {
     public init(rawValue: String) {
         self =
             switch rawValue {
@@ -40,7 +38,7 @@ extension Datadog.ProductAnalyticsSankeyResponseMeta.Status {
     }
 }
 
-extension Datadog.ProductAnalyticsSankeyResponseMeta {
+extension Datadog.ProductAnalyticsResponseMeta {
     public enum Status: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
         case done
         case running

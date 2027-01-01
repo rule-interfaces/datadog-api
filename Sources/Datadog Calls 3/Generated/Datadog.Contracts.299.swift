@@ -1,23 +1,25 @@
-public import Coder
 public import Datadog_Calls_1
-import Datadog_Contracts_17
-public import Datadog_Types_14
-public import Datadog_Types_23
-public import IETF_RFC_9562
+import Datadog_Contracts_12
+public import Datadog_Types_22
+public import Datadog_Types_9
 
-extension Datadog.Path.V2.Reporting.ScheduleStep {
-    public struct Toggle: Sendable {
+extension Datadog.Path.V2.StaticAnalysis.Ai {
+    public struct Ruleset: Sendable {
         package let contract: DatadogContracts.API
-        package let scheduleUuid: Coder::Coder.Text<IETF.RFC.`9562`.UUID>
+        package let rulesetName: String
     }
 }
 
-extension Datadog.Path.V2.Reporting.ScheduleStep {
-    public var toggle: Datadog.Path.V2.Reporting.ScheduleStep.Toggle { .init(contract: contract, scheduleUuid: scheduleUuid) }
+extension Datadog.Path.V2.StaticAnalysis.Ai {
+    public func ruleset(_ rulesetName: String) -> Datadog.Path.V2.StaticAnalysis.Ai.Ruleset { .init(contract: contract, rulesetName: rulesetName) }
 }
 
-extension Datadog.Path.V2.Reporting.ScheduleStep.Toggle {
-    public func update(data: Datadog.ReportScheduleToggleRequestData) async throws(Datadog.Failure) -> Datadog.ReportScheduleResponse {
-        try await self.contract.v2.reporting.schedule.toggle.update(scheduleUuid: self.scheduleUuid, DatadogContracts17.V2.Reporting.Schedule.Toggle.Request.Update(data: data))
+extension Datadog.Path.V2.StaticAnalysis.Ai.Ruleset {
+    public func get() async throws(Datadog.Failure) -> Datadog.AiCustomRulesetResponse { try await self.contract.v2.staticAnalysis.ai.rulesets.get(rulesetName: self.rulesetName) }
+
+    public func update(data: Datadog.AiCustomRulesetUpdateData? = nil) async throws(Datadog.Failure) {
+        try await self.contract.v2.staticAnalysis.ai.rulesets.update(rulesetName: self.rulesetName, DatadogContracts12.V2.StaticAnalysis.Ai.Rulesets.Request.Update(data: data))
     }
+
+    public func delete() async throws(Datadog.Failure) { try await self.contract.v2.staticAnalysis.ai.rulesets.delete(rulesetName: self.rulesetName) }
 }

@@ -1,21 +1,28 @@
+public import Coder
 public import Datadog_Calls_1
+public import Datadog_Calls_2
+import Datadog_Contracts_10
+public import Datadog_Types_13
+public import Datadog_Types_18
+public import IETF_RFC_9562
 
-extension Datadog.Path.V2 {
-    public struct LlmObs: Sendable {
+extension Datadog.Path.V2.Rum.Config {
+    public struct App: Sendable {
         package let contract: DatadogContracts.API
+        package let appId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>
     }
 }
 
-extension Datadog.Path.V2 {
-    public var llmObs: Datadog.Path.V2.LlmObs { .init(contract: contract) }
+extension Datadog.Path.V2.Rum.Config {
+    public func app(_ appId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>) -> Datadog.Path.V2.Rum.Config.App { .init(contract: contract, appId: appId) }
 }
 
-extension Datadog.Path.V2.LlmObs {
-    public struct V1: Sendable {
-        package let contract: DatadogContracts.API
+extension Datadog.Path.V2.Rum.Config.App {
+    public func get() async throws(Datadog.Failure) -> Datadog.RUMArchiveConfigResponse { try await self.contract.v2.rum.config.archive.get(appId: self.appId) }
+
+    public func replace(data: Datadog.RUMArchiveConfigUpsertData) async throws(Datadog.Failure) -> Datadog.RUMArchiveConfigResponse {
+        try await self.contract.v2.rum.config.archive.replace(appId: self.appId, DatadogContracts10.V2.Rum.Config.Archive.Request.Replace(data: data))
     }
-}
 
-extension Datadog.Path.V2.LlmObs {
-    public var v1: Datadog.Path.V2.LlmObs.V1 { .init(contract: contract) }
+    public func delete() async throws(Datadog.Failure) { try await self.contract.v2.rum.config.archive.delete(appId: self.appId) }
 }

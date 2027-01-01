@@ -1,96 +1,50 @@
+public import Coder
 public import Datadog_Types
-public import Datadog_Types_17
-public import Datadog_Types_20
+public import Datadog_Types_14
+public import Form
+import Form_IETF_RFC_4122
+public import Form_Macros
 public import HTTP
+import HTTP_Router_Form
 public import HTTP_Router_Interface
 public import HTTP_Router_JSON
 import IETF_RFC_9110
+public import IETF_RFC_9562
 public import Interface
-public import JSON
-public import JSON_Macros
+import JSON
+import JSON_IETF_RFC_9562
 
-extension DatadogContracts6.V2.Cost {
+extension DatadogContracts6.V2.Integration.Slack {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct GcpUcConfig: GcpUcConfig.Interface, Sendable {
+    public struct UserBindings: UserBindings.Interface, Sendable {
         public protocol Interface {
-            func list() async throws(Datadog.Failure) -> Datadog.GCPUsageCostConfigsResponse
-            func create(_ request: DatadogContracts6.V2.Cost.GcpUcConfig.Request.Create) async throws(Datadog.Failure) -> Datadog.GCPUsageCostConfigResponse
-            func get(cloudAccountId: Int64) async throws(Datadog.Failure) -> Datadog.GcpUcConfigResponse
-            func update(cloudAccountId: Int64, _ request: DatadogContracts6.V2.Cost.GcpUcConfig.Request.Update) async throws(Datadog.Failure) -> Datadog.GCPUsageCostConfigResponse
-            func delete(cloudAccountId: Int64) async throws(Datadog.Failure)
+            func list(_ query: DatadogContracts6.V2.Integration.Slack.UserBindings.Request.ListQuery) async throws(Datadog.Failure) -> Datadog.SlackUserBindingsResponse
         }
     }
 }
 
-extension DatadogContracts6.V2.Cost.GcpUcConfig: HTTP.Interface {}
+extension DatadogContracts6.V2.Integration.Slack.UserBindings: HTTP.Interface {}
 
-extension DatadogContracts6.V2.Cost.GcpUcConfig.List: HTTP.Operation {
+extension DatadogContracts6.V2.Integration.Slack.UserBindings.List: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
-        "api/v2/cost/gcp_uc_config"
+        "api/v2/integration/slack/user-bindings"
+        HTTP.Query.form(DatadogContracts6.V2.Integration.Slack.UserBindings.Request.ListQuery.self)
     }
 }
 
-extension DatadogContracts6.V2.Cost.GcpUcConfig.Create: HTTP.Operation {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .post
-        "api/v2/cost/gcp_uc_config"
-        HTTP.Body.json(DatadogContracts6.V2.Cost.GcpUcConfig.Request.Create.self)
-    }
-}
-
-extension DatadogContracts6.V2.Cost.GcpUcConfig.Get: HTTP.Operation {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .get
-        "api/v2/cost/gcp_uc_config"
-        \.cloudAccountId
-    }
-}
-
-extension DatadogContracts6.V2.Cost.GcpUcConfig.Update: HTTP.Operation {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .patch
-        "api/v2/cost/gcp_uc_config"
-        \.cloudAccountId
-        HTTP.Body.json(DatadogContracts6.V2.Cost.GcpUcConfig.Request.Update.self)
-    }
-}
-
-extension DatadogContracts6.V2.Cost.GcpUcConfig.Delete: HTTP.Acknowledged {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .delete
-        "api/v2/cost/gcp_uc_config"
-        \.cloudAccountId
-    }
-}
-
-extension DatadogContracts6.V2.Cost.GcpUcConfig {
+extension DatadogContracts6.V2.Integration.Slack.UserBindings {
     public enum Request {}
 }
 
-extension DatadogContracts6.V2.Cost.GcpUcConfig.Request {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Create: Hashable, Sendable, JSON.Coded {
-        public var data: Datadog.GCPUsageCostConfigPostData
+extension DatadogContracts6.V2.Integration.Slack.UserBindings.Request {
+    @Form_Macros::Form(keys: .snake, arrays: .repeated)
+    public struct ListQuery: Hashable, Sendable, Form::Form.Coded {
+        public var userUuid: Coder::Coder.Text<IETF.RFC.`9562`.UUID>
 
-        public init(data: Datadog.GCPUsageCostConfigPostData) {
-            self.data = data
-        }
-    }
-}
-
-extension DatadogContracts6.V2.Cost.GcpUcConfig.Request {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Update: Hashable, Sendable, JSON.Coded {
-        public var data: Datadog.GCPUsageCostConfigPatchData
-
-        public init(data: Datadog.GCPUsageCostConfigPatchData) {
-            self.data = data
+        public init(userUuid: Coder::Coder.Text<IETF.RFC.`9562`.UUID>) {
+            self.userUuid = userUuid
         }
     }
 }

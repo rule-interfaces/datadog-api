@@ -4,11 +4,28 @@ public import JSON_Macros
 
 extension Datadog {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct OpenAIModelInferenceIntegrationAccountSettingsRequest: Hashable, Sendable, JSON.Coded {
-        public var customTags: String?
+    public struct OpenAIModelInferenceIntegrationAccountBearerTokenAuthUpdate: Hashable, Sendable, JSON.Coded {
+        public let authType: Datadog.OpenAIModelInferenceIntegrationAccountBearerTokenAuthUpdate.AuthType
+        public var token: String?
 
-        public init(customTags: String? = nil) {
-            self.customTags = customTags
+        public init(token: String? = nil) {
+            self.token = token
+            self.authType = .bearerToken
         }
+
+        private init(authType: Datadog.OpenAIModelInferenceIntegrationAccountBearerTokenAuthUpdate.AuthType, token: String?) {
+            self.authType = authType
+            self.token = token
+        }
+    }
+}
+
+extension Datadog.OpenAIModelInferenceIntegrationAccountBearerTokenAuthUpdate.AuthType {
+    public var description: String { rawValue }
+}
+
+extension Datadog.OpenAIModelInferenceIntegrationAccountBearerTokenAuthUpdate {
+    public enum AuthType: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
+        case bearerToken = "bearer_token"
     }
 }

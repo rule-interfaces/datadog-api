@@ -1,30 +1,19 @@
 public import Datadog_Types_1
 public import Datadog_Types_3
 public import JSON
+public import JSON_Macros
 
 extension Datadog {
-    public enum HeatgridTextFormatReplace: Hashable, Sendable, JSON.Coded {
-        indirect case heatgridTextFormatReplaceAll(Datadog.HeatgridTextFormatReplaceAll)
-        indirect case heatgridTextFormatReplaceSubstring(Datadog.HeatgridTextFormatReplaceSubstring)
-        case other(JSON)
-    }
-}
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct HeatgridColorBin: Hashable, Sendable, JSON.Coded {
+        public var color: Datadog.HeatgridColor
+        public var label: String?
+        public var lowerBound: Double?
 
-extension Datadog.HeatgridTextFormatReplace {
-    public static var coder: Datadog.Alternatives<Self> {
-        .init(
-            read: { (json: JSON) throws(JSON.Error) in
-                if json.isObject && json["type"] == .string("substring") { return .heatgridTextFormatReplaceSubstring(try Datadog.HeatgridTextFormatReplaceSubstring.coder.parse(json: json)) }
-                if json.isObject && json["type"] == .string("all") { return .heatgridTextFormatReplaceAll(try Datadog.HeatgridTextFormatReplaceAll.coder.parse(json: json)) }
-                return .other(json)
-            },
-            write: { (value: Self) throws(JSON.Error) in
-                switch value {
-                case .heatgridTextFormatReplaceAll(let value): try Datadog.HeatgridTextFormatReplaceAll.coder.json(value)
-                case .heatgridTextFormatReplaceSubstring(let value): try Datadog.HeatgridTextFormatReplaceSubstring.coder.json(value)
-                case .other(let value): value
-                }
-            }
-        )
+        public init(color: Datadog.HeatgridColor, label: String? = nil, lowerBound: Double? = nil) {
+            self.color = color
+            self.label = label
+            self.lowerBound = lowerBound
+        }
     }
 }

@@ -1,7 +1,9 @@
 public import Datadog_Types
-public import Datadog_Types_20
-public import Datadog_Types_23
+public import Datadog_Types_24
+public import Form
+public import Form_Macros
 public import HTTP
+import HTTP_Router_Form
 public import HTTP_Router_Interface
 public import HTTP_Router_JSON
 import IETF_RFC_9110
@@ -9,53 +11,101 @@ public import Interface
 public import JSON
 public import JSON_Macros
 
-extension DatadogContracts9.V2.Governance.Control {
+extension DatadogContracts9.V2.Providers {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct NotificationSettings: NotificationSettings.Interface, Sendable {
+    public struct ModelPricing: ModelPricing.Interface, Sendable {
         public protocol Interface {
-            func get(detectionType: String) async throws(Datadog.Failure) -> Datadog.ControlNotificationSettingsResponse
-            func update(
-                detectionType: String,
-                _ request: DatadogContracts9.V2.Governance.Control.NotificationSettings.Request.Update
-            ) async throws(Datadog.Failure) -> Datadog.ControlNotificationSettingsResponse
+            func get(id: String, _ query: DatadogContracts9.V2.Providers.ModelPricing.Request.GetQuery) async throws(Datadog.Failure) -> Datadog.AiGatewayModelPricingResponse
+            func replace(
+                id: String,
+                _ query: DatadogContracts9.V2.Providers.ModelPricing.Request.ReplaceQuery,
+                _ request: DatadogContracts9.V2.Providers.ModelPricing.Request.Replace
+            ) async throws(Datadog.Failure) -> Datadog.AiGatewayModelPricingResponse
+            func delete(id: String, _ query: DatadogContracts9.V2.Providers.ModelPricing.Request.DeleteQuery) async throws(Datadog.Failure)
         }
     }
 }
 
-extension DatadogContracts9.V2.Governance.Control.NotificationSettings: HTTP.Interface {}
+extension DatadogContracts9.V2.Providers.ModelPricing: HTTP.Interface {}
 
-extension DatadogContracts9.V2.Governance.Control.NotificationSettings.Get: HTTP.Operation {
+extension DatadogContracts9.V2.Providers.ModelPricing.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
-        "api/v2/governance/control"
-        \.detectionType
-        "notification_settings"
+        "api/v2/providers"
+        \.id
+        "model-pricing"
+        HTTP.Query.form(DatadogContracts9.V2.Providers.ModelPricing.Request.GetQuery.self)
     }
 }
 
-extension DatadogContracts9.V2.Governance.Control.NotificationSettings.Update: HTTP.Operation {
+extension DatadogContracts9.V2.Providers.ModelPricing.Replace: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .put
-        "api/v2/governance/control"
-        \.detectionType
-        "notification_settings"
-        HTTP.Body.json(DatadogContracts9.V2.Governance.Control.NotificationSettings.Request.Update.self)
+        "api/v2/providers"
+        \.id
+        "model-pricing"
+        HTTP.Query.form(DatadogContracts9.V2.Providers.ModelPricing.Request.ReplaceQuery.self)
+        HTTP.Body.json(DatadogContracts9.V2.Providers.ModelPricing.Request.Replace.self)
     }
 }
 
-extension DatadogContracts9.V2.Governance.Control.NotificationSettings {
+extension DatadogContracts9.V2.Providers.ModelPricing.Delete: HTTP.Acknowledged {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .delete
+        "api/v2/providers"
+        \.id
+        "model-pricing"
+        HTTP.Query.form(DatadogContracts9.V2.Providers.ModelPricing.Request.DeleteQuery.self)
+    }
+}
+
+extension DatadogContracts9.V2.Providers.ModelPricing {
     public enum Request {}
 }
 
-extension DatadogContracts9.V2.Governance.Control.NotificationSettings.Request {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Update: Hashable, Sendable, JSON.Coded {
-        public var data: Datadog.ControlNotificationSettingsUpdateData
+extension DatadogContracts9.V2.Providers.ModelPricing.Request {
+    @Form_Macros::Form(keys: .snake, arrays: .repeated)
+    public struct GetQuery: Hashable, Sendable, Form::Form.Coded {
+        public var canonical: String
 
-        public init(data: Datadog.ControlNotificationSettingsUpdateData) {
+        public init(canonical: String) {
+            self.canonical = canonical
+        }
+    }
+}
+
+extension DatadogContracts9.V2.Providers.ModelPricing.Request {
+    @Form_Macros::Form(keys: .snake, arrays: .repeated)
+    public struct ReplaceQuery: Hashable, Sendable, Form::Form.Coded {
+        public var canonical: String
+
+        public init(canonical: String) {
+            self.canonical = canonical
+        }
+    }
+}
+
+extension DatadogContracts9.V2.Providers.ModelPricing.Request {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct Replace: Hashable, Sendable, JSON.Coded {
+        public var data: Datadog.AiGatewayModelPricingRequestData
+
+        public init(data: Datadog.AiGatewayModelPricingRequestData) {
             self.data = data
+        }
+    }
+}
+
+extension DatadogContracts9.V2.Providers.ModelPricing.Request {
+    @Form_Macros::Form(keys: .snake, arrays: .repeated)
+    public struct DeleteQuery: Hashable, Sendable, Form::Form.Coded {
+        public var canonical: String
+
+        public init(canonical: String) {
+            self.canonical = canonical
         }
     }
 }

@@ -1,23 +1,33 @@
 public import Datadog_Calls_1
-import Datadog_Contracts_14
-public import Datadog_Types_24
+import Datadog_Contracts_10
+public import Datadog_Types_23
 
-extension Datadog.Path.V2.Metrics {
-    public struct TagIndexingRules: Sendable {
+extension Datadog.Path.V2.Security.Siem.IocExplorer {
+    public struct Indicator: Sendable {
         package let contract: DatadogContracts.API
     }
 }
 
-extension Datadog.Path.V2.Metrics {
-    public var tagIndexingRules: Datadog.Path.V2.Metrics.TagIndexingRules { .init(contract: contract) }
+extension Datadog.Path.V2.Security.Siem.IocExplorer {
+    public var indicator: Datadog.Path.V2.Security.Siem.IocExplorer.Indicator { .init(contract: contract) }
 }
 
-extension Datadog.Path.V2.Metrics.TagIndexingRules {
-    public func list(pageLimit: Int64? = nil, pageOffset: Int64? = nil, search: String? = nil) async throws(Datadog.Failure) -> Datadog.TagIndexingRulesResponse {
-        try await self.contract.v2.metrics.tagIndexingRules.list(DatadogContracts14.V2.Metrics.TagIndexingRules.Request.ListQuery(pageLimit: pageLimit, pageOffset: pageOffset, search: search))
-    }
-
-    public func create(data: Datadog.TagIndexingRuleCreateData) async throws(Datadog.Failure) -> Datadog.TagIndexingRuleResponse {
-        try await self.contract.v2.metrics.tagIndexingRules.create(DatadogContracts14.V2.Metrics.TagIndexingRules.Request.Create(data: data))
+extension Datadog.Path.V2.Security.Siem.IocExplorer.Indicator {
+    public func get(
+        indicator: String,
+        ocsf: Bool? = nil,
+        includeTriageHistory: Bool? = nil,
+        triageHistoryLimit: Int32? = nil,
+        triageHistoryOffset: Int32? = nil
+    ) async throws(Datadog.Failure) -> Datadog.GetIoCIndicatorResponse {
+        try await self.contract.v2.security.siem.iocExplorer.indicator.get(
+            DatadogContracts10.V2.Security.Siem.IocExplorer.Indicator.Request.GetQuery(
+                indicator: indicator,
+                ocsf: ocsf,
+                includeTriageHistory: includeTriageHistory,
+                triageHistoryLimit: triageHistoryLimit,
+                triageHistoryOffset: triageHistoryOffset
+            )
+        )
     }
 }

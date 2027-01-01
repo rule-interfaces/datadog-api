@@ -1,12 +1,18 @@
 public import Datadog_Calls_1
+import Datadog_Contracts_10
+public import Datadog_Types_16
 
-extension Datadog.Path.V2.LlmObs {
-    public struct ProjectV2: Sendable {
+extension Datadog.Path.V2.Security.Asm {
+    public struct ServiceFilter: Sendable {
         package let contract: DatadogContracts.API
-        package let projectId: String
+        package let serviceFilter: String
     }
 }
 
-extension Datadog.Path.V2.LlmObs {
-    public func projectV2(_ projectId: String) -> Datadog.Path.V2.LlmObs.ProjectV2 { .init(contract: contract, projectId: projectId) }
+extension Datadog.Path.V2.Security.Asm {
+    public func serviceFilter(_ serviceFilter: String) -> Datadog.Path.V2.Security.Asm.ServiceFilter { .init(contract: contract, serviceFilter: serviceFilter) }
+}
+
+extension Datadog.Path.V2.Security.Asm.ServiceFilter {
+    public func get() async throws(Datadog.Failure) -> Datadog.ApplicationSecurityServicesResponse { try await self.contract.v2.security.asm.services.get(serviceFilter: self.serviceFilter) }
 }

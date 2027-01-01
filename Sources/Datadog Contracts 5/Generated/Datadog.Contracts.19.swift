@@ -1,46 +1,73 @@
+import Coder_Macros
 public import Datadog_Types
-public import Datadog_Types_14
+public import Form
+public import Form_Macros
 public import HTTP
+import HTTP_Router_Form
 public import HTTP_Router_Interface
-import HTTP_Router_JSON
+public import HTTP_Router_JSON
 import IETF_RFC_9110
 public import Interface
-public import JSON
-public import JSON_Macros
+import JSON
 
-extension DatadogContracts5.V2.CasesValue.Relationships {
+extension DatadogContracts5.V2.Incidents {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct ServicenowTickets: ServicenowTickets.Interface, Sendable {
+    public struct Search: Search.Interface, Sendable {
         public protocol Interface {
-            func create(caseId: String, _ request: DatadogContracts5.V2.CasesValue.Relationships.ServicenowTickets.Request.Create) async throws(Datadog.Failure)
+            func callAsFunction(_ query: DatadogContracts5.V2.Incidents.Search.RequestValues.CallAsFunctionQuery) async throws(Datadog.Failure) -> Datadog.IncidentSearchResponse
         }
     }
 }
 
-extension DatadogContracts5.V2.CasesValue.Relationships.ServicenowTickets: HTTP.Interface {}
+extension DatadogContracts5.V2.Incidents.Search: HTTP.Interface {}
 
-extension DatadogContracts5.V2.CasesValue.Relationships.ServicenowTickets.Create: HTTP.Acknowledged {
+extension DatadogContracts5.V2.Incidents.Search.Run: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
-        .post
-        "api/v2/cases"
-        \.caseId
-        "relationships/servicenow_tickets"
-        HTTP.Body.json(DatadogContracts5.V2.CasesValue.Relationships.ServicenowTickets.Request.Create.self)
+        .get
+        "api/v2/incidents/search"
+        HTTP.Query.form(DatadogContracts5.V2.Incidents.Search.RequestValues.CallAsFunctionQuery.self)
     }
 }
 
-extension DatadogContracts5.V2.CasesValue.Relationships.ServicenowTickets {
-    public enum Request {}
+extension DatadogContracts5.V2.Incidents.Search {
+    public enum RequestValues {}
 }
 
-extension DatadogContracts5.V2.CasesValue.Relationships.ServicenowTickets.Request {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Create: Hashable, Sendable, JSON.Coded {
-        public var data: Datadog.ServiceNowTicketCreateData
+extension DatadogContracts5.V2.Incidents.Search.RequestValues {
+    @Form_Macros::Form(keys: .snake, arrays: .repeated)
+    public struct CallAsFunctionQuery: Hashable, Sendable, Form::Form.Coded {
+        public var query: String
+        public var include: DatadogContracts5.V2.Incidents.Search.RequestValues.CallAsFunctionQuery.Include?
+        public var sort: String?
+        @Named("page[size]")
+        public var pageSize: Int64?
+        @Named("page[offset]")
+        public var pageOffset: Int64?
 
-        public init(data: Datadog.ServiceNowTicketCreateData) {
-            self.data = data
+        public init(
+            query: String,
+            include: DatadogContracts5.V2.Incidents.Search.RequestValues.CallAsFunctionQuery.Include? = nil,
+            sort: String? = nil,
+            pageSize: Int64? = nil,
+            pageOffset: Int64? = nil
+        ) {
+            self.query = query
+            self.include = include
+            self.sort = sort
+            self.pageSize = pageSize
+            self.pageOffset = pageOffset
         }
+    }
+}
+
+extension DatadogContracts5.V2.Incidents.Search.RequestValues.CallAsFunctionQuery.Include {
+    public var description: String { rawValue }
+}
+
+extension DatadogContracts5.V2.Incidents.Search.RequestValues.CallAsFunctionQuery {
+    public enum Include: String, Hashable, Sendable, Form::Form.Coded, CustomStringConvertible {
+        case users
+        case attachments
     }
 }

@@ -4,15 +4,13 @@ public import JSON_Macros
 
 extension Datadog {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct MetricTagAggregationRuleMetricAttributes: Hashable, Sendable, JSON.Coded {
-        public var excludeTagsMode: Bool
-        public var tags: [String]
-        public var updatedTimestamp: Int64
+    public struct MetricTagAggregationRuleDeploymentFailure: Hashable, Sendable, JSON.Coded {
+        public var failedAgentCount: Int64
+        public var failureMessage: String
 
-        public init(excludeTagsMode: Bool, tags: [String], updatedTimestamp: Int64) {
-            self.excludeTagsMode = excludeTagsMode
-            self.tags = tags
-            self.updatedTimestamp = updatedTimestamp
+        public init(failedAgentCount: Int64, failureMessage: String) {
+            self.failedAgentCount = failedAgentCount
+            self.failureMessage = failureMessage
         }
     }
 }

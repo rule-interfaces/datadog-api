@@ -4,20 +4,16 @@ public import JSON_Macros
 
 extension Datadog {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ProductAnalyticsFunnelGroupBySort: Hashable, Sendable, JSON.Coded {
-        public var aggregation: String
-        public var metric: String?
-        public var order: Datadog.ProductAnalyticsFunnelGroupBySort.Order?
+    public struct RetentionGroupBySort: Hashable, Sendable, JSON.Coded {
+        public var order: Datadog.RetentionGroupBySort.Order?
 
-        public init(aggregation: String, metric: String? = nil, order: Datadog.ProductAnalyticsFunnelGroupBySort.Order? = nil) {
-            self.aggregation = aggregation
-            self.metric = metric
+        public init(order: Datadog.RetentionGroupBySort.Order? = nil) {
             self.order = order
         }
     }
 }
 
-extension Datadog.ProductAnalyticsFunnelGroupBySort.Order {
+extension Datadog.RetentionGroupBySort.Order {
     public init(rawValue: String) {
         self =
             switch rawValue {
@@ -38,7 +34,7 @@ extension Datadog.ProductAnalyticsFunnelGroupBySort.Order {
     }
 }
 
-extension Datadog.ProductAnalyticsFunnelGroupBySort {
+extension Datadog.RetentionGroupBySort {
     public enum Order: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
         case asc
         case desc

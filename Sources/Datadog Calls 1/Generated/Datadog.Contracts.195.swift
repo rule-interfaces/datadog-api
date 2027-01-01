@@ -1,19 +1,20 @@
-import Datadog_Contracts_6
+import Datadog_Contracts_2
 public import Datadog_Types
-public import Datadog_Types_16
+public import Datadog_Types_23
 
-extension Datadog.Path.V2.Cost {
-    public struct TagDescriptions: Sendable {
+extension Datadog.Path.V2.Cost.BudgetStep {
+    public struct CustomForecast: Sendable {
         package let contract: DatadogContracts.API
+        package let budgetId: String
     }
 }
 
-extension Datadog.Path.V2.Cost {
-    public var tagDescriptions: Datadog.Path.V2.Cost.TagDescriptions { .init(contract: contract) }
+extension Datadog.Path.V2.Cost.BudgetStep {
+    public var customForecast: Datadog.Path.V2.Cost.BudgetStep.CustomForecast { .init(contract: contract, budgetId: budgetId) }
 }
 
-extension Datadog.Path.V2.Cost.TagDescriptions {
-    public func list(filterCloud: String? = nil) async throws(Datadog.Failure) -> Datadog.CostTagDescriptionsResponse {
-        try await self.contract.v2.cost.tagDescriptions.list(DatadogContracts6.V2.Cost.TagDescriptions.Request.ListQuery(filterCloud: filterCloud))
-    }
+extension Datadog.Path.V2.Cost.BudgetStep.CustomForecast {
+    public func get() async throws(Datadog.Failure) -> Datadog.CustomForecastResponse { try await self.contract.v2.cost.budget.customForecast.get(budgetId: self.budgetId) }
+
+    public func delete() async throws(Datadog.Failure) { try await self.contract.v2.cost.budget.customForecast.delete(budgetId: self.budgetId) }
 }

@@ -1,45 +1,27 @@
 public import Datadog_Types
-public import Datadog_Types_10
-public import Datadog_Types_20
+public import Datadog_Types_15
 public import HTTP
 public import HTTP_Router_Interface
 public import HTTP_Router_JSON
 import IETF_RFC_9110
 public import Interface
-public import JSON
-public import JSON_Macros
+import JSON
 
-extension DatadogContracts6.V2.CodeCoverage.Commit {
+extension DatadogContracts6.V2.Integration.Aws.IamPermissions {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Summary: Summary.Interface, Sendable {
+    public struct Standard: Standard.Interface, Sendable {
         public protocol Interface {
-            func create(_ request: DatadogContracts6.V2.CodeCoverage.Commit.Summary.Request.Create) async throws(Datadog.Failure) -> Datadog.CoverageSummaryResponse
+            func get() async throws(Datadog.Failure) -> Datadog.AWSIntegrationIamPermissionsResponse
         }
     }
 }
 
-extension DatadogContracts6.V2.CodeCoverage.Commit.Summary: HTTP.Interface {}
+extension DatadogContracts6.V2.Integration.Aws.IamPermissions.Standard: HTTP.Interface {}
 
-extension DatadogContracts6.V2.CodeCoverage.Commit.Summary.Create: HTTP.Operation {
+extension DatadogContracts6.V2.Integration.Aws.IamPermissions.Standard.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
-        .post
-        "api/v2/code-coverage/commit/summary"
-        HTTP.Body.json(DatadogContracts6.V2.CodeCoverage.Commit.Summary.Request.Create.self)
-    }
-}
-
-extension DatadogContracts6.V2.CodeCoverage.Commit.Summary {
-    public enum Request {}
-}
-
-extension DatadogContracts6.V2.CodeCoverage.Commit.Summary.Request {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Create: Hashable, Sendable, JSON.Coded {
-        public var data: Datadog.CommitCoverageSummaryRequestData
-
-        public init(data: Datadog.CommitCoverageSummaryRequestData) {
-            self.data = data
-        }
+        .get
+        "api/v2/integration/aws/iam_permissions/standard"
     }
 }

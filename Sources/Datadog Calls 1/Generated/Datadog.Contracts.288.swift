@@ -1,40 +1,25 @@
-import Datadog_Contracts_7
-public import Datadog_Types
-public import Datadog_Types_10
-public import Datadog_Types_20
+public import Datadog_Contracts_3
+public import Datadog_Types_24
 
-extension Datadog.Path.V2 {
-    public struct DeploymentGates: Sendable {
+extension Datadog.Path.V2.ErrorTracking.Ingestion {
+    public struct Summary: Sendable {
         package let contract: DatadogContracts.API
     }
 }
 
-extension Datadog.Path.V2 {
-    public var deploymentGates: Datadog.Path.V2.DeploymentGates { .init(contract: contract) }
+extension Datadog.Path.V2.ErrorTracking.Ingestion {
+    public var summary: Datadog.Path.V2.ErrorTracking.Ingestion.Summary { .init(contract: contract) }
 }
 
-extension Datadog.Path.V2.DeploymentGates {
-    public func list(
-        filterService: String? = nil,
-        filterEnv: String? = nil,
-        filterIdentifier: String? = nil,
-        filterDryRun: Bool? = nil,
-        pageCursor: String? = nil,
-        pageSize: Int64? = nil
-    ) async throws(Datadog.Failure) -> Datadog.DeploymentGatesListResponse {
-        try await self.contract.v2.deploymentGates.list(
-            DatadogContracts7.V2.DeploymentGates.Request.ListQuery(
-                filterService: filterService,
-                filterEnv: filterEnv,
-                filterIdentifier: filterIdentifier,
-                filterDryRun: filterDryRun,
-                pageCursor: pageCursor,
-                pageSize: pageSize
-            )
+extension Datadog.Path.V2.ErrorTracking.Ingestion.Summary {
+    public func get(
+        filterFrom: Int64,
+        filterTo: Int64,
+        filterQuery: String? = nil,
+        filterSource: Datadog.Joined<DatadogContracts3.V2.ErrorTracking.Ingestion.Summary.Request.GetQuery.FilterSource>? = nil
+    ) async throws(Datadog.Failure) -> Datadog.ErrorTrackingIngestionSummaryResponse {
+        try await self.contract.v2.errorTracking.ingestion.summary.get(
+            DatadogContracts3.V2.ErrorTracking.Ingestion.Summary.Request.GetQuery(filterFrom: filterFrom, filterTo: filterTo, filterQuery: filterQuery, filterSource: filterSource)
         )
-    }
-
-    public func create(data: Datadog.CreateDeploymentGateParamsData) async throws(Datadog.Failure) -> Datadog.DeploymentGateResponse {
-        try await self.contract.v2.deploymentGates.create(DatadogContracts7.V2.DeploymentGates.Request.Create(data: data))
     }
 }

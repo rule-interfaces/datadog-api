@@ -1,18 +1,15 @@
 public import Datadog_Types_1
+public import Datadog_Types_2
 public import JSON
 public import JSON_Macros
 
 extension Datadog {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct AzureOpenAIIntegrationAccountResponseAttributes: Hashable, Sendable, JSON.Coded {
-        public var name: String
-        public var settings: Datadog.AzureOpenAIIntegrationAccountSettingsResponse
-        public var authentication: Datadog.AzureOpenAIIntegrationAccountBearerTokenAuthResponse?
+    public struct AWSCcmConfigResponseAttributes: Hashable, Sendable, JSON.Coded {
+        public var dataExportConfigs: [Datadog.DataExportConfig]?
 
-        public init(name: String, settings: Datadog.AzureOpenAIIntegrationAccountSettingsResponse, authentication: Datadog.AzureOpenAIIntegrationAccountBearerTokenAuthResponse? = nil) {
-            self.name = name
-            self.settings = settings
-            self.authentication = authentication
+        public init(dataExportConfigs: [Datadog.DataExportConfig]? = nil) {
+            self.dataExportConfigs = dataExportConfigs
         }
     }
 }

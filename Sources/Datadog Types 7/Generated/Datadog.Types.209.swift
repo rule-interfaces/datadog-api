@@ -4,45 +4,28 @@ public import JSON_Macros
 
 extension Datadog {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ScannedAssetMetadataAsset: Hashable, Sendable, JSON.Coded {
-        public var name: String
-        public var type: Datadog.ScannedAssetMetadataAsset.TypeValue
+    public struct SeverityOverrideClear: Hashable, Sendable, JSON.Coded {
+        public let action: Datadog.SeverityOverrideClear.Action
+        public var description: String?
 
-        public init(name: String, type: Datadog.ScannedAssetMetadataAsset.TypeValue) {
-            self.name = name
-            self.type = type
+        public init(description: String? = nil) {
+            self.description = description
+            self.action = .clear
+        }
+
+        private init(action: Datadog.SeverityOverrideClear.Action, description: String?) {
+            self.action = action
+            self.description = description
         }
     }
 }
 
-extension Datadog.ScannedAssetMetadataAsset.TypeValue {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "Host": .host
-            case "HostImage": .hostImage
-            case "Image": .image
-            default: .other(rawValue)
-            }
-    }
-
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .host: "Host"
-        case .hostImage: "HostImage"
-        case .image: "Image"
-        case .other(let value): value
-        }
-    }
+extension Datadog.SeverityOverrideClear.Action {
+    public var description: String { rawValue }
 }
 
-extension Datadog.ScannedAssetMetadataAsset {
-    public enum TypeValue: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case host
-        case hostImage
-        case image
-        case other(String)
+extension Datadog.SeverityOverrideClear {
+    public enum Action: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
+        case clear
     }
 }

@@ -1,21 +1,22 @@
 public import Datadog_Calls_1
-import Datadog_Contracts_13
-public import Datadog_Types_12
-public import Datadog_Types_21
+public import Datadog_Calls_2
+import Datadog_Contracts_10
+public import Datadog_Types_13
+public import Datadog_Types_6
 
-extension Datadog.Path.V2.LlmObs.V1 {
-    public struct Experiment: Sendable {
+extension Datadog.Path.V2.Rum.Application.Relationships {
+    public struct RetentionFilters: Sendable {
         package let contract: DatadogContracts.API
-        package let experimentId: String
+        package let id: String
     }
 }
 
-extension Datadog.Path.V2.LlmObs.V1 {
-    public func experiment(_ experimentId: String) -> Datadog.Path.V2.LlmObs.V1.Experiment { .init(contract: contract, experimentId: experimentId) }
+extension Datadog.Path.V2.Rum.Application.Relationships {
+    public var retentionFilters: Datadog.Path.V2.Rum.Application.Relationships.RetentionFilters { .init(contract: contract, id: id) }
 }
 
-extension Datadog.Path.V2.LlmObs.V1.Experiment {
-    public func update(data: Datadog.LLMObsExperimentUpdateDataRequest) async throws(Datadog.Failure) -> Datadog.LLMObsExperimentResponse {
-        try await self.contract.v2.llmObs.v1.experiments.update(experimentId: self.experimentId, DatadogContracts13.V2.LlmObs.V1.Experiments.Request.Update(data: data))
+extension Datadog.Path.V2.Rum.Application.Relationships.RetentionFilters {
+    public func update(data: [Datadog.RUMRetentionFiltersOrderData]? = nil) async throws(Datadog.Failure) -> Datadog.RUMRetentionFiltersOrderResponse {
+        try await self.contract.v2.rum.applications.relationships.retentionFilters.update(id: self.id, DatadogContracts10.V2.Rum.Applications.Relationships.RetentionFilters.Request.Update(data: data))
     }
 }

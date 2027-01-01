@@ -1,28 +1,23 @@
 public import Datadog_Calls_1
-import Datadog_Contracts_15
-public import Datadog_Types_22
+import Datadog_Contracts_11
+public import Datadog_Types_24
 
-extension Datadog.Path.V2.Network.Dns {
-    public struct Aggregate: Sendable {
+extension Datadog.Path.V2.SecurityMonitoring.Configuration.Suppression {
+    public struct VersionHistory: Sendable {
         package let contract: DatadogContracts.API
+        package let suppressionId: String
     }
 }
 
-extension Datadog.Path.V2.Network.Dns {
-    public var aggregate: Datadog.Path.V2.Network.Dns.Aggregate { .init(contract: contract) }
+extension Datadog.Path.V2.SecurityMonitoring.Configuration.Suppression {
+    public var versionHistory: Datadog.Path.V2.SecurityMonitoring.Configuration.Suppression.VersionHistory { .init(contract: contract, suppressionId: suppressionId) }
 }
 
-extension Datadog.Path.V2.Network.Dns.Aggregate {
-    public func list(
-        from: Int64? = nil,
-        to: Int64? = nil,
-        groupBy: String? = nil,
-        tags: String? = nil,
-        query: String? = nil,
-        limit: Int32? = nil
-    ) async throws(Datadog.Failure) -> Datadog.SingleAggregatedDnsResponseArray {
-        try await self.contract.v2.network.dns.aggregate.list(
-            DatadogContracts15.V2.Network.Dns.Aggregate.Request.ListQuery(from: from, to: to, groupBy: groupBy, tags: tags, query: query, limit: limit)
+extension Datadog.Path.V2.SecurityMonitoring.Configuration.Suppression.VersionHistory {
+    public func get(pageSize: Int64? = nil, pageNumber: Int64? = nil) async throws(Datadog.Failure) -> Datadog.GetSuppressionVersionHistoryResponse {
+        try await self.contract.v2.securityMonitoring.configuration.suppressions.versionHistory.get(
+            suppressionId: self.suppressionId,
+            DatadogContracts11.V2.SecurityMonitoring.Configuration.Suppressions.VersionHistory.Request.GetQuery(pageSize: pageSize, pageNumber: pageNumber)
         )
     }
 }

@@ -1,26 +1,28 @@
-public import Coder
 public import Datadog_Calls_1
-import Datadog_Contracts_10
+import Datadog_Contracts_6
+public import Datadog_Types_11
 public import Datadog_Types_17
-public import HTTP
-public import HTTP_Router
-public import HTTP_Router_Multipart
-public import IETF_RFC_9562
 
-extension Datadog.Path.V2.Gpu.Benchmarks.Dataset {
-    public struct Part: Sendable {
+extension Datadog.Path.V2.Integration.GoogleChat.OrganizationBinding {
+    public struct OrganizationHandles: Sendable {
         package let contract: DatadogContracts.API
-        package let datasetId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>
-        package let part: Int64
+        package let organizationBindingId: String
     }
 }
 
-extension Datadog.Path.V2.Gpu.Benchmarks.Dataset {
-    public func part(_ part: Int64) -> Datadog.Path.V2.Gpu.Benchmarks.Dataset.Part { .init(contract: contract, datasetId: datasetId, part: part) }
+extension Datadog.Path.V2.Integration.GoogleChat.OrganizationBinding {
+    public var organizationHandles: Datadog.Path.V2.Integration.GoogleChat.OrganizationBinding.OrganizationHandles { .init(contract: contract, organizationBindingId: organizationBindingId) }
 }
 
-extension Datadog.Path.V2.Gpu.Benchmarks.Dataset.Part {
-    public func replace(file: HTTP.Body.Multipart.File) async throws(Datadog.Failure) -> Datadog.GpuBenchmarkDatasetPartResponse {
-        try await self.contract.v2.gpu.benchmarks.datasets.parts.replace(datasetId: self.datasetId, part: self.part, DatadogContracts10.V2.Gpu.Benchmarks.Datasets.Parts.Request.Replace(file: file))
+extension Datadog.Path.V2.Integration.GoogleChat.OrganizationBinding.OrganizationHandles {
+    public func list() async throws(Datadog.Failure) -> Datadog.GoogleChatOrganizationHandlesResponse {
+        try await self.contract.v2.integration.googleChat.organizations.organizationHandles.list(organizationBindingId: self.organizationBindingId)
+    }
+
+    public func create(data: Datadog.GoogleChatCreateOrganizationHandleRequestData) async throws(Datadog.Failure) -> Datadog.GoogleChatOrganizationHandleResponse {
+        try await self.contract.v2.integration.googleChat.organizations.organizationHandles.create(
+            organizationBindingId: self.organizationBindingId,
+            DatadogContracts6.V2.Integration.GoogleChat.Organizations.OrganizationHandles.Request.Create(data: data)
+        )
     }
 }

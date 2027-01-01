@@ -1,22 +1,18 @@
 public import Datadog_Calls_1
-import Datadog_Contracts_17
-public import Datadog_Types_22
-public import Datadog_Types_24
+import Datadog_Contracts_12
 
-extension Datadog.Path.V2.RemoteConfig.Products.Asm.Waf {
-    public struct ExclusionFilters: Sendable {
+extension Datadog.Path.V2.Slo.ReportStep {
+    public struct Download: Sendable {
         package let contract: DatadogContracts.API
+        package let reportId: String
     }
 }
 
-extension Datadog.Path.V2.RemoteConfig.Products.Asm.Waf {
-    public var exclusionFilters: Datadog.Path.V2.RemoteConfig.Products.Asm.Waf.ExclusionFilters { .init(contract: contract) }
+extension Datadog.Path.V2.Slo.ReportStep {
+    public var download: Datadog.Path.V2.Slo.ReportStep.Download { .init(contract: contract, reportId: reportId) }
 }
 
-extension Datadog.Path.V2.RemoteConfig.Products.Asm.Waf.ExclusionFilters {
-    public func list() async throws(Datadog.Failure) -> Datadog.ApplicationSecurityWafExclusionFiltersResponse { try await self.contract.v2.remoteConfig.products.asm.waf.exclusionFilters.list() }
-
-    public func create(data: Datadog.ApplicationSecurityWafExclusionFilterCreateData) async throws(Datadog.Failure) -> Datadog.ApplicationSecurityWafExclusionFilterResponse {
-        try await self.contract.v2.remoteConfig.products.asm.waf.exclusionFilters.create(DatadogContracts17.V2.RemoteConfig.Products.Asm.Waf.ExclusionFilters.Request.Create(data: data))
-    }
+extension Datadog.Path.V2.Slo.ReportStep.Download {
+    @available(*, deprecated, message: "The description marks this call as deprecated.")
+    public func callAsFunction() async throws(Datadog.Failure) -> String { try await self.contract.v2.slo.report.download(reportId: self.reportId) }
 }

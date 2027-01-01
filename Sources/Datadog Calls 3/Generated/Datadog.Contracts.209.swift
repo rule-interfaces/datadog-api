@@ -1,42 +1,35 @@
-public import Coder
 public import Datadog_Calls_1
-public import Datadog_Contracts_16
-public import Datadog_Types_21
-public import Datadog_Types_23
-public import IETF_RFC_9562
+import Datadog_Contracts_11
+public import Datadog_Types_14
+public import Datadog_Types_19
 
-extension Datadog.Path.V2 {
-    public struct OrgGroupPolicies: Sendable {
+extension Datadog.Path.V2.SecurityMonitoring.SignalGrouping.Strategy {
+    public struct Configuration: Sendable {
         package let contract: DatadogContracts.API
+        package let strategyId: String
     }
 }
 
-extension Datadog.Path.V2 {
-    public var orgGroupPolicies: Datadog.Path.V2.OrgGroupPolicies { .init(contract: contract) }
+extension Datadog.Path.V2.SecurityMonitoring.SignalGrouping.Strategy {
+    public var configuration: Datadog.Path.V2.SecurityMonitoring.SignalGrouping.Strategy.Configuration { .init(contract: contract, strategyId: strategyId) }
 }
 
-extension Datadog.Path.V2.OrgGroupPolicies {
-    public func list(
-        filterOrgGroupId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>,
-        filterPolicyName: String? = nil,
-        filterPolicyType: DatadogContracts16.V2.OrgGroupPolicies.Request.ListQuery.FilterPolicyType? = nil,
-        pageNumber: Int64? = nil,
-        pageSize: Int64? = nil,
-        sort: String? = nil
-    ) async throws(Datadog.Failure) -> Datadog.OrgGroupPolicyListResponse {
-        try await self.contract.v2.orgGroupPolicies.list(
-            DatadogContracts16.V2.OrgGroupPolicies.Request.ListQuery(
-                filterOrgGroupId: filterOrgGroupId,
-                filterPolicyName: filterPolicyName,
-                filterPolicyType: filterPolicyType,
-                pageNumber: pageNumber,
-                pageSize: pageSize,
-                sort: sort
-            )
+extension Datadog.Path.V2.SecurityMonitoring.SignalGrouping.Strategy.Configuration {
+    public func get() async throws(Datadog.Failure) -> Datadog.SignalGroupingStrategyConfigurationResponse {
+        try await self.contract.v2.securityMonitoring.signalGrouping.strategies.configuration.get(strategyId: self.strategyId)
+    }
+
+    public func replace(data: Datadog.SignalGroupingStrategyConfigurationUpdateData) async throws(Datadog.Failure) -> Datadog.SignalGroupingStrategyConfigurationResponse {
+        try await self.contract.v2.securityMonitoring.signalGrouping.strategies.configuration.replace(
+            strategyId: self.strategyId,
+            DatadogContracts11.V2.SecurityMonitoring.SignalGrouping.Strategies.Configuration.Request.Replace(data: data)
         )
     }
 
-    public func create(data: Datadog.OrgGroupPolicyCreateData) async throws(Datadog.Failure) -> Datadog.OrgGroupPolicyResponse {
-        try await self.contract.v2.orgGroupPolicies.create(DatadogContracts16.V2.OrgGroupPolicies.Request.Create(data: data))
+    public func delete(version: Int64) async throws(Datadog.Failure) {
+        try await self.contract.v2.securityMonitoring.signalGrouping.strategies.configuration.delete(
+            strategyId: self.strategyId,
+            DatadogContracts11.V2.SecurityMonitoring.SignalGrouping.Strategies.Configuration.Request.DeleteQuery(version: version)
+        )
     }
 }

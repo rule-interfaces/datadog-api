@@ -7,12 +7,13 @@ public import JSON_Macros
 
 extension Datadog {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct CIAppPipelineEventInProgressPipeline: Hashable, Sendable, JSON.Coded {
-        public let level: Datadog.CIAppPipelineEventInProgressPipeline.Level
+    public struct CIAppPipelineEventFinishedPipeline: Hashable, Sendable, JSON.Coded {
+        public var end: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>
+        public let level: Datadog.CIAppPipelineEventFinishedPipeline.Level
         public var name: String
         public var partialRetry: Bool
         public var start: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>
-        public let status: Datadog.CIAppPipelineEventInProgressPipeline.Status
+        public var status: Datadog.CIAppPipelineEventFinishedPipeline.Status
         public var uniqueId: String
         public var url: String
         public var error: Datadog.CIAppCIError?
@@ -30,9 +31,11 @@ extension Datadog {
 
         @inline(never)
         public init(
+            end: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>,
             name: String,
             partialRetry: Bool,
             start: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>,
+            status: Datadog.CIAppPipelineEventFinishedPipeline.Status,
             uniqueId: String,
             url: String,
             error: Datadog.CIAppCIError? = nil,
@@ -48,9 +51,11 @@ extension Datadog {
             queueTime: Int64? = nil,
             tags: [String]? = nil
         ) {
+            self.end = end
             self.name = name
             self.partialRetry = partialRetry
             self.start = start
+            self.status = status
             self.uniqueId = uniqueId
             self.url = url
             self.error = error
@@ -66,15 +71,15 @@ extension Datadog {
             self.queueTime = queueTime
             self.tags = tags
             self.level = .pipeline
-            self.status = .running
         }
 
         private init(
-            level: Datadog.CIAppPipelineEventInProgressPipeline.Level,
+            end: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>,
+            level: Datadog.CIAppPipelineEventFinishedPipeline.Level,
             name: String,
             partialRetry: Bool,
             start: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>,
-            status: Datadog.CIAppPipelineEventInProgressPipeline.Status,
+            status: Datadog.CIAppPipelineEventFinishedPipeline.Status,
             uniqueId: String,
             url: String,
             error: Datadog.CIAppCIError?,
@@ -90,6 +95,7 @@ extension Datadog {
             queueTime: Int64?,
             tags: [String]?
         ) {
+            self.end = end
             self.level = level
             self.name = name
             self.partialRetry = partialRetry
@@ -113,22 +119,50 @@ extension Datadog {
     }
 }
 
-extension Datadog.CIAppPipelineEventInProgressPipeline.Level {
+extension Datadog.CIAppPipelineEventFinishedPipeline.Level {
     public var description: String { rawValue }
 }
 
-extension Datadog.CIAppPipelineEventInProgressPipeline.Status {
-    public var description: String { rawValue }
+extension Datadog.CIAppPipelineEventFinishedPipeline.Status {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "success": .success
+            case "error": .error
+            case "canceled": .canceled
+            case "skipped": .skipped
+            case "blocked": .blocked
+            default: .other(rawValue)
+            }
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .success: "success"
+        case .error: "error"
+        case .canceled: "canceled"
+        case .skipped: "skipped"
+        case .blocked: "blocked"
+        case .other(let value): value
+        }
+    }
 }
 
-extension Datadog.CIAppPipelineEventInProgressPipeline {
+extension Datadog.CIAppPipelineEventFinishedPipeline {
     public enum Level: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
         case pipeline
     }
 }
 
-extension Datadog.CIAppPipelineEventInProgressPipeline {
-    public enum Status: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case running
+extension Datadog.CIAppPipelineEventFinishedPipeline {
+    public enum Status: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case success
+        case error
+        case canceled
+        case skipped
+        case blocked
+        case other(String)
     }
 }

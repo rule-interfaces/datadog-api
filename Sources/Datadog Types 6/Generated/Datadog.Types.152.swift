@@ -1,37 +1,43 @@
+public import Coder
 public import Datadog_Types_1
+public import IETF_RFC_3339
 public import JSON
+import JSON_IETF_RFC_3339
 public import JSON_Macros
 
 extension Datadog {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct RUMOperationsListResponseMetaPage: Hashable, Sendable, JSON.Coded {
-        public var firstOffset: Int64?
-        public var lastOffset: Int64?
-        public var limit: Int64?
-        public var nextOffset: Int64?
-        public var offset: Int64?
-        public var prevOffset: Int64?
-        public var total: Int64?
-        public var type: String?
+    public struct RUMConfigAttributes: Hashable, Sendable, JSON.Coded {
+        public var enforcedApplicationTags: Bool
+        public var retentionFiltersEnabled: Bool
+        public var disabled: Bool?
+        public var enforcedApplicationTagsUpdatedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
+        public var enforcedApplicationTagsUpdatedBy: String?
+        public var ootbMetricsVersion: Int64?
+        public var ootbMetricsVersionInstalledAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
+        public var retentionFiltersEnabledUpdatedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
+        public var retentionFiltersEnabledUpdatedBy: String?
 
         public init(
-            firstOffset: Int64? = nil,
-            lastOffset: Int64? = nil,
-            limit: Int64? = nil,
-            nextOffset: Int64? = nil,
-            offset: Int64? = nil,
-            prevOffset: Int64? = nil,
-            total: Int64? = nil,
-            type: String? = nil
+            enforcedApplicationTags: Bool,
+            retentionFiltersEnabled: Bool,
+            disabled: Bool? = nil,
+            enforcedApplicationTagsUpdatedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
+            enforcedApplicationTagsUpdatedBy: String? = nil,
+            ootbMetricsVersion: Int64? = nil,
+            ootbMetricsVersionInstalledAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
+            retentionFiltersEnabledUpdatedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
+            retentionFiltersEnabledUpdatedBy: String? = nil
         ) {
-            self.firstOffset = firstOffset
-            self.lastOffset = lastOffset
-            self.limit = limit
-            self.nextOffset = nextOffset
-            self.offset = offset
-            self.prevOffset = prevOffset
-            self.total = total
-            self.type = type
+            self.enforcedApplicationTags = enforcedApplicationTags
+            self.retentionFiltersEnabled = retentionFiltersEnabled
+            self.disabled = disabled
+            self.enforcedApplicationTagsUpdatedAt = enforcedApplicationTagsUpdatedAt
+            self.enforcedApplicationTagsUpdatedBy = enforcedApplicationTagsUpdatedBy
+            self.ootbMetricsVersion = ootbMetricsVersion
+            self.ootbMetricsVersionInstalledAt = ootbMetricsVersionInstalledAt
+            self.retentionFiltersEnabledUpdatedAt = retentionFiltersEnabledUpdatedAt
+            self.retentionFiltersEnabledUpdatedBy = retentionFiltersEnabledUpdatedBy
         }
     }
 }

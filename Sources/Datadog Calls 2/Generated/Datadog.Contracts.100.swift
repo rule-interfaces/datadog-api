@@ -1,28 +1,27 @@
-public import Coder
 public import Datadog_Calls_1
-import Datadog_Contracts_10
-public import Datadog_Types_21
-public import Datadog_Types_24
-public import IETF_RFC_9562
+import Datadog_Contracts_6
+public import Datadog_Types_13
+public import Datadog_Types_18
 
-extension Datadog.Path.V2.Incidents.Config {
-    public struct NotificationTemplates: Sendable {
+extension Datadog.Path.V2.Integration.Opsgenie {
+    public struct IntegrationService: Sendable {
         package let contract: DatadogContracts.API
+        package let integrationServiceId: String
     }
 }
 
-extension Datadog.Path.V2.Incidents.Config {
-    public var notificationTemplates: Datadog.Path.V2.Incidents.Config.NotificationTemplates { .init(contract: contract) }
+extension Datadog.Path.V2.Integration.Opsgenie {
+    public func integrationService(_ integrationServiceId: String) -> Datadog.Path.V2.Integration.Opsgenie.IntegrationService { .init(contract: contract, integrationServiceId: integrationServiceId) }
 }
 
-extension Datadog.Path.V2.Incidents.Config.NotificationTemplates {
-    public func list(filterIncidentType: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil, include: String? = nil) async throws(Datadog.Failure) -> Datadog.IncidentNotificationTemplateArray {
-        try await self.contract.v2.incidents.config.notificationTemplates.list(
-            DatadogContracts10.V2.Incidents.Config.NotificationTemplates.Request.ListQuery(filterIncidentType: filterIncidentType, include: include)
-        )
+extension Datadog.Path.V2.Integration.Opsgenie.IntegrationService {
+    public func get() async throws(Datadog.Failure) -> Datadog.OpsgenieServiceResponse {
+        try await self.contract.v2.integration.opsgenie.services.get(integrationServiceId: self.integrationServiceId)
     }
 
-    public func create(data: Datadog.IncidentNotificationTemplateCreateData) async throws(Datadog.Failure) -> Datadog.IncidentNotificationTemplate {
-        try await self.contract.v2.incidents.config.notificationTemplates.create(DatadogContracts10.V2.Incidents.Config.NotificationTemplates.Request.Create(data: data))
+    public func update(data: Datadog.OpsgenieServiceUpdateData) async throws(Datadog.Failure) -> Datadog.OpsgenieServiceResponse {
+        try await self.contract.v2.integration.opsgenie.services.update(integrationServiceId: self.integrationServiceId, DatadogContracts6.V2.Integration.Opsgenie.Services.Request.Update(data: data))
     }
+
+    public func delete() async throws(Datadog.Failure) { try await self.contract.v2.integration.opsgenie.services.delete(integrationServiceId: self.integrationServiceId) }
 }

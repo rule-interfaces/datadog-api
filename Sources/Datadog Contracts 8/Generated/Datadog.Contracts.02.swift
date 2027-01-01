@@ -1,95 +1,51 @@
+public import Byte
 public import Datadog_Types
-public import Datadog_Types_24
+public import Form
+public import Form_Macros
 public import HTTP
+import HTTP_Router_Form
 public import HTTP_Router_Interface
-public import HTTP_Router_JSON
+public import HTTP_Router_Reply
 import IETF_RFC_9110
 public import Interface
-public import JSON
-public import JSON_Macros
 
-extension DatadogContracts8.V2.Events.Config {
+extension DatadogContracts8.V2.ModelLabApi.Artifacts {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Pipelines: Pipelines.Interface, Sendable {
+    public struct Content: Content.Interface, Sendable {
         public protocol Interface {
-            func list() async throws(Datadog.Failure) -> Datadog.EventPipelinesListResponse
-            func create(_ request: DatadogContracts8.V2.Events.Config.Pipelines.Request.Create) async throws(Datadog.Failure) -> Datadog.EventPipelineResponse
-            func get(pipelineId: String) async throws(Datadog.Failure) -> Datadog.EventPipelineResponse
-            func replace(pipelineId: String, _ request: DatadogContracts8.V2.Events.Config.Pipelines.Request.Replace) async throws(Datadog.Failure) -> Datadog.EventPipelineResponse
-            func delete(pipelineId: String) async throws(Datadog.Failure)
+            func get(_ query: DatadogContracts8.V2.ModelLabApi.Artifacts.Content.Request.GetQuery) async throws(Datadog.Failure) -> [Byte]
         }
     }
 }
 
-extension DatadogContracts8.V2.Events.Config.Pipelines: HTTP.Interface {}
+extension DatadogContracts8.V2.ModelLabApi.Artifacts.Content: HTTP.Interface {}
 
-extension DatadogContracts8.V2.Events.Config.Pipelines.List: HTTP.Operation {
+extension DatadogContracts8.V2.ModelLabApi.Artifacts.Content.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
-        "api/v2/events/config/pipelines"
+        "api/v2/model-lab-api/artifacts/content"
+        HTTP.Query.form(DatadogContracts8.V2.ModelLabApi.Artifacts.Content.Request.GetQuery.self)
+    }
+
+    public static var reply: HTTP.Reply.Answer<HTTP.Reply.Octets, Datadog.Failure.Refusal> {
+        .init(HTTP.Reply.Octets(), or: Datadog.Failure.refusal)
     }
 }
 
-extension DatadogContracts8.V2.Events.Config.Pipelines.Create: HTTP.Operation {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .post
-        "api/v2/events/config/pipelines"
-        HTTP.Body.json(DatadogContracts8.V2.Events.Config.Pipelines.Request.Create.self)
-    }
-}
-
-extension DatadogContracts8.V2.Events.Config.Pipelines.Get: HTTP.Operation {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .get
-        "api/v2/events/config/pipelines"
-        \.pipelineId
-    }
-}
-
-extension DatadogContracts8.V2.Events.Config.Pipelines.Replace: HTTP.Operation {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .put
-        "api/v2/events/config/pipelines"
-        \.pipelineId
-        HTTP.Body.json(DatadogContracts8.V2.Events.Config.Pipelines.Request.Replace.self)
-    }
-}
-
-extension DatadogContracts8.V2.Events.Config.Pipelines.Delete: HTTP.Acknowledged {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .delete
-        "api/v2/events/config/pipelines"
-        \.pipelineId
-    }
-}
-
-extension DatadogContracts8.V2.Events.Config.Pipelines {
+extension DatadogContracts8.V2.ModelLabApi.Artifacts.Content {
     public enum Request {}
 }
 
-extension DatadogContracts8.V2.Events.Config.Pipelines.Request {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Create: Hashable, Sendable, JSON.Coded {
-        public var data: Datadog.EventPipelineCreateData
+extension DatadogContracts8.V2.ModelLabApi.Artifacts.Content.Request {
+    @Form_Macros::Form(keys: .snake, arrays: .repeated)
+    public struct GetQuery: Hashable, Sendable, Form::Form.Coded {
+        public var projectId: String
+        public var artifactPath: String
 
-        public init(data: Datadog.EventPipelineCreateData) {
-            self.data = data
-        }
-    }
-}
-
-extension DatadogContracts8.V2.Events.Config.Pipelines.Request {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Replace: Hashable, Sendable, JSON.Coded {
-        public var data: Datadog.EventPipelineUpdateData
-
-        public init(data: Datadog.EventPipelineUpdateData) {
-            self.data = data
+        public init(projectId: String, artifactPath: String) {
+            self.projectId = projectId
+            self.artifactPath = artifactPath
         }
     }
 }

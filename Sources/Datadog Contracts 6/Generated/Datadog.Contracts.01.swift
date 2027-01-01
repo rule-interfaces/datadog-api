@@ -1,8 +1,5 @@
 public import Datadog_Types
-public import Datadog_Types_16
-public import Datadog_Types_19
 public import Datadog_Types_20
-public import Datadog_Types_23
 public import HTTP
 public import HTTP_Router_Interface
 public import HTTP_Router_JSON
@@ -11,85 +8,83 @@ public import Interface
 public import JSON
 public import JSON_Macros
 
-extension DatadogContracts6.V2.CloudSecurityManagement {
+extension DatadogContracts6.V2.Integration.Aws.Accounts {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct CustomFrameworks: CustomFrameworks.Interface, Sendable {
+    public struct CcmConfig: CcmConfig.Interface, Sendable {
         public protocol Interface {
-            func create(_ request: DatadogContracts6.V2.CloudSecurityManagement.CustomFrameworks.Request.Create) async throws(Datadog.Failure) -> Datadog.CreateCustomFrameworkResponse
-            func get(handle: String, version: String) async throws(Datadog.Failure) -> Datadog.GetCustomFrameworkResponse
-            func replace(
-                handle: String,
-                version: String,
-                _ request: DatadogContracts6.V2.CloudSecurityManagement.CustomFrameworks.Request.Replace
-            ) async throws(Datadog.Failure) -> Datadog.UpdateCustomFrameworkResponse
-            func delete(handle: String, version: String) async throws(Datadog.Failure) -> Datadog.DeleteCustomFrameworkResponse
+            func get(awsAccountConfigId: String) async throws(Datadog.Failure) -> Datadog.AWSCcmConfigResponse
+            func create(awsAccountConfigId: String, _ request: DatadogContracts6.V2.Integration.Aws.Accounts.CcmConfig.Request.Create) async throws(Datadog.Failure) -> Datadog.AWSCcmConfigResponse
+            func update(awsAccountConfigId: String, _ request: DatadogContracts6.V2.Integration.Aws.Accounts.CcmConfig.Request.Update) async throws(Datadog.Failure) -> Datadog.AWSCcmConfigResponse
+            func delete(awsAccountConfigId: String) async throws(Datadog.Failure)
         }
     }
 }
 
-extension DatadogContracts6.V2.CloudSecurityManagement.CustomFrameworks: HTTP.Interface {}
+extension DatadogContracts6.V2.Integration.Aws.Accounts.CcmConfig: HTTP.Interface {}
 
-extension DatadogContracts6.V2.CloudSecurityManagement.CustomFrameworks.Create: HTTP.Operation {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .post
-        "api/v2/cloud_security_management/custom_frameworks"
-        HTTP.Body.json(DatadogContracts6.V2.CloudSecurityManagement.CustomFrameworks.Request.Create.self)
-    }
-}
-
-extension DatadogContracts6.V2.CloudSecurityManagement.CustomFrameworks.Get: HTTP.Operation {
+extension DatadogContracts6.V2.Integration.Aws.Accounts.CcmConfig.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
-        "api/v2/cloud_security_management/custom_frameworks"
-        \.handle
-        \.version
+        "api/v2/integration/aws/accounts"
+        \.awsAccountConfigId
+        "ccm_config"
     }
 }
 
-extension DatadogContracts6.V2.CloudSecurityManagement.CustomFrameworks.Replace: HTTP.Operation {
+extension DatadogContracts6.V2.Integration.Aws.Accounts.CcmConfig.Create: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
-        .put
-        "api/v2/cloud_security_management/custom_frameworks"
-        \.handle
-        \.version
-        HTTP.Body.json(DatadogContracts6.V2.CloudSecurityManagement.CustomFrameworks.Request.Replace.self)
+        .post
+        "api/v2/integration/aws/accounts"
+        \.awsAccountConfigId
+        "ccm_config"
+        HTTP.Body.json(DatadogContracts6.V2.Integration.Aws.Accounts.CcmConfig.Request.Create.self)
     }
 }
 
-extension DatadogContracts6.V2.CloudSecurityManagement.CustomFrameworks.Delete: HTTP.Operation {
+extension DatadogContracts6.V2.Integration.Aws.Accounts.CcmConfig.Update: HTTP.Operation {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .patch
+        "api/v2/integration/aws/accounts"
+        \.awsAccountConfigId
+        "ccm_config"
+        HTTP.Body.json(DatadogContracts6.V2.Integration.Aws.Accounts.CcmConfig.Request.Update.self)
+    }
+}
+
+extension DatadogContracts6.V2.Integration.Aws.Accounts.CcmConfig.Delete: HTTP.Acknowledged {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .delete
-        "api/v2/cloud_security_management/custom_frameworks"
-        \.handle
-        \.version
+        "api/v2/integration/aws/accounts"
+        \.awsAccountConfigId
+        "ccm_config"
     }
 }
 
-extension DatadogContracts6.V2.CloudSecurityManagement.CustomFrameworks {
+extension DatadogContracts6.V2.Integration.Aws.Accounts.CcmConfig {
     public enum Request {}
 }
 
-extension DatadogContracts6.V2.CloudSecurityManagement.CustomFrameworks.Request {
+extension DatadogContracts6.V2.Integration.Aws.Accounts.CcmConfig.Request {
     @Coded(keys: .snake, nulls: .omitted)
     public struct Create: Hashable, Sendable, JSON.Coded {
-        public var data: Datadog.CustomFrameworkData
+        public var data: Datadog.AWSCcmConfigRequestData
 
-        public init(data: Datadog.CustomFrameworkData) {
+        public init(data: Datadog.AWSCcmConfigRequestData) {
             self.data = data
         }
     }
 }
 
-extension DatadogContracts6.V2.CloudSecurityManagement.CustomFrameworks.Request {
+extension DatadogContracts6.V2.Integration.Aws.Accounts.CcmConfig.Request {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct Replace: Hashable, Sendable, JSON.Coded {
-        public var data: Datadog.CustomFrameworkData
+    public struct Update: Hashable, Sendable, JSON.Coded {
+        public var data: Datadog.AWSCcmConfigRequestData
 
-        public init(data: Datadog.CustomFrameworkData) {
+        public init(data: Datadog.AWSCcmConfigRequestData) {
             self.data = data
         }
     }

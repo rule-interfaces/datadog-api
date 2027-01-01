@@ -1,23 +1,26 @@
 public import Datadog_Calls_1
-import Datadog_Contracts_12
-public import Datadog_Types_13
-public import Datadog_Types_18
+import Datadog_Contracts_7
+public import Datadog_Types_24
 
-extension Datadog.Path.V2.Integration.Opsgenie {
-    public struct Account: Sendable {
+extension Datadog.Path.V2.Logs.Config {
+    public struct CustomDestination: Sendable {
         package let contract: DatadogContracts.API
-        package let accountId: String
+        package let customDestinationId: String
     }
 }
 
-extension Datadog.Path.V2.Integration.Opsgenie {
-    public func account(_ accountId: String) -> Datadog.Path.V2.Integration.Opsgenie.Account { .init(contract: contract, accountId: accountId) }
+extension Datadog.Path.V2.Logs.Config {
+    public func customDestination(_ customDestinationId: String) -> Datadog.Path.V2.Logs.Config.CustomDestination { .init(contract: contract, customDestinationId: customDestinationId) }
 }
 
-extension Datadog.Path.V2.Integration.Opsgenie.Account {
-    public func update(data: Datadog.OpsgenieAccountUpdateData) async throws(Datadog.Failure) -> Datadog.OpsgenieAccountResponse {
-        try await self.contract.v2.integration.opsgenie.accounts.update(accountId: self.accountId, DatadogContracts12.V2.Integration.Opsgenie.Accounts.Request.Update(data: data))
+extension Datadog.Path.V2.Logs.Config.CustomDestination {
+    public func get() async throws(Datadog.Failure) -> Datadog.CustomDestinationResponse {
+        try await self.contract.v2.logs.config.customDestinations.get(customDestinationId: self.customDestinationId)
     }
 
-    public func delete() async throws(Datadog.Failure) { try await self.contract.v2.integration.opsgenie.accounts.delete(accountId: self.accountId) }
+    public func update(data: Datadog.CustomDestinationUpdateRequestDefinition? = nil) async throws(Datadog.Failure) -> Datadog.CustomDestinationResponse {
+        try await self.contract.v2.logs.config.customDestinations.update(customDestinationId: self.customDestinationId, DatadogContracts7.V2.Logs.Config.CustomDestinations.Request.Update(data: data))
+    }
+
+    public func delete() async throws(Datadog.Failure) { try await self.contract.v2.logs.config.customDestinations.delete(customDestinationId: self.customDestinationId) }
 }

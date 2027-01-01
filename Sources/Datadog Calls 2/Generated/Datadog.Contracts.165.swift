@@ -1,22 +1,25 @@
 public import Datadog_Calls_1
-import Datadog_Contracts_11
-public import Datadog_Types_21
-public import Datadog_Types_24
+import Datadog_Contracts_7
+public import Datadog_Types_12
+public import Datadog_Types_17
+public import Datadog_Types_23
 
-extension Datadog.Path.V2.IntegrationInterfaces.OpenaiUsageAndCosts {
-    public struct Accounts: Sendable {
+extension Datadog.Path.V2.LlmObs.V1 {
+    public struct TopicDiscoveryRuns: Sendable {
         package let contract: DatadogContracts.API
     }
 }
 
-extension Datadog.Path.V2.IntegrationInterfaces.OpenaiUsageAndCosts {
-    public var accounts: Datadog.Path.V2.IntegrationInterfaces.OpenaiUsageAndCosts.Accounts { .init(contract: contract) }
+extension Datadog.Path.V2.LlmObs.V1 {
+    public var topicDiscoveryRuns: Datadog.Path.V2.LlmObs.V1.TopicDiscoveryRuns { .init(contract: contract) }
 }
 
-extension Datadog.Path.V2.IntegrationInterfaces.OpenaiUsageAndCosts.Accounts {
-    public func list() async throws(Datadog.Failure) -> Datadog.OpenAIUsageAndCostsIntegrationAccountsResponse { try await self.contract.v2.integrationInterfaces.openaiUsageAndCosts.accounts.list() }
+extension Datadog.Path.V2.LlmObs.V1.TopicDiscoveryRuns {
+    public func list(configId: String) async throws(Datadog.Failure) -> Datadog.LLMObsPatternsRunsResponse {
+        try await self.contract.v2.llmObs.v1.topicDiscoveryRuns.list(DatadogContracts7.V2.LlmObs.V1.TopicDiscoveryRuns.Request.ListQuery(configId: configId))
+    }
 
-    public func create(data: Datadog.OpenAIUsageAndCostsIntegrationAccountCreateData) async throws(Datadog.Failure) -> Datadog.OpenAIUsageAndCostsIntegrationAccountResponse {
-        try await self.contract.v2.integrationInterfaces.openaiUsageAndCosts.accounts.create(DatadogContracts11.V2.IntegrationInterfaces.OpenaiUsageAndCosts.Accounts.Request.Create(data: data))
+    public func create(data: Datadog.LLMObsPatternsTriggerRequestData) async throws(Datadog.Failure) -> Datadog.LLMObsPatternsTriggerResponse {
+        try await self.contract.v2.llmObs.v1.topicDiscoveryRuns.create(DatadogContracts7.V2.LlmObs.V1.TopicDiscoveryRuns.Request.Create(data: data))
     }
 }

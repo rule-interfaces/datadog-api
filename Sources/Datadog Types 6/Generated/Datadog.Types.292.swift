@@ -4,21 +4,28 @@ public import JSON_Macros
 
 extension Datadog {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ProductAnalyticsSankeyAggregatedNode: Hashable, Sendable, JSON.Coded {
-        public var id: String?
-        public var incomingValue: Int64?
-        public var name: String?
-        public var outgoingValue: Int64?
-        public var type: String?
-        public var value: Int64?
+    public struct ProductAnalyticsRetentionIndexTarget: Hashable, Sendable, JSON.Coded {
+        public let type: Datadog.ProductAnalyticsRetentionIndexTarget.TypeValue
+        public var value: Int64
 
-        public init(id: String? = nil, incomingValue: Int64? = nil, name: String? = nil, outgoingValue: Int64? = nil, type: String? = nil, value: Int64? = nil) {
-            self.id = id
-            self.incomingValue = incomingValue
-            self.name = name
-            self.outgoingValue = outgoingValue
+        public init(value: Int64) {
+            self.value = value
+            self.type = .index
+        }
+
+        private init(type: Datadog.ProductAnalyticsRetentionIndexTarget.TypeValue, value: Int64) {
             self.type = type
             self.value = value
         }
+    }
+}
+
+extension Datadog.ProductAnalyticsRetentionIndexTarget.TypeValue {
+    public var description: String { rawValue }
+}
+
+extension Datadog.ProductAnalyticsRetentionIndexTarget {
+    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
+        case index
     }
 }

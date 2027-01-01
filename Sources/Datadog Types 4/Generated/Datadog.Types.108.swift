@@ -4,15 +4,13 @@ public import JSON_Macros
 
 extension Datadog {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ListInvestigationsResponseMetaPage: Hashable, Sendable, JSON.Coded {
-        public var limit: Int64
-        public var offset: Int64
-        public var total: Int64
+    public struct ListInvestigationsResponseDataAttributes: Hashable, Sendable, JSON.Coded {
+        public var status: String
+        public var title: String
 
-        public init(limit: Int64, offset: Int64, total: Int64) {
-            self.limit = limit
-            self.offset = offset
-            self.total = total
+        public init(status: String, title: String) {
+            self.status = status
+            self.title = title
         }
     }
 }

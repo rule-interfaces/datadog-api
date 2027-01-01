@@ -4,15 +4,23 @@ public import JSON_Macros
 
 extension Datadog {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct SecurityAgentInvestigationContextKnowledge: Hashable, Sendable, JSON.Coded {
-        public var content: String
-        public var id: String
-        public var explanation: String?
+    public struct SecurityAgentInvestigationSignal: Hashable, Sendable, JSON.Coded {
+        public var severity: String?
+        public var sources: [String]?
+        public var tactic: String?
+        public var tags: [String]?
+        public var technique: String?
+        public var timestamp: String?
+        public var title: String?
 
-        public init(content: String, id: String, explanation: String? = nil) {
-            self.content = content
-            self.id = id
-            self.explanation = explanation
+        public init(severity: String? = nil, sources: [String]? = nil, tactic: String? = nil, tags: [String]? = nil, technique: String? = nil, timestamp: String? = nil, title: String? = nil) {
+            self.severity = severity
+            self.sources = sources
+            self.tactic = tactic
+            self.tags = tags
+            self.technique = technique
+            self.timestamp = timestamp
+            self.title = title
         }
     }
 }

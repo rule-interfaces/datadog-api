@@ -1,45 +1,56 @@
-public import Coder
 public import Datadog_Types
-public import Datadog_Types_20
-import Form_IETF_RFC_4122
+public import Datadog_Types_17
+public import Datadog_Types_21
 public import HTTP
-import HTTP_Router
-import HTTP_Router_Form
 public import HTTP_Router_Interface
 public import HTTP_Router_JSON
 import IETF_RFC_9110
-public import IETF_RFC_9562
 public import Interface
-import JSON
-import JSON_IETF_RFC_9562
+public import JSON
+public import JSON_Macros
 
-extension DatadogContracts8.V2.Experiments {
+extension DatadogContracts8.V2.Ndm.Tags {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Diagnostics: Diagnostics.Interface, Sendable {
+    public struct Interfaces: Interfaces.Interface, Sendable {
         public protocol Interface {
-            func get(experimentId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>) async throws(Datadog.Failure) -> Datadog.ExperimentsExperimentDiagnosticsV2DTO
+            func get(interfaceId: String) async throws(Datadog.Failure) -> Datadog.ListInterfaceTagsResponse
+            func update(interfaceId: String, _ request: DatadogContracts8.V2.Ndm.Tags.Interfaces.Request.Update) async throws(Datadog.Failure) -> Datadog.ListInterfaceTagsResponse
         }
     }
 }
 
-extension DatadogContracts8.V2.Experiments.Diagnostics: HTTP.Interface {}
+extension DatadogContracts8.V2.Ndm.Tags.Interfaces: HTTP.Interface {}
 
-extension DatadogContracts8.V2.Experiments.Diagnostics.Get: HTTP.Operation {
+extension DatadogContracts8.V2.Ndm.Tags.Interfaces.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
-        HTTP.Segments.Except(
-            "api/v2/experiments/bandits/{}",
-            "api/v2/experiments/exposure-sql-models/{}",
-            "api/v2/experiments/holdouts/{}",
-            "api/v2/experiments/metric-collections/{}",
-            "api/v2/experiments/metric-sql-models/{}",
-            "api/v2/experiments/metrics/{}",
-            "api/v2/experiments/protocols/{}",
-            "api/v2/experiments/subject-types/{}"
-        )
-        "api/v2/experiments"
-        HTTP.Segment.form(Coder::Coder.Text<IETF.RFC.`9562`.UUID>.self)
-        "diagnostics"
+        "api/v2/ndm/tags/interfaces"
+        \.interfaceId
+    }
+}
+
+extension DatadogContracts8.V2.Ndm.Tags.Interfaces.Update: HTTP.Operation {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .patch
+        "api/v2/ndm/tags/interfaces"
+        \.interfaceId
+        HTTP.Body.json(DatadogContracts8.V2.Ndm.Tags.Interfaces.Request.Update.self)
+    }
+}
+
+extension DatadogContracts8.V2.Ndm.Tags.Interfaces {
+    public enum Request {}
+}
+
+extension DatadogContracts8.V2.Ndm.Tags.Interfaces.Request {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct Update: Hashable, Sendable, JSON.Coded {
+        public var data: Datadog.ListInterfaceTagsResponseData?
+
+        public init(data: Datadog.ListInterfaceTagsResponseData? = nil) {
+            self.data = data
+        }
     }
 }

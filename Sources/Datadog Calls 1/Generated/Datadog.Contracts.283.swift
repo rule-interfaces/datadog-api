@@ -1,11 +1,18 @@
+import Datadog_Contracts_3
 public import Datadog_Types
+public import Datadog_Types_20
 
-extension Datadog.Path.V2.Dem.Journeys {
-    public struct Variants: Sendable {
+extension Datadog.Path.V2.Dora.Failures {
+    public struct Item: Sendable {
         package let contract: DatadogContracts.API
+        package let failureId: String
     }
 }
 
-extension Datadog.Path.V2.Dem.Journeys {
-    public var variants: Datadog.Path.V2.Dem.Journeys.Variants { .init(contract: contract) }
+extension Datadog.Path.V2.Dora.Failures {
+    public func callAsFunction(_ failureId: String) -> Datadog.Path.V2.Dora.Failures.Item { .init(contract: contract, failureId: failureId) }
+}
+
+extension Datadog.Path.V2.Dora.Failures.Item {
+    public func get() async throws(Datadog.Failure) -> Datadog.DORAFailureFetchResponse { try await self.contract.v2.dora.failures.get(failureId: self.failureId) }
 }

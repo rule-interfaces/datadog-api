@@ -1,22 +1,34 @@
-import Coder_Macros
 public import Datadog_Types_1
 public import JSON
 public import JSON_Macros
 
 extension Datadog {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct StegadographyWidgetAttributes: Hashable, Sendable, JSON.Coded {
-        public var locationx: Int64
-        public var locationy: Int64
-        @Named("rawData")
-        public var rawData: String
-        public var watermark: String
+    public struct SyntheticsApiMultistepParentTestAttributes: Hashable, Sendable, JSON.Coded {
+        public var childName: String?
+        public var childPublicId: String?
+        public var monitorId: Int64?
+        public var name: String?
+        public var overallState: Int64?
+        public var overallStateModified: String?
+        public var publicId: String?
 
-        public init(locationx: Int64, locationy: Int64, rawData: String, watermark: String) {
-            self.locationx = locationx
-            self.locationy = locationy
-            self.rawData = rawData
-            self.watermark = watermark
+        public init(
+            childName: String? = nil,
+            childPublicId: String? = nil,
+            monitorId: Int64? = nil,
+            name: String? = nil,
+            overallState: Int64? = nil,
+            overallStateModified: String? = nil,
+            publicId: String? = nil
+        ) {
+            self.childName = childName
+            self.childPublicId = childPublicId
+            self.monitorId = monitorId
+            self.name = name
+            self.overallState = overallState
+            self.overallStateModified = overallStateModified
+            self.publicId = publicId
         }
     }
 }

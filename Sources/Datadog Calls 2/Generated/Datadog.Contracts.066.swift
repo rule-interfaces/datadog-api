@@ -1,27 +1,22 @@
-public import Coder
 public import Datadog_Calls_1
-import Datadog_Contracts_9
-public import Datadog_Types_19
-public import Datadog_Types_22
-public import IETF_RFC_9562
+import Datadog_Contracts_6
+public import Datadog_Types_17
+public import Datadog_Types_20
 
-extension Datadog.Path.V2.Governance {
-    public struct TelemetryQuota: Sendable {
+extension Datadog.Path.V2.Integration.Gcp {
+    public struct Accounts: Sendable {
         package let contract: DatadogContracts.API
-        package let quotaId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>
     }
 }
 
-extension Datadog.Path.V2.Governance {
-    public func telemetryQuota(_ quotaId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>) -> Datadog.Path.V2.Governance.TelemetryQuota { .init(contract: contract, quotaId: quotaId) }
+extension Datadog.Path.V2.Integration.Gcp {
+    public var accounts: Datadog.Path.V2.Integration.Gcp.Accounts { .init(contract: contract) }
 }
 
-extension Datadog.Path.V2.Governance.TelemetryQuota {
-    public func get() async throws(Datadog.Failure) -> Datadog.TelemetryQuotaResponse { try await self.contract.v2.governance.telemetryQuotas.get(quotaId: self.quotaId) }
+extension Datadog.Path.V2.Integration.Gcp.Accounts {
+    public func list() async throws(Datadog.Failure) -> Datadog.GCPSTSServiceAccountsResponse { try await self.contract.v2.integration.gcp.accounts.list() }
 
-    public func update(data: Datadog.TelemetryQuotaUpdateData) async throws(Datadog.Failure) -> Datadog.TelemetryQuotaResponse {
-        try await self.contract.v2.governance.telemetryQuotas.update(quotaId: self.quotaId, DatadogContracts9.V2.Governance.TelemetryQuotas.Request.Update(data: data))
+    public func create(data: Datadog.GCPSTSServiceAccountData? = nil) async throws(Datadog.Failure) -> Datadog.GCPSTSServiceAccountResponse {
+        try await self.contract.v2.integration.gcp.accounts.create(DatadogContracts6.V2.Integration.Gcp.Accounts.Request.Create(data: data))
     }
-
-    public func delete() async throws(Datadog.Failure) { try await self.contract.v2.governance.telemetryQuotas.delete(quotaId: self.quotaId) }
 }

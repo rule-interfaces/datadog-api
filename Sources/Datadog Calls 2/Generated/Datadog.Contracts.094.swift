@@ -1,22 +1,22 @@
 public import Datadog_Calls_1
-import Datadog_Contracts_10
-public import Datadog_Types_11
-public import Datadog_Types_17
+import Datadog_Contracts_6
+public import Datadog_Types_16
+public import Datadog_Types_22
 
-extension Datadog.Path.V2.Incidents.Config.Global {
-    public struct Settings: Sendable {
+extension Datadog.Path.V2.Integration.Oci {
+    public struct Tenancies: Sendable {
         package let contract: DatadogContracts.API
     }
 }
 
-extension Datadog.Path.V2.Incidents.Config.Global {
-    public var settings: Datadog.Path.V2.Incidents.Config.Global.Settings { .init(contract: contract) }
+extension Datadog.Path.V2.Integration.Oci {
+    public var tenancies: Datadog.Path.V2.Integration.Oci.Tenancies { .init(contract: contract) }
 }
 
-extension Datadog.Path.V2.Incidents.Config.Global.Settings {
-    public func get() async throws(Datadog.Failure) -> Datadog.GlobalIncidentSettingsResponse { try await self.contract.v2.incidents.config.global.settings.get() }
+extension Datadog.Path.V2.Integration.Oci.Tenancies {
+    public func list() async throws(Datadog.Failure) -> Datadog.TenancyConfigList { try await self.contract.v2.integration.oci.tenancies.list() }
 
-    public func update(data: Datadog.GlobalIncidentSettingsDataRequest) async throws(Datadog.Failure) -> Datadog.GlobalIncidentSettingsResponse {
-        try await self.contract.v2.incidents.config.global.settings.update(DatadogContracts10.V2.Incidents.Config.Global.Settings.Request.Update(data: data))
+    public func create(data: Datadog.CreateTenancyConfigData) async throws(Datadog.Failure) -> Datadog.TenancyConfig {
+        try await self.contract.v2.integration.oci.tenancies.create(DatadogContracts6.V2.Integration.Oci.Tenancies.Request.Create(data: data))
     }
 }

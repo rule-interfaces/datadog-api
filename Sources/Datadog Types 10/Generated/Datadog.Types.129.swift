@@ -5,13 +5,11 @@ public import JSON_Macros
 
 extension Datadog {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct CycloneDXVulnerabilityReference: Hashable, Sendable, JSON.Coded {
-        public var id: String?
-        public var source: Datadog.CycloneDXVulnerabilityReferenceSource?
+    public struct CycloneDXMetadataTools: Hashable, Sendable, JSON.Coded {
+        public var components: [Datadog.CycloneDXToolComponent]
 
-        public init(id: String? = nil, source: Datadog.CycloneDXVulnerabilityReferenceSource? = nil) {
-            self.id = id
-            self.source = source
+        public init(components: [Datadog.CycloneDXToolComponent]) {
+            self.components = components
         }
     }
 }

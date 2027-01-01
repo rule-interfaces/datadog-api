@@ -1,17 +1,22 @@
 public import Datadog_Calls_1
-import Datadog_Contracts_9
-public import Datadog_Types_17
+import Datadog_Contracts_5
+public import Datadog_Types_21
+public import Datadog_Types_24
 
-extension Datadog.Path.V2.Fleet {
-    public struct AgentVersions: Sendable {
+extension Datadog.Path.V2.IntegrationInterfaces.OpenaiCodex {
+    public struct Accounts: Sendable {
         package let contract: DatadogContracts.API
     }
 }
 
-extension Datadog.Path.V2.Fleet {
-    public var agentVersions: Datadog.Path.V2.Fleet.AgentVersions { .init(contract: contract) }
+extension Datadog.Path.V2.IntegrationInterfaces.OpenaiCodex {
+    public var accounts: Datadog.Path.V2.IntegrationInterfaces.OpenaiCodex.Accounts { .init(contract: contract) }
 }
 
-extension Datadog.Path.V2.Fleet.AgentVersions {
-    public func list() async throws(Datadog.Failure) -> Datadog.FleetAgentVersionsV2Response { try await self.contract.v2.fleet.agentVersions.list() }
+extension Datadog.Path.V2.IntegrationInterfaces.OpenaiCodex.Accounts {
+    public func list() async throws(Datadog.Failure) -> Datadog.OpenAICodexIntegrationAccountsResponse { try await self.contract.v2.integrationInterfaces.openaiCodex.accounts.list() }
+
+    public func create(data: Datadog.OpenAICodexIntegrationAccountCreateData) async throws(Datadog.Failure) -> Datadog.OpenAICodexIntegrationAccountResponse {
+        try await self.contract.v2.integrationInterfaces.openaiCodex.accounts.create(DatadogContracts5.V2.IntegrationInterfaces.OpenaiCodex.Accounts.Request.Create(data: data))
+    }
 }

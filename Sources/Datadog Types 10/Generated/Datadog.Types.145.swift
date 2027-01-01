@@ -1,16 +1,17 @@
 public import Datadog_Types_1
+public import Datadog_Types_2
 public import JSON
 public import JSON_Macros
 
 extension Datadog {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct CaseAggregateResponseAttributes: Hashable, Sendable, JSON.Coded {
-        public var groups: [Datadog.CaseAggregateGroup]
-        public var total: Double
+    public struct DeploymentRelationship: Hashable, Sendable, JSON.Coded {
+        public var data: Datadog.DeploymentRelationshipData?
+        public var meta: Datadog.DeploymentMetadata?
 
-        public init(groups: [Datadog.CaseAggregateGroup], total: Double) {
-            self.groups = groups
-            self.total = total
+        public init(data: Datadog.DeploymentRelationshipData? = nil, meta: Datadog.DeploymentMetadata? = nil) {
+            self.data = data
+            self.meta = meta
         }
     }
 }

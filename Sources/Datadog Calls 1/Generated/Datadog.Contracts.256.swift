@@ -1,27 +1,19 @@
-public import Coder
-import Datadog_Contracts_7
+import Datadog_Contracts_3
 public import Datadog_Types
-public import Datadog_Types_16
-public import Datadog_Types_20
-public import IETF_RFC_9562
+public import Datadog_Types_24
 
-extension Datadog.Path.V2.DataCapture {
-    public struct Override: Sendable {
+extension Datadog.Path.V2.Dem {
+    public struct Journeys: Sendable {
         package let contract: DatadogContracts.API
-        package let id: Coder::Coder.Text<IETF.RFC.`9562`.UUID>
     }
 }
 
-extension Datadog.Path.V2.DataCapture {
-    public func override(_ id: Coder::Coder.Text<IETF.RFC.`9562`.UUID>) -> Datadog.Path.V2.DataCapture.Override { .init(contract: contract, id: id) }
+extension Datadog.Path.V2.Dem {
+    public var journeys: Datadog.Path.V2.Dem.Journeys { .init(contract: contract) }
 }
 
-extension Datadog.Path.V2.DataCapture.Override {
-    public func replace(data: Datadog.AiGatewayCaptureUpdateRequestData) async throws(Datadog.Failure) -> Datadog.AiGatewayCaptureOverrideResponse {
-        try await self.contract.v2.dataCapture.overrides.replace(id: self.id, DatadogContracts7.V2.DataCapture.Overrides.Request.Replace(data: data))
-    }
-
-    public func delete(data: Datadog.AiGatewayCaptureDeleteRequestData) async throws(Datadog.Failure) {
-        try await self.contract.v2.dataCapture.overrides.delete(id: self.id, DatadogContracts7.V2.DataCapture.Overrides.Request.Delete(data: data))
+extension Datadog.Path.V2.Dem.Journeys {
+    public func create(data: Datadog.DemJourneyCreateData) async throws(Datadog.Failure) -> Datadog.DemJourneyResponse {
+        try await self.contract.v2.dem.journeys.create(DatadogContracts3.V2.Dem.Journeys.Request.Create(data: data))
     }
 }

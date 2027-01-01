@@ -1,19 +1,44 @@
-import Datadog_Contracts_8
+public import Coder
+import Datadog_Contracts_4
 public import Datadog_Types
-public import Datadog_Types_17
+public import Datadog_Types_21
+public import IETF_RFC_3339
+public import IETF_RFC_9562
 
-extension Datadog.Path.V2.Experiments.Results {
-    public struct Refresh: Sendable {
+extension Datadog.Path.V2.FeatureFlags {
+    public struct History: Sendable {
         package let contract: DatadogContracts.API
     }
 }
 
-extension Datadog.Path.V2.Experiments.Results {
-    public var refresh: Datadog.Path.V2.Experiments.Results.Refresh { .init(contract: contract) }
+extension Datadog.Path.V2.FeatureFlags {
+    public var history: Datadog.Path.V2.FeatureFlags.History { .init(contract: contract) }
 }
 
-extension Datadog.Path.V2.Experiments.Results.Refresh {
-    public func callAsFunction(fullRefresh: Bool? = nil) async throws(Datadog.Failure) -> Datadog.ExperimentsRefreshExperimentResultsV2DTOArray {
-        try await self.contract.v2.experiments.results.refresh(DatadogContracts8.V2.Experiments.Results.Refresh.RequestValues.CallAsFunctionQuery(fullRefresh: fullRefresh))
+extension Datadog.Path.V2.FeatureFlags.History {
+    public func list(
+        startDate: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
+        endDate: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
+        teams: [String]? = nil,
+        tags: [String]? = nil,
+        featureFlagId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil,
+        environmentId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil,
+        includeSuggestionEvents: Bool? = nil,
+        pageLimit: Int64? = nil,
+        pageOffset: Int64? = nil
+    ) async throws(Datadog.Failure) -> Datadog.ListFeatureFlagHistoryResponse {
+        try await self.contract.v2.featureFlags.history.list(
+            DatadogContracts4.V2.FeatureFlags.History.Request.ListQuery(
+                startDate: startDate,
+                endDate: endDate,
+                teams: teams,
+                tags: tags,
+                featureFlagId: featureFlagId,
+                environmentId: environmentId,
+                includeSuggestionEvents: includeSuggestionEvents,
+                pageLimit: pageLimit,
+                pageOffset: pageOffset
+            )
+        )
     }
 }

@@ -7,37 +7,73 @@ public import JSON_Macros
 
 extension Datadog {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct PortablePdbSourcemapAttributes: Hashable, Sendable, JSON.Coded {
-        public let mapkind: Datadog.PortablePdbSourcemapAttributes.Mapkind
-        public var buildId: String?
-        public var createdAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
-        public var fileName: String?
-        public var size: Int64?
+    public struct ReactNativeSourcemapAttributes: Hashable, Sendable, JSON.Coded {
+        public var createdAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>
+        public let mapkind: Datadog.ReactNativeSourcemapAttributes.Mapkind
+        public var size: Int64
+        public var buildNumber: String?
+        public var bundleName: String?
+        public var bundleVersion: String?
+        public var debugId: String?
+        public var platform: String?
+        public var service: String?
+        public var version: String?
 
-        public init(buildId: String? = nil, createdAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil, fileName: String? = nil, size: Int64? = nil) {
-            self.buildId = buildId
+        public init(
+            createdAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>,
+            size: Int64,
+            buildNumber: String? = nil,
+            bundleName: String? = nil,
+            bundleVersion: String? = nil,
+            debugId: String? = nil,
+            platform: String? = nil,
+            service: String? = nil,
+            version: String? = nil
+        ) {
             self.createdAt = createdAt
-            self.fileName = fileName
             self.size = size
-            self.mapkind = .portablePdb
+            self.buildNumber = buildNumber
+            self.bundleName = bundleName
+            self.bundleVersion = bundleVersion
+            self.debugId = debugId
+            self.platform = platform
+            self.service = service
+            self.version = version
+            self.mapkind = .react
         }
 
-        private init(mapkind: Datadog.PortablePdbSourcemapAttributes.Mapkind, buildId: String?, createdAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?, fileName: String?, size: Int64?) {
-            self.mapkind = mapkind
-            self.buildId = buildId
+        private init(
+            createdAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>,
+            mapkind: Datadog.ReactNativeSourcemapAttributes.Mapkind,
+            size: Int64,
+            buildNumber: String?,
+            bundleName: String?,
+            bundleVersion: String?,
+            debugId: String?,
+            platform: String?,
+            service: String?,
+            version: String?
+        ) {
             self.createdAt = createdAt
-            self.fileName = fileName
+            self.mapkind = mapkind
             self.size = size
+            self.buildNumber = buildNumber
+            self.bundleName = bundleName
+            self.bundleVersion = bundleVersion
+            self.debugId = debugId
+            self.platform = platform
+            self.service = service
+            self.version = version
         }
     }
 }
 
-extension Datadog.PortablePdbSourcemapAttributes.Mapkind {
+extension Datadog.ReactNativeSourcemapAttributes.Mapkind {
     public var description: String { rawValue }
 }
 
-extension Datadog.PortablePdbSourcemapAttributes {
+extension Datadog.ReactNativeSourcemapAttributes {
     public enum Mapkind: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case portablePdb = "portable_pdb"
+        case react
     }
 }

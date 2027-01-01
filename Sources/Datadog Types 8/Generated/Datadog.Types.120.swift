@@ -1,17 +1,24 @@
-public import Coder
 public import Datadog_Types_1
-public import IETF_RFC_9562
 public import JSON
-import JSON_IETF_RFC_9562
 public import JSON_Macros
 
 extension Datadog {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct TemporaryGrantRequestPage: Hashable, Sendable, JSON.Coded {
-        public var nextCursor: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
+    public struct UsageQuotaResponseAttributes: Hashable, Sendable, JSON.Coded {
+        public var enforced: Bool
+        public var orgPublicId: String
+        public var usageLimit: Double
+        public var pendingEffectiveFrom: String?
+        public var pendingUsageLimit: Double?
+        public var scope: [String: String]?
 
-        public init(nextCursor: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil) {
-            self.nextCursor = nextCursor
+        public init(enforced: Bool, orgPublicId: String, usageLimit: Double, pendingEffectiveFrom: String? = nil, pendingUsageLimit: Double? = nil, scope: [String: String]? = nil) {
+            self.enforced = enforced
+            self.orgPublicId = orgPublicId
+            self.usageLimit = usageLimit
+            self.pendingEffectiveFrom = pendingEffectiveFrom
+            self.pendingUsageLimit = pendingUsageLimit
+            self.scope = scope
         }
     }
 }

@@ -1,97 +1,33 @@
+public import Coder
 public import Datadog_Types
-public import Datadog_Types_16
-public import Datadog_Types_18
-public import Datadog_Types_21
+public import Datadog_Types_17
+import Form_IETF_RFC_4122
 public import HTTP
+import HTTP_Router_Form
 public import HTTP_Router_Interface
 public import HTTP_Router_JSON
 import IETF_RFC_9110
+public import IETF_RFC_9562
 public import Interface
-public import JSON
-public import JSON_Macros
+import JSON
+import JSON_IETF_RFC_9562
 
-extension DatadogContracts1.V2.Security.Signals {
+extension DatadogContracts1.V2.AppBuilder {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct NotificationRules: NotificationRules.Interface, Sendable {
+    public struct Blueprint: Blueprint.Interface, Sendable {
         public protocol Interface {
-            func get() async throws(Datadog.Failure) -> Datadog.NotificationRulesListResponse
-            func create(_ request: DatadogContracts1.V2.Security.Signals.NotificationRules.Request.Create) async throws(Datadog.Failure) -> Datadog.NotificationRuleResponse
-            func get(id: String) async throws(Datadog.Failure) -> Datadog.NotificationRuleResponse
-            func update(id: String, _ request: DatadogContracts1.V2.Security.Signals.NotificationRules.Request.Update) async throws(Datadog.Failure) -> Datadog.NotificationRuleResponse
-            func delete(id: String) async throws(Datadog.Failure)
+            func get(blueprintId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>) async throws(Datadog.Failure) -> Datadog.GetBlueprintResponse
         }
     }
 }
 
-extension DatadogContracts1.V2.Security.Signals.NotificationRules: HTTP.Interface {}
+extension DatadogContracts1.V2.AppBuilder.Blueprint: HTTP.Interface {}
 
-extension DatadogContracts1.V2.Security.Signals.NotificationRules.Get: HTTP.Operation {
+extension DatadogContracts1.V2.AppBuilder.Blueprint.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
-        "api/v2/security/signals/notification_rules"
-    }
-}
-
-extension DatadogContracts1.V2.Security.Signals.NotificationRules.Create: HTTP.Operation {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .post
-        "api/v2/security/signals/notification_rules"
-        HTTP.Body.json(DatadogContracts1.V2.Security.Signals.NotificationRules.Request.Create.self)
-    }
-}
-
-extension DatadogContracts1.V2.Security.Signals.NotificationRules.GetId: HTTP.Operation {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .get
-        "api/v2/security/signals/notification_rules"
-        \.id
-    }
-}
-
-extension DatadogContracts1.V2.Security.Signals.NotificationRules.Update: HTTP.Operation {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .patch
-        "api/v2/security/signals/notification_rules"
-        \.id
-        HTTP.Body.json(DatadogContracts1.V2.Security.Signals.NotificationRules.Request.Update.self)
-    }
-}
-
-extension DatadogContracts1.V2.Security.Signals.NotificationRules.Delete: HTTP.Acknowledged {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .delete
-        "api/v2/security/signals/notification_rules"
-        \.id
-    }
-}
-
-extension DatadogContracts1.V2.Security.Signals.NotificationRules {
-    public enum Request {}
-}
-
-extension DatadogContracts1.V2.Security.Signals.NotificationRules.Request {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Create: Hashable, Sendable, JSON.Coded {
-        public var data: Datadog.CreateNotificationRuleParametersData?
-
-        public init(data: Datadog.CreateNotificationRuleParametersData? = nil) {
-            self.data = data
-        }
-    }
-}
-
-extension DatadogContracts1.V2.Security.Signals.NotificationRules.Request {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Update: Hashable, Sendable, JSON.Coded {
-        public var data: Datadog.PatchNotificationRuleParametersData?
-
-        public init(data: Datadog.PatchNotificationRuleParametersData? = nil) {
-            self.data = data
-        }
+        "api/v2/app-builder/blueprint"
+        HTTP.Segment.form(Coder::Coder.Text<IETF.RFC.`9562`.UUID>.self)
     }
 }

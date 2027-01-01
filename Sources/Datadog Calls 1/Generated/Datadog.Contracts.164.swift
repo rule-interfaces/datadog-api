@@ -1,17 +1,11 @@
-import Datadog_Contracts_6
 public import Datadog_Types
-public import Datadog_Types_16
 
-extension Datadog.Path.V2.Cost.ArbitraryRule {
-    public struct Status: Sendable {
+extension Datadog.Path.V2.Cost.Commitments {
+    public struct Coverage: Sendable {
         package let contract: DatadogContracts.API
     }
 }
 
-extension Datadog.Path.V2.Cost.ArbitraryRule {
-    public var status: Datadog.Path.V2.Cost.ArbitraryRule.Status { .init(contract: contract) }
-}
-
-extension Datadog.Path.V2.Cost.ArbitraryRule.Status {
-    public func list() async throws(Datadog.Failure) -> Datadog.ArbitraryRuleStatusResponseArray { try await self.contract.v2.cost.arbitraryRule.status.list() }
+extension Datadog.Path.V2.Cost.Commitments {
+    public var coverage: Datadog.Path.V2.Cost.Commitments.Coverage { .init(contract: contract) }
 }

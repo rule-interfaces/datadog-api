@@ -1,25 +1,22 @@
 public import Datadog_Calls_1
-import Datadog_Contracts_9
-public import Datadog_Types_10
-public import Datadog_Types_16
-public import Datadog_Types_17
+import Datadog_Contracts_5
+public import Datadog_Types_20
+public import Datadog_Types_24
 
-extension Datadog.Path.V2.FeatureFlags {
-    public struct Environments: Sendable {
+extension Datadog.Path.V2.IntegrationInterfaces.ElasticCloud {
+    public struct Accounts: Sendable {
         package let contract: DatadogContracts.API
     }
 }
 
-extension Datadog.Path.V2.FeatureFlags {
-    public var environments: Datadog.Path.V2.FeatureFlags.Environments { .init(contract: contract) }
+extension Datadog.Path.V2.IntegrationInterfaces.ElasticCloud {
+    public var accounts: Datadog.Path.V2.IntegrationInterfaces.ElasticCloud.Accounts { .init(contract: contract) }
 }
 
-extension Datadog.Path.V2.FeatureFlags.Environments {
-    public func list(name: String? = nil, key: String? = nil, ddEnv: String? = nil, limit: Int64? = nil, offset: Int64? = nil) async throws(Datadog.Failure) -> Datadog.ListEnvironmentsResponse {
-        try await self.contract.v2.featureFlags.environments.list(DatadogContracts9.V2.FeatureFlags.Environments.Request.ListQuery(name: name, key: key, ddEnv: ddEnv, limit: limit, offset: offset))
-    }
+extension Datadog.Path.V2.IntegrationInterfaces.ElasticCloud.Accounts {
+    public func list() async throws(Datadog.Failure) -> Datadog.ElasticCloudIntegrationAccountsResponse { try await self.contract.v2.integrationInterfaces.elasticCloud.accounts.list() }
 
-    public func create(data: Datadog.CreateEnvironmentData) async throws(Datadog.Failure) -> Datadog.EnvironmentResponse {
-        try await self.contract.v2.featureFlags.environments.create(DatadogContracts9.V2.FeatureFlags.Environments.Request.Create(data: data))
+    public func create(data: Datadog.ElasticCloudIntegrationAccountCreateData) async throws(Datadog.Failure) -> Datadog.ElasticCloudIntegrationAccountResponse {
+        try await self.contract.v2.integrationInterfaces.elasticCloud.accounts.create(DatadogContracts5.V2.IntegrationInterfaces.ElasticCloud.Accounts.Request.Create(data: data))
     }
 }

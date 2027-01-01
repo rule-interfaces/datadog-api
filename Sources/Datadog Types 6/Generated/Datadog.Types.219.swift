@@ -4,13 +4,21 @@ public import JSON_Macros
 
 extension Datadog {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ProductAnalyticsJoinKeys: Hashable, Sendable, JSON.Coded {
-        public var primary: String?
-        public var secondary: [String]?
+    public struct ProductAnalyticsUnit: Hashable, Sendable, JSON.Coded {
+        public var family: String?
+        public var id: Int64?
+        public var name: String?
+        public var plural: String?
+        public var scaleFactor: Double?
+        public var shortName: String?
 
-        public init(primary: String? = nil, secondary: [String]? = nil) {
-            self.primary = primary
-            self.secondary = secondary
+        public init(family: String? = nil, id: Int64? = nil, name: String? = nil, plural: String? = nil, scaleFactor: Double? = nil, shortName: String? = nil) {
+            self.family = family
+            self.id = id
+            self.name = name
+            self.plural = plural
+            self.scaleFactor = scaleFactor
+            self.shortName = shortName
         }
     }
 }

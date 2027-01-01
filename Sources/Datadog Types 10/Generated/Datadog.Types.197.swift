@@ -5,31 +5,51 @@ public import JSON_Macros
 
 extension Datadog {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ELFSourcemapData: Hashable, Sendable, JSON.Coded {
-        public var attributes: Datadog.ELFSourcemapAttributes
-        public var id: String
-        public let type: Datadog.ELFSourcemapData.TypeValue
+    public struct CreateSnapshotAdditionalConfig: Hashable, Sendable, JSON.Coded {
+        public var templateVariables: [Datadog.CreateSnapshotTemplateVariable]?
+        public var timeseriesLegendType: Datadog.CreateSnapshotAdditionalConfig.TimeseriesLegendType?
+        public var timezoneOffsetMinutes: Int64?
 
-        public init(attributes: Datadog.ELFSourcemapAttributes, id: String) {
-            self.attributes = attributes
-            self.id = id
-            self.type = .sourcemaps
-        }
-
-        private init(attributes: Datadog.ELFSourcemapAttributes, id: String, type: Datadog.ELFSourcemapData.TypeValue) {
-            self.attributes = attributes
-            self.id = id
-            self.type = type
+        public init(
+            templateVariables: [Datadog.CreateSnapshotTemplateVariable]? = nil,
+            timeseriesLegendType: Datadog.CreateSnapshotAdditionalConfig.TimeseriesLegendType? = nil,
+            timezoneOffsetMinutes: Int64? = nil
+        ) {
+            self.templateVariables = templateVariables
+            self.timeseriesLegendType = timeseriesLegendType
+            self.timezoneOffsetMinutes = timezoneOffsetMinutes
         }
     }
 }
 
-extension Datadog.ELFSourcemapData.TypeValue {
-    public var description: String { rawValue }
+extension Datadog.CreateSnapshotAdditionalConfig.TimeseriesLegendType {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "compact": .compact
+            case "expanded": .expanded
+            case "none": .none
+            default: .other(rawValue)
+            }
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .compact: "compact"
+        case .expanded: "expanded"
+        case .none: "none"
+        case .other(let value): value
+        }
+    }
 }
 
-extension Datadog.ELFSourcemapData {
-    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case sourcemaps
+extension Datadog.CreateSnapshotAdditionalConfig {
+    public enum TimeseriesLegendType: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case compact
+        case expanded
+        case none
+        case other(String)
     }
 }

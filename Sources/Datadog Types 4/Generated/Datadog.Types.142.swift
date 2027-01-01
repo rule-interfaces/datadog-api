@@ -1,66 +1,37 @@
-public import Coder
 public import Datadog_Types_1
-public import IETF_RFC_3339
 public import JSON
-import JSON_IETF_RFC_3339
 public import JSON_Macros
 
 extension Datadog {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct IncidentTimestampOverrideDataAttributesResponse: Hashable, Sendable, JSON.Coded {
-        public var createdAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>
-        public var incidentId: String
-        public var modifiedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>
-        public var timestampType: Datadog.IncidentTimestampOverrideDataAttributesResponse.TimestampType
-        public var timestampValue: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>
-        public var deletedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
+    public struct IncidentRespondersPagination: Hashable, Sendable, JSON.Coded {
+        public var firstOffset: Int64?
+        public var lastOffset: Int64?
+        public var limit: Int64?
+        public var nextOffset: Int64?
+        public var offset: Int64?
+        public var prevOffset: Int64?
+        public var total: Int64?
+        public var type: String?
 
         public init(
-            createdAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>,
-            incidentId: String,
-            modifiedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>,
-            timestampType: Datadog.IncidentTimestampOverrideDataAttributesResponse.TimestampType,
-            timestampValue: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>,
-            deletedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil
+            firstOffset: Int64? = nil,
+            lastOffset: Int64? = nil,
+            limit: Int64? = nil,
+            nextOffset: Int64? = nil,
+            offset: Int64? = nil,
+            prevOffset: Int64? = nil,
+            total: Int64? = nil,
+            type: String? = nil
         ) {
-            self.createdAt = createdAt
-            self.incidentId = incidentId
-            self.modifiedAt = modifiedAt
-            self.timestampType = timestampType
-            self.timestampValue = timestampValue
-            self.deletedAt = deletedAt
+            self.firstOffset = firstOffset
+            self.lastOffset = lastOffset
+            self.limit = limit
+            self.nextOffset = nextOffset
+            self.offset = offset
+            self.prevOffset = prevOffset
+            self.total = total
+            self.type = type
         }
-    }
-}
-
-extension Datadog.IncidentTimestampOverrideDataAttributesResponse.TimestampType {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "detected": .detected
-            case "resolved": .resolved
-            case "declared": .declared
-            default: .other(rawValue)
-            }
-    }
-
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .detected: "detected"
-        case .resolved: "resolved"
-        case .declared: "declared"
-        case .other(let value): value
-        }
-    }
-}
-
-extension Datadog.IncidentTimestampOverrideDataAttributesResponse {
-    public enum TimestampType: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case detected
-        case resolved
-        case declared
-        case other(String)
     }
 }

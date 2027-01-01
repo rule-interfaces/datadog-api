@@ -1,27 +1,20 @@
-import Datadog_Contracts_6
+import Datadog_Contracts_2
 public import Datadog_Types
-public import Datadog_Types_15
-public import Datadog_Types_17
-public import Datadog_Types_19
+public import Datadog_Types_13
+public import Datadog_Types_20
 
-extension Datadog.Path.V2.CloudSecurityManagement {
-    public struct ResourceFilters: Sendable {
+extension Datadog.Path.V2.CodeCoverage.Pr {
+    public struct Summary: Sendable {
         package let contract: DatadogContracts.API
     }
 }
 
-extension Datadog.Path.V2.CloudSecurityManagement {
-    public var resourceFilters: Datadog.Path.V2.CloudSecurityManagement.ResourceFilters { .init(contract: contract) }
+extension Datadog.Path.V2.CodeCoverage.Pr {
+    public var summary: Datadog.Path.V2.CodeCoverage.Pr.Summary { .init(contract: contract) }
 }
 
-extension Datadog.Path.V2.CloudSecurityManagement.ResourceFilters {
-    public func get(cloudProvider: String? = nil, accountId: String? = nil, skipCache: Bool? = nil) async throws(Datadog.Failure) -> Datadog.GetResourceEvaluationFiltersResponse {
-        try await self.contract.v2.cloudSecurityManagement.resourceFilters.get(
-            DatadogContracts6.V2.CloudSecurityManagement.ResourceFilters.Request.GetQuery(cloudProvider: cloudProvider, accountId: accountId, skipCache: skipCache)
-        )
-    }
-
-    public func replace(data: Datadog.UpdateResourceEvaluationFiltersRequestData) async throws(Datadog.Failure) -> Datadog.UpdateResourceEvaluationFiltersResponse {
-        try await self.contract.v2.cloudSecurityManagement.resourceFilters.replace(DatadogContracts6.V2.CloudSecurityManagement.ResourceFilters.Request.Replace(data: data))
+extension Datadog.Path.V2.CodeCoverage.Pr.Summary {
+    public func create(data: Datadog.PRCoverageSummaryRequestData) async throws(Datadog.Failure) -> Datadog.CoverageSummaryResponse {
+        try await self.contract.v2.codeCoverage.pr.summary.create(DatadogContracts2.V2.CodeCoverage.Pr.Summary.Request.Create(data: data))
     }
 }

@@ -1,84 +1,100 @@
+public import Coder
+import Coder_Macros
 public import Datadog_Types
-public import Datadog_Types_10
-public import Datadog_Types_24
+public import Datadog_Types_17
+public import Datadog_Types_21
+public import Datadog_Types_23
+public import Form
+import Form_IETF_RFC_4122
+public import Form_Macros
 public import HTTP
-import HTTP_Router
+import HTTP_Router_Form
 public import HTTP_Router_Interface
 public import HTTP_Router_JSON
 import IETF_RFC_9110
+public import IETF_RFC_9562
 public import Interface
 public import JSON
+import JSON_IETF_RFC_9562
 public import JSON_Macros
 
-extension DatadogContracts5.V2.CasesValue {
+extension DatadogContracts5.V2.Incidents.Config {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Comment: Comment.Interface, Sendable {
+    public struct TransitionForms: TransitionForms.Interface, Sendable {
         public protocol Interface {
-            func create(caseId: String, _ request: DatadogContracts5.V2.CasesValue.Comment.Request.Create) async throws(Datadog.Failure) -> Datadog.TimelineResponse
-            func replace(caseId: String, cellId: String, _ request: DatadogContracts5.V2.CasesValue.Comment.Request.Replace) async throws(Datadog.Failure)
-            func delete(caseId: String, cellId: String) async throws(Datadog.Failure)
+            func list(_ query: DatadogContracts5.V2.Incidents.Config.TransitionForms.Request.ListQuery) async throws(Datadog.Failure) -> Datadog.IncidentTransitionFormsResponse
+            func create(_ request: DatadogContracts5.V2.Incidents.Config.TransitionForms.Request.Create) async throws(Datadog.Failure) -> Datadog.IncidentTransitionFormResponse
+            func update(
+                transitionFormId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>,
+                _ request: DatadogContracts5.V2.Incidents.Config.TransitionForms.Request.Update
+            ) async throws(Datadog.Failure) -> Datadog.IncidentTransitionFormResponse
         }
     }
 }
 
-extension DatadogContracts5.V2.CasesValue.Comment: HTTP.Interface {}
+extension DatadogContracts5.V2.Incidents.Config.TransitionForms: HTTP.Interface {}
 
-extension DatadogContracts5.V2.CasesValue.Comment.Create: HTTP.Operation {
+extension DatadogContracts5.V2.Incidents.Config.TransitionForms.List: HTTP.Operation {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .get
+        "api/v2/incidents/config/transition-forms"
+        HTTP.Query.form(DatadogContracts5.V2.Incidents.Config.TransitionForms.Request.ListQuery.self)
+    }
+}
+
+extension DatadogContracts5.V2.Incidents.Config.TransitionForms.Create: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .post
-        "api/v2/cases"
-        \.caseId
-        "comment"
-        HTTP.Body.json(DatadogContracts5.V2.CasesValue.Comment.Request.Create.self)
+        "api/v2/incidents/config/transition-forms"
+        HTTP.Body.json(DatadogContracts5.V2.Incidents.Config.TransitionForms.Request.Create.self)
     }
 }
 
-extension DatadogContracts5.V2.CasesValue.Comment.Replace: HTTP.Acknowledged {
+extension DatadogContracts5.V2.Incidents.Config.TransitionForms.Update: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
-        .put
-        "api/v2/cases"
-        \.caseId
-        "comment"
-        \.cellId
-        HTTP.Body.json(DatadogContracts5.V2.CasesValue.Comment.Request.Replace.self)
+        .patch
+        "api/v2/incidents/config/transition-forms"
+        HTTP.Segment.form(Coder::Coder.Text<IETF.RFC.`9562`.UUID>.self)
+        HTTP.Body.json(DatadogContracts5.V2.Incidents.Config.TransitionForms.Request.Update.self)
     }
 }
 
-extension DatadogContracts5.V2.CasesValue.Comment.Delete: HTTP.Acknowledged {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .delete
-        HTTP.Segments.Except("api/v2/cases/projects/{}/favorites")
-        "api/v2/cases"
-        \.caseId
-        "comment"
-        \.cellId
-    }
-}
-
-extension DatadogContracts5.V2.CasesValue.Comment {
+extension DatadogContracts5.V2.Incidents.Config.TransitionForms {
     public enum Request {}
 }
 
-extension DatadogContracts5.V2.CasesValue.Comment.Request {
+extension DatadogContracts5.V2.Incidents.Config.TransitionForms.Request {
+    @Form_Macros::Form(keys: .snake, arrays: .repeated)
+    public struct ListQuery: Hashable, Sendable, Form::Form.Coded {
+        @Named("filter[incident-type]")
+        public var filterIncidentType: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
+
+        public init(filterIncidentType: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil) {
+            self.filterIncidentType = filterIncidentType
+        }
+    }
+}
+
+extension DatadogContracts5.V2.Incidents.Config.TransitionForms.Request {
     @Coded(keys: .snake, nulls: .omitted)
     public struct Create: Hashable, Sendable, JSON.Coded {
-        public var data: Datadog.CaseComment
+        public var data: Datadog.IncidentTransitionFormDataRequest
 
-        public init(data: Datadog.CaseComment) {
+        public init(data: Datadog.IncidentTransitionFormDataRequest) {
             self.data = data
         }
     }
 }
 
-extension DatadogContracts5.V2.CasesValue.Comment.Request {
+extension DatadogContracts5.V2.Incidents.Config.TransitionForms.Request {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct Replace: Hashable, Sendable, JSON.Coded {
-        public var data: Datadog.CaseUpdateComment
+    public struct Update: Hashable, Sendable, JSON.Coded {
+        public var data: Datadog.IncidentTransitionFormPatchDataRequest
 
-        public init(data: Datadog.CaseUpdateComment) {
+        public init(data: Datadog.IncidentTransitionFormPatchDataRequest) {
             self.data = data
         }
     }

@@ -1,29 +1,30 @@
-import Coder_Macros
 public import Datadog_Types_1
 public import JSON
 public import JSON_Macros
 
 extension Datadog {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ScheduleTrigger: Hashable, Sendable, JSON.Coded {
-        @Named("rruleExpression")
-        public var rruleExpression: String
-        @Named("overlapBehavior")
-        public var overlapBehavior: Datadog.ScheduleTrigger.OverlapBehavior?
+    public struct ScatterplotWidgetFormula: Hashable, Sendable, JSON.Coded {
+        public var dimension: Datadog.ScatterplotWidgetFormula.Dimension
+        public var formula: String
+        public var alias: String?
 
-        public init(rruleExpression: String, overlapBehavior: Datadog.ScheduleTrigger.OverlapBehavior? = nil) {
-            self.rruleExpression = rruleExpression
-            self.overlapBehavior = overlapBehavior
+        public init(dimension: Datadog.ScatterplotWidgetFormula.Dimension, formula: String, alias: String? = nil) {
+            self.dimension = dimension
+            self.formula = formula
+            self.alias = alias
         }
     }
 }
 
-extension Datadog.ScheduleTrigger.OverlapBehavior {
+extension Datadog.ScatterplotWidgetFormula.Dimension {
     public init(rawValue: String) {
         self =
             switch rawValue {
-            case "EXCLUSIVE_RUN": .exclusiveRun
-            case "OVERLAP_ALLOWED": .overlapAllowed
+            case "x": .x
+            case "y": .y
+            case "radius": .radius
+            case "color": .color
             default: .other(rawValue)
             }
     }
@@ -32,17 +33,21 @@ extension Datadog.ScheduleTrigger.OverlapBehavior {
 
     public var description: String {
         switch self {
-        case .exclusiveRun: "EXCLUSIVE_RUN"
-        case .overlapAllowed: "OVERLAP_ALLOWED"
+        case .x: "x"
+        case .y: "y"
+        case .radius: "radius"
+        case .color: "color"
         case .other(let value): value
         }
     }
 }
 
-extension Datadog.ScheduleTrigger {
-    public enum OverlapBehavior: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case exclusiveRun
-        case overlapAllowed
+extension Datadog.ScatterplotWidgetFormula {
+    public enum Dimension: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case x
+        case y
+        case radius
+        case color
         case other(String)
     }
 }

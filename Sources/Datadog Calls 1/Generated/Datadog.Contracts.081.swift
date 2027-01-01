@@ -1,22 +1,31 @@
-public import Coder
-import Datadog_Contracts_4
-public import Datadog_Types
-public import Datadog_Types_17
-public import IETF_RFC_9562
+public import Datadog_Contracts_1
+public import Datadog_Types_22
+public import Datadog_Types_24
 
-extension Datadog.Path.V2.AppBuilder.App {
-    public struct Versions: Sendable {
+extension Datadog.Path.V2 {
+    public struct AuthnMappings: Sendable {
         package let contract: DatadogContracts.API
-        package let appId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>
     }
 }
 
-extension Datadog.Path.V2.AppBuilder.App {
-    public var versions: Datadog.Path.V2.AppBuilder.App.Versions { .init(contract: contract, appId: appId) }
+extension Datadog.Path.V2 {
+    public var authnMappings: Datadog.Path.V2.AuthnMappings { .init(contract: contract) }
 }
 
-extension Datadog.Path.V2.AppBuilder.App.Versions {
-    public func list(limit: Int64? = nil, page: Int64? = nil) async throws(Datadog.Failure) -> Datadog.ListAppVersionsResponse {
-        try await self.contract.v2.appBuilder.apps.versions.list(appId: self.appId, DatadogContracts4.V2.AppBuilder.Apps.Versions.Request.ListQuery(limit: limit, page: page))
+extension Datadog.Path.V2.AuthnMappings {
+    public func list(
+        pageSize: Int64? = nil,
+        pageNumber: Int64? = nil,
+        sort: String? = nil,
+        filter: String? = nil,
+        resourceType: DatadogContracts1.V2.AuthnMappings.Request.ListQuery.ResourceType? = nil
+    ) async throws(Datadog.Failure) -> Datadog.AuthNMappingsResponse {
+        try await self.contract.v2.authnMappings.list(
+            DatadogContracts1.V2.AuthnMappings.Request.ListQuery(pageSize: pageSize, pageNumber: pageNumber, sort: sort, filter: filter, resourceType: resourceType)
+        )
+    }
+
+    public func create(data: Datadog.AuthNMappingCreateData) async throws(Datadog.Failure) -> Datadog.AuthNMappingResponse {
+        try await self.contract.v2.authnMappings.create(DatadogContracts1.V2.AuthnMappings.Request.Create(data: data))
     }
 }

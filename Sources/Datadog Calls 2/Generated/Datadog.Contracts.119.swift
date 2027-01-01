@@ -1,23 +1,30 @@
 public import Datadog_Calls_1
-import Datadog_Contracts_10
-public import Datadog_Types_23
+import Datadog_Contracts_6
+public import Datadog_Types_15
+public import Datadog_Types_20
 
-extension Datadog.Path.V2.Incidents.Config.IncidentType {
-    public struct OrgSettings: Sendable {
+extension Datadog.Path.V2.Integration.Webhooks.Configuration.AuthMethod {
+    public struct AuthMethod: Sendable {
         package let contract: DatadogContracts.API
-        package let incidentTypeId: String
+        package let authMethodId: String
     }
 }
 
-extension Datadog.Path.V2.Incidents.Config.IncidentType {
-    public var orgSettings: Datadog.Path.V2.Incidents.Config.IncidentType.OrgSettings { .init(contract: contract, incidentTypeId: incidentTypeId) }
+extension Datadog.Path.V2.Integration.Webhooks.Configuration.AuthMethod {
+    public func authMethod(_ authMethodId: String) -> Datadog.Path.V2.Integration.Webhooks.Configuration.AuthMethod.AuthMethod { .init(contract: contract, authMethodId: authMethodId) }
 }
 
-extension Datadog.Path.V2.Incidents.Config.IncidentType.OrgSettings {
-    public func get(include: String? = nil) async throws(Datadog.Failure) -> Datadog.IncidentOrgSettingsResponse {
-        try await self.contract.v2.incidents.config.types.orgSettings.get(
-            incidentTypeId: self.incidentTypeId,
-            DatadogContracts10.V2.Incidents.Config.Types.OrgSettings.Request.GetQuery(include: include)
+extension Datadog.Path.V2.Integration.Webhooks.Configuration.AuthMethod.AuthMethod {
+    public func get() async throws(Datadog.Failure) -> Datadog.WebhooksOAuth2ClientCredentialsResponse {
+        try await self.contract.v2.integration.webhooks.configuration.authMethod.oauth2ClientCredentials.get(authMethodId: self.authMethodId)
+    }
+
+    public func update(data: Datadog.WebhooksOAuth2ClientCredentialsUpdateData) async throws(Datadog.Failure) -> Datadog.WebhooksOAuth2ClientCredentialsResponse {
+        try await self.contract.v2.integration.webhooks.configuration.authMethod.oauth2ClientCredentials.update(
+            authMethodId: self.authMethodId,
+            DatadogContracts6.V2.Integration.Webhooks.Configuration.AuthMethod.Oauth2ClientCredentials.Request.Update(data: data)
         )
     }
+
+    public func delete() async throws(Datadog.Failure) { try await self.contract.v2.integration.webhooks.configuration.authMethod.oauth2ClientCredentials.delete(authMethodId: self.authMethodId) }
 }

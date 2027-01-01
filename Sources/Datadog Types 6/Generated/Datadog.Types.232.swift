@@ -4,44 +4,11 @@ public import JSON_Macros
 
 extension Datadog {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct RUMMetricResponseCompute: Hashable, Sendable, JSON.Coded {
-        public var aggregationType: Datadog.RUMMetricResponseCompute.AggregationType?
-        public var includePercentiles: Bool?
-        public var path: String?
+    public struct RUMPermanentRetentionFilterEditability: Hashable, Sendable, JSON.Coded {
+        public var traceEditable: Bool?
 
-        public init(aggregationType: Datadog.RUMMetricResponseCompute.AggregationType? = nil, includePercentiles: Bool? = nil, path: String? = nil) {
-            self.aggregationType = aggregationType
-            self.includePercentiles = includePercentiles
-            self.path = path
+        public init(traceEditable: Bool? = nil) {
+            self.traceEditable = traceEditable
         }
-    }
-}
-
-extension Datadog.RUMMetricResponseCompute.AggregationType {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "count": .count
-            case "distribution": .distribution
-            default: .other(rawValue)
-            }
-    }
-
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .count: "count"
-        case .distribution: "distribution"
-        case .other(let value): value
-        }
-    }
-}
-
-extension Datadog.RUMMetricResponseCompute {
-    public enum AggregationType: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case count
-        case distribution
-        case other(String)
     }
 }

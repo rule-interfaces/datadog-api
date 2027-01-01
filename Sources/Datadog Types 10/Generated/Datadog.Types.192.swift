@@ -1,48 +1,38 @@
 public import Datadog_Types_1
-public import Datadog_Types_2
+public import Datadog_Types_4
 public import JSON
 public import JSON_Macros
 
 extension Datadog {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct DueDateRuleAction: Hashable, Sendable, JSON.Coded {
-        public var dueDaysPerSeverity: [Datadog.DueDatePerSeverityItem]
-        public var dueFrom: Datadog.DueDateRuleAction.DueFrom
-        public var reasonDescription: String?
+    public struct DefaultInboxRuleAttributesResponse: Hashable, Sendable, JSON.Coded {
+        public var action: Datadog.InboxRuleAction
+        public var createdAt: Int64
+        public var createdBy: Datadog.AutomationRuleCreatedBy
+        public var enabled: Bool
+        public var modifiedAt: Int64
+        public var modifiedBy: Datadog.AutomationRuleModifiedBy
+        public var name: String
+        public var rule: Datadog.AutomationRuleScope
 
-        public init(dueDaysPerSeverity: [Datadog.DueDatePerSeverityItem], dueFrom: Datadog.DueDateRuleAction.DueFrom, reasonDescription: String? = nil) {
-            self.dueDaysPerSeverity = dueDaysPerSeverity
-            self.dueFrom = dueFrom
-            self.reasonDescription = reasonDescription
+        public init(
+            action: Datadog.InboxRuleAction,
+            createdAt: Int64,
+            createdBy: Datadog.AutomationRuleCreatedBy,
+            enabled: Bool,
+            modifiedAt: Int64,
+            modifiedBy: Datadog.AutomationRuleModifiedBy,
+            name: String,
+            rule: Datadog.AutomationRuleScope
+        ) {
+            self.action = action
+            self.createdAt = createdAt
+            self.createdBy = createdBy
+            self.enabled = enabled
+            self.modifiedAt = modifiedAt
+            self.modifiedBy = modifiedBy
+            self.name = name
+            self.rule = rule
         }
-    }
-}
-
-extension Datadog.DueDateRuleAction.DueFrom {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "first_seen": .firstSeen
-            case "fix_available": .fixAvailable
-            default: .other(rawValue)
-            }
-    }
-
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .firstSeen: "first_seen"
-        case .fixAvailable: "fix_available"
-        case .other(let value): value
-        }
-    }
-}
-
-extension Datadog.DueDateRuleAction {
-    public enum DueFrom: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case firstSeen
-        case fixAvailable
-        case other(String)
     }
 }

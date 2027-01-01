@@ -4,47 +4,17 @@ public import JSON_Macros
 
 extension Datadog {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct OwnershipSettingsAttributes: Hashable, Sendable, JSON.Coded {
-        public var autoTag: Bool
-        public var confidenceLevel: Datadog.OwnershipSettingsAttributes.ConfidenceLevel
-        public var version: Int64
+    public struct OwnershipUntaggedFindingsAttributes: Hashable, Sendable, JSON.Coded {
+        public var highConfidence: Int64
+        public var lowConfidence: Int64
+        public var mediumConfidence: Int64
+        public var total: Int64
 
-        public init(autoTag: Bool, confidenceLevel: Datadog.OwnershipSettingsAttributes.ConfidenceLevel, version: Int64) {
-            self.autoTag = autoTag
-            self.confidenceLevel = confidenceLevel
-            self.version = version
+        public init(highConfidence: Int64, lowConfidence: Int64, mediumConfidence: Int64, total: Int64) {
+            self.highConfidence = highConfidence
+            self.lowConfidence = lowConfidence
+            self.mediumConfidence = mediumConfidence
+            self.total = total
         }
-    }
-}
-
-extension Datadog.OwnershipSettingsAttributes.ConfidenceLevel {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "high": .high
-            case "medium": .medium
-            case "low": .low
-            default: .other(rawValue)
-            }
-    }
-
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .high: "high"
-        case .medium: "medium"
-        case .low: "low"
-        case .other(let value): value
-        }
-    }
-}
-
-extension Datadog.OwnershipSettingsAttributes {
-    public enum ConfidenceLevel: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case high
-        case medium
-        case low
-        case other(String)
     }
 }

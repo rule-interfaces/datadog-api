@@ -4,28 +4,28 @@ public import JSON_Macros
 
 extension Datadog {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ReportScheduleAuthorRelationshipData: Hashable, Sendable, JSON.Coded {
-        public var id: String
-        public let type: Datadog.ReportScheduleAuthorRelationshipData.TypeValue
+    public struct RUMSdkConfigSerializedRegex: Hashable, Sendable, JSON.Coded {
+        public let rcSerializedType: Datadog.RUMSdkConfigSerializedRegex.RcSerializedType
+        public var value: String
 
-        public init(id: String) {
-            self.id = id
-            self.type = .users
+        public init(value: String) {
+            self.value = value
+            self.rcSerializedType = .regex
         }
 
-        private init(id: String, type: Datadog.ReportScheduleAuthorRelationshipData.TypeValue) {
-            self.id = id
-            self.type = type
+        private init(rcSerializedType: Datadog.RUMSdkConfigSerializedRegex.RcSerializedType, value: String) {
+            self.rcSerializedType = rcSerializedType
+            self.value = value
         }
     }
 }
 
-extension Datadog.ReportScheduleAuthorRelationshipData.TypeValue {
+extension Datadog.RUMSdkConfigSerializedRegex.RcSerializedType {
     public var description: String { rawValue }
 }
 
-extension Datadog.ReportScheduleAuthorRelationshipData {
-    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case users
+extension Datadog.RUMSdkConfigSerializedRegex {
+    public enum RcSerializedType: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
+        case regex
     }
 }

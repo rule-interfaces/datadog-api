@@ -1,26 +1,22 @@
 public import Datadog_Calls_1
-public import Datadog_Contracts_10
-public import Datadog_Types_21
-public import Datadog_Types_24
+import Datadog_Contracts_6
+public import Datadog_Types_10
+public import Datadog_Types_16
 
-extension Datadog.Path.V2.Incidents {
-    public struct Import: Sendable {
+extension Datadog.Path.V2.Integrations.Cloudflare {
+    public struct Accounts: Sendable {
         package let contract: DatadogContracts.API
     }
 }
 
-extension Datadog.Path.V2.Incidents {
-    public var `import`: Datadog.Path.V2.Incidents.Import { .init(contract: contract) }
+extension Datadog.Path.V2.Integrations.Cloudflare {
+    public var accounts: Datadog.Path.V2.Integrations.Cloudflare.Accounts { .init(contract: contract) }
 }
 
-extension Datadog.Path.V2.Incidents.Import {
-    public func callAsFunction(
-        data: Datadog.IncidentImportRequestData,
-        include: Datadog.Joined<DatadogContracts10.V2.Incidents.Import.RequestValues.CallAsFunctionQuery.Include>? = nil
-    ) async throws(Datadog.Failure) -> Datadog.IncidentImportResponse {
-        try await self.contract.v2.incidents.`import`(
-            DatadogContracts10.V2.Incidents.Import.RequestValues.CallAsFunctionQuery(include: include),
-            DatadogContracts10.V2.Incidents.Import.RequestValues.CallAsFunction(data: data)
-        )
+extension Datadog.Path.V2.Integrations.Cloudflare.Accounts {
+    public func list() async throws(Datadog.Failure) -> Datadog.CloudflareAccountsResponse { try await self.contract.v2.integrations.cloudflare.accounts.list() }
+
+    public func create(data: Datadog.CloudflareAccountCreateRequestData) async throws(Datadog.Failure) -> Datadog.CloudflareAccountResponse {
+        try await self.contract.v2.integrations.cloudflare.accounts.create(DatadogContracts6.V2.Integrations.Cloudflare.Accounts.Request.Create(data: data))
     }
 }

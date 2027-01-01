@@ -1,66 +1,96 @@
-import Coder_Macros
 public import Datadog_Types
-public import Datadog_Types_17
-public import Form
-public import Form_Macros
+public import Datadog_Types_19
+public import Datadog_Types_22
 public import HTTP
-import HTTP_Router_Form
 public import HTTP_Router_Interface
 public import HTTP_Router_JSON
 import IETF_RFC_9110
 public import Interface
-import JSON
+public import JSON
+public import JSON_Macros
 
-extension DatadogContracts1.V2.Security {
+extension DatadogContracts1.V2.Apm.Config {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Findings: Findings.Interface, Sendable {
+    public struct RetentionFilters: RetentionFilters.Interface, Sendable {
         public protocol Interface {
-            var assignee: DatadogContracts1.V2.Security.Findings.Assignee { get }
-            var automation: DatadogContracts1.V2.Security.Findings.Automation { get }
-            var casesValue: DatadogContracts1.V2.Security.Findings.CasesValue { get }
-            var jiraIssues: DatadogContracts1.V2.Security.Findings.JiraIssues { get }
-            var linearIssues: DatadogContracts1.V2.Security.Findings.LinearIssues { get }
-            var mute: DatadogContracts1.V2.Security.Findings.Mute { get }
-            var notificationRules: DatadogContracts1.V2.Security.Findings.NotificationRules { get }
-            var search: DatadogContracts1.V2.Security.Findings.Search { get }
-            var servicenowTickets: DatadogContracts1.V2.Security.Findings.ServicenowTickets { get }
-            var severity: DatadogContracts1.V2.Security.Findings.Severity { get }
-            func list(_ query: DatadogContracts1.V2.Security.Findings.Request.ListQuery) async throws(Datadog.Failure) -> Datadog.ListSecurityFindingsResponse
+            func list() async throws(Datadog.Failure) -> Datadog.RetentionFiltersResponse
+            func create(_ request: DatadogContracts1.V2.Apm.Config.RetentionFilters.Request.Create) async throws(Datadog.Failure) -> Datadog.RetentionFilterCreateResponse
+            func get(filterId: String) async throws(Datadog.Failure) -> Datadog.RetentionFilterResponse
+            func replace(filterId: String, _ request: DatadogContracts1.V2.Apm.Config.RetentionFilters.Request.Replace) async throws(Datadog.Failure) -> Datadog.RetentionFilterResponse
+            func delete(filterId: String) async throws(Datadog.Failure)
         }
     }
 }
 
-extension DatadogContracts1.V2.Security.Findings: HTTP.Interface {}
+extension DatadogContracts1.V2.Apm.Config.RetentionFilters: HTTP.Interface {}
 
-extension DatadogContracts1.V2.Security.Findings.List: HTTP.Operation {
+extension DatadogContracts1.V2.Apm.Config.RetentionFilters.List: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
-        "api/v2/security/findings"
-        HTTP.Query.form(DatadogContracts1.V2.Security.Findings.Request.ListQuery.self)
+        "api/v2/apm/config/retention-filters"
     }
 }
 
-extension DatadogContracts1.V2.Security.Findings {
+extension DatadogContracts1.V2.Apm.Config.RetentionFilters.Create: HTTP.Operation {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .post
+        "api/v2/apm/config/retention-filters"
+        HTTP.Body.json(DatadogContracts1.V2.Apm.Config.RetentionFilters.Request.Create.self)
+    }
+}
+
+extension DatadogContracts1.V2.Apm.Config.RetentionFilters.Get: HTTP.Operation {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .get
+        "api/v2/apm/config/retention-filters"
+        \.filterId
+    }
+}
+
+extension DatadogContracts1.V2.Apm.Config.RetentionFilters.Replace: HTTP.Operation {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .put
+        "api/v2/apm/config/retention-filters"
+        \.filterId
+        HTTP.Body.json(DatadogContracts1.V2.Apm.Config.RetentionFilters.Request.Replace.self)
+    }
+}
+
+extension DatadogContracts1.V2.Apm.Config.RetentionFilters.Delete: HTTP.Acknowledged {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .delete
+        "api/v2/apm/config/retention-filters"
+        \.filterId
+    }
+}
+
+extension DatadogContracts1.V2.Apm.Config.RetentionFilters {
     public enum Request {}
 }
 
-extension DatadogContracts1.V2.Security.Findings.Request {
-    @Form_Macros::Form(keys: .snake, arrays: .repeated)
-    public struct ListQuery: Hashable, Sendable, Form::Form.Coded {
-        @Named("filter[query]")
-        public var filterQuery: String?
-        @Named("page[cursor]")
-        public var pageCursor: String?
-        @Named("page[limit]")
-        public var pageLimit: Int64?
-        public var sort: String?
+extension DatadogContracts1.V2.Apm.Config.RetentionFilters.Request {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct Create: Hashable, Sendable, JSON.Coded {
+        public var data: Datadog.RetentionFilterCreateData
 
-        public init(filterQuery: String? = nil, pageCursor: String? = nil, pageLimit: Int64? = nil, sort: String? = nil) {
-            self.filterQuery = filterQuery
-            self.pageCursor = pageCursor
-            self.pageLimit = pageLimit
-            self.sort = sort
+        public init(data: Datadog.RetentionFilterCreateData) {
+            self.data = data
+        }
+    }
+}
+
+extension DatadogContracts1.V2.Apm.Config.RetentionFilters.Request {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct Replace: Hashable, Sendable, JSON.Coded {
+        public var data: Datadog.RetentionFilterUpdateData
+
+        public init(data: Datadog.RetentionFilterUpdateData) {
+            self.data = data
         }
     }
 }

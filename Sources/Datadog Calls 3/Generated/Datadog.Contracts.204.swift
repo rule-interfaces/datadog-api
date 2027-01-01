@@ -1,17 +1,30 @@
 public import Datadog_Calls_1
-import Datadog_Contracts_16
-public import Datadog_Types_18
+import Datadog_Contracts_11
+public import Datadog_Types_14
+public import Datadog_Types_19
 
-extension Datadog.Path.V2 {
-    public struct OrgConfigs: Sendable {
+extension Datadog.Path.V2.SecurityMonitoring.SecurityAgent {
+    public struct Knowledge: Sendable {
         package let contract: DatadogContracts.API
+        package let knowledgeId: String
     }
 }
 
-extension Datadog.Path.V2 {
-    public var orgConfigs: Datadog.Path.V2.OrgConfigs { .init(contract: contract) }
+extension Datadog.Path.V2.SecurityMonitoring.SecurityAgent {
+    public func knowledge(_ knowledgeId: String) -> Datadog.Path.V2.SecurityMonitoring.SecurityAgent.Knowledge { .init(contract: contract, knowledgeId: knowledgeId) }
 }
 
-extension Datadog.Path.V2.OrgConfigs {
-    public func list() async throws(Datadog.Failure) -> Datadog.OrgConfigListResponse { try await self.contract.v2.orgConfigs.list() }
+extension Datadog.Path.V2.SecurityMonitoring.SecurityAgent.Knowledge {
+    public func get() async throws(Datadog.Failure) -> Datadog.SecurityAgentSituationalKnowledgeResponse {
+        try await self.contract.v2.securityMonitoring.securityAgent.situationalKnowledge.get(knowledgeId: self.knowledgeId)
+    }
+
+    public func replace(data: Datadog.SecurityAgentSituationalKnowledgeUpdateData) async throws(Datadog.Failure) -> Datadog.SecurityAgentSituationalKnowledgeResponse {
+        try await self.contract.v2.securityMonitoring.securityAgent.situationalKnowledge.replace(
+            knowledgeId: self.knowledgeId,
+            DatadogContracts11.V2.SecurityMonitoring.SecurityAgent.SituationalKnowledge.Request.Replace(data: data)
+        )
+    }
+
+    public func delete() async throws(Datadog.Failure) { try await self.contract.v2.securityMonitoring.securityAgent.situationalKnowledge.delete(knowledgeId: self.knowledgeId) }
 }

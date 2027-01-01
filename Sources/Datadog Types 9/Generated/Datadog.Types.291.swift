@@ -4,26 +4,26 @@ public import JSON_Macros
 
 extension Datadog {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct WidgetGroupSort: Hashable, Sendable, JSON.Coded {
-        public var name: String
-        public var order: Datadog.WidgetGroupSort.Order
-        public let type: Datadog.WidgetGroupSort.TypeValue
+    public struct WidgetFormulaSort: Hashable, Sendable, JSON.Coded {
+        public var index: Int64
+        public var order: Datadog.WidgetFormulaSort.Order
+        public let type: Datadog.WidgetFormulaSort.TypeValue
 
-        public init(name: String, order: Datadog.WidgetGroupSort.Order) {
-            self.name = name
+        public init(index: Int64, order: Datadog.WidgetFormulaSort.Order) {
+            self.index = index
             self.order = order
-            self.type = .group
+            self.type = .formula
         }
 
-        private init(name: String, order: Datadog.WidgetGroupSort.Order, type: Datadog.WidgetGroupSort.TypeValue) {
-            self.name = name
+        private init(index: Int64, order: Datadog.WidgetFormulaSort.Order, type: Datadog.WidgetFormulaSort.TypeValue) {
+            self.index = index
             self.order = order
             self.type = type
         }
     }
 }
 
-extension Datadog.WidgetGroupSort.Order {
+extension Datadog.WidgetFormulaSort.Order {
     public init(rawValue: String) {
         self =
             switch rawValue {
@@ -44,11 +44,11 @@ extension Datadog.WidgetGroupSort.Order {
     }
 }
 
-extension Datadog.WidgetGroupSort.TypeValue {
+extension Datadog.WidgetFormulaSort.TypeValue {
     public var description: String { rawValue }
 }
 
-extension Datadog.WidgetGroupSort {
+extension Datadog.WidgetFormulaSort {
     public enum Order: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
         case asc
         case desc
@@ -56,8 +56,8 @@ extension Datadog.WidgetGroupSort {
     }
 }
 
-extension Datadog.WidgetGroupSort {
+extension Datadog.WidgetFormulaSort {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case group
+        case formula
     }
 }

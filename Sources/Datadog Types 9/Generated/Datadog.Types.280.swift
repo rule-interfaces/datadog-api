@@ -7,14 +7,15 @@ public import JSON_Macros
 
 extension Datadog {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct CIAppPipelineEventInProgressJob: Hashable, Sendable, JSON.Coded {
+    public struct CIAppPipelineEventFinishedJob: Hashable, Sendable, JSON.Coded {
+        public var end: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>
         public var id: String
-        public let level: Datadog.CIAppPipelineEventInProgressJob.Level
+        public let level: Datadog.CIAppPipelineEventFinishedJob.Level
         public var name: String
         public var pipelineName: String
         public var pipelineUniqueId: String
         public var start: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>
-        public let status: Datadog.CIAppPipelineEventInProgressJob.Status
+        public var status: Datadog.CIAppPipelineEventFinishedJob.Status
         public var url: String
         public var dependencies: [String]?
         public var error: Datadog.CIAppCIError?
@@ -27,12 +28,15 @@ extension Datadog {
         public var stageName: String?
         public var tags: [String]?
 
+        @inline(never)
         public init(
+            end: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>,
             id: String,
             name: String,
             pipelineName: String,
             pipelineUniqueId: String,
             start: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>,
+            status: Datadog.CIAppPipelineEventFinishedJob.Status,
             url: String,
             dependencies: [String]? = nil,
             error: Datadog.CIAppCIError? = nil,
@@ -45,11 +49,13 @@ extension Datadog {
             stageName: String? = nil,
             tags: [String]? = nil
         ) {
+            self.end = end
             self.id = id
             self.name = name
             self.pipelineName = pipelineName
             self.pipelineUniqueId = pipelineUniqueId
             self.start = start
+            self.status = status
             self.url = url
             self.dependencies = dependencies
             self.error = error
@@ -62,17 +68,17 @@ extension Datadog {
             self.stageName = stageName
             self.tags = tags
             self.level = .job
-            self.status = .running
         }
 
         private init(
+            end: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>,
             id: String,
-            level: Datadog.CIAppPipelineEventInProgressJob.Level,
+            level: Datadog.CIAppPipelineEventFinishedJob.Level,
             name: String,
             pipelineName: String,
             pipelineUniqueId: String,
             start: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>,
-            status: Datadog.CIAppPipelineEventInProgressJob.Status,
+            status: Datadog.CIAppPipelineEventFinishedJob.Status,
             url: String,
             dependencies: [String]?,
             error: Datadog.CIAppCIError?,
@@ -85,6 +91,7 @@ extension Datadog {
             stageName: String?,
             tags: [String]?
         ) {
+            self.end = end
             self.id = id
             self.level = level
             self.name = name
@@ -107,22 +114,47 @@ extension Datadog {
     }
 }
 
-extension Datadog.CIAppPipelineEventInProgressJob.Level {
+extension Datadog.CIAppPipelineEventFinishedJob.Level {
     public var description: String { rawValue }
 }
 
-extension Datadog.CIAppPipelineEventInProgressJob.Status {
-    public var description: String { rawValue }
+extension Datadog.CIAppPipelineEventFinishedJob.Status {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "success": .success
+            case "error": .error
+            case "canceled": .canceled
+            case "skipped": .skipped
+            default: .other(rawValue)
+            }
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .success: "success"
+        case .error: "error"
+        case .canceled: "canceled"
+        case .skipped: "skipped"
+        case .other(let value): value
+        }
+    }
 }
 
-extension Datadog.CIAppPipelineEventInProgressJob {
+extension Datadog.CIAppPipelineEventFinishedJob {
     public enum Level: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
         case job
     }
 }
 
-extension Datadog.CIAppPipelineEventInProgressJob {
-    public enum Status: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case running
+extension Datadog.CIAppPipelineEventFinishedJob {
+    public enum Status: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case success
+        case error
+        case canceled
+        case skipped
+        case other(String)
     }
 }

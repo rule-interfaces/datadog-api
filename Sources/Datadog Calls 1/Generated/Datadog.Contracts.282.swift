@@ -1,19 +1,20 @@
-import Datadog_Contracts_7
+import Datadog_Contracts_3
 public import Datadog_Types
 public import Datadog_Types_10
+public import Datadog_Types_20
 
-extension Datadog.Path.V2.Dem.Journeys.Suites {
-    public struct Batch: Sendable {
+extension Datadog.Path.V2.Dora {
+    public struct Failures: Sendable {
         package let contract: DatadogContracts.API
     }
 }
 
-extension Datadog.Path.V2.Dem.Journeys.Suites {
-    public var batch: Datadog.Path.V2.Dem.Journeys.Suites.Batch { .init(contract: contract) }
+extension Datadog.Path.V2.Dora {
+    public var failures: Datadog.Path.V2.Dora.Failures { .init(contract: contract) }
 }
 
-extension Datadog.Path.V2.Dem.Journeys.Suites.Batch {
-    public func create(data: Datadog.DemBatchGetJourneysData) async throws(Datadog.Failure) -> Datadog.DemJourneysListResponse {
-        try await self.contract.v2.dem.journeys.suites.batch.create(DatadogContracts7.V2.Dem.Journeys.Suites.Batch.Request.Create(data: data))
+extension Datadog.Path.V2.Dora.Failures {
+    public func create(data: Datadog.DORAListFailuresRequestData) async throws(Datadog.Failure) -> Datadog.DORAFailuresListResponse {
+        try await self.contract.v2.dora.failures.create(DatadogContracts3.V2.Dora.Failures.Request.Create(data: data))
     }
 }

@@ -2,14 +2,13 @@ public import HTTP
 public import HTTP_Router_Interface
 public import Interface
 
-extension DatadogContracts5.V2.Ci {
+extension DatadogContracts5.V2.IntegrationInterfaces {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Tests: Tests.Interface, Sendable {
+    public struct CoreweaveCloud: CoreweaveCloud.Interface, Sendable {
         public protocol Interface {
-            var analytics: DatadogContracts5.V2.Ci.Tests.Analytics { get }
-            var events: DatadogContracts5.V2.Ci.Tests.Events { get }
+            var accounts: DatadogContracts5.V2.IntegrationInterfaces.CoreweaveCloud.Accounts { get }
         }
     }
 }
 
-extension DatadogContracts5.V2.Ci.Tests: HTTP.Interface {}
+extension DatadogContracts5.V2.IntegrationInterfaces.CoreweaveCloud: HTTP.Interface {}

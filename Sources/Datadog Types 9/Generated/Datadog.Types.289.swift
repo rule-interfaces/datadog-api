@@ -3,50 +3,29 @@ public import JSON
 public import JSON_Macros
 
 extension Datadog {
-    @Coded(keys: .snake)
-    public struct AnalysisEdit: Hashable, Sendable, JSON.Coded {
-        public var editType: Datadog.AnalysisEdit.EditType
-        public var end: Datadog.AnalysisPosition
-        public var start: Datadog.AnalysisPosition
-        public var content: String?
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct UserTarget: Hashable, Sendable, JSON.Coded {
+        public var id: String
+        public let type: Datadog.UserTarget.TypeValue
 
-        public init(editType: Datadog.AnalysisEdit.EditType, end: Datadog.AnalysisPosition, start: Datadog.AnalysisPosition, content: String? = nil) {
-            self.editType = editType
-            self.end = end
-            self.start = start
-            self.content = content
+        public init(id: String) {
+            self.id = id
+            self.type = .users
+        }
+
+        private init(id: String, type: Datadog.UserTarget.TypeValue) {
+            self.id = id
+            self.type = type
         }
     }
 }
 
-extension Datadog.AnalysisEdit.EditType {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "ADD": .add
-            case "UPDATE": .update
-            case "REMOVE": .remove
-            default: .other(rawValue)
-            }
-    }
-
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .add: "ADD"
-        case .update: "UPDATE"
-        case .remove: "REMOVE"
-        case .other(let value): value
-        }
-    }
+extension Datadog.UserTarget.TypeValue {
+    public var description: String { rawValue }
 }
 
-extension Datadog.AnalysisEdit {
-    public enum EditType: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case add
-        case update
-        case remove
-        case other(String)
+extension Datadog.UserTarget {
+    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
+        case users
     }
 }

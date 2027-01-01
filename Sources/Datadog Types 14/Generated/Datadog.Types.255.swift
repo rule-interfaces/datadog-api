@@ -1,5 +1,5 @@
 public import Datadog_Types_1
-public import Datadog_Types_7
+public import Datadog_Types_8
 public import JSON
 public import JSON_Macros
 

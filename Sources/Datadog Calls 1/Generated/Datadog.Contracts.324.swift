@@ -1,32 +1,29 @@
-import Datadog_Contracts_8
+public import Coder
+import Datadog_Contracts_3
 public import Datadog_Types
-public import Datadog_Types_23
+public import Datadog_Types_20
+public import Datadog_Types_24
+public import IETF_RFC_9562
 
-extension Datadog.Path.V2 {
-    public struct Events: Sendable {
+extension Datadog.Path.V2.Experiments {
+    public struct Holdout: Sendable {
         package let contract: DatadogContracts.API
+        package let holdoutId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>
     }
 }
 
-extension Datadog.Path.V2 {
-    public var events: Datadog.Path.V2.Events { .init(contract: contract) }
+extension Datadog.Path.V2.Experiments {
+    public func holdout(_ holdoutId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>) -> Datadog.Path.V2.Experiments.Holdout { .init(contract: contract, holdoutId: holdoutId) }
 }
 
-extension Datadog.Path.V2.Events {
-    public func list(
-        filterQuery: String? = nil,
-        filterFrom: String? = nil,
-        filterTo: String? = nil,
-        sort: String? = nil,
-        pageCursor: String? = nil,
-        pageLimit: Int32? = nil
-    ) async throws(Datadog.Failure) -> Datadog.EventsListResponse {
-        try await self.contract.v2.events.list(
-            DatadogContracts8.V2.Events.Request.ListQuery(filterQuery: filterQuery, filterFrom: filterFrom, filterTo: filterTo, sort: sort, pageCursor: pageCursor, pageLimit: pageLimit)
-        )
+extension Datadog.Path.V2.Experiments.Holdout {
+    public func get(include: String? = nil) async throws(Datadog.Failure) -> Datadog.ExperimentsHoldoutV2DTO {
+        try await self.contract.v2.experiments.holdouts.get(holdoutId: self.holdoutId, DatadogContracts3.V2.Experiments.Holdouts.Request.GetQuery(include: include))
     }
 
-    public func create(data: Datadog.EventCreateRequest) async throws(Datadog.Failure) -> Datadog.EventCreateResponsePayload {
-        try await self.contract.v2.events.create(DatadogContracts8.V2.Events.Request.Create(data: data))
+    public func update(data: Datadog.ExperimentsUpdateHoldoutV2RequestData) async throws(Datadog.Failure) -> Datadog.ExperimentsHoldoutV2MutationResponse {
+        try await self.contract.v2.experiments.holdouts.update(holdoutId: self.holdoutId, DatadogContracts3.V2.Experiments.Holdouts.Request.Update(data: data))
     }
+
+    public func delete() async throws(Datadog.Failure) { try await self.contract.v2.experiments.holdouts.delete(holdoutId: self.holdoutId) }
 }

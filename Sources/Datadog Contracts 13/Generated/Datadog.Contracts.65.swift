@@ -1,96 +1,107 @@
-import Coder_Macros
 public import Datadog_Types
-public import Form
-public import Form_Macros
+public import Datadog_Types_9
 public import HTTP
-public import HTTP_Router
-import HTTP_Router_Form
 public import HTTP_Router_Interface
-public import HTTP_Router_Multipart
+public import HTTP_Router_JSON
 import IETF_RFC_9110
 public import Interface
+public import JSON
+public import JSON_Macros
 
-extension DatadogContracts13.V2.LlmObs.V2.Datasets.Records {
+extension DatadogContracts13.V1 {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Upload: Upload.Interface, Sendable {
+    public struct ApiKey: ApiKey.Interface, Sendable {
         public protocol Interface {
-            func callAsFunction(
-                projectId: String,
-                datasetId: String,
-                _ query: DatadogContracts13.V2.LlmObs.V2.Datasets.Records.Upload.RequestValues.CallAsFunctionQuery,
-                _ request: DatadogContracts13.V2.LlmObs.V2.Datasets.Records.Upload.RequestValues.CallAsFunction
-            ) async throws(Datadog.Failure)
+            func list() async throws(Datadog.Failure) -> Datadog.ApiKeyListResponse
+            func create(_ request: DatadogContracts13.V1.ApiKey.Request.Create) async throws(Datadog.Failure) -> Datadog.ApiKeyResponse
+            func get(key: String) async throws(Datadog.Failure) -> Datadog.ApiKeyResponse
+            func update(key: String, _ request: DatadogContracts13.V1.ApiKey.Request.Update) async throws(Datadog.Failure) -> Datadog.ApiKeyResponse
+            func delete(key: String) async throws(Datadog.Failure) -> Datadog.ApiKeyResponse
         }
     }
 }
 
-extension DatadogContracts13.V2.LlmObs.V2.Datasets.Records.Upload: HTTP.Interface {}
+extension DatadogContracts13.V1.ApiKey: HTTP.Interface {}
 
-extension DatadogContracts13.V2.LlmObs.V2.Datasets.Records.Upload.Run: HTTP.Acknowledged {
+extension DatadogContracts13.V1.ApiKey.List: HTTP.Operation {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .get
+        "api/v1/api_key"
+    }
+}
+
+extension DatadogContracts13.V1.ApiKey.Create: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .post
-        "api/v2/llm-obs/v2"
-        \.projectId
-        "datasets"
-        \.datasetId
-        "records/upload"
-        HTTP.Query.form(DatadogContracts13.V2.LlmObs.V2.Datasets.Records.Upload.RequestValues.CallAsFunctionQuery.self)
-        HTTP.Body.multipart(DatadogContracts13.V2.LlmObs.V2.Datasets.Records.Upload.RequestValues.CallAsFunction.self)
+        "api/v1/api_key"
+        HTTP.Body.json(DatadogContracts13.V1.ApiKey.Request.Create.self)
     }
 }
 
-extension DatadogContracts13.V2.LlmObs.V2.Datasets.Records.Upload {
-    public enum RequestValues {}
+extension DatadogContracts13.V1.ApiKey.Get: HTTP.Operation {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .get
+        "api/v1/api_key"
+        \.key
+    }
 }
 
-extension DatadogContracts13.V2.LlmObs.V2.Datasets.Records.Upload.RequestValues {
-    @Form_Macros::Form(keys: .snake, arrays: .repeated)
-    public struct CallAsFunctionQuery: Hashable, Sendable, Form::Form.Coded {
-        public var deduplicate: Bool?
-        public var overwrite: Bool?
-        public var tags: [String]?
-        @Named("include[user_data]")
-        public var includeUserData: Bool?
+extension DatadogContracts13.V1.ApiKey.Update: HTTP.Operation {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .put
+        "api/v1/api_key"
+        \.key
+        HTTP.Body.json(DatadogContracts13.V1.ApiKey.Request.Update.self)
+    }
+}
 
-        public init(deduplicate: Bool? = nil, overwrite: Bool? = nil, tags: [String]? = nil, includeUserData: Bool? = nil) {
-            self.deduplicate = deduplicate
-            self.overwrite = overwrite
-            self.tags = tags
-            self.includeUserData = includeUserData
+extension DatadogContracts13.V1.ApiKey.Delete: HTTP.Operation {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .delete
+        "api/v1/api_key"
+        \.key
+    }
+}
+
+extension DatadogContracts13.V1.ApiKey {
+    public enum Request {}
+}
+
+extension DatadogContracts13.V1.ApiKey.Request {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct Create: Hashable, Sendable, JSON.Coded {
+        public var created: String?
+        public var createdBy: String?
+        public var key: String?
+        public var name: String?
+
+        public init(created: String? = nil, createdBy: String? = nil, key: String? = nil, name: String? = nil) {
+            self.created = created
+            self.createdBy = createdBy
+            self.key = key
+            self.name = name
         }
     }
 }
 
-extension DatadogContracts13.V2.LlmObs.V2.Datasets.Records.Upload.RequestValues {
-    public struct CallAsFunction: Hashable, Sendable, HTTP.Body.Multipart.Upload {
-        public var file: HTTP.Body.Multipart.File?
+extension DatadogContracts13.V1.ApiKey.Request {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct Update: Hashable, Sendable, JSON.Coded {
+        public var created: String?
+        public var createdBy: String?
+        public var key: String?
+        public var name: String?
 
-        public init(file: HTTP.Body.Multipart.File? = nil) {
-            self.file = file
-        }
-    }
-}
-
-extension DatadogContracts13.V2.LlmObs.V2.Datasets.Records.Upload.RequestValues.CallAsFunction {
-    public init?(values: Values, files: [String: [HTTP.Body.Multipart.File]]) {
-        self.init(file: files["file"]?.first)
-    }
-
-    public var values: Values { .init() }
-
-    public var files: [String: [HTTP.Body.Multipart.File]] {
-        var parts: [String: [HTTP.Body.Multipart.File]] = [:]
-        parts["file"] = file.map { [$0] }
-        return parts
-    }
-}
-
-extension DatadogContracts13.V2.LlmObs.V2.Datasets.Records.Upload.RequestValues.CallAsFunction {
-    @Form_Macros::Form(keys: .snake, arrays: .repeated)
-    public struct Values: Hashable, Sendable, Form::Form.Coded {
-
-        public init() {
+        public init(created: String? = nil, createdBy: String? = nil, key: String? = nil, name: String? = nil) {
+            self.created = created
+            self.createdBy = createdBy
+            self.key = key
+            self.name = name
         }
     }
 }

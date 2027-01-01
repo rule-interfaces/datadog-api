@@ -1,6 +1,6 @@
 public import Datadog_Types
-public import Datadog_Types_21
-public import Datadog_Types_24
+public import Datadog_Types_14
+public import Datadog_Types_19
 public import HTTP
 public import HTTP_Router_Interface
 public import HTTP_Router_JSON
@@ -9,92 +9,36 @@ public import Interface
 public import JSON
 public import JSON_Macros
 
-extension DatadogContracts11.V2.IntegrationInterfaces.OpenaiUsageAndCosts {
+extension DatadogContracts11.V2.SecurityMonitoring.Datasets {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Accounts: Accounts.Interface, Sendable {
+    public struct Dependencies: Dependencies.Interface, Sendable {
         public protocol Interface {
-            func list() async throws(Datadog.Failure) -> Datadog.OpenAIUsageAndCostsIntegrationAccountsResponse
-            func create(
-                _ request: DatadogContracts11.V2.IntegrationInterfaces.OpenaiUsageAndCosts.Accounts.Request.Create
-            ) async throws(Datadog.Failure) -> Datadog.OpenAIUsageAndCostsIntegrationAccountResponse
-            func get(accountId: String) async throws(Datadog.Failure) -> Datadog.OpenAIUsageAndCostsIntegrationAccountResponse
-            func update(
-                accountId: String,
-                _ request: DatadogContracts11.V2.IntegrationInterfaces.OpenaiUsageAndCosts.Accounts.Request.Update
-            ) async throws(Datadog.Failure) -> Datadog.OpenAIUsageAndCostsIntegrationAccountResponse
-            func delete(accountId: String) async throws(Datadog.Failure)
+            func create(_ request: DatadogContracts11.V2.SecurityMonitoring.Datasets.Dependencies.Request.Create) async throws(Datadog.Failure) -> Datadog.SecurityMonitoringDatasetDependenciesResponse
         }
     }
 }
 
-extension DatadogContracts11.V2.IntegrationInterfaces.OpenaiUsageAndCosts.Accounts: HTTP.Interface {}
+extension DatadogContracts11.V2.SecurityMonitoring.Datasets.Dependencies: HTTP.Interface {}
 
-extension DatadogContracts11.V2.IntegrationInterfaces.OpenaiUsageAndCosts.Accounts.List: HTTP.Operation {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .get
-        "api/v2/integration-interfaces/openai-usage-and-costs/accounts"
-    }
-}
-
-extension DatadogContracts11.V2.IntegrationInterfaces.OpenaiUsageAndCosts.Accounts.Create: HTTP.Operation {
+extension DatadogContracts11.V2.SecurityMonitoring.Datasets.Dependencies.Create: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .post
-        "api/v2/integration-interfaces/openai-usage-and-costs/accounts"
-        HTTP.Body.json(DatadogContracts11.V2.IntegrationInterfaces.OpenaiUsageAndCosts.Accounts.Request.Create.self)
+        "api/v2/security_monitoring/datasets/dependencies"
+        HTTP.Body.json(DatadogContracts11.V2.SecurityMonitoring.Datasets.Dependencies.Request.Create.self)
     }
 }
 
-extension DatadogContracts11.V2.IntegrationInterfaces.OpenaiUsageAndCosts.Accounts.Get: HTTP.Operation {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .get
-        "api/v2/integration-interfaces/openai-usage-and-costs/accounts"
-        \.accountId
-    }
-}
-
-extension DatadogContracts11.V2.IntegrationInterfaces.OpenaiUsageAndCosts.Accounts.Update: HTTP.Operation {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .patch
-        "api/v2/integration-interfaces/openai-usage-and-costs/accounts"
-        \.accountId
-        HTTP.Body.json(DatadogContracts11.V2.IntegrationInterfaces.OpenaiUsageAndCosts.Accounts.Request.Update.self)
-    }
-}
-
-extension DatadogContracts11.V2.IntegrationInterfaces.OpenaiUsageAndCosts.Accounts.Delete: HTTP.Acknowledged {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .delete
-        "api/v2/integration-interfaces/openai-usage-and-costs/accounts"
-        \.accountId
-    }
-}
-
-extension DatadogContracts11.V2.IntegrationInterfaces.OpenaiUsageAndCosts.Accounts {
+extension DatadogContracts11.V2.SecurityMonitoring.Datasets.Dependencies {
     public enum Request {}
 }
 
-extension DatadogContracts11.V2.IntegrationInterfaces.OpenaiUsageAndCosts.Accounts.Request {
+extension DatadogContracts11.V2.SecurityMonitoring.Datasets.Dependencies.Request {
     @Coded(keys: .snake, nulls: .omitted)
     public struct Create: Hashable, Sendable, JSON.Coded {
-        public var data: Datadog.OpenAIUsageAndCostsIntegrationAccountCreateData
+        public var data: Datadog.SecurityMonitoringDatasetDependenciesRequestData
 
-        public init(data: Datadog.OpenAIUsageAndCostsIntegrationAccountCreateData) {
-            self.data = data
-        }
-    }
-}
-
-extension DatadogContracts11.V2.IntegrationInterfaces.OpenaiUsageAndCosts.Accounts.Request {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Update: Hashable, Sendable, JSON.Coded {
-        public var data: Datadog.OpenAIUsageAndCostsIntegrationAccountUpdateData
-
-        public init(data: Datadog.OpenAIUsageAndCostsIntegrationAccountUpdateData) {
+        public init(data: Datadog.SecurityMonitoringDatasetDependenciesRequestData) {
             self.data = data
         }
     }

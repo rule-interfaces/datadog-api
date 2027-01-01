@@ -7,57 +7,34 @@ public import JSON_Macros
 
 extension Datadog {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct OutcomesBatchResponseAttributes: Hashable, Sendable, JSON.Coded {
+    public struct SAMLConfigurationAttributes: Hashable, Sendable, JSON.Coded {
+        public var assertionConsumerService: [String]?
         public var createdAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
+        public var entityId: String?
+        public var expiresAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
+        public var idpInitiated: Bool?
+        public var jitDomains: [String]?
         public var modifiedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
-        public var remarks: String?
-        public var serviceName: String?
-        public var state: Datadog.OutcomesBatchResponseAttributes.State?
+        public var ssoUrl: String?
 
         public init(
+            assertionConsumerService: [String]? = nil,
             createdAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
+            entityId: String? = nil,
+            expiresAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
+            idpInitiated: Bool? = nil,
+            jitDomains: [String]? = nil,
             modifiedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
-            remarks: String? = nil,
-            serviceName: String? = nil,
-            state: Datadog.OutcomesBatchResponseAttributes.State? = nil
+            ssoUrl: String? = nil
         ) {
+            self.assertionConsumerService = assertionConsumerService
             self.createdAt = createdAt
+            self.entityId = entityId
+            self.expiresAt = expiresAt
+            self.idpInitiated = idpInitiated
+            self.jitDomains = jitDomains
             self.modifiedAt = modifiedAt
-            self.remarks = remarks
-            self.serviceName = serviceName
-            self.state = state
+            self.ssoUrl = ssoUrl
         }
-    }
-}
-
-extension Datadog.OutcomesBatchResponseAttributes.State {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "pass": .pass
-            case "fail": .fail
-            case "skip": .skip
-            default: .other(rawValue)
-            }
-    }
-
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .pass: "pass"
-        case .fail: "fail"
-        case .skip: "skip"
-        case .other(let value): value
-        }
-    }
-}
-
-extension Datadog.OutcomesBatchResponseAttributes {
-    public enum State: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case pass
-        case fail
-        case skip
-        case other(String)
     }
 }

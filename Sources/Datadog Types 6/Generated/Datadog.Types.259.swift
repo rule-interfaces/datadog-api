@@ -4,13 +4,40 @@ public import JSON_Macros
 
 extension Datadog {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct RunWorkflowWidgetInput: Hashable, Sendable, JSON.Coded {
-        public var name: String
-        public var value: String
+    public struct PointPlotWidgetLegend: Hashable, Sendable, JSON.Coded {
+        public var type: Datadog.PointPlotWidgetLegend.TypeValue
 
-        public init(name: String, value: String) {
-            self.name = name
-            self.value = value
+        public init(type: Datadog.PointPlotWidgetLegend.TypeValue) {
+            self.type = type
         }
+    }
+}
+
+extension Datadog.PointPlotWidgetLegend.TypeValue {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "automatic": .automatic
+            case "none": .none
+            default: .other(rawValue)
+            }
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .automatic: "automatic"
+        case .none: "none"
+        case .other(let value): value
+        }
+    }
+}
+
+extension Datadog.PointPlotWidgetLegend {
+    public enum TypeValue: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case automatic
+        case none
+        case other(String)
     }
 }

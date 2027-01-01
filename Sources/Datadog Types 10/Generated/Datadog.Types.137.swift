@@ -1,50 +1,38 @@
+public import Coder
 public import Datadog_Types_1
 public import Datadog_Types_2
+public import IETF_RFC_3339
 public import JSON
+import JSON_IETF_RFC_3339
 public import JSON_Macros
 
 extension Datadog {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct CreateComponentRequestDataAttributes: Hashable, Sendable, JSON.Coded {
-        public var name: String
-        public var position: Int64
-        public var type: Datadog.CreateComponentRequestDataAttributes.TypeValue
-        public var components: [Datadog.CreateComponentRequestDataAttributesComponentsItems]?
+    public struct CreateMaintenanceRequestDataAttributes: Hashable, Sendable, JSON.Coded {
+        public var completedDate: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>
+        public var completedDescription: String
+        public var inProgressDescription: String
+        public var scheduledDescription: String
+        public var startDate: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>
+        public var title: String
+        public var componentsAffected: [Datadog.CreateMaintenanceRequestDataAttributesComponentsAffectedItems]?
 
-        public init(name: String, position: Int64, type: Datadog.CreateComponentRequestDataAttributes.TypeValue, components: [Datadog.CreateComponentRequestDataAttributesComponentsItems]? = nil) {
-            self.name = name
-            self.position = position
-            self.type = type
-            self.components = components
+        public init(
+            completedDate: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>,
+            completedDescription: String,
+            inProgressDescription: String,
+            scheduledDescription: String,
+            startDate: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>,
+            title: String,
+            componentsAffected: [Datadog.CreateMaintenanceRequestDataAttributesComponentsAffectedItems]? = nil
+        ) {
+            self.completedDate = completedDate
+            self.completedDescription = completedDescription
+            self.inProgressDescription = inProgressDescription
+            self.scheduledDescription = scheduledDescription
+            self.startDate = startDate
+            self.title = title
+            self.componentsAffected = componentsAffected
         }
-    }
-}
-
-extension Datadog.CreateComponentRequestDataAttributes.TypeValue {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "component": .component
-            case "group": .group
-            default: .other(rawValue)
-            }
-    }
-
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .component: "component"
-        case .group: "group"
-        case .other(let value): value
-        }
-    }
-}
-
-extension Datadog.CreateComponentRequestDataAttributes {
-    public enum TypeValue: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case component
-        case group
-        case other(String)
     }
 }

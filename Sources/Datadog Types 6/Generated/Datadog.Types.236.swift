@@ -4,17 +4,40 @@ public import JSON_Macros
 
 extension Datadog {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct RUMOperationUser: Hashable, Sendable, JSON.Coded {
-        public var email: String?
-        public var handle: String?
-        public var name: String?
-        public var uuid: String?
+    public struct RUMMetricResponseUniqueness: Hashable, Sendable, JSON.Coded {
+        public var when: Datadog.RUMMetricResponseUniqueness.When?
 
-        public init(email: String? = nil, handle: String? = nil, name: String? = nil, uuid: String? = nil) {
-            self.email = email
-            self.handle = handle
-            self.name = name
-            self.uuid = uuid
+        public init(when: Datadog.RUMMetricResponseUniqueness.When? = nil) {
+            self.when = when
         }
+    }
+}
+
+extension Datadog.RUMMetricResponseUniqueness.When {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "match": .match
+            case "end": .end
+            default: .other(rawValue)
+            }
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .match: "match"
+        case .end: "end"
+        case .other(let value): value
+        }
+    }
+}
+
+extension Datadog.RUMMetricResponseUniqueness {
+    public enum When: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case match
+        case end
+        case other(String)
     }
 }

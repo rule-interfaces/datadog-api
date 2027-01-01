@@ -1,47 +1,25 @@
 public import Datadog_Calls_1
-import Datadog_Contracts_13
-public import Datadog_Types_24
+public import Datadog_Calls_2
+import Datadog_Contracts_10
+public import Datadog_Types_18
+public import Datadog_Types_21
 
-extension Datadog.Path.V2.LlmObs.V1.Spans {
-    public struct Events: Sendable {
+extension Datadog.Path.V2.Rum.Recover {
+    public struct Requests: Sendable {
         package let contract: DatadogContracts.API
     }
 }
 
-extension Datadog.Path.V2.LlmObs.V1.Spans {
-    public var events: Datadog.Path.V2.LlmObs.V1.Spans.Events { .init(contract: contract) }
+extension Datadog.Path.V2.Rum.Recover {
+    public var requests: Datadog.Path.V2.Rum.Recover.Requests { .init(contract: contract) }
 }
 
-extension Datadog.Path.V2.LlmObs.V1.Spans.Events {
-    public func list(
-        filterFrom: String? = nil,
-        filterTo: String? = nil,
-        filterQuery: String? = nil,
-        filterSpanId: String? = nil,
-        filterTraceId: String? = nil,
-        filterSpanKind: String? = nil,
-        filterSpanName: String? = nil,
-        filterMlApp: String? = nil,
-        pageLimit: Int64? = nil,
-        pageCursor: String? = nil,
-        sort: String? = nil,
-        includeAttachments: Bool? = nil
-    ) async throws(Datadog.Failure) -> Datadog.LLMObsSpansResponse {
-        try await self.contract.v2.llmObs.v1.spans.events.list(
-            DatadogContracts13.V2.LlmObs.V1.Spans.Events.Request.ListQuery(
-                filterFrom: filterFrom,
-                filterTo: filterTo,
-                filterQuery: filterQuery,
-                filterSpanId: filterSpanId,
-                filterTraceId: filterTraceId,
-                filterSpanKind: filterSpanKind,
-                filterSpanName: filterSpanName,
-                filterMlApp: filterMlApp,
-                pageLimit: pageLimit,
-                pageCursor: pageCursor,
-                sort: sort,
-                includeAttachments: includeAttachments
-            )
-        )
+extension Datadog.Path.V2.Rum.Recover.Requests {
+    public func list(limit: Int32? = nil, cursor: String? = nil, from: Int64? = nil, to: Int64? = nil, query: String? = nil) async throws(Datadog.Failure) -> Datadog.RUMRecoveryBatchListResponse {
+        try await self.contract.v2.rum.recover.requests.list(DatadogContracts10.V2.Rum.Recover.Requests.Request.ListQuery(limit: limit, cursor: cursor, from: from, to: to, query: query))
+    }
+
+    public func create(data: Datadog.RUMRecoveryCreateData) async throws(Datadog.Failure) -> Datadog.RUMRecoveryCreateResponse {
+        try await self.contract.v2.rum.recover.requests.create(DatadogContracts10.V2.Rum.Recover.Requests.Request.Create(data: data))
     }
 }

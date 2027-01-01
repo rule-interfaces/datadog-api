@@ -1,24 +1,21 @@
 public import Datadog_Calls_1
-import Datadog_Contracts_11
+import Datadog_Contracts_7
 public import Datadog_Types_21
-public import Datadog_Types_24
 
-extension Datadog.Path.V2.IntegrationInterfaces.OpenaiModelInference {
-    public struct Accounts: Sendable {
+extension Datadog.Path.V2.LlmObs.V1 {
+    public struct TopicDiscoveryClusteredPoints: Sendable {
         package let contract: DatadogContracts.API
     }
 }
 
-extension Datadog.Path.V2.IntegrationInterfaces.OpenaiModelInference {
-    public var accounts: Datadog.Path.V2.IntegrationInterfaces.OpenaiModelInference.Accounts { .init(contract: contract) }
+extension Datadog.Path.V2.LlmObs.V1 {
+    public var topicDiscoveryClusteredPoints: Datadog.Path.V2.LlmObs.V1.TopicDiscoveryClusteredPoints { .init(contract: contract) }
 }
 
-extension Datadog.Path.V2.IntegrationInterfaces.OpenaiModelInference.Accounts {
-    public func list() async throws(Datadog.Failure) -> Datadog.OpenAIModelInferenceIntegrationAccountsResponse {
-        try await self.contract.v2.integrationInterfaces.openaiModelInference.accounts.list()
-    }
-
-    public func create(data: Datadog.OpenAIModelInferenceIntegrationAccountCreateData) async throws(Datadog.Failure) -> Datadog.OpenAIModelInferenceIntegrationAccountResponse {
-        try await self.contract.v2.integrationInterfaces.openaiModelInference.accounts.create(DatadogContracts11.V2.IntegrationInterfaces.OpenaiModelInference.Accounts.Request.Create(data: data))
+extension Datadog.Path.V2.LlmObs.V1.TopicDiscoveryClusteredPoints {
+    public func list(topicId: String, pageSize: Int64? = nil, pageToken: String? = nil) async throws(Datadog.Failure) -> Datadog.LLMObsPatternsClusteredPointsResponse {
+        try await self.contract.v2.llmObs.v1.topicDiscoveryClusteredPoints.list(
+            DatadogContracts7.V2.LlmObs.V1.TopicDiscoveryClusteredPoints.Request.ListQuery(topicId: topicId, pageSize: pageSize, pageToken: pageToken)
+        )
     }
 }

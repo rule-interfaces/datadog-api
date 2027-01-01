@@ -3,34 +3,29 @@ public import Datadog_Types_2
 public import JSON
 
 extension Datadog {
-    public enum DatabricksIntegrationAccountAuthenticationUpdate: Hashable, Sendable, JSON.Coded {
-        indirect case databricksIntegrationAccountOAuthAuthUpdate(Datadog.DatabricksIntegrationAccountOAuthAuthUpdate)
-        indirect case databricksIntegrationAccountPrivateActionRunnerAuthUpdate(Datadog.DatabricksIntegrationAccountPrivateActionRunnerAuthUpdate)
-        indirect case databricksIntegrationAccountBearerTokenAuthUpdate(Datadog.DatabricksIntegrationAccountBearerTokenAuthUpdate)
+    public enum DatabricksIntegrationAccountAuthenticationRequest: Hashable, Sendable, JSON.Coded {
+        indirect case databricksIntegrationAccountOAuthAuthRequest(Datadog.DatabricksIntegrationAccountOAuthAuthRequest)
+        indirect case databricksIntegrationAccountPrivateActionRunnerAuthRequest(Datadog.DatabricksIntegrationAccountPrivateActionRunnerAuthRequest)
         case other(JSON)
     }
 }
 
-extension Datadog.DatabricksIntegrationAccountAuthenticationUpdate {
+extension Datadog.DatabricksIntegrationAccountAuthenticationRequest {
     public static var coder: Datadog.Alternatives<Self> {
         .init(
             read: { (json: JSON) throws(JSON.Error) in
                 if json.isObject && json["auth_type"] == .string("databricks_oauth") {
-                    return .databricksIntegrationAccountOAuthAuthUpdate(try Datadog.DatabricksIntegrationAccountOAuthAuthUpdate.coder.parse(json: json))
+                    return .databricksIntegrationAccountOAuthAuthRequest(try Datadog.DatabricksIntegrationAccountOAuthAuthRequest.coder.parse(json: json))
                 }
                 if json.isObject && json["auth_type"] == .string("private_action_runner") {
-                    return .databricksIntegrationAccountPrivateActionRunnerAuthUpdate(try Datadog.DatabricksIntegrationAccountPrivateActionRunnerAuthUpdate.coder.parse(json: json))
-                }
-                if json.isObject && json["auth_type"] == .string("bearer_token") {
-                    return .databricksIntegrationAccountBearerTokenAuthUpdate(try Datadog.DatabricksIntegrationAccountBearerTokenAuthUpdate.coder.parse(json: json))
+                    return .databricksIntegrationAccountPrivateActionRunnerAuthRequest(try Datadog.DatabricksIntegrationAccountPrivateActionRunnerAuthRequest.coder.parse(json: json))
                 }
                 return .other(json)
             },
             write: { (value: Self) throws(JSON.Error) in
                 switch value {
-                case .databricksIntegrationAccountOAuthAuthUpdate(let value): try Datadog.DatabricksIntegrationAccountOAuthAuthUpdate.coder.json(value)
-                case .databricksIntegrationAccountPrivateActionRunnerAuthUpdate(let value): try Datadog.DatabricksIntegrationAccountPrivateActionRunnerAuthUpdate.coder.json(value)
-                case .databricksIntegrationAccountBearerTokenAuthUpdate(let value): try Datadog.DatabricksIntegrationAccountBearerTokenAuthUpdate.coder.json(value)
+                case .databricksIntegrationAccountOAuthAuthRequest(let value): try Datadog.DatabricksIntegrationAccountOAuthAuthRequest.coder.json(value)
+                case .databricksIntegrationAccountPrivateActionRunnerAuthRequest(let value): try Datadog.DatabricksIntegrationAccountPrivateActionRunnerAuthRequest.coder.json(value)
                 case .other(let value): value
                 }
             }

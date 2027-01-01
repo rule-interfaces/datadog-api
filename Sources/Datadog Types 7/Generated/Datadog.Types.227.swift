@@ -4,11 +4,15 @@ public import JSON_Macros
 
 extension Datadog {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct SecurityAgentInvestigationSignalOccurrences: Hashable, Sendable, JSON.Coded {
-        public var count: Int64
+    public struct SecurityAgentInvestigationKeyEvidence: Hashable, Sendable, JSON.Coded {
+        public var category: String
+        public var finding: String
+        public var sourceSteps: [String]?
 
-        public init(count: Int64) {
-            self.count = count
+        public init(category: String, finding: String, sourceSteps: [String]? = nil) {
+            self.category = category
+            self.finding = finding
+            self.sourceSteps = sourceSteps
         }
     }
 }

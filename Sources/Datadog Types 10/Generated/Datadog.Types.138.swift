@@ -5,22 +5,46 @@ public import JSON_Macros
 
 extension Datadog {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct CreateDegradationTemplateRequestDataAttributes: Hashable, Sendable, JSON.Coded {
+    public struct CreateComponentRequestDataAttributes: Hashable, Sendable, JSON.Coded {
         public var name: String
-        public var componentsAffected: [Datadog.CreateDegradationTemplateRequestDataAttributesComponentsAffectedItems]?
-        public var degradationTitle: String?
-        public var updates: [Datadog.CreateDegradationTemplateRequestDataAttributesUpdatesItems]?
+        public var position: Int64
+        public var type: Datadog.CreateComponentRequestDataAttributes.TypeValue
+        public var components: [Datadog.CreateComponentRequestDataAttributesComponentsItems]?
 
-        public init(
-            name: String,
-            componentsAffected: [Datadog.CreateDegradationTemplateRequestDataAttributesComponentsAffectedItems]? = nil,
-            degradationTitle: String? = nil,
-            updates: [Datadog.CreateDegradationTemplateRequestDataAttributesUpdatesItems]? = nil
-        ) {
+        public init(name: String, position: Int64, type: Datadog.CreateComponentRequestDataAttributes.TypeValue, components: [Datadog.CreateComponentRequestDataAttributesComponentsItems]? = nil) {
             self.name = name
-            self.componentsAffected = componentsAffected
-            self.degradationTitle = degradationTitle
-            self.updates = updates
+            self.position = position
+            self.type = type
+            self.components = components
         }
+    }
+}
+
+extension Datadog.CreateComponentRequestDataAttributes.TypeValue {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "component": .component
+            case "group": .group
+            default: .other(rawValue)
+            }
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .component: "component"
+        case .group: "group"
+        case .other(let value): value
+        }
+    }
+}
+
+extension Datadog.CreateComponentRequestDataAttributes {
+    public enum TypeValue: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case component
+        case group
+        case other(String)
     }
 }

@@ -1,25 +1,40 @@
-public import Datadog_Contracts_7
-public import Datadog_Types_24
+import Datadog_Contracts_3
+public import Datadog_Types
+public import Datadog_Types_16
+public import Datadog_Types_20
 
-extension Datadog.Path.V2.ErrorTracking.Ingestion {
-    public struct Summary: Sendable {
+extension Datadog.Path.V2.Experiments {
+    public struct ExposureSqlModels: Sendable {
         package let contract: DatadogContracts.API
     }
 }
 
-extension Datadog.Path.V2.ErrorTracking.Ingestion {
-    public var summary: Datadog.Path.V2.ErrorTracking.Ingestion.Summary { .init(contract: contract) }
+extension Datadog.Path.V2.Experiments {
+    public var exposureSqlModels: Datadog.Path.V2.Experiments.ExposureSqlModels { .init(contract: contract) }
 }
 
-extension Datadog.Path.V2.ErrorTracking.Ingestion.Summary {
-    public func get(
-        filterFrom: Int64,
-        filterTo: Int64,
-        filterQuery: String? = nil,
-        filterSource: Datadog.Joined<DatadogContracts7.V2.ErrorTracking.Ingestion.Summary.Request.GetQuery.FilterSource>? = nil
-    ) async throws(Datadog.Failure) -> Datadog.ErrorTrackingIngestionSummaryResponse {
-        try await self.contract.v2.errorTracking.ingestion.summary.get(
-            DatadogContracts7.V2.ErrorTracking.Ingestion.Summary.Request.GetQuery(filterFrom: filterFrom, filterTo: filterTo, filterQuery: filterQuery, filterSource: filterSource)
+extension Datadog.Path.V2.Experiments.ExposureSqlModels {
+    public func list(
+        include: [String]? = nil,
+        includeArchived: Bool? = nil,
+        pageLimit: Int64? = nil,
+        pageOffset: Int64? = nil,
+        search: String? = nil,
+        sort: String? = nil
+    ) async throws(Datadog.Failure) -> Datadog.ExperimentsExposureSQLModelV2DTOArray {
+        try await self.contract.v2.experiments.exposureSqlModels.list(
+            DatadogContracts3.V2.Experiments.ExposureSqlModels.Request.ListQuery(
+                include: include,
+                includeArchived: includeArchived,
+                pageLimit: pageLimit,
+                pageOffset: pageOffset,
+                search: search,
+                sort: sort
+            )
         )
+    }
+
+    public func create(data: Datadog.ExperimentsCreateExposureSQLModelV2RequestData) async throws(Datadog.Failure) -> Datadog.ExperimentsExposureSQLModelV2DTO {
+        try await self.contract.v2.experiments.exposureSqlModels.create(DatadogContracts3.V2.Experiments.ExposureSqlModels.Request.Create(data: data))
     }
 }

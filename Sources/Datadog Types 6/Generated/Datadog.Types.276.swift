@@ -4,28 +4,28 @@ public import JSON_Macros
 
 extension Datadog {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct OverrideRelationshipsScheduleData: Hashable, Sendable, JSON.Coded {
+    public struct RelationshipToIncidentData: Hashable, Sendable, JSON.Coded {
         public var id: String
-        public let type: Datadog.OverrideRelationshipsScheduleData.TypeValue
+        public let type: Datadog.RelationshipToIncidentData.TypeValue
 
         public init(id: String) {
             self.id = id
-            self.type = .schedules
+            self.type = .incidents
         }
 
-        private init(id: String, type: Datadog.OverrideRelationshipsScheduleData.TypeValue) {
+        private init(id: String, type: Datadog.RelationshipToIncidentData.TypeValue) {
             self.id = id
             self.type = type
         }
     }
 }
 
-extension Datadog.OverrideRelationshipsScheduleData.TypeValue {
+extension Datadog.RelationshipToIncidentData.TypeValue {
     public var description: String { rawValue }
 }
 
-extension Datadog.OverrideRelationshipsScheduleData {
+extension Datadog.RelationshipToIncidentData {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case schedules
+        case incidents
     }
 }

@@ -1,107 +1,118 @@
+public import Coder
+import Coder_Macros
 public import Datadog_Types
-public import Datadog_Types_10
-public import Datadog_Types_16
-public import Datadog_Types_20
+public import Datadog_Types_21
+public import Datadog_Types_23
+public import Form
+import Form_IETF_RFC_4122
+public import Form_Macros
 public import HTTP
+import HTTP_Router_Form
 public import HTTP_Router_Interface
 public import HTTP_Router_JSON
 import IETF_RFC_9110
+public import IETF_RFC_9562
 public import Interface
 public import JSON
+import JSON_IETF_RFC_9562
 public import JSON_Macros
 
-extension DatadogContracts5.V2.CasesValue.Types {
+extension DatadogContracts5.V2.Incidents.Config {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct CustomAttributes: CustomAttributes.Interface, Sendable {
+    public struct PostmortemTemplates: PostmortemTemplates.Interface, Sendable {
         public protocol Interface {
-            func list() async throws(Datadog.Failure) -> Datadog.CustomAttributeConfigsResponse
-            func list(caseTypeId: String) async throws(Datadog.Failure) -> Datadog.CustomAttributeConfigsResponse
-            func create(caseTypeId: String, _ request: DatadogContracts5.V2.CasesValue.Types.CustomAttributes.Request.Create) async throws(Datadog.Failure) -> Datadog.CustomAttributeConfigResponse
-            func update(
-                caseTypeId: String,
-                customAttributeId: String,
-                _ request: DatadogContracts5.V2.CasesValue.Types.CustomAttributes.Request.Update
-            ) async throws(Datadog.Failure) -> Datadog.CustomAttributeConfigResponse
-            func delete(caseTypeId: String, customAttributeId: String) async throws(Datadog.Failure)
+            func list(_ query: DatadogContracts5.V2.Incidents.Config.PostmortemTemplates.Request.ListQuery) async throws(Datadog.Failure) -> Datadog.PostmortemTemplatesResponse
+            func create(_ request: DatadogContracts5.V2.Incidents.Config.PostmortemTemplates.Request.Create) async throws(Datadog.Failure) -> Datadog.PostmortemTemplateResponse
+            func get(templateId: String) async throws(Datadog.Failure) -> Datadog.PostmortemTemplateResponse
+            func update(templateId: String, _ request: DatadogContracts5.V2.Incidents.Config.PostmortemTemplates.Request.Update) async throws(Datadog.Failure) -> Datadog.PostmortemTemplateResponse
+            func delete(templateId: String) async throws(Datadog.Failure)
         }
     }
 }
 
-extension DatadogContracts5.V2.CasesValue.Types.CustomAttributes: HTTP.Interface {}
+extension DatadogContracts5.V2.Incidents.Config.PostmortemTemplates: HTTP.Interface {}
 
-extension DatadogContracts5.V2.CasesValue.Types.CustomAttributes.List: HTTP.Operation {
+extension DatadogContracts5.V2.Incidents.Config.PostmortemTemplates.List: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
-        "api/v2/cases/types/custom_attributes"
+        "api/v2/incidents/config/postmortem-templates"
+        HTTP.Query.form(DatadogContracts5.V2.Incidents.Config.PostmortemTemplates.Request.ListQuery.self)
     }
 }
 
-extension DatadogContracts5.V2.CasesValue.Types.CustomAttributes.ListCaseTypeId: HTTP.Operation {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .get
-        "api/v2/cases/types"
-        \.caseTypeId
-        "custom_attributes"
-    }
-}
-
-extension DatadogContracts5.V2.CasesValue.Types.CustomAttributes.Create: HTTP.Operation {
+extension DatadogContracts5.V2.Incidents.Config.PostmortemTemplates.Create: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .post
-        "api/v2/cases/types"
-        \.caseTypeId
-        "custom_attributes"
-        HTTP.Body.json(DatadogContracts5.V2.CasesValue.Types.CustomAttributes.Request.Create.self)
+        "api/v2/incidents/config/postmortem-templates"
+        HTTP.Body.json(DatadogContracts5.V2.Incidents.Config.PostmortemTemplates.Request.Create.self)
     }
 }
 
-extension DatadogContracts5.V2.CasesValue.Types.CustomAttributes.Update: HTTP.Operation {
+extension DatadogContracts5.V2.Incidents.Config.PostmortemTemplates.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
-        .put
-        "api/v2/cases/types"
-        \.caseTypeId
-        "custom_attributes"
-        \.customAttributeId
-        HTTP.Body.json(DatadogContracts5.V2.CasesValue.Types.CustomAttributes.Request.Update.self)
+        .get
+        "api/v2/incidents/config/postmortem-templates"
+        \.templateId
     }
 }
 
-extension DatadogContracts5.V2.CasesValue.Types.CustomAttributes.Delete: HTTP.Acknowledged {
+extension DatadogContracts5.V2.Incidents.Config.PostmortemTemplates.Update: HTTP.Operation {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .patch
+        "api/v2/incidents/config/postmortem-templates"
+        \.templateId
+        HTTP.Body.json(DatadogContracts5.V2.Incidents.Config.PostmortemTemplates.Request.Update.self)
+    }
+}
+
+extension DatadogContracts5.V2.Incidents.Config.PostmortemTemplates.Delete: HTTP.Acknowledged {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .delete
-        "api/v2/cases/types"
-        \.caseTypeId
-        "custom_attributes"
-        \.customAttributeId
+        "api/v2/incidents/config/postmortem-templates"
+        \.templateId
     }
 }
 
-extension DatadogContracts5.V2.CasesValue.Types.CustomAttributes {
+extension DatadogContracts5.V2.Incidents.Config.PostmortemTemplates {
     public enum Request {}
 }
 
-extension DatadogContracts5.V2.CasesValue.Types.CustomAttributes.Request {
+extension DatadogContracts5.V2.Incidents.Config.PostmortemTemplates.Request {
+    @Form_Macros::Form(keys: .snake, arrays: .repeated)
+    public struct ListQuery: Hashable, Sendable, Form::Form.Coded {
+        @Named("filter[incident-type]")
+        public var filterIncidentType: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
+        public var sort: String?
+
+        public init(filterIncidentType: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil, sort: String? = nil) {
+            self.filterIncidentType = filterIncidentType
+            self.sort = sort
+        }
+    }
+}
+
+extension DatadogContracts5.V2.Incidents.Config.PostmortemTemplates.Request {
     @Coded(keys: .snake, nulls: .omitted)
     public struct Create: Hashable, Sendable, JSON.Coded {
-        public var data: Datadog.CustomAttributeConfigCreate
+        public var data: Datadog.PostmortemTemplateDataRequest
 
-        public init(data: Datadog.CustomAttributeConfigCreate) {
+        public init(data: Datadog.PostmortemTemplateDataRequest) {
             self.data = data
         }
     }
 }
 
-extension DatadogContracts5.V2.CasesValue.Types.CustomAttributes.Request {
+extension DatadogContracts5.V2.Incidents.Config.PostmortemTemplates.Request {
     @Coded(keys: .snake, nulls: .omitted)
     public struct Update: Hashable, Sendable, JSON.Coded {
-        public var data: Datadog.CustomAttributeConfigUpdate
+        public var data: Datadog.PostmortemTemplateDataRequest
 
-        public init(data: Datadog.CustomAttributeConfigUpdate) {
+        public init(data: Datadog.PostmortemTemplateDataRequest) {
             self.data = data
         }
     }

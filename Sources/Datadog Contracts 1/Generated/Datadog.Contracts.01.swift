@@ -1,6 +1,7 @@
 public import Datadog_Types
-public import Datadog_Types_22
-public import Datadog_Types_24
+public import Datadog_Types_10
+public import Datadog_Types_13
+public import Datadog_Types_9
 public import HTTP
 public import HTTP_Router_Interface
 public import HTTP_Router_JSON
@@ -9,90 +10,61 @@ public import Interface
 public import JSON
 public import JSON_Macros
 
-extension DatadogContracts1.V2.Security.ApplicationSecurity {
+extension DatadogContracts1.V2.ActionsDatastores.Items {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct DataScanners: DataScanners.Interface, Sendable {
+    public struct Bulk: Bulk.Interface, Sendable {
         public protocol Interface {
-            func list() async throws(Datadog.Failure) -> Datadog.ApplicationSecurityDataScannersResponse
-            func create(_ request: DatadogContracts1.V2.Security.ApplicationSecurity.DataScanners.Request.Create) async throws(Datadog.Failure) -> Datadog.ApplicationSecurityDataScannerResponse
-            func get(scannerId: String) async throws(Datadog.Failure) -> Datadog.ApplicationSecurityDataScannerResponse
-            func replace(
-                scannerId: String,
-                _ request: DatadogContracts1.V2.Security.ApplicationSecurity.DataScanners.Request.Replace
-            ) async throws(Datadog.Failure) -> Datadog.ApplicationSecurityDataScannerResponse
-            func delete(scannerId: String) async throws(Datadog.Failure)
+            func create(datastoreId: String, _ request: DatadogContracts1.V2.ActionsDatastores.Items.Bulk.Request.Create) async throws(Datadog.Failure) -> Datadog.PutAppsDatastoreItemResponseArray
+            func delete(datastoreId: String, _ request: DatadogContracts1.V2.ActionsDatastores.Items.Bulk.Request.Delete) async throws(Datadog.Failure) -> Datadog.DeleteAppsDatastoreItemResponseArray
         }
     }
 }
 
-extension DatadogContracts1.V2.Security.ApplicationSecurity.DataScanners: HTTP.Interface {}
+extension DatadogContracts1.V2.ActionsDatastores.Items.Bulk: HTTP.Interface {}
 
-extension DatadogContracts1.V2.Security.ApplicationSecurity.DataScanners.List: HTTP.Operation {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .get
-        "api/v2/security/application_security/data_scanners"
-    }
-}
-
-extension DatadogContracts1.V2.Security.ApplicationSecurity.DataScanners.Create: HTTP.Operation {
+extension DatadogContracts1.V2.ActionsDatastores.Items.Bulk.Create: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .post
-        "api/v2/security/application_security/data_scanners"
-        HTTP.Body.json(DatadogContracts1.V2.Security.ApplicationSecurity.DataScanners.Request.Create.self)
+        "api/v2/actions-datastores"
+        \.datastoreId
+        "items/bulk"
+        HTTP.Body.json(DatadogContracts1.V2.ActionsDatastores.Items.Bulk.Request.Create.self)
     }
 }
 
-extension DatadogContracts1.V2.Security.ApplicationSecurity.DataScanners.Get: HTTP.Operation {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .get
-        "api/v2/security/application_security/data_scanners"
-        \.scannerId
-    }
-}
-
-extension DatadogContracts1.V2.Security.ApplicationSecurity.DataScanners.Replace: HTTP.Operation {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .put
-        "api/v2/security/application_security/data_scanners"
-        \.scannerId
-        HTTP.Body.json(DatadogContracts1.V2.Security.ApplicationSecurity.DataScanners.Request.Replace.self)
-    }
-}
-
-extension DatadogContracts1.V2.Security.ApplicationSecurity.DataScanners.Delete: HTTP.Acknowledged {
+extension DatadogContracts1.V2.ActionsDatastores.Items.Bulk.Delete: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .delete
-        "api/v2/security/application_security/data_scanners"
-        \.scannerId
+        "api/v2/actions-datastores"
+        \.datastoreId
+        "items/bulk"
+        HTTP.Body.json(DatadogContracts1.V2.ActionsDatastores.Items.Bulk.Request.Delete.self)
     }
 }
 
-extension DatadogContracts1.V2.Security.ApplicationSecurity.DataScanners {
+extension DatadogContracts1.V2.ActionsDatastores.Items.Bulk {
     public enum Request {}
 }
 
-extension DatadogContracts1.V2.Security.ApplicationSecurity.DataScanners.Request {
+extension DatadogContracts1.V2.ActionsDatastores.Items.Bulk.Request {
     @Coded(keys: .snake, nulls: .omitted)
     public struct Create: Hashable, Sendable, JSON.Coded {
-        public var data: Datadog.ApplicationSecurityDataScannerCreateData
+        public var data: Datadog.BulkPutAppsDatastoreItemsRequestData?
 
-        public init(data: Datadog.ApplicationSecurityDataScannerCreateData) {
+        public init(data: Datadog.BulkPutAppsDatastoreItemsRequestData? = nil) {
             self.data = data
         }
     }
 }
 
-extension DatadogContracts1.V2.Security.ApplicationSecurity.DataScanners.Request {
+extension DatadogContracts1.V2.ActionsDatastores.Items.Bulk.Request {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct Replace: Hashable, Sendable, JSON.Coded {
-        public var data: Datadog.ApplicationSecurityDataScannerUpdateData
+    public struct Delete: Hashable, Sendable, JSON.Coded {
+        public var data: Datadog.BulkDeleteAppsDatastoreItemsRequestData?
 
-        public init(data: Datadog.ApplicationSecurityDataScannerUpdateData) {
+        public init(data: Datadog.BulkDeleteAppsDatastoreItemsRequestData? = nil) {
             self.data = data
         }
     }

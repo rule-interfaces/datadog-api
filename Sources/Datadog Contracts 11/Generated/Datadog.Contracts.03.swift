@@ -1,6 +1,6 @@
 public import Datadog_Types
+public import Datadog_Types_1
 public import Datadog_Types_16
-public import Datadog_Types_20
 public import HTTP
 public import HTTP_Router_Interface
 public import HTTP_Router_JSON
@@ -9,91 +9,50 @@ public import Interface
 public import JSON
 public import JSON_Macros
 
-extension DatadogContracts11.V2.IntegrationInterfaces.AzureOpenai {
+extension DatadogContracts11.V2.SecurityMonitoring.CloudWorkloadSecurity.AgentEvents {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Accounts: Accounts.Interface, Sendable {
+    public struct Search: Search.Interface, Sendable {
         public protocol Interface {
-            func list() async throws(Datadog.Failure) -> Datadog.AzureOpenAIIntegrationAccountsResponse
-            func create(_ request: DatadogContracts11.V2.IntegrationInterfaces.AzureOpenai.Accounts.Request.Create) async throws(Datadog.Failure) -> Datadog.AzureOpenAIIntegrationAccountResponse
-            func get(accountId: String) async throws(Datadog.Failure) -> Datadog.AzureOpenAIIntegrationAccountResponse
-            func update(
-                accountId: String,
-                _ request: DatadogContracts11.V2.IntegrationInterfaces.AzureOpenai.Accounts.Request.Update
-            ) async throws(Datadog.Failure) -> Datadog.AzureOpenAIIntegrationAccountResponse
-            func delete(accountId: String) async throws(Datadog.Failure)
+            func callAsFunction(
+                _ request: DatadogContracts11.V2.SecurityMonitoring.CloudWorkloadSecurity.AgentEvents.Search.RequestValues.CallAsFunction
+            ) async throws(Datadog.Failure) -> Datadog.CSMThreatsAgentEventsResponse
         }
     }
 }
 
-extension DatadogContracts11.V2.IntegrationInterfaces.AzureOpenai.Accounts: HTTP.Interface {}
+extension DatadogContracts11.V2.SecurityMonitoring.CloudWorkloadSecurity.AgentEvents.Search: HTTP.Interface {}
 
-extension DatadogContracts11.V2.IntegrationInterfaces.AzureOpenai.Accounts.List: HTTP.Operation {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .get
-        "api/v2/integration-interfaces/azure-openai/accounts"
-    }
-}
-
-extension DatadogContracts11.V2.IntegrationInterfaces.AzureOpenai.Accounts.Create: HTTP.Operation {
+extension DatadogContracts11.V2.SecurityMonitoring.CloudWorkloadSecurity.AgentEvents.Search.Run: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .post
-        "api/v2/integration-interfaces/azure-openai/accounts"
-        HTTP.Body.json(DatadogContracts11.V2.IntegrationInterfaces.AzureOpenai.Accounts.Request.Create.self)
+        "api/v2/security_monitoring/cloud_workload_security/agent_events/search"
+        HTTP.Body.json(DatadogContracts11.V2.SecurityMonitoring.CloudWorkloadSecurity.AgentEvents.Search.RequestValues.CallAsFunction.self)
     }
 }
 
-extension DatadogContracts11.V2.IntegrationInterfaces.AzureOpenai.Accounts.Get: HTTP.Operation {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .get
-        "api/v2/integration-interfaces/azure-openai/accounts"
-        \.accountId
-    }
+extension DatadogContracts11.V2.SecurityMonitoring.CloudWorkloadSecurity.AgentEvents.Search {
+    public enum RequestValues {}
 }
 
-extension DatadogContracts11.V2.IntegrationInterfaces.AzureOpenai.Accounts.Update: HTTP.Operation {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .patch
-        "api/v2/integration-interfaces/azure-openai/accounts"
-        \.accountId
-        HTTP.Body.json(DatadogContracts11.V2.IntegrationInterfaces.AzureOpenai.Accounts.Request.Update.self)
-    }
-}
-
-extension DatadogContracts11.V2.IntegrationInterfaces.AzureOpenai.Accounts.Delete: HTTP.Acknowledged {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .delete
-        "api/v2/integration-interfaces/azure-openai/accounts"
-        \.accountId
-    }
-}
-
-extension DatadogContracts11.V2.IntegrationInterfaces.AzureOpenai.Accounts {
-    public enum Request {}
-}
-
-extension DatadogContracts11.V2.IntegrationInterfaces.AzureOpenai.Accounts.Request {
+extension DatadogContracts11.V2.SecurityMonitoring.CloudWorkloadSecurity.AgentEvents.Search.RequestValues {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct Create: Hashable, Sendable, JSON.Coded {
-        public var data: Datadog.AzureOpenAIIntegrationAccountCreateData
+    public struct CallAsFunction: Hashable, Sendable, JSON.Coded {
+        public var filter: Datadog.CSMThreatsAgentEventsQueryFilter?
+        public var options: Datadog.CSMThreatsAgentEventsQueryOptions?
+        public var page: Datadog.CSMThreatsAgentEventsQueryPageOptions?
+        public var sort: String?
 
-        public init(data: Datadog.AzureOpenAIIntegrationAccountCreateData) {
-            self.data = data
-        }
-    }
-}
-
-extension DatadogContracts11.V2.IntegrationInterfaces.AzureOpenai.Accounts.Request {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Update: Hashable, Sendable, JSON.Coded {
-        public var data: Datadog.AzureOpenAIIntegrationAccountUpdateData
-
-        public init(data: Datadog.AzureOpenAIIntegrationAccountUpdateData) {
-            self.data = data
+        public init(
+            filter: Datadog.CSMThreatsAgentEventsQueryFilter? = nil,
+            options: Datadog.CSMThreatsAgentEventsQueryOptions? = nil,
+            page: Datadog.CSMThreatsAgentEventsQueryPageOptions? = nil,
+            sort: String? = nil
+        ) {
+            self.filter = filter
+            self.options = options
+            self.page = page
+            self.sort = sort
         }
     }
 }

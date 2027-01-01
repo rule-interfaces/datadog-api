@@ -1,20 +1,19 @@
-import Datadog_Contracts_7
+import Datadog_Contracts_3
 public import Datadog_Types
-public import Datadog_Types_10
-public import Datadog_Types_20
+public import Datadog_Types_16
 
-extension Datadog.Path.V2.Ddsql.Query.Tabular {
-    public struct Fetch: Sendable {
+extension Datadog.Path.V2.Dem.Journey {
+    public struct RecommendedTests: Sendable {
         package let contract: DatadogContracts.API
+        package let journeyId: String
     }
 }
 
-extension Datadog.Path.V2.Ddsql.Query.Tabular {
-    public var fetch: Datadog.Path.V2.Ddsql.Query.Tabular.Fetch { .init(contract: contract) }
+extension Datadog.Path.V2.Dem.Journey {
+    public var recommendedTests: Datadog.Path.V2.Dem.Journey.RecommendedTests { .init(contract: contract, journeyId: journeyId) }
 }
 
-extension Datadog.Path.V2.Ddsql.Query.Tabular.Fetch {
-    public func callAsFunction(data: Datadog.DdsqlTabularQueryFetchRequestData) async throws(Datadog.Failure) -> Datadog.DdsqlTabularQueryResponse {
-        try await self.contract.v2.ddsql.query.tabular.fetch(DatadogContracts7.V2.Ddsql.Query.Tabular.Fetch.RequestValues.CallAsFunction(data: data))
-    }
+extension Datadog.Path.V2.Dem.Journey.RecommendedTests {
+    @available(*, deprecated, message: "The description marks this call as deprecated.")
+    public func list() async throws(Datadog.Failure) -> Datadog.DemRecommendedTestsResponse { try await self.contract.v2.dem.journeys.recommendedTests.list(journeyId: self.journeyId) }
 }

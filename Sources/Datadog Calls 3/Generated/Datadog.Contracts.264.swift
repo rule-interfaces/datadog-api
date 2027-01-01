@@ -1,20 +1,26 @@
 public import Datadog_Calls_1
-import Datadog_Contracts_17
-public import Datadog_Types_10
-public import Datadog_Types_16
+import Datadog_Contracts_12
+public import Datadog_Types_12
+public import Datadog_Types_24
 
-extension Datadog.Path.V2.ReferenceTables {
-    public struct Uploads: Sendable {
+extension Datadog.Path.V2.SiemHistoricalDetections {
+    public struct Jobs: Sendable {
         package let contract: DatadogContracts.API
     }
 }
 
-extension Datadog.Path.V2.ReferenceTables {
-    public var uploads: Datadog.Path.V2.ReferenceTables.Uploads { .init(contract: contract) }
+extension Datadog.Path.V2.SiemHistoricalDetections {
+    public var jobs: Datadog.Path.V2.SiemHistoricalDetections.Jobs { .init(contract: contract) }
 }
 
-extension Datadog.Path.V2.ReferenceTables.Uploads {
-    public func create(data: Datadog.CreateUploadRequestData? = nil) async throws(Datadog.Failure) -> Datadog.CreateUploadResponse {
-        try await self.contract.v2.referenceTables.uploads.create(DatadogContracts17.V2.ReferenceTables.Uploads.Request.Create(data: data))
+extension Datadog.Path.V2.SiemHistoricalDetections.Jobs {
+    public func list(pageSize: Int64? = nil, pageNumber: Int64? = nil, sort: String? = nil, filterQuery: String? = nil) async throws(Datadog.Failure) -> Datadog.ListHistoricalJobsResponse {
+        try await self.contract.v2.siemHistoricalDetections.jobs.list(
+            DatadogContracts12.V2.SiemHistoricalDetections.Jobs.Request.ListQuery(pageSize: pageSize, pageNumber: pageNumber, sort: sort, filterQuery: filterQuery)
+        )
+    }
+
+    public func create(data: Datadog.RunHistoricalJobRequestData? = nil) async throws(Datadog.Failure) -> Datadog.JobCreateResponse {
+        try await self.contract.v2.siemHistoricalDetections.jobs.create(DatadogContracts12.V2.SiemHistoricalDetections.Jobs.Request.Create(data: data))
     }
 }

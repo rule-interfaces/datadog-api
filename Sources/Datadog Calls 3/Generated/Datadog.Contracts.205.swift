@@ -1,24 +1,28 @@
 public import Datadog_Calls_1
-import Datadog_Contracts_16
-public import Datadog_Types_21
-public import Datadog_Types_23
+import Datadog_Contracts_11
+public import Datadog_Types_14
+public import Datadog_Types_19
 
-extension Datadog.Path.V2 {
-    public struct OrgConnections: Sendable {
+extension Datadog.Path.V2.SecurityMonitoring.SecurityAgent {
+    public struct Skill: Sendable {
         package let contract: DatadogContracts.API
+        package let knowledgeId: String
     }
 }
 
-extension Datadog.Path.V2 {
-    public var orgConnections: Datadog.Path.V2.OrgConnections { .init(contract: contract) }
+extension Datadog.Path.V2.SecurityMonitoring.SecurityAgent {
+    public func skill(_ knowledgeId: String) -> Datadog.Path.V2.SecurityMonitoring.SecurityAgent.Skill { .init(contract: contract, knowledgeId: knowledgeId) }
 }
 
-extension Datadog.Path.V2.OrgConnections {
-    public func list(sinkOrgId: String? = nil, sourceOrgId: String? = nil, limit: Int64? = nil, offset: Int64? = nil) async throws(Datadog.Failure) -> Datadog.OrgConnectionListResponse {
-        try await self.contract.v2.orgConnections.list(DatadogContracts16.V2.OrgConnections.Request.ListQuery(sinkOrgId: sinkOrgId, sourceOrgId: sourceOrgId, limit: limit, offset: offset))
+extension Datadog.Path.V2.SecurityMonitoring.SecurityAgent.Skill {
+    public func get() async throws(Datadog.Failure) -> Datadog.SecurityAgentSkillResponse { try await self.contract.v2.securityMonitoring.securityAgent.skills.get(knowledgeId: self.knowledgeId) }
+
+    public func replace(data: Datadog.SecurityAgentSkillUpdateData) async throws(Datadog.Failure) -> Datadog.SecurityAgentSkillResponse {
+        try await self.contract.v2.securityMonitoring.securityAgent.skills.replace(
+            knowledgeId: self.knowledgeId,
+            DatadogContracts11.V2.SecurityMonitoring.SecurityAgent.Skills.Request.Replace(data: data)
+        )
     }
 
-    public func create(data: Datadog.OrgConnectionCreate) async throws(Datadog.Failure) -> Datadog.OrgConnectionResponse {
-        try await self.contract.v2.orgConnections.create(DatadogContracts16.V2.OrgConnections.Request.Create(data: data))
-    }
+    public func delete() async throws(Datadog.Failure) { try await self.contract.v2.securityMonitoring.securityAgent.skills.delete(knowledgeId: self.knowledgeId) }
 }

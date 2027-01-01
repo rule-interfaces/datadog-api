@@ -1,98 +1,65 @@
 import Coder_Macros
 public import Datadog_Types
-public import Datadog_Types_23
+public import Datadog_Types_21
 public import Form
 public import Form_Macros
 public import HTTP
-import HTTP_Router
 import HTTP_Router_Form
 public import HTTP_Router_Interface
 public import HTTP_Router_JSON
 import IETF_RFC_9110
 public import Interface
-public import JSON
-public import JSON_Macros
+import JSON
 
-extension DatadogContracts8.V2 {
+extension DatadogContracts8.V2.ModelLabApi {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Events: Events.Interface, Sendable {
+    public struct FacetValues: FacetValues.Interface, Sendable {
         public protocol Interface {
-            var config: DatadogContracts8.V2.Events.Config { get }
-            var search: DatadogContracts8.V2.Events.Search { get }
-            func list(_ query: DatadogContracts8.V2.Events.Request.ListQuery) async throws(Datadog.Failure) -> Datadog.EventsListResponse
-            func create(_ request: DatadogContracts8.V2.Events.Request.Create) async throws(Datadog.Failure) -> Datadog.EventCreateResponsePayload
-            func get(eventId: String) async throws(Datadog.Failure) -> Datadog.V2EventResponse
+            func list(_ query: DatadogContracts8.V2.ModelLabApi.FacetValues.Request.ListQuery) async throws(Datadog.Failure) -> Datadog.ModelLabFacetValuesResponse
         }
     }
 }
 
-extension DatadogContracts8.V2.Events: HTTP.Interface {}
+extension DatadogContracts8.V2.ModelLabApi.FacetValues: HTTP.Interface {}
 
-extension DatadogContracts8.V2.Events.List: HTTP.Operation {
+extension DatadogContracts8.V2.ModelLabApi.FacetValues.List: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
-        "api/v2/events"
-        HTTP.Query.form(DatadogContracts8.V2.Events.Request.ListQuery.self)
+        "api/v2/model-lab-api/facet-values"
+        HTTP.Query.form(DatadogContracts8.V2.ModelLabApi.FacetValues.Request.ListQuery.self)
     }
 }
 
-extension DatadogContracts8.V2.Events.Create: HTTP.Operation {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .post
-        "api/v2/events"
-        HTTP.Body.json(DatadogContracts8.V2.Events.Request.Create.self)
-        HTTP.Target.Host("event-management-intake.{site}", from: "api.{site}")
-    }
-}
-
-extension DatadogContracts8.V2.Events.Get: HTTP.Operation {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .get
-        "api/v2/events"
-        \.eventId
-    }
-}
-
-extension DatadogContracts8.V2.Events {
+extension DatadogContracts8.V2.ModelLabApi.FacetValues {
     public enum Request {}
 }
 
-extension DatadogContracts8.V2.Events.Request {
+extension DatadogContracts8.V2.ModelLabApi.FacetValues.Request {
     @Form_Macros::Form(keys: .snake, arrays: .repeated)
     public struct ListQuery: Hashable, Sendable, Form::Form.Coded {
-        @Named("filter[query]")
-        public var filterQuery: String?
-        @Named("filter[from]")
-        public var filterFrom: String?
-        @Named("filter[to]")
-        public var filterTo: String?
-        public var sort: String?
-        @Named("page[cursor]")
-        public var pageCursor: String?
-        @Named("page[limit]")
-        public var pageLimit: Int32?
+        @Named("filter[project_id]")
+        public var filterProjectId: Int64
+        public var facetType: DatadogContracts8.V2.ModelLabApi.FacetValues.Request.ListQuery.FacetType
+        public var facetName: String
 
-        public init(filterQuery: String? = nil, filterFrom: String? = nil, filterTo: String? = nil, sort: String? = nil, pageCursor: String? = nil, pageLimit: Int32? = nil) {
-            self.filterQuery = filterQuery
-            self.filterFrom = filterFrom
-            self.filterTo = filterTo
-            self.sort = sort
-            self.pageCursor = pageCursor
-            self.pageLimit = pageLimit
+        public init(filterProjectId: Int64, facetType: DatadogContracts8.V2.ModelLabApi.FacetValues.Request.ListQuery.FacetType, facetName: String) {
+            self.filterProjectId = filterProjectId
+            self.facetType = facetType
+            self.facetName = facetName
         }
     }
 }
 
-extension DatadogContracts8.V2.Events.Request {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Create: Hashable, Sendable, JSON.Coded {
-        public var data: Datadog.EventCreateRequest
+extension DatadogContracts8.V2.ModelLabApi.FacetValues.Request.ListQuery.FacetType {
+    public var description: String { rawValue }
+}
 
-        public init(data: Datadog.EventCreateRequest) {
-            self.data = data
-        }
+extension DatadogContracts8.V2.ModelLabApi.FacetValues.Request.ListQuery {
+    public enum FacetType: String, Hashable, Sendable, Form::Form.Coded, CustomStringConvertible {
+        case parameter
+        case attribute
+        case tag
+        case metric
     }
 }

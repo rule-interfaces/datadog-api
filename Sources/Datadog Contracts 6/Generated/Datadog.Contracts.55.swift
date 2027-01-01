@@ -1,48 +1,24 @@
-import Coder_Macros
-public import Datadog_Types
-public import Datadog_Types_10
-public import Form
-public import Form_Macros
 public import HTTP
-import HTTP_Router_Form
 public import HTTP_Router_Interface
-public import HTTP_Router_JSON
-import IETF_RFC_9110
 public import Interface
-import JSON
 
-extension DatadogContracts6.V2.Cost.TagMetadata {
+extension DatadogContracts6.V2 {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Months: Months.Interface, Sendable {
+    public struct Integration: Integration.Interface, Sendable {
         public protocol Interface {
-            func list(_ query: DatadogContracts6.V2.Cost.TagMetadata.Months.Request.ListQuery) async throws(Datadog.Failure) -> Datadog.CostTagMetadataMonthsResponse
+            var aws: DatadogContracts6.V2.Integration.Aws { get }
+            var gcp: DatadogContracts6.V2.Integration.Gcp { get }
+            var googleChat: DatadogContracts6.V2.Integration.GoogleChat { get }
+            var jira: DatadogContracts6.V2.Integration.Jira { get }
+            var msTeams: DatadogContracts6.V2.Integration.MsTeams { get }
+            var oci: DatadogContracts6.V2.Integration.Oci { get }
+            var opsgenie: DatadogContracts6.V2.Integration.Opsgenie { get }
+            var servicenow: DatadogContracts6.V2.Integration.Servicenow { get }
+            var slack: DatadogContracts6.V2.Integration.Slack { get }
+            var statuspage: DatadogContracts6.V2.Integration.Statuspage { get }
+            var webhooks: DatadogContracts6.V2.Integration.Webhooks { get }
         }
     }
 }
 
-extension DatadogContracts6.V2.Cost.TagMetadata.Months: HTTP.Interface {}
-
-extension DatadogContracts6.V2.Cost.TagMetadata.Months.List: HTTP.Operation {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .get
-        "api/v2/cost/tag_metadata/months"
-        HTTP.Query.form(DatadogContracts6.V2.Cost.TagMetadata.Months.Request.ListQuery.self)
-    }
-}
-
-extension DatadogContracts6.V2.Cost.TagMetadata.Months {
-    public enum Request {}
-}
-
-extension DatadogContracts6.V2.Cost.TagMetadata.Months.Request {
-    @Form_Macros::Form(keys: .snake, arrays: .repeated)
-    public struct ListQuery: Hashable, Sendable, Form::Form.Coded {
-        @Named("filter[provider]")
-        public var filterProvider: String
-
-        public init(filterProvider: String) {
-            self.filterProvider = filterProvider
-        }
-    }
-}
+extension DatadogContracts6.V2.Integration: HTTP.Interface {}

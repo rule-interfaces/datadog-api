@@ -4,13 +4,13 @@ public import JSON_Macros
 
 extension Datadog {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct SplitConfigSortCompute: Hashable, Sendable, JSON.Coded {
-        public var aggregation: String
-        public var metric: String
+    public struct SecurityAgentInvestigationRuleTuningCondition: Hashable, Sendable, JSON.Coded {
+        public var field: String
+        public var value: String
 
-        public init(aggregation: String, metric: String) {
-            self.aggregation = aggregation
-            self.metric = metric
+        public init(field: String, value: String) {
+            self.field = field
+            self.value = value
         }
     }
 }

@@ -1,19 +1,25 @@
-public import Byte
 public import Datadog_Calls_1
-import Datadog_Contracts_15
+import Datadog_Contracts_10
+public import Datadog_Types_18
+public import Datadog_Types_21
 
-extension Datadog.Path.V2.ModelLabApi.Artifacts {
-    public struct Content: Sendable {
+extension Datadog.Path.V2.Security.Vulnerabilities {
+    public struct NotificationRule: Sendable {
         package let contract: DatadogContracts.API
+        package let id: String
     }
 }
 
-extension Datadog.Path.V2.ModelLabApi.Artifacts {
-    public var content: Datadog.Path.V2.ModelLabApi.Artifacts.Content { .init(contract: contract) }
+extension Datadog.Path.V2.Security.Vulnerabilities {
+    public func notificationRule(_ id: String) -> Datadog.Path.V2.Security.Vulnerabilities.NotificationRule { .init(contract: contract, id: id) }
 }
 
-extension Datadog.Path.V2.ModelLabApi.Artifacts.Content {
-    public func get(projectId: String, artifactPath: String) async throws(Datadog.Failure) -> [Byte] {
-        try await self.contract.v2.modelLabApi.artifacts.content.get(DatadogContracts15.V2.ModelLabApi.Artifacts.Content.Request.GetQuery(projectId: projectId, artifactPath: artifactPath))
+extension Datadog.Path.V2.Security.Vulnerabilities.NotificationRule {
+    public func get() async throws(Datadog.Failure) -> Datadog.NotificationRuleResponse { try await self.contract.v2.security.vulnerabilities.notificationRules.get(id: self.id) }
+
+    public func update(data: Datadog.PatchNotificationRuleParametersData? = nil) async throws(Datadog.Failure) -> Datadog.NotificationRuleResponse {
+        try await self.contract.v2.security.vulnerabilities.notificationRules.update(id: self.id, DatadogContracts10.V2.Security.Vulnerabilities.NotificationRules.Request.Update(data: data))
     }
+
+    public func delete() async throws(Datadog.Failure) { try await self.contract.v2.security.vulnerabilities.notificationRules.delete(id: self.id) }
 }

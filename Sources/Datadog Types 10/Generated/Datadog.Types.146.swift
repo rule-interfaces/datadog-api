@@ -4,13 +4,13 @@ public import JSON_Macros
 
 extension Datadog {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct CaseNotificationRuleRecipient: Hashable, Sendable, JSON.Coded {
-        public var data: Datadog.CaseNotificationRuleRecipientData?
-        public var type: String?
+    public struct CaseAggregateResponseAttributes: Hashable, Sendable, JSON.Coded {
+        public var groups: [Datadog.CaseAggregateGroup]
+        public var total: Double
 
-        public init(data: Datadog.CaseNotificationRuleRecipientData? = nil, type: String? = nil) {
-            self.data = data
-            self.type = type
+        public init(groups: [Datadog.CaseAggregateGroup], total: Double) {
+            self.groups = groups
+            self.total = total
         }
     }
 }

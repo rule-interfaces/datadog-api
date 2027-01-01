@@ -1,21 +1,27 @@
-public import Coder
 public import Datadog_Calls_1
-import Datadog_Contracts_10
-public import IETF_RFC_9562
+import Datadog_Contracts_6
+public import Datadog_Types_17
 
-extension Datadog.Path.V2.Gpu.Benchmarks {
-    public struct Sweep: Sendable {
+extension Datadog.Path.V2.Integration {
+    public struct Jira: Sendable {
         package let contract: DatadogContracts.API
-        package let sweepId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>
     }
 }
 
-extension Datadog.Path.V2.Gpu.Benchmarks {
-    public func sweep(_ sweepId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>) -> Datadog.Path.V2.Gpu.Benchmarks.Sweep { .init(contract: contract, sweepId: sweepId) }
+extension Datadog.Path.V2.Integration {
+    public var jira: Datadog.Path.V2.Integration.Jira { .init(contract: contract) }
 }
 
-extension Datadog.Path.V2.Gpu.Benchmarks.Sweep {
-    public func get() async throws(Datadog.Failure) -> Datadog.GpuBenchmarkSweepResponse { try await self.contract.v2.gpu.benchmarks.sweeps.get(sweepId: self.sweepId) }
+extension Datadog.Path.V2.Integration.Jira {
+    public struct Accounts: Sendable {
+        package let contract: DatadogContracts.API
+    }
+}
 
-    public func cancel() async throws(Datadog.Failure) -> Datadog.GpuBenchmarkSweepResponse { try await self.contract.v2.gpu.benchmarks.sweeps.cancel(sweepId: self.sweepId) }
+extension Datadog.Path.V2.Integration.Jira {
+    public var accounts: Datadog.Path.V2.Integration.Jira.Accounts { .init(contract: contract) }
+}
+
+extension Datadog.Path.V2.Integration.Jira.Accounts {
+    public func list() async throws(Datadog.Failure) -> Datadog.JiraAccountsResponse { try await self.contract.v2.integration.jira.accounts.list() }
 }

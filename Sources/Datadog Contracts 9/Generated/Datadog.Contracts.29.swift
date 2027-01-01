@@ -1,6 +1,5 @@
-import Coder_Macros
 public import Datadog_Types
-public import Datadog_Types_21
+public import Datadog_Types_16
 public import Form
 public import Form_Macros
 public import HTTP
@@ -13,41 +12,45 @@ import JSON
 
 extension DatadogContracts9.V2 {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct GlobalOrgs: GlobalOrgs.Interface, Sendable {
+    public struct ProviderModels: ProviderModels.Interface, Sendable {
         public protocol Interface {
-            func list(_ query: DatadogContracts9.V2.GlobalOrgs.Request.ListQuery) async throws(Datadog.Failure) -> Datadog.GlobalOrgsResponse
+            func list(_ query: DatadogContracts9.V2.ProviderModels.Request.ListQuery) async throws(Datadog.Failure) -> Datadog.AiGatewayDiscoveredModelListResponse
         }
     }
 }
 
-extension DatadogContracts9.V2.GlobalOrgs: HTTP.Interface {}
+extension DatadogContracts9.V2.ProviderModels: HTTP.Interface {}
 
-extension DatadogContracts9.V2.GlobalOrgs.List: HTTP.Operation {
+extension DatadogContracts9.V2.ProviderModels.List: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
-        "api/v2/global_orgs"
-        HTTP.Query.form(DatadogContracts9.V2.GlobalOrgs.Request.ListQuery.self)
+        "api/v2/provider-models"
+        HTTP.Query.form(DatadogContracts9.V2.ProviderModels.Request.ListQuery.self)
     }
 }
 
-extension DatadogContracts9.V2.GlobalOrgs {
+extension DatadogContracts9.V2.ProviderModels {
     public enum Request {}
 }
 
-extension DatadogContracts9.V2.GlobalOrgs.Request {
+extension DatadogContracts9.V2.ProviderModels.Request {
     @Form_Macros::Form(keys: .snake, arrays: .repeated)
     public struct ListQuery: Hashable, Sendable, Form::Form.Coded {
-        public var userHandle: String
-        @Named("page[limit]")
-        public var pageLimit: Int32?
-        @Named("page[cursor]")
-        public var pageCursor: String?
+        public var integrationType: String
+        public var integrationAccountId: String
+        public var projectId: String?
+        public var location: String?
+        public var bedrockRegion: String?
+        public var foundryResourceId: String?
 
-        public init(userHandle: String, pageLimit: Int32? = nil, pageCursor: String? = nil) {
-            self.userHandle = userHandle
-            self.pageLimit = pageLimit
-            self.pageCursor = pageCursor
+        public init(integrationType: String, integrationAccountId: String, projectId: String? = nil, location: String? = nil, bedrockRegion: String? = nil, foundryResourceId: String? = nil) {
+            self.integrationType = integrationType
+            self.integrationAccountId = integrationAccountId
+            self.projectId = projectId
+            self.location = location
+            self.bedrockRegion = bedrockRegion
+            self.foundryResourceId = foundryResourceId
         }
     }
 }

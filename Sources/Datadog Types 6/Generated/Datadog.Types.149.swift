@@ -4,43 +4,21 @@ public import JSON_Macros
 
 extension Datadog {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct RUMRetentionQuotaCustomConfig: Hashable, Sendable, JSON.Coded {
-        public var dailyResetTime: String
-        public var dailyResetTimezone: String
-        public var quotaReachedAction: Datadog.RUMRetentionQuotaCustomConfig.QuotaReachedAction
-        public var sessionLimit: Int64
-        public let windowType: Datadog.RUMRetentionQuotaCustomConfig.WindowType
+    public struct RUMMetricUniqueness: Hashable, Sendable, JSON.Coded {
+        public var when: Datadog.RUMMetricUniqueness.When
 
-        public init(dailyResetTime: String, dailyResetTimezone: String, quotaReachedAction: Datadog.RUMRetentionQuotaCustomConfig.QuotaReachedAction, sessionLimit: Int64) {
-            self.dailyResetTime = dailyResetTime
-            self.dailyResetTimezone = dailyResetTimezone
-            self.quotaReachedAction = quotaReachedAction
-            self.sessionLimit = sessionLimit
-            self.windowType = .daily
-        }
-
-        private init(
-            dailyResetTime: String,
-            dailyResetTimezone: String,
-            quotaReachedAction: Datadog.RUMRetentionQuotaCustomConfig.QuotaReachedAction,
-            sessionLimit: Int64,
-            windowType: Datadog.RUMRetentionQuotaCustomConfig.WindowType
-        ) {
-            self.dailyResetTime = dailyResetTime
-            self.dailyResetTimezone = dailyResetTimezone
-            self.quotaReachedAction = quotaReachedAction
-            self.sessionLimit = sessionLimit
-            self.windowType = windowType
+        public init(when: Datadog.RUMMetricUniqueness.When) {
+            self.when = when
         }
     }
 }
 
-extension Datadog.RUMRetentionQuotaCustomConfig.QuotaReachedAction {
+extension Datadog.RUMMetricUniqueness.When {
     public init(rawValue: String) {
         self =
             switch rawValue {
-            case "stop": .stop
-            case "slowdown": .slowdown
+            case "match": .match
+            case "end": .end
             default: .other(rawValue)
             }
     }
@@ -49,27 +27,17 @@ extension Datadog.RUMRetentionQuotaCustomConfig.QuotaReachedAction {
 
     public var description: String {
         switch self {
-        case .stop: "stop"
-        case .slowdown: "slowdown"
+        case .match: "match"
+        case .end: "end"
         case .other(let value): value
         }
     }
 }
 
-extension Datadog.RUMRetentionQuotaCustomConfig.WindowType {
-    public var description: String { rawValue }
-}
-
-extension Datadog.RUMRetentionQuotaCustomConfig {
-    public enum QuotaReachedAction: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case stop
-        case slowdown
+extension Datadog.RUMMetricUniqueness {
+    public enum When: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case match
+        case end
         case other(String)
-    }
-}
-
-extension Datadog.RUMRetentionQuotaCustomConfig {
-    public enum WindowType: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case daily
     }
 }

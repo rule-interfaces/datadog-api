@@ -4,11 +4,13 @@ public import JSON_Macros
 
 extension Datadog {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct SignalGroupingSignalSelection: Hashable, Sendable, JSON.Coded {
+    public struct SignalGroupingRelatedSignals: Hashable, Sendable, JSON.Coded {
         public var query: String
+        public var lookback: Int64?
 
-        public init(query: String) {
+        public init(query: String, lookback: Int64? = nil) {
             self.query = query
+            self.lookback = lookback
         }
     }
 }

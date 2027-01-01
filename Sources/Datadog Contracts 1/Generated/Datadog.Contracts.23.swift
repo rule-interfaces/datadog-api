@@ -1,88 +1,49 @@
 public import Datadog_Types
-public import Datadog_Types_20
-public import Datadog_Types_23
+public import Datadog_Types_21
+public import Form
+public import Form_Macros
 public import HTTP
+import HTTP_Router_Form
 public import HTTP_Router_Interface
 public import HTTP_Router_JSON
 import IETF_RFC_9110
 public import Interface
-public import JSON
-public import JSON_Macros
+import JSON
 
-extension DatadogContracts1.V2.Security.Findings {
+extension DatadogContracts1.V2.Annotation {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct CasesValue: CasesValue.Interface, Sendable {
+    public struct Page: Page.Interface, Sendable {
         public protocol Interface {
-            func create(_ request: DatadogContracts1.V2.Security.Findings.CasesValue.Request.Create) async throws(Datadog.Failure) -> Datadog.FindingCaseResponseArray
-            func delete(_ request: DatadogContracts1.V2.Security.Findings.CasesValue.Request.Delete) async throws(Datadog.Failure)
-            func update(caseId: String, _ request: DatadogContracts1.V2.Security.Findings.CasesValue.Request.Update) async throws(Datadog.Failure) -> Datadog.FindingCaseResponse
+            func get(pageId: String, _ query: DatadogContracts1.V2.Annotation.Page.Request.GetQuery) async throws(Datadog.Failure) -> Datadog.PageAnnotationsResponse
         }
     }
 }
 
-extension DatadogContracts1.V2.Security.Findings.CasesValue: HTTP.Interface {}
+extension DatadogContracts1.V2.Annotation.Page: HTTP.Interface {}
 
-extension DatadogContracts1.V2.Security.Findings.CasesValue.Create: HTTP.Operation {
+extension DatadogContracts1.V2.Annotation.Page.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
-        .post
-        "api/v2/security/findings/cases"
-        HTTP.Body.json(DatadogContracts1.V2.Security.Findings.CasesValue.Request.Create.self)
+        .get
+        "api/v2/annotation/page"
+        \.pageId
+        HTTP.Query.form(DatadogContracts1.V2.Annotation.Page.Request.GetQuery.self)
     }
 }
 
-extension DatadogContracts1.V2.Security.Findings.CasesValue.Delete: HTTP.Acknowledged {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .delete
-        "api/v2/security/findings/cases"
-        HTTP.Body.json(DatadogContracts1.V2.Security.Findings.CasesValue.Request.Delete.self)
-    }
-}
-
-extension DatadogContracts1.V2.Security.Findings.CasesValue.Update: HTTP.Operation {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .patch
-        "api/v2/security/findings/cases"
-        \.caseId
-        HTTP.Body.json(DatadogContracts1.V2.Security.Findings.CasesValue.Request.Update.self)
-    }
-}
-
-extension DatadogContracts1.V2.Security.Findings.CasesValue {
+extension DatadogContracts1.V2.Annotation.Page {
     public enum Request {}
 }
 
-extension DatadogContracts1.V2.Security.Findings.CasesValue.Request {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Create: Hashable, Sendable, JSON.Coded {
-        public var data: [Datadog.CreateCaseRequestData]
+extension DatadogContracts1.V2.Annotation.Page.Request {
+    @Form_Macros::Form(keys: .snake, arrays: .repeated)
+    public struct GetQuery: Hashable, Sendable, Form::Form.Coded {
+        public var startTime: Int64
+        public var endTime: Int64
 
-        public init(data: [Datadog.CreateCaseRequestData]) {
-            self.data = data
-        }
-    }
-}
-
-extension DatadogContracts1.V2.Security.Findings.CasesValue.Request {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Delete: Hashable, Sendable, JSON.Coded {
-        public var data: Datadog.DetachCaseRequestData?
-
-        public init(data: Datadog.DetachCaseRequestData? = nil) {
-            self.data = data
-        }
-    }
-}
-
-extension DatadogContracts1.V2.Security.Findings.CasesValue.Request {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Update: Hashable, Sendable, JSON.Coded {
-        public var data: Datadog.AttachCaseRequestData?
-
-        public init(data: Datadog.AttachCaseRequestData? = nil) {
-            self.data = data
+        public init(startTime: Int64, endTime: Int64) {
+            self.startTime = startTime
+            self.endTime = endTime
         }
     }
 }

@@ -1,32 +1,29 @@
 public import Coder
 public import Datadog_Calls_1
-import Datadog_Contracts_10
+import Datadog_Contracts_6
+public import Datadog_Types_12
+public import Datadog_Types_24
 public import IETF_RFC_9562
 
-extension Datadog.Path.V2.Gpu.Benchmark {
-    public struct Runs: Sendable {
+extension Datadog.Path.V2.Integration.Jira {
+    public struct IssueTemplate: Sendable {
         package let contract: DatadogContracts.API
-        package let benchmarkId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>
+        package let issueTemplateId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>
     }
 }
 
-extension Datadog.Path.V2.Gpu.Benchmark {
-    public var runs: Datadog.Path.V2.Gpu.Benchmark.Runs { .init(contract: contract, benchmarkId: benchmarkId) }
+extension Datadog.Path.V2.Integration.Jira {
+    public func issueTemplate(_ issueTemplateId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>) -> Datadog.Path.V2.Integration.Jira.IssueTemplate {
+        .init(contract: contract, issueTemplateId: issueTemplateId)
+    }
 }
 
-extension Datadog.Path.V2.Gpu.Benchmark.Runs {
-    public func list(
-        filterSweepId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil,
-        pageLimit: Int64? = nil,
-        pageOffset: Int64? = nil
-    ) async throws(Datadog.Failure) -> Datadog.GpuBenchmarkRunsResponse {
-        try await self.contract.v2.gpu.benchmarks.runs.list(
-            benchmarkId: self.benchmarkId,
-            DatadogContracts10.V2.Gpu.Benchmarks.Runs.Request.ListQuery(filterSweepId: filterSweepId, pageLimit: pageLimit, pageOffset: pageOffset)
-        )
+extension Datadog.Path.V2.Integration.Jira.IssueTemplate {
+    public func get() async throws(Datadog.Failure) -> Datadog.JiraIssueTemplateResponse { try await self.contract.v2.integration.jira.issueTemplates.get(issueTemplateId: self.issueTemplateId) }
+
+    public func update(data: Datadog.JiraIssueTemplateUpdateRequestData) async throws(Datadog.Failure) -> Datadog.JiraIssueTemplateResponse {
+        try await self.contract.v2.integration.jira.issueTemplates.update(issueTemplateId: self.issueTemplateId, DatadogContracts6.V2.Integration.Jira.IssueTemplates.Request.Update(data: data))
     }
 
-    public func create(idempotencyKey: String? = nil) async throws(Datadog.Failure) -> Datadog.GpuBenchmarkRunResponse {
-        try await self.contract.v2.gpu.benchmarks.runs.create(benchmarkId: self.benchmarkId, DatadogContracts10.V2.Gpu.Benchmarks.Runs.Request.CreateHeaders(idempotencyKey: idempotencyKey))
-    }
+    public func delete() async throws(Datadog.Failure) { try await self.contract.v2.integration.jira.issueTemplates.delete(issueTemplateId: self.issueTemplateId) }
 }

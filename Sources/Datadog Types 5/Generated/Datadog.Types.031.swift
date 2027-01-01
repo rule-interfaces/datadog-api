@@ -4,28 +4,28 @@ public import JSON_Macros
 
 extension Datadog {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct MuteFindingsResponseData: Hashable, Sendable, JSON.Coded {
-        public var id: String
-        public let type: Datadog.MuteFindingsResponseData.TypeValue
+    public struct Metadata: Hashable, Sendable, JSON.Coded {
+        public var count: Int64
+        public var token: String
+        public var total: Int64
 
-        public init(id: String) {
-            self.id = id
-            self.type = .mute
-        }
-
-        private init(id: String, type: Datadog.MuteFindingsResponseData.TypeValue) {
-            self.id = id
-            self.type = type
+        public init(count: Int64, token: String, total: Int64) {
+            self.count = count
+            self.token = token
+            self.total = total
         }
     }
 }
 
-extension Datadog.MuteFindingsResponseData.TypeValue {
-    public var description: String { rawValue }
-}
+extension Datadog {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct MetricPoint: Hashable, Sendable, JSON.Coded {
+        public var timestamp: Int64?
+        public var value: Double?
 
-extension Datadog.MuteFindingsResponseData {
-    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case mute
+        public init(timestamp: Int64? = nil, value: Double? = nil) {
+            self.timestamp = timestamp
+            self.value = value
+        }
     }
 }

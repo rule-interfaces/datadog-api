@@ -4,8 +4,8 @@ public import JSON_Macros
 
 extension Datadog {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct LogsSpanRemapper: Hashable, Sendable, JSON.Coded {
-        public let type: Datadog.LogsSpanRemapper.TypeValue
+    public struct LogsTraceRemapper: Hashable, Sendable, JSON.Coded {
+        public let type: Datadog.LogsTraceRemapper.TypeValue
         public var isEnabled: Bool?
         public var name: String?
         public var sources: [String]?
@@ -14,10 +14,10 @@ extension Datadog {
             self.isEnabled = isEnabled
             self.name = name
             self.sources = sources
-            self.type = .spanIdRemapper
+            self.type = .traceIdRemapper
         }
 
-        private init(type: Datadog.LogsSpanRemapper.TypeValue, isEnabled: Bool?, name: String?, sources: [String]?) {
+        private init(type: Datadog.LogsTraceRemapper.TypeValue, isEnabled: Bool?, name: String?, sources: [String]?) {
             self.type = type
             self.isEnabled = isEnabled
             self.name = name
@@ -26,12 +26,12 @@ extension Datadog {
     }
 }
 
-extension Datadog.LogsSpanRemapper.TypeValue {
+extension Datadog.LogsTraceRemapper.TypeValue {
     public var description: String { rawValue }
 }
 
-extension Datadog.LogsSpanRemapper {
+extension Datadog.LogsTraceRemapper {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case spanIdRemapper = "span-id-remapper"
+        case traceIdRemapper = "trace-id-remapper"
     }
 }

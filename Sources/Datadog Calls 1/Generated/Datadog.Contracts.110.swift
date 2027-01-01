@@ -1,23 +1,23 @@
-import Datadog_Contracts_5
+import Datadog_Contracts_2
 public import Datadog_Types
-public import Datadog_Types_10
-public import Datadog_Types_16
+public import Datadog_Types_15
+public import Datadog_Types_17
+public import Datadog_Types_19
 
-extension Datadog.Path.V2.Cases.CaseType {
-    public struct CustomAttributes: Sendable {
+extension Datadog.Path.V2.Catalog {
+    public struct Kind: Sendable {
         package let contract: DatadogContracts.API
-        package let caseTypeId: String
     }
 }
 
-extension Datadog.Path.V2.Cases.CaseType {
-    public var customAttributes: Datadog.Path.V2.Cases.CaseType.CustomAttributes { .init(contract: contract, caseTypeId: caseTypeId) }
+extension Datadog.Path.V2.Catalog {
+    public var kind: Datadog.Path.V2.Catalog.Kind { .init(contract: contract) }
 }
 
-extension Datadog.Path.V2.Cases.CaseType.CustomAttributes {
-    public func list() async throws(Datadog.Failure) -> Datadog.CustomAttributeConfigsResponse { try await self.contract.v2.casesValue.types.customAttributes.list(caseTypeId: self.caseTypeId) }
-
-    public func create(data: Datadog.CustomAttributeConfigCreate) async throws(Datadog.Failure) -> Datadog.CustomAttributeConfigResponse {
-        try await self.contract.v2.casesValue.types.customAttributes.create(caseTypeId: self.caseTypeId, DatadogContracts5.V2.CasesValue.Types.CustomAttributes.Request.Create(data: data))
+extension Datadog.Path.V2.Catalog.Kind {
+    public func list(pageOffset: Int64? = nil, pageLimit: Int64? = nil, filterId: String? = nil, filterName: String? = nil) async throws(Datadog.Failure) -> Datadog.ListKindCatalogResponse {
+        try await self.contract.v2.catalog.kind.list(DatadogContracts2.V2.Catalog.Kind.Request.ListQuery(pageOffset: pageOffset, pageLimit: pageLimit, filterId: filterId, filterName: filterName))
     }
+
+    public func create(_ request: Datadog.UpsertCatalogKindRequest) async throws(Datadog.Failure) -> Datadog.UpsertCatalogKindResponse { try await self.contract.v2.catalog.kind.create(request) }
 }

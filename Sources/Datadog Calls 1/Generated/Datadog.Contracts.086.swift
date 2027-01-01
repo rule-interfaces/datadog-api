@@ -1,25 +1,31 @@
-import Datadog_Contracts_4
-public import Datadog_Types
-public import Datadog_Types_1
-public import Datadog_Types_16
+public import Datadog_Contracts_1
+public import Datadog_Types_20
+public import Datadog_Types_22
 
-extension Datadog.Path.V2.Audit.Events {
-    public struct Search: Sendable {
+extension Datadog.Path.V2 {
+    public struct Cases: Sendable {
         package let contract: DatadogContracts.API
     }
 }
 
-extension Datadog.Path.V2.Audit.Events {
-    public var search: Datadog.Path.V2.Audit.Events.Search { .init(contract: contract) }
+extension Datadog.Path.V2 {
+    public var cases: Datadog.Path.V2.Cases { .init(contract: contract) }
 }
 
-extension Datadog.Path.V2.Audit.Events.Search {
-    public func callAsFunction(
-        filter: Datadog.AuditLogsQueryFilter? = nil,
-        options: Datadog.AuditLogsQueryOptions? = nil,
-        page: Datadog.AuditLogsQueryPageOptions? = nil,
-        sort: String? = nil
-    ) async throws(Datadog.Failure) -> Datadog.AuditLogsEventsResponse {
-        try await self.contract.v2.audit.events.search(DatadogContracts4.V2.Audit.Events.Search.RequestValues.CallAsFunction(filter: filter, options: options, page: page, sort: sort))
+extension Datadog.Path.V2.Cases {
+    public func list(
+        pageSize: Int64? = nil,
+        pageNumber: Int64? = nil,
+        sortField: DatadogContracts1.V2.CasesValue.Request.ListQuery.SortField? = nil,
+        filter: String? = nil,
+        sortAsc: Bool? = nil
+    ) async throws(Datadog.Failure) -> Datadog.CasesResponse {
+        try await self.contract.v2.casesValue.list(
+            DatadogContracts1.V2.CasesValue.Request.ListQuery(pageSize: pageSize, pageNumber: pageNumber, sortField: sortField, filter: filter, sortAsc: sortAsc)
+        )
+    }
+
+    public func create(data: Datadog.CaseCreate) async throws(Datadog.Failure) -> Datadog.CaseResponse {
+        try await self.contract.v2.casesValue.create(DatadogContracts1.V2.CasesValue.Request.Create(data: data))
     }
 }

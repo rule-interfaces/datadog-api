@@ -4,11 +4,13 @@ public import JSON_Macros
 
 extension Datadog {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct AgentHealthHostIssuesAttributes: Hashable, Sendable, JSON.Coded {
-        public var issues: [Datadog.AgentHealthHostIssue]
+    public struct AnonymizeUsersResponseAttributes: Hashable, Sendable, JSON.Coded {
+        public var anonymizeErrors: [Datadog.AnonymizeUserError]
+        public var anonymizedUserIds: [String]
 
-        public init(issues: [Datadog.AgentHealthHostIssue]) {
-            self.issues = issues
+        public init(anonymizeErrors: [Datadog.AnonymizeUserError], anonymizedUserIds: [String]) {
+            self.anonymizeErrors = anonymizeErrors
+            self.anonymizedUserIds = anonymizedUserIds
         }
     }
 }

@@ -4,13 +4,15 @@ public import JSON_Macros
 
 extension Datadog {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct SyntheticsGlobalVariableTOTPParameters: Hashable, Sendable, JSON.Coded {
-        public var digits: Int32?
-        public var refreshInterval: Int32?
+    public struct UsageAttributionAggregatesBody: Hashable, Sendable, JSON.Coded {
+        public var aggType: String?
+        public var field: String?
+        public var value: Double?
 
-        public init(digits: Int32? = nil, refreshInterval: Int32? = nil) {
-            self.digits = digits
-            self.refreshInterval = refreshInterval
+        public init(aggType: String? = nil, field: String? = nil, value: Double? = nil) {
+            self.aggType = aggType
+            self.field = field
+            self.value = value
         }
     }
 }

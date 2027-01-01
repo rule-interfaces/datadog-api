@@ -1,25 +1,30 @@
 public import Datadog_Calls_1
-import Datadog_Contracts_13
-public import Datadog_Types_12
+import Datadog_Contracts_10
+public import Datadog_Types_22
+public import Datadog_Types_24
 
-extension Datadog.Path.V2.LlmObs.Project.Dataset.Records {
-    public struct Delete: Sendable {
+extension Datadog.Path.V2.Security.ApplicationSecurity {
+    public struct DataScanner: Sendable {
         package let contract: DatadogContracts.API
-        package let projectId: String
-        package let datasetId: String
+        package let scannerId: String
     }
 }
 
-extension Datadog.Path.V2.LlmObs.Project.Dataset.Records {
-    public var delete: Datadog.Path.V2.LlmObs.Project.Dataset.Records.Delete { .init(contract: contract, projectId: projectId, datasetId: datasetId) }
+extension Datadog.Path.V2.Security.ApplicationSecurity {
+    public func dataScanner(_ scannerId: String) -> Datadog.Path.V2.Security.ApplicationSecurity.DataScanner { .init(contract: contract, scannerId: scannerId) }
 }
 
-extension Datadog.Path.V2.LlmObs.Project.Dataset.Records.Delete {
-    public func callAsFunction(data: Datadog.LLMObsDeleteDatasetRecordsDataRequest) async throws(Datadog.Failure) {
-        try await self.contract.v2.llmObs.v1.datasets.records.delete(
-            projectId: self.projectId,
-            datasetId: self.datasetId,
-            DatadogContracts13.V2.LlmObs.V1.Datasets.Records.Delete.RequestValues.CallAsFunction(data: data)
+extension Datadog.Path.V2.Security.ApplicationSecurity.DataScanner {
+    public func get() async throws(Datadog.Failure) -> Datadog.ApplicationSecurityDataScannerResponse {
+        try await self.contract.v2.security.applicationSecurity.dataScanners.get(scannerId: self.scannerId)
+    }
+
+    public func replace(data: Datadog.ApplicationSecurityDataScannerUpdateData) async throws(Datadog.Failure) -> Datadog.ApplicationSecurityDataScannerResponse {
+        try await self.contract.v2.security.applicationSecurity.dataScanners.replace(
+            scannerId: self.scannerId,
+            DatadogContracts10.V2.Security.ApplicationSecurity.DataScanners.Request.Replace(data: data)
         )
     }
+
+    public func delete() async throws(Datadog.Failure) { try await self.contract.v2.security.applicationSecurity.dataScanners.delete(scannerId: self.scannerId) }
 }

@@ -1,39 +1,28 @@
 public import Datadog_Calls_1
-import Datadog_Contracts_17
-public import Datadog_Types_23
+import Datadog_Contracts_11
+public import Datadog_Types_22
+public import Datadog_Types_7
 
-extension Datadog.Path.V2.PrunedTrace {
-    public struct Item: Sendable {
+extension Datadog.Path.V2.SensitiveDataScanner.Config {
+    public struct Group: Sendable {
         package let contract: DatadogContracts.API
-        package let traceId: String
+        package let groupId: String
     }
 }
 
-extension Datadog.Path.V2.PrunedTrace {
-    public func callAsFunction(_ traceId: String) -> Datadog.Path.V2.PrunedTrace.Item { .init(contract: contract, traceId: traceId) }
+extension Datadog.Path.V2.SensitiveDataScanner.Config {
+    public func group(_ groupId: String) -> Datadog.Path.V2.SensitiveDataScanner.Config.Group { .init(contract: contract, groupId: groupId) }
 }
 
-extension Datadog.Path.V2.PrunedTrace.Item {
-    public func get(
-        expandSpanId: Int64? = nil,
-        timeHint: Int32? = nil,
-        forceSource: String? = nil,
-        includePath: [String]? = nil,
-        tagInclude: [String]? = nil,
-        tagExclude: [String]? = nil,
-        onlyServiceEntrySpans: Bool? = nil
-    ) async throws(Datadog.Failure) -> Datadog.PrunedTraceResponse {
-        try await self.contract.v2.prunedTrace.get(
-            traceId: self.traceId,
-            DatadogContracts17.V2.PrunedTrace.Request.GetQuery(
-                expandSpanId: expandSpanId,
-                timeHint: timeHint,
-                forceSource: forceSource,
-                includePath: includePath,
-                tagInclude: tagInclude,
-                tagExclude: tagExclude,
-                onlyServiceEntrySpans: onlyServiceEntrySpans
-            )
-        )
+extension Datadog.Path.V2.SensitiveDataScanner.Config.Group {
+    public func update(
+        data: Datadog.SensitiveDataScannerGroupUpdate,
+        meta: Datadog.SensitiveDataScannerMetaVersionOnly
+    ) async throws(Datadog.Failure) -> Datadog.SensitiveDataScannerGroupUpdateResponse {
+        try await self.contract.v2.sensitiveDataScanner.config.groups.update(groupId: self.groupId, DatadogContracts11.V2.SensitiveDataScanner.Config.Groups.Request.Update(data: data, meta: meta))
+    }
+
+    public func delete(meta: Datadog.SensitiveDataScannerMetaVersionOnly) async throws(Datadog.Failure) -> Datadog.SensitiveDataScannerGroupDeleteResponse {
+        try await self.contract.v2.sensitiveDataScanner.config.groups.delete(groupId: self.groupId, DatadogContracts11.V2.SensitiveDataScanner.Config.Groups.Request.Delete(meta: meta))
     }
 }

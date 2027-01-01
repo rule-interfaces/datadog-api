@@ -1,25 +1,21 @@
-import Datadog_Contracts_3
 public import Datadog_Types
-public import Datadog_Types_23
-public import Datadog_Types_24
 
-extension Datadog.Path.V2.Actions {
-    public struct ExecutionPolicy: Sendable {
+extension Datadog.Path.V2 {
+    public struct Agenthealth: Sendable {
         package let contract: DatadogContracts.API
-        package let policyId: String
     }
 }
 
-extension Datadog.Path.V2.Actions {
-    public func executionPolicy(_ policyId: String) -> Datadog.Path.V2.Actions.ExecutionPolicy { .init(contract: contract, policyId: policyId) }
+extension Datadog.Path.V2 {
+    public var agenthealth: Datadog.Path.V2.Agenthealth { .init(contract: contract) }
 }
 
-extension Datadog.Path.V2.Actions.ExecutionPolicy {
-    public func get() async throws(Datadog.Failure) -> Datadog.ExecutionPolicyResponse { try await self.contract.v2.actions.executionPolicies.get(policyId: self.policyId) }
-
-    public func replace(data: Datadog.ExecutionPolicyUpdateRequestData) async throws(Datadog.Failure) -> Datadog.ExecutionPolicyResponse {
-        try await self.contract.v2.actions.executionPolicies.replace(policyId: self.policyId, DatadogContracts3.V2.Actions.ExecutionPolicies.Request.Replace(data: data))
+extension Datadog.Path.V2.Agenthealth {
+    public struct Hosts: Sendable {
+        package let contract: DatadogContracts.API
     }
+}
 
-    public func delete() async throws(Datadog.Failure) { try await self.contract.v2.actions.executionPolicies.delete(policyId: self.policyId) }
+extension Datadog.Path.V2.Agenthealth {
+    public var hosts: Datadog.Path.V2.Agenthealth.Hosts { .init(contract: contract) }
 }

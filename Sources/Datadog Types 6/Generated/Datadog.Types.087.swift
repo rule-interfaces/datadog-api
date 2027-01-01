@@ -4,13 +4,22 @@ public import JSON_Macros
 
 extension Datadog {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct SLOBulkDeleteResponseData: Hashable, Sendable, JSON.Coded {
-        public var deleted: [String]?
-        public var updated: [String]?
+    public struct OrganizationSettingsSamlIdpInitiatedLogin: Hashable, Sendable, JSON.Coded {
+        public var enabled: Bool?
 
-        public init(deleted: [String]? = nil, updated: [String]? = nil) {
-            self.deleted = deleted
-            self.updated = updated
+        public init(enabled: Bool? = nil) {
+            self.enabled = enabled
+        }
+    }
+}
+
+extension Datadog {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct OrganizationSettingsSamlStrictMode: Hashable, Sendable, JSON.Coded {
+        public var enabled: Bool?
+
+        public init(enabled: Bool? = nil) {
+            self.enabled = enabled
         }
     }
 }

@@ -1,79 +1,70 @@
-import Coder_Macros
 public import Datadog_Types
-public import Datadog_Types_15
-public import Datadog_Types_17
-public import Datadog_Types_19
-public import Form
-public import Form_Macros
+public import Datadog_Types_11
+public import Datadog_Types_23
 public import HTTP
-import HTTP_Router_Form
 public import HTTP_Router_Interface
 public import HTTP_Router_JSON
 import IETF_RFC_9110
 public import Interface
-import JSON
+public import JSON
+public import JSON_Macros
 
-extension DatadogContracts5.V2.Catalog {
+extension DatadogContracts5.V2.Incidents {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Kind: Kind.Interface, Sendable {
+    public struct Configurations: Configurations.Interface, Sendable {
         public protocol Interface {
-            func list(_ query: DatadogContracts5.V2.Catalog.Kind.Request.ListQuery) async throws(Datadog.Failure) -> Datadog.ListKindCatalogResponse
-            func create(_ request: Datadog.UpsertCatalogKindRequest) async throws(Datadog.Failure) -> Datadog.UpsertCatalogKindResponse
-            func delete(kindId: String) async throws(Datadog.Failure)
+            func create(incidentId: String, _ request: DatadogContracts5.V2.Incidents.Configurations.Request.Create) async throws(Datadog.Failure) -> Datadog.IncidentConfigurationResponse
+            func update(incidentId: String, _ request: DatadogContracts5.V2.Incidents.Configurations.Request.Update) async throws(Datadog.Failure) -> Datadog.IncidentConfigurationResponse
         }
     }
 }
 
-extension DatadogContracts5.V2.Catalog.Kind: HTTP.Interface {}
+extension DatadogContracts5.V2.Incidents.Configurations: HTTP.Interface {}
 
-extension DatadogContracts5.V2.Catalog.Kind.List: HTTP.Operation {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .get
-        "api/v2/catalog/kind"
-        HTTP.Query.form(DatadogContracts5.V2.Catalog.Kind.Request.ListQuery.self)
-    }
-}
-
-extension DatadogContracts5.V2.Catalog.Kind.Create: HTTP.Operation {
+extension DatadogContracts5.V2.Incidents.Configurations.Create: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .post
-        "api/v2/catalog/kind"
-        HTTP.Body.json(Datadog.UpsertCatalogKindRequest.self)
+        "api/v2/incidents"
+        \.incidentId
+        "configurations"
+        HTTP.Body.json(DatadogContracts5.V2.Incidents.Configurations.Request.Create.self)
     }
 }
 
-extension DatadogContracts5.V2.Catalog.Kind.Delete: HTTP.Acknowledged {
+extension DatadogContracts5.V2.Incidents.Configurations.Update: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
-        .delete
-        "api/v2/catalog/kind"
-        \.kindId
+        .patch
+        "api/v2/incidents"
+        \.incidentId
+        "configurations"
+        HTTP.Body.json(DatadogContracts5.V2.Incidents.Configurations.Request.Update.self)
     }
 }
 
-extension DatadogContracts5.V2.Catalog.Kind {
+extension DatadogContracts5.V2.Incidents.Configurations {
     public enum Request {}
 }
 
-extension DatadogContracts5.V2.Catalog.Kind.Request {
-    @Form_Macros::Form(keys: .snake, arrays: .repeated)
-    public struct ListQuery: Hashable, Sendable, Form::Form.Coded {
-        @Named("page[offset]")
-        public var pageOffset: Int64?
-        @Named("page[limit]")
-        public var pageLimit: Int64?
-        @Named("filter[id]")
-        public var filterId: String?
-        @Named("filter[name]")
-        public var filterName: String?
+extension DatadogContracts5.V2.Incidents.Configurations.Request {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct Create: Hashable, Sendable, JSON.Coded {
+        public var data: Datadog.IncidentConfigurationDataRequest
 
-        public init(pageOffset: Int64? = nil, pageLimit: Int64? = nil, filterId: String? = nil, filterName: String? = nil) {
-            self.pageOffset = pageOffset
-            self.pageLimit = pageLimit
-            self.filterId = filterId
-            self.filterName = filterName
+        public init(data: Datadog.IncidentConfigurationDataRequest) {
+            self.data = data
+        }
+    }
+}
+
+extension DatadogContracts5.V2.Incidents.Configurations.Request {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct Update: Hashable, Sendable, JSON.Coded {
+        public var data: Datadog.IncidentConfigurationPatchDataRequest
+
+        public init(data: Datadog.IncidentConfigurationPatchDataRequest) {
+            self.data = data
         }
     }
 }

@@ -4,116 +4,34 @@ public import JSON_Macros
 
 extension Datadog {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct LogsDecoderProcessor: Hashable, Sendable, JSON.Coded {
-        public var binaryToTextEncoding: Datadog.LogsDecoderProcessor.BinaryToTextEncoding
-        public var inputRepresentation: Datadog.LogsDecoderProcessor.InputRepresentation
-        public var source: String
-        public var target: String
-        public let type: Datadog.LogsDecoderProcessor.TypeValue
+    public struct LogsSpanRemapper: Hashable, Sendable, JSON.Coded {
+        public let type: Datadog.LogsSpanRemapper.TypeValue
         public var isEnabled: Bool?
         public var name: String?
+        public var sources: [String]?
 
-        public init(
-            binaryToTextEncoding: Datadog.LogsDecoderProcessor.BinaryToTextEncoding,
-            inputRepresentation: Datadog.LogsDecoderProcessor.InputRepresentation,
-            source: String,
-            target: String,
-            isEnabled: Bool? = nil,
-            name: String? = nil
-        ) {
-            self.binaryToTextEncoding = binaryToTextEncoding
-            self.inputRepresentation = inputRepresentation
-            self.source = source
-            self.target = target
+        public init(isEnabled: Bool? = nil, name: String? = nil, sources: [String]? = nil) {
             self.isEnabled = isEnabled
             self.name = name
-            self.type = .decoderProcessor
+            self.sources = sources
+            self.type = .spanIdRemapper
         }
 
-        private init(
-            binaryToTextEncoding: Datadog.LogsDecoderProcessor.BinaryToTextEncoding,
-            inputRepresentation: Datadog.LogsDecoderProcessor.InputRepresentation,
-            source: String,
-            target: String,
-            type: Datadog.LogsDecoderProcessor.TypeValue,
-            isEnabled: Bool?,
-            name: String?
-        ) {
-            self.binaryToTextEncoding = binaryToTextEncoding
-            self.inputRepresentation = inputRepresentation
-            self.source = source
-            self.target = target
+        private init(type: Datadog.LogsSpanRemapper.TypeValue, isEnabled: Bool?, name: String?, sources: [String]?) {
             self.type = type
             self.isEnabled = isEnabled
             self.name = name
+            self.sources = sources
         }
     }
 }
 
-extension Datadog.LogsDecoderProcessor.BinaryToTextEncoding {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "base64": .base64
-            case "base16": .base16
-            default: .other(rawValue)
-            }
-    }
-
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .base64: "base64"
-        case .base16: "base16"
-        case .other(let value): value
-        }
-    }
-}
-
-extension Datadog.LogsDecoderProcessor.InputRepresentation {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "utf_8": .utf8
-            case "integer": .integer
-            default: .other(rawValue)
-            }
-    }
-
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .utf8: "utf_8"
-        case .integer: "integer"
-        case .other(let value): value
-        }
-    }
-}
-
-extension Datadog.LogsDecoderProcessor.TypeValue {
+extension Datadog.LogsSpanRemapper.TypeValue {
     public var description: String { rawValue }
 }
 
-extension Datadog.LogsDecoderProcessor {
-    public enum BinaryToTextEncoding: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case base64
-        case base16
-        case other(String)
-    }
-}
-
-extension Datadog.LogsDecoderProcessor {
-    public enum InputRepresentation: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case utf8
-        case integer
-        case other(String)
-    }
-}
-
-extension Datadog.LogsDecoderProcessor {
+extension Datadog.LogsSpanRemapper {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case decoderProcessor = "decoder-processor"
+        case spanIdRemapper = "span-id-remapper"
     }
 }

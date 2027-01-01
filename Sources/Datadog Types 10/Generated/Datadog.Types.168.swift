@@ -5,24 +5,27 @@ public import JSON_Macros
 
 extension Datadog {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct DemRumStep: Hashable, Sendable, JSON.Coded {
-        public var nodes: [Datadog.DemRumNode]
-        public var type: Datadog.DemRumStep.TypeValue
+    public struct DdsqlTabularQueryResponseAttributes: Hashable, Sendable, JSON.Coded {
+        public var state: Datadog.DdsqlTabularQueryResponseAttributes.State
+        public var columns: [Datadog.DdsqlTabularQueryColumn]?
+        public var queryId: String?
+        public var warnings: [String]?
 
-        public init(nodes: [Datadog.DemRumNode], type: Datadog.DemRumStep.TypeValue) {
-            self.nodes = nodes
-            self.type = type
+        public init(state: Datadog.DdsqlTabularQueryResponseAttributes.State, columns: [Datadog.DdsqlTabularQueryColumn]? = nil, queryId: String? = nil, warnings: [String]? = nil) {
+            self.state = state
+            self.columns = columns
+            self.queryId = queryId
+            self.warnings = warnings
         }
     }
 }
 
-extension Datadog.DemRumStep.TypeValue {
+extension Datadog.DdsqlTabularQueryResponseAttributes.State {
     public init(rawValue: String) {
         self =
             switch rawValue {
-            case "start": .start
-            case "stop": .stop
-            case "step": .step
+            case "running": .running
+            case "completed": .completed
             default: .other(rawValue)
             }
     }
@@ -31,19 +34,17 @@ extension Datadog.DemRumStep.TypeValue {
 
     public var description: String {
         switch self {
-        case .start: "start"
-        case .stop: "stop"
-        case .step: "step"
+        case .running: "running"
+        case .completed: "completed"
         case .other(let value): value
         }
     }
 }
 
-extension Datadog.DemRumStep {
-    public enum TypeValue: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case start
-        case stop
-        case step
+extension Datadog.DdsqlTabularQueryResponseAttributes {
+    public enum State: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case running
+        case completed
         case other(String)
     }
 }

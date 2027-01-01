@@ -1,99 +1,55 @@
+import Coder_Macros
 public import Datadog_Types
-public import Datadog_Types_23
-public import Datadog_Types_24
+public import Form
+public import Form_Macros
 public import HTTP
+import HTTP_Router_Form
 public import HTTP_Router_Interface
 public import HTTP_Router_JSON
 import IETF_RFC_9110
 public import Interface
-public import JSON
-public import JSON_Macros
+import JSON
 
-extension DatadogContracts11.V2.IntegrationInterfaces.Snowflake {
+extension DatadogContracts11.V2.SecurityMonitoring.Datasets {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Accounts: Accounts.Interface, Sendable {
+    public struct VersionHistory: VersionHistory.Interface, Sendable {
         public protocol Interface {
-            func list() async throws(Datadog.Failure) -> Datadog.SnowflakeIntegrationAccountsResponse
-            func create(_ request: DatadogContracts11.V2.IntegrationInterfaces.Snowflake.Accounts.Request.Create) async throws(Datadog.Failure) -> Datadog.SnowflakeIntegrationAccountResponse
-            func get(accountId: String) async throws(Datadog.Failure) -> Datadog.SnowflakeIntegrationAccountResponse
-            func update(
-                accountId: String,
-                _ request: DatadogContracts11.V2.IntegrationInterfaces.Snowflake.Accounts.Request.Update
-            ) async throws(Datadog.Failure) -> Datadog.SnowflakeIntegrationAccountResponse
-            func delete(accountId: String) async throws(Datadog.Failure)
+            func get(
+                datasetId: String,
+                _ query: DatadogContracts11.V2.SecurityMonitoring.Datasets.VersionHistory.Request.GetQuery
+            ) async throws(Datadog.Failure) -> Datadog.SecurityMonitoringDatasetVersionHistoryResponse
         }
     }
 }
 
-extension DatadogContracts11.V2.IntegrationInterfaces.Snowflake.Accounts: HTTP.Interface {}
+extension DatadogContracts11.V2.SecurityMonitoring.Datasets.VersionHistory: HTTP.Interface {}
 
-extension DatadogContracts11.V2.IntegrationInterfaces.Snowflake.Accounts.List: HTTP.Operation {
+extension DatadogContracts11.V2.SecurityMonitoring.Datasets.VersionHistory.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
-        "api/v2/integration-interfaces/snowflake/accounts"
+        "api/v2/security_monitoring/datasets"
+        \.datasetId
+        "version_history"
+        HTTP.Query.form(DatadogContracts11.V2.SecurityMonitoring.Datasets.VersionHistory.Request.GetQuery.self)
     }
 }
 
-extension DatadogContracts11.V2.IntegrationInterfaces.Snowflake.Accounts.Create: HTTP.Operation {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .post
-        "api/v2/integration-interfaces/snowflake/accounts"
-        HTTP.Body.json(DatadogContracts11.V2.IntegrationInterfaces.Snowflake.Accounts.Request.Create.self)
-    }
-}
-
-extension DatadogContracts11.V2.IntegrationInterfaces.Snowflake.Accounts.Get: HTTP.Operation {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .get
-        "api/v2/integration-interfaces/snowflake/accounts"
-        \.accountId
-    }
-}
-
-extension DatadogContracts11.V2.IntegrationInterfaces.Snowflake.Accounts.Update: HTTP.Operation {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .patch
-        "api/v2/integration-interfaces/snowflake/accounts"
-        \.accountId
-        HTTP.Body.json(DatadogContracts11.V2.IntegrationInterfaces.Snowflake.Accounts.Request.Update.self)
-    }
-}
-
-extension DatadogContracts11.V2.IntegrationInterfaces.Snowflake.Accounts.Delete: HTTP.Acknowledged {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .delete
-        "api/v2/integration-interfaces/snowflake/accounts"
-        \.accountId
-    }
-}
-
-extension DatadogContracts11.V2.IntegrationInterfaces.Snowflake.Accounts {
+extension DatadogContracts11.V2.SecurityMonitoring.Datasets.VersionHistory {
     public enum Request {}
 }
 
-extension DatadogContracts11.V2.IntegrationInterfaces.Snowflake.Accounts.Request {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Create: Hashable, Sendable, JSON.Coded {
-        public var data: Datadog.SnowflakeIntegrationAccountCreateData
+extension DatadogContracts11.V2.SecurityMonitoring.Datasets.VersionHistory.Request {
+    @Form_Macros::Form(keys: .snake, arrays: .repeated)
+    public struct GetQuery: Hashable, Sendable, Form::Form.Coded {
+        @Named("page[size]")
+        public var pageSize: Int64?
+        @Named("page[number]")
+        public var pageNumber: Int64?
 
-        public init(data: Datadog.SnowflakeIntegrationAccountCreateData) {
-            self.data = data
-        }
-    }
-}
-
-extension DatadogContracts11.V2.IntegrationInterfaces.Snowflake.Accounts.Request {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Update: Hashable, Sendable, JSON.Coded {
-        public var data: Datadog.SnowflakeIntegrationAccountUpdateData
-
-        public init(data: Datadog.SnowflakeIntegrationAccountUpdateData) {
-            self.data = data
+        public init(pageSize: Int64? = nil, pageNumber: Int64? = nil) {
+            self.pageSize = pageSize
+            self.pageNumber = pageNumber
         }
     }
 }

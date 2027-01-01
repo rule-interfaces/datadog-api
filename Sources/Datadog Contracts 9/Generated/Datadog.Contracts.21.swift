@@ -1,35 +1,44 @@
-public import Coder
 public import Datadog_Types
-public import Datadog_Types_23
-import Form_IETF_RFC_4122
+public import Datadog_Types_18
 public import HTTP
-import HTTP_Router_Form
 public import HTTP_Router_Interface
 public import HTTP_Router_JSON
 import IETF_RFC_9110
-public import IETF_RFC_9562
 public import Interface
-import JSON
-import JSON_IETF_RFC_9562
+public import JSON
+public import JSON_Macros
 
-extension DatadogContracts9.V2.Folders {
+extension DatadogContracts9.V2.ProductAnalytics.Users {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Items: Items.Interface, Sendable {
+    public struct Query: Query.Interface, Sendable {
         public protocol Interface {
-            var relationships: DatadogContracts9.V2.Folders.Items.Relationships { get }
-            func list(folderId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>) async throws(Datadog.Failure) -> Datadog.FolderItemsResponse
+            func callAsFunction(_ request: DatadogContracts9.V2.ProductAnalytics.Users.Query.RequestValues.CallAsFunction) async throws(Datadog.Failure) -> Datadog.QueryResponse
         }
     }
 }
 
-extension DatadogContracts9.V2.Folders.Items: HTTP.Interface {}
+extension DatadogContracts9.V2.ProductAnalytics.Users.Query: HTTP.Interface {}
 
-extension DatadogContracts9.V2.Folders.Items.List: HTTP.Operation {
+extension DatadogContracts9.V2.ProductAnalytics.Users.Query.Run: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
-        .get
-        "api/v2/folders"
-        HTTP.Segment.form(Coder::Coder.Text<IETF.RFC.`9562`.UUID>.self)
-        "items"
+        .post
+        "api/v2/product-analytics/users/query"
+        HTTP.Body.json(DatadogContracts9.V2.ProductAnalytics.Users.Query.RequestValues.CallAsFunction.self)
+    }
+}
+
+extension DatadogContracts9.V2.ProductAnalytics.Users.Query {
+    public enum RequestValues {}
+}
+
+extension DatadogContracts9.V2.ProductAnalytics.Users.Query.RequestValues {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct CallAsFunction: Hashable, Sendable, JSON.Coded {
+        public var data: Datadog.QueryUsersRequestData?
+
+        public init(data: Datadog.QueryUsersRequestData? = nil) {
+            self.data = data
+        }
     }
 }

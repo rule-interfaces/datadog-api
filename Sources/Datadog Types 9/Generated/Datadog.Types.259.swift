@@ -4,15 +4,15 @@ public import JSON_Macros
 
 extension Datadog {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct AiGatewayModelPricingTier: Hashable, Sendable, JSON.Coded {
-        public var rates: Datadog.AiGatewayModelPricingRates
-        public var contextMinTokens: Int64?
-        public var serviceTier: String?
+    public struct AiGatewayModelAutomaticPricingModeTrigger: Hashable, Sendable, JSON.Coded {
+        public var mode: String
+        public var body: [Datadog.AiGatewayModelAutomaticPricingFieldMatch]?
+        public var headers: [Datadog.AiGatewayModelAutomaticPricingFieldMatch]?
 
-        public init(rates: Datadog.AiGatewayModelPricingRates, contextMinTokens: Int64? = nil, serviceTier: String? = nil) {
-            self.rates = rates
-            self.contextMinTokens = contextMinTokens
-            self.serviceTier = serviceTier
+        public init(mode: String, body: [Datadog.AiGatewayModelAutomaticPricingFieldMatch]? = nil, headers: [Datadog.AiGatewayModelAutomaticPricingFieldMatch]? = nil) {
+            self.mode = mode
+            self.body = body
+            self.headers = headers
         }
     }
 }

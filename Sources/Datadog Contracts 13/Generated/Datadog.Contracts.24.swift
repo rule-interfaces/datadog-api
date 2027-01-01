@@ -1,61 +1,81 @@
+import Coder_Macros
 public import Datadog_Types
-public import Datadog_Types_21
-public import Datadog_Types_23
+public import Datadog_Types_18
+public import Form
+public import Form_Macros
 public import HTTP
+import HTTP_Router_Form
 public import HTTP_Router_Interface
 public import HTTP_Router_JSON
 import IETF_RFC_9110
 public import Interface
-public import JSON
-public import JSON_Macros
+import JSON
 
-extension DatadogContracts13.V2.LlmObs.V1.AnnotationQueues {
+extension DatadogContracts13.V2.Usage {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct LabelSchema: LabelSchema.Interface, Sendable {
+    public struct MonthlyResources: MonthlyResources.Interface, Sendable {
         public protocol Interface {
-            func get(queueId: String) async throws(Datadog.Failure) -> Datadog.LLMObsAnnotationQueueLabelSchemaResponse
-            func replace(
-                queueId: String,
-                _ request: DatadogContracts13.V2.LlmObs.V1.AnnotationQueues.LabelSchema.Request.Replace
-            ) async throws(Datadog.Failure) -> Datadog.LLMObsAnnotationQueueLabelSchemaResponse
+            func list(_ query: DatadogContracts13.V2.Usage.MonthlyResources.Request.ListQuery) async throws(Datadog.Failure) -> Datadog.MonthlyResourcesResponse
         }
     }
 }
 
-extension DatadogContracts13.V2.LlmObs.V1.AnnotationQueues.LabelSchema: HTTP.Interface {}
+extension DatadogContracts13.V2.Usage.MonthlyResources: HTTP.Interface {}
 
-extension DatadogContracts13.V2.LlmObs.V1.AnnotationQueues.LabelSchema.Get: HTTP.Operation {
+extension DatadogContracts13.V2.Usage.MonthlyResources.List: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
-        "api/v2/llm-obs/v1/annotation-queues"
-        \.queueId
-        "label-schema"
+        "api/v2/usage/monthly_resources"
+        HTTP.Query.form(DatadogContracts13.V2.Usage.MonthlyResources.Request.ListQuery.self)
     }
 }
 
-extension DatadogContracts13.V2.LlmObs.V1.AnnotationQueues.LabelSchema.Replace: HTTP.Operation {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .put
-        "api/v2/llm-obs/v1/annotation-queues"
-        \.queueId
-        "label-schema"
-        HTTP.Body.json(DatadogContracts13.V2.LlmObs.V1.AnnotationQueues.LabelSchema.Request.Replace.self)
-    }
-}
-
-extension DatadogContracts13.V2.LlmObs.V1.AnnotationQueues.LabelSchema {
+extension DatadogContracts13.V2.Usage.MonthlyResources {
     public enum Request {}
 }
 
-extension DatadogContracts13.V2.LlmObs.V1.AnnotationQueues.LabelSchema.Request {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Replace: Hashable, Sendable, JSON.Coded {
-        public var data: Datadog.LLMObsAnnotationQueueLabelSchemaUpdateData
+extension DatadogContracts13.V2.Usage.MonthlyResources.Request {
+    @Form_Macros::Form(keys: .snake, arrays: .repeated)
+    public struct ListQuery: Hashable, Sendable, Form::Form.Coded {
+        @Named("filter[billing_dimension]")
+        public var filterBillingDimension: String
+        @Named("filter[month]")
+        public var filterMonth: String
+        @Named("filter[view]")
+        public var filterView: DatadogContracts13.V2.Usage.MonthlyResources.Request.ListQuery.FilterView
+        @Named("filter[include_descendants]")
+        public var filterIncludeDescendants: Bool?
+        @Named("page[limit]")
+        public var pageLimit: Int64?
+        @Named("page[next_record_id]")
+        public var pageNextRecordId: String?
 
-        public init(data: Datadog.LLMObsAnnotationQueueLabelSchemaUpdateData) {
-            self.data = data
+        public init(
+            filterBillingDimension: String,
+            filterMonth: String,
+            filterView: DatadogContracts13.V2.Usage.MonthlyResources.Request.ListQuery.FilterView,
+            filterIncludeDescendants: Bool? = nil,
+            pageLimit: Int64? = nil,
+            pageNextRecordId: String? = nil
+        ) {
+            self.filterBillingDimension = filterBillingDimension
+            self.filterMonth = filterMonth
+            self.filterView = filterView
+            self.filterIncludeDescendants = filterIncludeDescendants
+            self.pageLimit = pageLimit
+            self.pageNextRecordId = pageNextRecordId
         }
+    }
+}
+
+extension DatadogContracts13.V2.Usage.MonthlyResources.Request.ListQuery.FilterView {
+    public var description: String { rawValue }
+}
+
+extension DatadogContracts13.V2.Usage.MonthlyResources.Request.ListQuery {
+    public enum FilterView: String, Hashable, Sendable, Form::Form.Coded, CustomStringConvertible {
+        case billable
+        case all
     }
 }

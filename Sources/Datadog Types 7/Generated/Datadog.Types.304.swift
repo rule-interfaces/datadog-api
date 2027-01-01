@@ -1,69 +1,31 @@
-public import Coder
 public import Datadog_Types_1
-public import IETF_RFC_9562
 public import JSON
-import JSON_IETF_RFC_9562
 public import JSON_Macros
 
 extension Datadog {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct StatusPageDataAttributesComponentsItemsComponentsItems: Hashable, Sendable, JSON.Coded {
-        public var id: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
-        public var name: String?
-        public var position: Int64?
-        public var status: Datadog.StatusPageDataAttributesComponentsItemsComponentsItems.Status?
-        public var type: String?
+    public struct StatusPageDataRelationshipsCreatedByUserData: Hashable, Sendable, JSON.Coded {
+        public var id: String
+        public let type: Datadog.StatusPageDataRelationshipsCreatedByUserData.TypeValue
 
-        public init(
-            id: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil,
-            name: String? = nil,
-            position: Int64? = nil,
-            status: Datadog.StatusPageDataAttributesComponentsItemsComponentsItems.Status? = nil,
-            type: String? = nil
-        ) {
+        public init(id: String) {
             self.id = id
-            self.name = name
-            self.position = position
-            self.status = status
+            self.type = .users
+        }
+
+        private init(id: String, type: Datadog.StatusPageDataRelationshipsCreatedByUserData.TypeValue) {
+            self.id = id
             self.type = type
         }
     }
 }
 
-extension Datadog.StatusPageDataAttributesComponentsItemsComponentsItems.Status {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "operational": .operational
-            case "degraded": .degraded
-            case "partial_outage": .partialOutage
-            case "major_outage": .majorOutage
-            case "maintenance": .maintenance
-            default: .other(rawValue)
-            }
-    }
-
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .operational: "operational"
-        case .degraded: "degraded"
-        case .partialOutage: "partial_outage"
-        case .majorOutage: "major_outage"
-        case .maintenance: "maintenance"
-        case .other(let value): value
-        }
-    }
+extension Datadog.StatusPageDataRelationshipsCreatedByUserData.TypeValue {
+    public var description: String { rawValue }
 }
 
-extension Datadog.StatusPageDataAttributesComponentsItemsComponentsItems {
-    public enum Status: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case operational
-        case degraded
-        case partialOutage
-        case majorOutage
-        case maintenance
-        case other(String)
+extension Datadog.StatusPageDataRelationshipsCreatedByUserData {
+    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
+        case users
     }
 }

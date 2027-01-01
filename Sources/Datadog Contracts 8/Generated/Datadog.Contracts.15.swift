@@ -1,30 +1,20 @@
-public import Coder
-public import Datadog_Types
-import Form_IETF_RFC_4122
 public import HTTP
-import HTTP_Router_Form
 public import HTTP_Router_Interface
-import IETF_RFC_9110
-public import IETF_RFC_9562
 public import Interface
 
-extension DatadogContracts8.V2.Experiments.Holdouts.Runs {
+extension DatadogContracts8.V2 {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Cancel: Cancel.Interface, Sendable {
+    public struct ModelLabApi: ModelLabApi.Interface, Sendable {
         public protocol Interface {
-            func callAsFunction(holdoutId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>) async throws(Datadog.Failure)
+            var artifacts: DatadogContracts8.V2.ModelLabApi.Artifacts { get }
+            var facetKeys: DatadogContracts8.V2.ModelLabApi.FacetKeys { get }
+            var facetValues: DatadogContracts8.V2.ModelLabApi.FacetValues { get }
+            var projectFacetKeys: DatadogContracts8.V2.ModelLabApi.ProjectFacetKeys { get }
+            var projectFacetValues: DatadogContracts8.V2.ModelLabApi.ProjectFacetValues { get }
+            var projects: DatadogContracts8.V2.ModelLabApi.Projects { get }
+            var runs: DatadogContracts8.V2.ModelLabApi.Runs { get }
         }
     }
 }
 
-extension DatadogContracts8.V2.Experiments.Holdouts.Runs.Cancel: HTTP.Interface {}
-
-extension DatadogContracts8.V2.Experiments.Holdouts.Runs.Cancel.Run: HTTP.Acknowledged {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .post
-        "api/v2/experiments/holdouts"
-        HTTP.Segment.form(Coder::Coder.Text<IETF.RFC.`9562`.UUID>.self)
-        "runs/cancel"
-    }
-}
+extension DatadogContracts8.V2.ModelLabApi: HTTP.Interface {}

@@ -1,17 +1,18 @@
-import Datadog_Contracts_6
+import Datadog_Contracts_2
 public import Datadog_Types
-public import Datadog_Types_16
+public import Datadog_Types_20
 
-extension Datadog.Path.V2.Csm.Settings.Hosts {
-    public struct Facets: Sendable {
+extension Datadog.Path.V2.Dashboards.Item {
+    public struct Usage: Sendable {
         package let contract: DatadogContracts.API
+        package let dashboardId: String
     }
 }
 
-extension Datadog.Path.V2.Csm.Settings.Hosts {
-    public var facets: Datadog.Path.V2.Csm.Settings.Hosts.Facets { .init(contract: contract) }
+extension Datadog.Path.V2.Dashboards.Item {
+    public var usage: Datadog.Path.V2.Dashboards.Item.Usage { .init(contract: contract, dashboardId: dashboardId) }
 }
 
-extension Datadog.Path.V2.Csm.Settings.Hosts.Facets {
-    public func list() async throws(Datadog.Failure) -> Datadog.CsmUnifiedHostFacetsResponse { try await self.contract.v2.csm.settings.hosts.facets.list() }
+extension Datadog.Path.V2.Dashboards.Item.Usage {
+    public func get() async throws(Datadog.Failure) -> Datadog.DashboardUsageResponse { try await self.contract.v2.dashboards.usage.get(dashboardId: self.dashboardId) }
 }

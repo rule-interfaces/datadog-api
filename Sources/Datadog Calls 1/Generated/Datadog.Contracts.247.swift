@@ -1,21 +1,21 @@
-import Datadog_Contracts_7
 public import Datadog_Types
-public import Datadog_Types_19
-public import Datadog_Types_22
 
-extension Datadog.Path.V2.Dashboard.Item.Shared {
-    public struct SecureEmbed: Sendable {
+extension Datadog.Path.V2 {
+    public struct Ddsql: Sendable {
         package let contract: DatadogContracts.API
-        package let dashboardId: String
     }
 }
 
-extension Datadog.Path.V2.Dashboard.Item.Shared {
-    public var secureEmbed: Datadog.Path.V2.Dashboard.Item.Shared.SecureEmbed { .init(contract: contract, dashboardId: dashboardId) }
+extension Datadog.Path.V2 {
+    public var ddsql: Datadog.Path.V2.Ddsql { .init(contract: contract) }
 }
 
-extension Datadog.Path.V2.Dashboard.Item.Shared.SecureEmbed {
-    public func create(data: Datadog.SecureEmbedCreateRequestData) async throws(Datadog.Failure) -> Datadog.SecureEmbedCreateResponse {
-        try await self.contract.v2.dashboard.shared.secureEmbed.create(dashboardId: self.dashboardId, DatadogContracts7.V2.Dashboard.Shared.SecureEmbed.Request.Create(data: data))
+extension Datadog.Path.V2.Ddsql {
+    public struct Query: Sendable {
+        package let contract: DatadogContracts.API
     }
+}
+
+extension Datadog.Path.V2.Ddsql {
+    public var query: Datadog.Path.V2.Ddsql.Query { .init(contract: contract) }
 }

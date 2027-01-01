@@ -4,49 +4,28 @@ public import JSON_Macros
 
 extension Datadog {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct OrgConnectionCreateAttributes: Hashable, Sendable, JSON.Coded {
-        public var connectionTypes: [Datadog.OrgConnectionCreateAttributes.ConnectionTypes]
+    public struct MuteFindingsResponseData: Hashable, Sendable, JSON.Coded {
+        public var id: String
+        public let type: Datadog.MuteFindingsResponseData.TypeValue
 
-        public init(connectionTypes: [Datadog.OrgConnectionCreateAttributes.ConnectionTypes]) {
-            self.connectionTypes = connectionTypes
+        public init(id: String) {
+            self.id = id
+            self.type = .mute
+        }
+
+        private init(id: String, type: Datadog.MuteFindingsResponseData.TypeValue) {
+            self.id = id
+            self.type = type
         }
     }
 }
 
-extension Datadog.OrgConnectionCreateAttributes.ConnectionTypes {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "logs": .logs
-            case "metrics": .metrics
-            case "audit": .audit
-            case "ci_pipelines": .ciPipelines
-            case "ci_tests": .ciTests
-            default: .other(rawValue)
-            }
-    }
-
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .logs: "logs"
-        case .metrics: "metrics"
-        case .audit: "audit"
-        case .ciPipelines: "ci_pipelines"
-        case .ciTests: "ci_tests"
-        case .other(let value): value
-        }
-    }
+extension Datadog.MuteFindingsResponseData.TypeValue {
+    public var description: String { rawValue }
 }
 
-extension Datadog.OrgConnectionCreateAttributes {
-    public enum ConnectionTypes: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case logs
-        case metrics
-        case audit
-        case ciPipelines
-        case ciTests
-        case other(String)
+extension Datadog.MuteFindingsResponseData {
+    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
+        case mute
     }
 }

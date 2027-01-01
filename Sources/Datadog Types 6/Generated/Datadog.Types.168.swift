@@ -3,12 +3,14 @@ public import JSON
 public import JSON_Macros
 
 extension Datadog {
-    @Coded(keys: .snake)
-    public struct OwnershipEvidenceAttributes: Hashable, Sendable, JSON.Coded {
-        public var evidenceVersions: [JSON]?
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct OutcomesResponseIncludedRuleAttributes: Hashable, Sendable, JSON.Coded {
+        public var name: String?
+        public var scorecardName: String?
 
-        public init(evidenceVersions: [JSON]? = nil) {
-            self.evidenceVersions = evidenceVersions
+        public init(name: String? = nil, scorecardName: String? = nil) {
+            self.name = name
+            self.scorecardName = scorecardName
         }
     }
 }

@@ -4,11 +4,11 @@ public import JSON_Macros
 
 extension Datadog {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct SLOFormula: Hashable, Sendable, JSON.Coded {
-        public var formula: String
+    public struct RetentionCurveStyle: Hashable, Sendable, JSON.Coded {
+        public var palette: String?
 
-        public init(formula: String) {
-            self.formula = formula
+        public init(palette: String? = nil) {
+            self.palette = palette
         }
     }
 }

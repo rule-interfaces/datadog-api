@@ -1,22 +1,24 @@
 public import Datadog_Calls_1
-import Datadog_Contracts_12
-public import Datadog_Types_17
+import Datadog_Contracts_7
 
-extension Datadog.Path.V2.Integration.GoogleChat.OrganizationBinding {
-    public struct DelegatedUser: Sendable {
+extension Datadog.Path.V2.LlmObs.Project.Dataset {
+    public struct Export: Sendable {
         package let contract: DatadogContracts.API
-        package let organizationBindingId: String
+        package let projectId: String
+        package let datasetId: String
     }
 }
 
-extension Datadog.Path.V2.Integration.GoogleChat.OrganizationBinding {
-    public var delegatedUser: Datadog.Path.V2.Integration.GoogleChat.OrganizationBinding.DelegatedUser { .init(contract: contract, organizationBindingId: organizationBindingId) }
+extension Datadog.Path.V2.LlmObs.Project.Dataset {
+    public var export: Datadog.Path.V2.LlmObs.Project.Dataset.Export { .init(contract: contract, projectId: projectId, datasetId: datasetId) }
 }
 
-extension Datadog.Path.V2.Integration.GoogleChat.OrganizationBinding.DelegatedUser {
-    public func get() async throws(Datadog.Failure) -> Datadog.GoogleChatDelegatedUserResponse {
-        try await self.contract.v2.integration.googleChat.organizations.delegatedUser.get(organizationBindingId: self.organizationBindingId)
+extension Datadog.Path.V2.LlmObs.Project.Dataset.Export {
+    public func callAsFunction(version: Int64? = nil) async throws(Datadog.Failure) -> String {
+        try await self.contract.v2.llmObs.v1.datasets.export(
+            projectId: self.projectId,
+            datasetId: self.datasetId,
+            DatadogContracts7.V2.LlmObs.V1.Datasets.Export.RequestValues.CallAsFunctionQuery(version: version)
+        )
     }
-
-    public func delete() async throws(Datadog.Failure) { try await self.contract.v2.integration.googleChat.organizations.delegatedUser.delete(organizationBindingId: self.organizationBindingId) }
 }

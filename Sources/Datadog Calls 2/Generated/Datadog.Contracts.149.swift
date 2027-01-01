@@ -1,11 +1,11 @@
 public import Datadog_Calls_1
 
-extension Datadog.Path.V2.IntegrationInterfaces {
-    public struct NebiusCloud: Sendable {
+extension Datadog.Path.V2.LlmObs.V1 {
+    public struct Experimentation: Sendable {
         package let contract: DatadogContracts.API
     }
 }
 
-extension Datadog.Path.V2.IntegrationInterfaces {
-    public var nebiusCloud: Datadog.Path.V2.IntegrationInterfaces.NebiusCloud { .init(contract: contract) }
+extension Datadog.Path.V2.LlmObs.V1 {
+    public var experimentation: Datadog.Path.V2.LlmObs.V1.Experimentation { .init(contract: contract) }
 }

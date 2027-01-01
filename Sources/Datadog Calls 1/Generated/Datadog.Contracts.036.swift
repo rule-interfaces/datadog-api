@@ -1,22 +1,25 @@
-import Datadog_Contracts_3
+import Datadog_Contracts_1
 public import Datadog_Types
 public import Datadog_Types_16
 public import Datadog_Types_9
 
 extension Datadog.Path.V2.AgentlessScanning.Accounts {
-    public struct Azure: Sendable {
+    public struct Subscription: Sendable {
         package let contract: DatadogContracts.API
+        package let subscriptionId: String
     }
 }
 
 extension Datadog.Path.V2.AgentlessScanning.Accounts {
-    public var azure: Datadog.Path.V2.AgentlessScanning.Accounts.Azure { .init(contract: contract) }
+    public func subscription(_ subscriptionId: String) -> Datadog.Path.V2.AgentlessScanning.Accounts.Subscription { .init(contract: contract, subscriptionId: subscriptionId) }
 }
 
-extension Datadog.Path.V2.AgentlessScanning.Accounts.Azure {
-    public func list() async throws(Datadog.Failure) -> Datadog.AzureScanOptionsArray { try await self.contract.v2.agentlessScanning.accounts.azure.list() }
+extension Datadog.Path.V2.AgentlessScanning.Accounts.Subscription {
+    public func get() async throws(Datadog.Failure) -> Datadog.AzureScanOptions { try await self.contract.v2.agentlessScanning.accounts.azure.get(subscriptionId: self.subscriptionId) }
 
-    public func create(data: Datadog.AzureScanOptionsData? = nil) async throws(Datadog.Failure) -> Datadog.AzureScanOptions {
-        try await self.contract.v2.agentlessScanning.accounts.azure.create(DatadogContracts3.V2.AgentlessScanning.Accounts.Azure.Request.Create(data: data))
+    public func update(data: Datadog.AzureScanOptionsInputUpdateData? = nil) async throws(Datadog.Failure) -> Datadog.AzureScanOptions {
+        try await self.contract.v2.agentlessScanning.accounts.azure.update(subscriptionId: self.subscriptionId, DatadogContracts1.V2.AgentlessScanning.Accounts.Azure.Request.Update(data: data))
     }
+
+    public func delete() async throws(Datadog.Failure) { try await self.contract.v2.agentlessScanning.accounts.azure.delete(subscriptionId: self.subscriptionId) }
 }

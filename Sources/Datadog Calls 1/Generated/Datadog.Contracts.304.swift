@@ -1,18 +1,22 @@
-import Datadog_Contracts_7
+import Datadog_Contracts_3
 public import Datadog_Types
-public import Datadog_Types_20
+public import Datadog_Types_11
+public import Datadog_Types_16
 
-extension Datadog.Path.V2.Dora.Failures {
-    public struct Item: Sendable {
+extension Datadog.Path.V2.Events.Config {
+    public struct PipelineOrder: Sendable {
         package let contract: DatadogContracts.API
-        package let failureId: String
     }
 }
 
-extension Datadog.Path.V2.Dora.Failures {
-    public func callAsFunction(_ failureId: String) -> Datadog.Path.V2.Dora.Failures.Item { .init(contract: contract, failureId: failureId) }
+extension Datadog.Path.V2.Events.Config {
+    public var pipelineOrder: Datadog.Path.V2.Events.Config.PipelineOrder { .init(contract: contract) }
 }
 
-extension Datadog.Path.V2.Dora.Failures.Item {
-    public func get() async throws(Datadog.Failure) -> Datadog.DORAFailureFetchResponse { try await self.contract.v2.dora.failures.get(failureId: self.failureId) }
+extension Datadog.Path.V2.Events.Config.PipelineOrder {
+    public func get() async throws(Datadog.Failure) -> Datadog.EventPipelineOrderResponse { try await self.contract.v2.events.config.pipelineOrder.get() }
+
+    public func replace(data: Datadog.EventPipelineOrderUpdateData) async throws(Datadog.Failure) -> Datadog.EventPipelineOrderResponse {
+        try await self.contract.v2.events.config.pipelineOrder.replace(DatadogContracts3.V2.Events.Config.PipelineOrder.Request.Replace(data: data))
+    }
 }

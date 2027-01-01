@@ -1,51 +1,103 @@
+public import Coder
 public import Datadog_Types
-public import Datadog_Types_1
-public import Datadog_Types_16
+public import Datadog_Types_12
+public import Datadog_Types_23
+import Form_IETF_RFC_4122
 public import HTTP
+import HTTP_Router_Form
 public import HTTP_Router_Interface
 public import HTTP_Router_JSON
 import IETF_RFC_9110
+public import IETF_RFC_9562
 public import Interface
 public import JSON
+import JSON_IETF_RFC_9562
 public import JSON_Macros
 
-extension DatadogContracts5.V2.Ci.Pipelines.Events {
+extension DatadogContracts5.V2.Incidents {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Search: Search.Interface, Sendable {
+    public struct TimestampOverrides: TimestampOverrides.Interface, Sendable {
         public protocol Interface {
-            func callAsFunction(_ request: DatadogContracts5.V2.Ci.Pipelines.Events.Search.RequestValues.CallAsFunction) async throws(Datadog.Failure) -> Datadog.CIAppPipelineEventsResponse
+            func list(incidentId: String) async throws(Datadog.Failure) -> Datadog.IncidentTimestampOverridesResponse
+            func create(incidentId: String, _ request: DatadogContracts5.V2.Incidents.TimestampOverrides.Request.Create) async throws(Datadog.Failure) -> Datadog.IncidentTimestampOverrideResponse
+            func update(
+                incidentId: String,
+                id: Coder::Coder.Text<IETF.RFC.`9562`.UUID>,
+                _ request: DatadogContracts5.V2.Incidents.TimestampOverrides.Request.Update
+            ) async throws(Datadog.Failure) -> Datadog.IncidentTimestampOverrideResponse
+            func delete(incidentId: String, id: Coder::Coder.Text<IETF.RFC.`9562`.UUID>) async throws(Datadog.Failure)
         }
     }
 }
 
-extension DatadogContracts5.V2.Ci.Pipelines.Events.Search: HTTP.Interface {}
+extension DatadogContracts5.V2.Incidents.TimestampOverrides: HTTP.Interface {}
 
-extension DatadogContracts5.V2.Ci.Pipelines.Events.Search.Run: HTTP.Operation {
+extension DatadogContracts5.V2.Incidents.TimestampOverrides.List: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
-        .post
-        "api/v2/ci/pipelines/events/search"
-        HTTP.Body.json(DatadogContracts5.V2.Ci.Pipelines.Events.Search.RequestValues.CallAsFunction.self)
+        .get
+        "api/v2/incidents"
+        \.incidentId
+        "timestamp-overrides"
     }
 }
 
-extension DatadogContracts5.V2.Ci.Pipelines.Events.Search {
-    public enum RequestValues {}
+extension DatadogContracts5.V2.Incidents.TimestampOverrides.Create: HTTP.Operation {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .post
+        "api/v2/incidents"
+        \.incidentId
+        "timestamp-overrides"
+        HTTP.Body.json(DatadogContracts5.V2.Incidents.TimestampOverrides.Request.Create.self)
+    }
 }
 
-extension DatadogContracts5.V2.Ci.Pipelines.Events.Search.RequestValues {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct CallAsFunction: Hashable, Sendable, JSON.Coded {
-        public var filter: Datadog.CIAppPipelinesQueryFilter?
-        public var options: Datadog.CIAppQueryOptions?
-        public var page: Datadog.CIAppQueryPageOptions?
-        public var sort: String?
+extension DatadogContracts5.V2.Incidents.TimestampOverrides.Update: HTTP.Operation {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .patch
+        "api/v2/incidents"
+        \.incidentId
+        "timestamp-overrides"
+        HTTP.Segment.form(Coder::Coder.Text<IETF.RFC.`9562`.UUID>.self)
+        HTTP.Body.json(DatadogContracts5.V2.Incidents.TimestampOverrides.Request.Update.self)
+    }
+}
 
-        public init(filter: Datadog.CIAppPipelinesQueryFilter? = nil, options: Datadog.CIAppQueryOptions? = nil, page: Datadog.CIAppQueryPageOptions? = nil, sort: String? = nil) {
-            self.filter = filter
-            self.options = options
-            self.page = page
-            self.sort = sort
+extension DatadogContracts5.V2.Incidents.TimestampOverrides.Delete: HTTP.Acknowledged {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .delete
+        "api/v2/incidents"
+        \.incidentId
+        "timestamp-overrides"
+        HTTP.Segment.form(Coder::Coder.Text<IETF.RFC.`9562`.UUID>.self)
+    }
+}
+
+extension DatadogContracts5.V2.Incidents.TimestampOverrides {
+    public enum Request {}
+}
+
+extension DatadogContracts5.V2.Incidents.TimestampOverrides.Request {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct Create: Hashable, Sendable, JSON.Coded {
+        public var data: Datadog.IncidentTimestampOverrideDataRequest
+
+        public init(data: Datadog.IncidentTimestampOverrideDataRequest) {
+            self.data = data
+        }
+    }
+}
+
+extension DatadogContracts5.V2.Incidents.TimestampOverrides.Request {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct Update: Hashable, Sendable, JSON.Coded {
+        public var data: Datadog.IncidentTimestampOverridePatchDataRequest
+
+        public init(data: Datadog.IncidentTimestampOverridePatchDataRequest) {
+            self.data = data
         }
     }
 }

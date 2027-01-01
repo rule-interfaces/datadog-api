@@ -1,47 +1,34 @@
-import Coder_Macros
 public import Datadog_Types_1
 public import JSON
 public import JSON_Macros
 
 extension Datadog {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ServiceDefinitionV2Opsgenie: Hashable, Sendable, JSON.Coded {
-        @Named("service-url")
-        public var serviceUrl: String
-        public var region: Datadog.ServiceDefinitionV2Opsgenie.Region?
+    public struct ServiceDefinitionV2MSTeams: Hashable, Sendable, JSON.Coded {
+        public var contact: String
+        public let type: Datadog.ServiceDefinitionV2MSTeams.TypeValue
+        public var name: String?
 
-        public init(serviceUrl: String, region: Datadog.ServiceDefinitionV2Opsgenie.Region? = nil) {
-            self.serviceUrl = serviceUrl
-            self.region = region
+        public init(contact: String, name: String? = nil) {
+            self.contact = contact
+            self.name = name
+            self.type = .microsoftTeams
+        }
+
+        private init(contact: String, type: Datadog.ServiceDefinitionV2MSTeams.TypeValue, name: String?) {
+            self.contact = contact
+            self.type = type
+            self.name = name
         }
     }
 }
 
-extension Datadog.ServiceDefinitionV2Opsgenie.Region {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "US": .us
-            case "EU": .eu
-            default: .other(rawValue)
-            }
-    }
-
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .us: "US"
-        case .eu: "EU"
-        case .other(let value): value
-        }
-    }
+extension Datadog.ServiceDefinitionV2MSTeams.TypeValue {
+    public var description: String { rawValue }
 }
 
-extension Datadog.ServiceDefinitionV2Opsgenie {
-    public enum Region: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case us
-        case eu
-        case other(String)
+extension Datadog.ServiceDefinitionV2MSTeams {
+    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
+        case microsoftTeams = "microsoft-teams"
     }
 }

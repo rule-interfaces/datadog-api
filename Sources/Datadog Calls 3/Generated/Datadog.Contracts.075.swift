@@ -1,12 +1,11 @@
 public import Datadog_Calls_1
 
-extension Datadog.Path.V2.LlmObs.ProjectV2 {
-    public struct Datasets: Sendable {
+extension Datadog.Path.V2.Security {
+    public struct CodeSecurity: Sendable {
         package let contract: DatadogContracts.API
-        package let projectId: String
     }
 }
 
-extension Datadog.Path.V2.LlmObs.ProjectV2 {
-    public var datasets: Datadog.Path.V2.LlmObs.ProjectV2.Datasets { .init(contract: contract, projectId: projectId) }
+extension Datadog.Path.V2.Security {
+    public var codeSecurity: Datadog.Path.V2.Security.CodeSecurity { .init(contract: contract) }
 }

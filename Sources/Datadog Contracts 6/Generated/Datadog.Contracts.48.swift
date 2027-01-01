@@ -1,6 +1,7 @@
 public import Datadog_Types
-public import Datadog_Types_21
-public import Datadog_Types_24
+public import Datadog_Types_14
+public import Datadog_Types_15
+public import Datadog_Types_19
 public import HTTP
 public import HTTP_Router_Interface
 public import HTTP_Router_JSON
@@ -9,36 +10,75 @@ public import Interface
 public import JSON
 public import JSON_Macros
 
-extension DatadogContracts6.V2.Cost.Recommendations {
+extension DatadogContracts6.V2.Integration.Statuspage {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Aggregate: Aggregate.Interface, Sendable {
+    public struct Account: Account.Interface, Sendable {
         public protocol Interface {
-            func callAsFunction(_ request: DatadogContracts6.V2.Cost.Recommendations.Aggregate.RequestValues.CallAsFunction) async throws(Datadog.Failure) -> Datadog.RecommendationsAggregateResponse
+            func get() async throws(Datadog.Failure) -> Datadog.StatuspageAccountResponse
+            func create(_ request: DatadogContracts6.V2.Integration.Statuspage.Account.Request.Create) async throws(Datadog.Failure) -> Datadog.StatuspageAccountResponse
+            func update(_ request: DatadogContracts6.V2.Integration.Statuspage.Account.Request.Update) async throws(Datadog.Failure) -> Datadog.StatuspageAccountResponse
+            func delete() async throws(Datadog.Failure)
         }
     }
 }
 
-extension DatadogContracts6.V2.Cost.Recommendations.Aggregate: HTTP.Interface {}
+extension DatadogContracts6.V2.Integration.Statuspage.Account: HTTP.Interface {}
 
-extension DatadogContracts6.V2.Cost.Recommendations.Aggregate.Run: HTTP.Operation {
+extension DatadogContracts6.V2.Integration.Statuspage.Account.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
-        .post
-        "api/v2/cost/recommendations/aggregate"
-        HTTP.Body.json(DatadogContracts6.V2.Cost.Recommendations.Aggregate.RequestValues.CallAsFunction.self)
+        .get
+        "api/v2/integration/statuspage/account"
     }
 }
 
-extension DatadogContracts6.V2.Cost.Recommendations.Aggregate {
-    public enum RequestValues {}
+extension DatadogContracts6.V2.Integration.Statuspage.Account.Create: HTTP.Operation {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .post
+        "api/v2/integration/statuspage/account"
+        HTTP.Body.json(DatadogContracts6.V2.Integration.Statuspage.Account.Request.Create.self)
+    }
 }
 
-extension DatadogContracts6.V2.Cost.Recommendations.Aggregate.RequestValues {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct CallAsFunction: Hashable, Sendable, JSON.Coded {
-        public var data: Datadog.RecommendationsAggregateRequestData
+extension DatadogContracts6.V2.Integration.Statuspage.Account.Update: HTTP.Operation {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .patch
+        "api/v2/integration/statuspage/account"
+        HTTP.Body.json(DatadogContracts6.V2.Integration.Statuspage.Account.Request.Update.self)
+    }
+}
 
-        public init(data: Datadog.RecommendationsAggregateRequestData) {
+extension DatadogContracts6.V2.Integration.Statuspage.Account.Delete: HTTP.Acknowledged {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .delete
+        "api/v2/integration/statuspage/account"
+    }
+}
+
+extension DatadogContracts6.V2.Integration.Statuspage.Account {
+    public enum Request {}
+}
+
+extension DatadogContracts6.V2.Integration.Statuspage.Account.Request {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct Create: Hashable, Sendable, JSON.Coded {
+        public var data: Datadog.StatuspageAccountCreateData
+
+        public init(data: Datadog.StatuspageAccountCreateData) {
+            self.data = data
+        }
+    }
+}
+
+extension DatadogContracts6.V2.Integration.Statuspage.Account.Request {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct Update: Hashable, Sendable, JSON.Coded {
+        public var data: Datadog.StatuspageAccountUpdateData
+
+        public init(data: Datadog.StatuspageAccountUpdateData) {
             self.data = data
         }
     }

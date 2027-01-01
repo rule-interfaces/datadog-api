@@ -1,18 +1,99 @@
+public import Datadog_Types
+public import Datadog_Types_23
+public import Datadog_Types_24
 public import HTTP
 public import HTTP_Router_Interface
+public import HTTP_Router_JSON
+import IETF_RFC_9110
 public import Interface
+public import JSON
+public import JSON_Macros
 
-extension DatadogContracts5.V2 {
+extension DatadogContracts5.V2.IntegrationInterfaces.Databricks {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Ci: Ci.Interface, Sendable {
+    public struct Accounts: Accounts.Interface, Sendable {
         public protocol Interface {
-            var github: DatadogContracts5.V2.Ci.Github { get }
-            var pipeline: DatadogContracts5.V2.Ci.Pipeline { get }
-            var pipelines: DatadogContracts5.V2.Ci.Pipelines { get }
-            var testOptimization: DatadogContracts5.V2.Ci.TestOptimization { get }
-            var tests: DatadogContracts5.V2.Ci.Tests { get }
+            func list() async throws(Datadog.Failure) -> Datadog.DatabricksIntegrationAccountsResponse
+            func create(_ request: DatadogContracts5.V2.IntegrationInterfaces.Databricks.Accounts.Request.Create) async throws(Datadog.Failure) -> Datadog.DatabricksIntegrationAccountResponse
+            func get(accountId: String) async throws(Datadog.Failure) -> Datadog.DatabricksIntegrationAccountResponse
+            func update(
+                accountId: String,
+                _ request: DatadogContracts5.V2.IntegrationInterfaces.Databricks.Accounts.Request.Update
+            ) async throws(Datadog.Failure) -> Datadog.DatabricksIntegrationAccountResponse
+            func delete(accountId: String) async throws(Datadog.Failure)
         }
     }
 }
 
-extension DatadogContracts5.V2.Ci: HTTP.Interface {}
+extension DatadogContracts5.V2.IntegrationInterfaces.Databricks.Accounts: HTTP.Interface {}
+
+extension DatadogContracts5.V2.IntegrationInterfaces.Databricks.Accounts.List: HTTP.Operation {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .get
+        "api/v2/integration-interfaces/databricks/accounts"
+    }
+}
+
+extension DatadogContracts5.V2.IntegrationInterfaces.Databricks.Accounts.Create: HTTP.Operation {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .post
+        "api/v2/integration-interfaces/databricks/accounts"
+        HTTP.Body.json(DatadogContracts5.V2.IntegrationInterfaces.Databricks.Accounts.Request.Create.self)
+    }
+}
+
+extension DatadogContracts5.V2.IntegrationInterfaces.Databricks.Accounts.Get: HTTP.Operation {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .get
+        "api/v2/integration-interfaces/databricks/accounts"
+        \.accountId
+    }
+}
+
+extension DatadogContracts5.V2.IntegrationInterfaces.Databricks.Accounts.Update: HTTP.Operation {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .patch
+        "api/v2/integration-interfaces/databricks/accounts"
+        \.accountId
+        HTTP.Body.json(DatadogContracts5.V2.IntegrationInterfaces.Databricks.Accounts.Request.Update.self)
+    }
+}
+
+extension DatadogContracts5.V2.IntegrationInterfaces.Databricks.Accounts.Delete: HTTP.Acknowledged {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .delete
+        "api/v2/integration-interfaces/databricks/accounts"
+        \.accountId
+    }
+}
+
+extension DatadogContracts5.V2.IntegrationInterfaces.Databricks.Accounts {
+    public enum Request {}
+}
+
+extension DatadogContracts5.V2.IntegrationInterfaces.Databricks.Accounts.Request {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct Create: Hashable, Sendable, JSON.Coded {
+        public var data: Datadog.DatabricksIntegrationAccountCreateData
+
+        public init(data: Datadog.DatabricksIntegrationAccountCreateData) {
+            self.data = data
+        }
+    }
+}
+
+extension DatadogContracts5.V2.IntegrationInterfaces.Databricks.Accounts.Request {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct Update: Hashable, Sendable, JSON.Coded {
+        public var data: Datadog.DatabricksIntegrationAccountUpdateData
+
+        public init(data: Datadog.DatabricksIntegrationAccountUpdateData) {
+            self.data = data
+        }
+    }
+}

@@ -1,17 +1,17 @@
 public import Datadog_Types_1
-public import Datadog_Types_3
+public import Datadog_Types_4
 public import JSON
 public import JSON_Macros
 
 extension Datadog {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GeneratedMetricAttributesRelationship: Hashable, Sendable, JSON.Coded {
-        public var data: Datadog.GeneratedMetricAttributesRelationshipData?
-        public var links: Datadog.GeneratedMetricAttributesRelationshipLinks?
+    public struct GitHubCostsCloudCostMetricsIntegrationDataflowResponse: Hashable, Sendable, JSON.Coded {
+        public var enabled: Bool?
+        public var status: Datadog.IntegrationAccountDataflowStatus?
 
-        public init(data: Datadog.GeneratedMetricAttributesRelationshipData? = nil, links: Datadog.GeneratedMetricAttributesRelationshipLinks? = nil) {
-            self.data = data
-            self.links = links
+        public init(enabled: Bool? = nil, status: Datadog.IntegrationAccountDataflowStatus? = nil) {
+            self.enabled = enabled
+            self.status = status
         }
     }
 }

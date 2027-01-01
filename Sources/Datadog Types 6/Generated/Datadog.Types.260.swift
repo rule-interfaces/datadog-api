@@ -4,15 +4,13 @@ public import JSON_Macros
 
 extension Datadog {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct SLOCorrectionResponseAttributesModifier: Hashable, Sendable, JSON.Coded {
-        public var email: String?
-        public var handle: String?
-        public var name: String?
+    public struct RunWorkflowWidgetInput: Hashable, Sendable, JSON.Coded {
+        public var name: String
+        public var value: String
 
-        public init(email: String? = nil, handle: String? = nil, name: String? = nil) {
-            self.email = email
-            self.handle = handle
+        public init(name: String, value: String) {
             self.name = name
+            self.value = value
         }
     }
 }

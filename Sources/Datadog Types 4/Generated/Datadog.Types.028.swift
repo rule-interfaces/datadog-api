@@ -4,13 +4,13 @@ public import JSON_Macros
 
 extension Datadog {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct IncidentGoogleChatConfigurationPatchDataAttributesRequest: Hashable, Sendable, JSON.Coded {
-        public var domainId: String?
-        public var spaceNameTemplate: String?
-        public var spaceTargetAudienceId: String?
-        public var spaceTimeZone: String?
+    public struct IncidentGoogleChatConfigurationDataAttributesRequest: Hashable, Sendable, JSON.Coded {
+        public var domainId: String
+        public var spaceNameTemplate: String
+        public var spaceTargetAudienceId: String
+        public var spaceTimeZone: String
 
-        public init(domainId: String? = nil, spaceNameTemplate: String? = nil, spaceTargetAudienceId: String? = nil, spaceTimeZone: String? = nil) {
+        public init(domainId: String, spaceNameTemplate: String, spaceTargetAudienceId: String, spaceTimeZone: String) {
             self.domainId = domainId
             self.spaceNameTemplate = spaceNameTemplate
             self.spaceTargetAudienceId = spaceTargetAudienceId

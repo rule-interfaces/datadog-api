@@ -1,27 +1,25 @@
 public import Datadog_Types
-public import Datadog_Types_22
 public import HTTP
 public import HTTP_Router_Interface
-public import HTTP_Router_JSON
 import IETF_RFC_9110
 public import Interface
-import JSON
 
-extension DatadogContracts6.V2.Cost {
+extension DatadogContracts6.V2.Integration.MsTeams.Configuration {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Budgets: Budgets.Interface, Sendable {
+    public struct UserBinding: UserBinding.Interface, Sendable {
         public protocol Interface {
-            func list() async throws(Datadog.Failure) -> Datadog.BudgetArray
+            func delete(tenantId: String) async throws(Datadog.Failure)
         }
     }
 }
 
-extension DatadogContracts6.V2.Cost.Budgets: HTTP.Interface {}
+extension DatadogContracts6.V2.Integration.MsTeams.Configuration.UserBinding: HTTP.Interface {}
 
-extension DatadogContracts6.V2.Cost.Budgets.List: HTTP.Operation {
+extension DatadogContracts6.V2.Integration.MsTeams.Configuration.UserBinding.Delete: HTTP.Acknowledged {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
-        .get
-        "api/v2/cost/budgets"
+        .delete
+        "api/v2/integration/ms-teams/configuration/user-binding"
+        \.tenantId
     }
 }

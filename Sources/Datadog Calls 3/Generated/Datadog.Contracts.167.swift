@@ -1,11 +1,11 @@
 public import Datadog_Calls_1
 
-extension Datadog.Path.V2 {
-    public struct Oauth2: Sendable {
+extension Datadog.Path.V2.SecurityMonitoring {
+    public struct ContentPacks: Sendable {
         package let contract: DatadogContracts.API
     }
 }
 
-extension Datadog.Path.V2 {
-    public var oauth2: Datadog.Path.V2.Oauth2 { .init(contract: contract) }
+extension Datadog.Path.V2.SecurityMonitoring {
+    public var contentPacks: Datadog.Path.V2.SecurityMonitoring.ContentPacks { .init(contract: contract) }
 }

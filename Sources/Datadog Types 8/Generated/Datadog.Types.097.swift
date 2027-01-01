@@ -1,64 +1,22 @@
-public import Coder
 public import Datadog_Types_1
-import Form_IETF_RFC_4122
-public import IETF_RFC_9562
 public import JSON
-import JSON_IETF_RFC_9562
 public import JSON_Macros
 
 extension Datadog {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct TicketCreationRuleAction: Hashable, Sendable, JSON.Coded {
-        public var maxTicketsPerDay: Int64
-        public var projectId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>
-        public var target: Datadog.TicketCreationRuleAction.Target
-        public var assigneeId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
-        public var fields: JSON?
+    public struct StatusPagesUserAttributes: Hashable, Sendable, JSON.Coded {
+        public var email: String?
+        public var handle: String?
+        public var icon: String?
+        public var name: String?
+        public var uuid: String?
 
-        public init(
-            maxTicketsPerDay: Int64,
-            projectId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>,
-            target: Datadog.TicketCreationRuleAction.Target,
-            assigneeId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil,
-            fields: JSON? = nil
-        ) {
-            self.maxTicketsPerDay = maxTicketsPerDay
-            self.projectId = projectId
-            self.target = target
-            self.assigneeId = assigneeId
-            self.fields = fields
+        public init(email: String? = nil, handle: String? = nil, icon: String? = nil, name: String? = nil, uuid: String? = nil) {
+            self.email = email
+            self.handle = handle
+            self.icon = icon
+            self.name = name
+            self.uuid = uuid
         }
-    }
-}
-
-extension Datadog.TicketCreationRuleAction.Target {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "jira": .jira
-            case "case_management": .caseManagement
-            case "linear": .linear
-            default: .other(rawValue)
-            }
-    }
-
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .jira: "jira"
-        case .caseManagement: "case_management"
-        case .linear: "linear"
-        case .other(let value): value
-        }
-    }
-}
-
-extension Datadog.TicketCreationRuleAction {
-    public enum Target: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case jira
-        case caseManagement
-        case linear
-        case other(String)
     }
 }

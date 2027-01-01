@@ -4,25 +4,15 @@ public import JSON_Macros
 
 extension Datadog {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ProductAnalyticsJourneyComputedColumn: Hashable, Sendable, JSON.Coded {
-        public let name: Datadog.ProductAnalyticsJourneyComputedColumn.Name
+    public struct ProductAnalyticsElapsedTime: Hashable, Sendable, JSON.Coded {
+        public var avg: Int64
+        public var max: Int64
+        public var min: Int64
 
-        public init() {
-            self.name = .firstConversionTimestamps
+        public init(avg: Int64, max: Int64, min: Int64) {
+            self.avg = avg
+            self.max = max
+            self.min = min
         }
-
-        private init(name: Datadog.ProductAnalyticsJourneyComputedColumn.Name) {
-            self.name = name
-        }
-    }
-}
-
-extension Datadog.ProductAnalyticsJourneyComputedColumn.Name {
-    public var description: String { rawValue }
-}
-
-extension Datadog.ProductAnalyticsJourneyComputedColumn {
-    public enum Name: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case firstConversionTimestamps = "first_conversion_timestamps"
     }
 }

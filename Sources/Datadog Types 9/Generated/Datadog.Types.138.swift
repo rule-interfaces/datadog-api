@@ -4,11 +4,14 @@ public import JSON_Macros
 
 extension Datadog {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct WorklflowCancelInstanceResponseData: Hashable, Sendable, JSON.Coded {
+    public struct WorkflowInstanceListItem: Hashable, Sendable, JSON.Coded {
         public var id: String?
+        @Rest
+        public var additional: [String: JSON]
 
-        public init(id: String? = nil) {
+        public init(id: String? = nil, additional: [String: JSON] = [:]) {
             self.id = id
+            self.additional = additional
         }
     }
 }

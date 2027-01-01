@@ -1,19 +1,17 @@
-import Datadog_Contracts_5
+import Datadog_Contracts_1
 public import Datadog_Types
-public import Datadog_Types_10
+public import Datadog_Types_16
 
-extension Datadog.Path.V2.Cases {
-    public struct Bulk: Sendable {
+extension Datadog.Path.V2.Cases.Types {
+    public struct CustomAttributes: Sendable {
         package let contract: DatadogContracts.API
     }
 }
 
-extension Datadog.Path.V2.Cases {
-    public var bulk: Datadog.Path.V2.Cases.Bulk { .init(contract: contract) }
+extension Datadog.Path.V2.Cases.Types {
+    public var customAttributes: Datadog.Path.V2.Cases.Types.CustomAttributes { .init(contract: contract) }
 }
 
-extension Datadog.Path.V2.Cases.Bulk {
-    public func create(data: Datadog.CaseBulkUpdateRequestData) async throws(Datadog.Failure) {
-        try await self.contract.v2.casesValue.bulk.create(DatadogContracts5.V2.CasesValue.Bulk.Request.Create(data: data))
-    }
+extension Datadog.Path.V2.Cases.Types.CustomAttributes {
+    public func list() async throws(Datadog.Failure) -> Datadog.CustomAttributeConfigsResponse { try await self.contract.v2.casesValue.types.customAttributes.list() }
 }

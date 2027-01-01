@@ -4,13 +4,15 @@ public import JSON_Macros
 
 extension Datadog {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct SampleLogGenerationBulkSubscriptionItemMeta: Hashable, Sendable, JSON.Coded {
-        public var status: Int32
-        public var error: String?
+    public struct STIXIngestResponseAttributes: Hashable, Sendable, JSON.Coded {
+        public var accepted: Int64
+        public var invalid: Int64
+        public var unsupported: Int64
 
-        public init(status: Int32, error: String? = nil) {
-            self.status = status
-            self.error = error
+        public init(accepted: Int64, invalid: Int64, unsupported: Int64) {
+            self.accepted = accepted
+            self.invalid = invalid
+            self.unsupported = unsupported
         }
     }
 }

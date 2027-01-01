@@ -1,19 +1,26 @@
 public import Datadog_Calls_1
-import Datadog_Contracts_13
-public import Datadog_Types_24
+public import Datadog_Calls_2
+import Datadog_Contracts_10
+public import Datadog_Types_18
+public import Datadog_Types_21
 
-extension Datadog.Path.V2.LlmObs.V1 {
-    public struct AnnotatedInteractions: Sendable {
+extension Datadog.Path.V2.Rum.Config {
+    public struct Metric: Sendable {
         package let contract: DatadogContracts.API
+        package let metricId: String
     }
 }
 
-extension Datadog.Path.V2.LlmObs.V1 {
-    public var annotatedInteractions: Datadog.Path.V2.LlmObs.V1.AnnotatedInteractions { .init(contract: contract) }
+extension Datadog.Path.V2.Rum.Config {
+    public func metric(_ metricId: String) -> Datadog.Path.V2.Rum.Config.Metric { .init(contract: contract, metricId: metricId) }
 }
 
-extension Datadog.Path.V2.LlmObs.V1.AnnotatedInteractions {
-    public func get(contentIds: [String], offset: Int32? = nil, limit: Int32? = nil) async throws(Datadog.Failure) -> Datadog.LLMObsAnnotatedInteractionsByTraceResponse {
-        try await self.contract.v2.llmObs.v1.annotatedInteractions.get(DatadogContracts13.V2.LlmObs.V1.AnnotatedInteractions.Request.GetQuery(contentIds: contentIds, offset: offset, limit: limit))
+extension Datadog.Path.V2.Rum.Config.Metric {
+    public func get() async throws(Datadog.Failure) -> Datadog.RUMMetricResponse { try await self.contract.v2.rum.config.metrics.get(metricId: self.metricId) }
+
+    public func update(data: Datadog.RUMMetricUpdateData) async throws(Datadog.Failure) -> Datadog.RUMMetricResponse {
+        try await self.contract.v2.rum.config.metrics.update(metricId: self.metricId, DatadogContracts10.V2.Rum.Config.Metrics.Request.Update(data: data))
     }
+
+    public func delete() async throws(Datadog.Failure) { try await self.contract.v2.rum.config.metrics.delete(metricId: self.metricId) }
 }

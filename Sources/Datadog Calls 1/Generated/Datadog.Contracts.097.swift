@@ -1,21 +1,24 @@
-import Datadog_Contracts_5
+import Datadog_Contracts_1
 public import Datadog_Types
-public import Datadog_Types_13
+public import Datadog_Types_24
 
 extension Datadog.Path.V2.Cases {
-    public struct Projects: Sendable {
+    public struct Project: Sendable {
         package let contract: DatadogContracts.API
+        package let projectId: String
     }
 }
 
 extension Datadog.Path.V2.Cases {
-    public var projects: Datadog.Path.V2.Cases.Projects { .init(contract: contract) }
+    public func project(_ projectId: String) -> Datadog.Path.V2.Cases.Project { .init(contract: contract, projectId: projectId) }
 }
 
-extension Datadog.Path.V2.Cases.Projects {
-    public func list() async throws(Datadog.Failure) -> Datadog.ProjectsResponse { try await self.contract.v2.casesValue.projects.list() }
+extension Datadog.Path.V2.Cases.Project {
+    public func get() async throws(Datadog.Failure) -> Datadog.ProjectResponse { try await self.contract.v2.casesValue.projects.get(projectId: self.projectId) }
 
-    public func create(data: Datadog.ProjectCreate) async throws(Datadog.Failure) -> Datadog.ProjectResponse {
-        try await self.contract.v2.casesValue.projects.create(DatadogContracts5.V2.CasesValue.Projects.Request.Create(data: data))
+    public func update(data: Datadog.ProjectUpdate) async throws(Datadog.Failure) -> Datadog.ProjectResponse {
+        try await self.contract.v2.casesValue.projects.update(projectId: self.projectId, DatadogContracts1.V2.CasesValue.Projects.Request.Update(data: data))
     }
+
+    public func delete() async throws(Datadog.Failure) { try await self.contract.v2.casesValue.projects.delete(projectId: self.projectId) }
 }

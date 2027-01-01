@@ -1,26 +1,20 @@
-import Datadog_Contracts_7
+import Datadog_Contracts_3
 public import Datadog_Types
-public import Datadog_Types_10
-public import Datadog_Types_16
-public import HTTP
-public import HTTP_Router_Reply
+public import Datadog_Types_4
 
-extension Datadog.Path.V2.Dora {
-    public struct Deployment: Sendable {
+extension Datadog.Path.V2.ErrorTracking.Issue {
+    public struct TeamOwners: Sendable {
         package let contract: DatadogContracts.API
+        package let issueId: String
     }
 }
 
-extension Datadog.Path.V2.Dora {
-    public var deployment: Datadog.Path.V2.Dora.Deployment { .init(contract: contract) }
+extension Datadog.Path.V2.ErrorTracking.Issue {
+    public var teamOwners: Datadog.Path.V2.ErrorTracking.Issue.TeamOwners { .init(contract: contract, issueId: issueId) }
 }
 
-extension Datadog.Path.V2.Dora.Deployment {
-    public func create(data: Datadog.DORADeploymentRequestData) async throws(Datadog.Failure) -> Datadog.DORADeploymentResponse {
-        try await self.contract.v2.dora.deployment.create(DatadogContracts7.V2.Dora.Deployment.Request.Create(data: data)).body
-    }
-
-    public func createReply(data: Datadog.DORADeploymentRequestData) async throws(Datadog.Failure) -> HTTP.Reply.Message<HTTP.Reply.Nothing, Datadog.DORADeploymentResponse> {
-        try await self.contract.v2.dora.deployment.create(DatadogContracts7.V2.Dora.Deployment.Request.Create(data: data))
+extension Datadog.Path.V2.ErrorTracking.Issue.TeamOwners {
+    public func create(data: Datadog.IssueAddTeamOwnerRequestData) async throws(Datadog.Failure) -> Datadog.IssueResponse {
+        try await self.contract.v2.errorTracking.issues.teamOwners.create(issueId: self.issueId, DatadogContracts3.V2.ErrorTracking.Issues.TeamOwners.Request.Create(data: data))
     }
 }

@@ -4,15 +4,22 @@ public import JSON_Macros
 
 extension Datadog {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ValidationErrorMeta: Hashable, Sendable, JSON.Coded {
-        public var message: String
-        public var field: String?
-        public var id: String?
+    public struct BudgetWithEntriesDataAttributesEntriesItems: Hashable, Sendable, JSON.Coded {
+        public var amount: Double?
+        public var costs: Datadog.BudgetWithEntriesDataAttributesEntriesItemsCosts?
+        public var month: Int64?
+        public var tagFilters: [Datadog.BudgetWithEntriesDataAttributesEntriesItemsTagFiltersItems]?
 
-        public init(message: String, field: String? = nil, id: String? = nil) {
-            self.message = message
-            self.field = field
-            self.id = id
+        public init(
+            amount: Double? = nil,
+            costs: Datadog.BudgetWithEntriesDataAttributesEntriesItemsCosts? = nil,
+            month: Int64? = nil,
+            tagFilters: [Datadog.BudgetWithEntriesDataAttributesEntriesItemsTagFiltersItems]? = nil
+        ) {
+            self.amount = amount
+            self.costs = costs
+            self.month = month
+            self.tagFilters = tagFilters
         }
     }
 }

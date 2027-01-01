@@ -1,33 +1,20 @@
 public import Datadog_Calls_1
-import Datadog_Contracts_15
+import Datadog_Contracts_11
+public import Datadog_Types_19
 public import Datadog_Types_22
-public import Datadog_Types_23
 
-extension Datadog.Path.V2.OnCall.User {
-    public struct NotificationRule: Sendable {
+extension Datadog.Path.V2.SecurityMonitoring.SecurityAgent.OutreachPolicy {
+    public struct Rules: Sendable {
         package let contract: DatadogContracts.API
-        package let userId: String
-        package let ruleId: String
     }
 }
 
-extension Datadog.Path.V2.OnCall.User {
-    public func notificationRule(_ ruleId: String) -> Datadog.Path.V2.OnCall.User.NotificationRule { .init(contract: contract, userId: userId, ruleId: ruleId) }
+extension Datadog.Path.V2.SecurityMonitoring.SecurityAgent.OutreachPolicy {
+    public var rules: Datadog.Path.V2.SecurityMonitoring.SecurityAgent.OutreachPolicy.Rules { .init(contract: contract) }
 }
 
-extension Datadog.Path.V2.OnCall.User.NotificationRule {
-    public func get(include: String? = nil) async throws(Datadog.Failure) -> Datadog.OnCallNotificationRule {
-        try await self.contract.v2.onCall.users.notificationRules.get(userId: self.userId, ruleId: self.ruleId, DatadogContracts15.V2.OnCall.Users.NotificationRules.Request.GetQuery(include: include))
+extension Datadog.Path.V2.SecurityMonitoring.SecurityAgent.OutreachPolicy.Rules {
+    public func create(data: Datadog.SecurityAgentOutreachRulesUpdateRequestData) async throws(Datadog.Failure) -> Datadog.SecurityAgentOutreachPolicyResponse {
+        try await self.contract.v2.securityMonitoring.securityAgent.outreachPolicy.rules.create(DatadogContracts11.V2.SecurityMonitoring.SecurityAgent.OutreachPolicy.Rules.Request.Create(data: data))
     }
-
-    public func update(data: Datadog.UpdateOnCallNotificationRuleRequestData, include: String? = nil) async throws(Datadog.Failure) -> Datadog.OnCallNotificationRule {
-        try await self.contract.v2.onCall.users.notificationRules.update(
-            userId: self.userId,
-            ruleId: self.ruleId,
-            DatadogContracts15.V2.OnCall.Users.NotificationRules.Request.UpdateQuery(include: include),
-            DatadogContracts15.V2.OnCall.Users.NotificationRules.Request.Update(data: data)
-        )
-    }
-
-    public func delete() async throws(Datadog.Failure) { try await self.contract.v2.onCall.users.notificationRules.delete(userId: self.userId, ruleId: self.ruleId) }
 }

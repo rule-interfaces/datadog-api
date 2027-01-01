@@ -4,60 +4,23 @@ public import JSON_Macros
 
 extension Datadog {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct OwnershipFeedbackRequestAttributes: Hashable, Sendable, JSON.Coded {
-        public var action: Datadog.OwnershipFeedbackRequestAttributes.Action
-        public var inferenceChecksum: String
-        public var correctedOwnerHandle: String?
-        public var correctedOwnerType: String?
-        public var reason: String?
+    public struct RuleAttributesRequest: Hashable, Sendable, JSON.Coded {
+        public var description: String?
+        public var enabled: Bool?
+        public var level: Int32?
+        public var name: String?
+        public var owner: String?
+        public var scopeQuery: String?
+        public var scorecardName: String?
 
-        public init(
-            action: Datadog.OwnershipFeedbackRequestAttributes.Action,
-            inferenceChecksum: String,
-            correctedOwnerHandle: String? = nil,
-            correctedOwnerType: String? = nil,
-            reason: String? = nil
-        ) {
-            self.action = action
-            self.inferenceChecksum = inferenceChecksum
-            self.correctedOwnerHandle = correctedOwnerHandle
-            self.correctedOwnerType = correctedOwnerType
-            self.reason = reason
+        public init(description: String? = nil, enabled: Bool? = nil, level: Int32? = nil, name: String? = nil, owner: String? = nil, scopeQuery: String? = nil, scorecardName: String? = nil) {
+            self.description = description
+            self.enabled = enabled
+            self.level = level
+            self.name = name
+            self.owner = owner
+            self.scopeQuery = scopeQuery
+            self.scorecardName = scorecardName
         }
-    }
-}
-
-extension Datadog.OwnershipFeedbackRequestAttributes.Action {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "confirm": .confirm
-            case "reject": .reject
-            case "correct": .correct
-            case "persist": .persist
-            default: .other(rawValue)
-            }
-    }
-
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .confirm: "confirm"
-        case .reject: "reject"
-        case .correct: "correct"
-        case .persist: "persist"
-        case .other(let value): value
-        }
-    }
-}
-
-extension Datadog.OwnershipFeedbackRequestAttributes {
-    public enum Action: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case confirm
-        case reject
-        case correct
-        case persist
-        case other(String)
     }
 }

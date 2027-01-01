@@ -1,25 +1,22 @@
 public import Datadog_Calls_1
-import Datadog_Contracts_10
-public import Datadog_Types_21
-public import Datadog_Types_23
+import Datadog_Contracts_6
+public import Datadog_Types_15
+public import Datadog_Types_19
 
-extension Datadog.Path.V2.Incidents.Config {
-    public struct PostmortemTemplate: Sendable {
+extension Datadog.Path.V2.Integration.Statuspage {
+    public struct UrlSettings: Sendable {
         package let contract: DatadogContracts.API
-        package let templateId: String
     }
 }
 
-extension Datadog.Path.V2.Incidents.Config {
-    public func postmortemTemplate(_ templateId: String) -> Datadog.Path.V2.Incidents.Config.PostmortemTemplate { .init(contract: contract, templateId: templateId) }
+extension Datadog.Path.V2.Integration.Statuspage {
+    public var urlSettings: Datadog.Path.V2.Integration.Statuspage.UrlSettings { .init(contract: contract) }
 }
 
-extension Datadog.Path.V2.Incidents.Config.PostmortemTemplate {
-    public func get() async throws(Datadog.Failure) -> Datadog.PostmortemTemplateResponse { try await self.contract.v2.incidents.config.postmortemTemplates.get(templateId: self.templateId) }
+extension Datadog.Path.V2.Integration.Statuspage.UrlSettings {
+    public func list() async throws(Datadog.Failure) -> Datadog.StatuspageUrlSettingsResponse { try await self.contract.v2.integration.statuspage.urlSettings.list() }
 
-    public func update(data: Datadog.PostmortemTemplateDataRequest) async throws(Datadog.Failure) -> Datadog.PostmortemTemplateResponse {
-        try await self.contract.v2.incidents.config.postmortemTemplates.update(templateId: self.templateId, DatadogContracts10.V2.Incidents.Config.PostmortemTemplates.Request.Update(data: data))
+    public func create(data: Datadog.StatuspageUrlSettingCreateData) async throws(Datadog.Failure) -> Datadog.StatuspageUrlSettingResponse {
+        try await self.contract.v2.integration.statuspage.urlSettings.create(DatadogContracts6.V2.Integration.Statuspage.UrlSettings.Request.Create(data: data))
     }
-
-    public func delete() async throws(Datadog.Failure) { try await self.contract.v2.incidents.config.postmortemTemplates.delete(templateId: self.templateId) }
 }

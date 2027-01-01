@@ -1,15 +1,18 @@
+public import Coder
 public import Datadog_Types_1
+public import IETF_RFC_9562
 public import JSON
+import JSON_IETF_RFC_9562
 public import JSON_Macros
 
 extension Datadog {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct PatchDegradationTemplateRequestDataAttributesComponentsAffectedItems: Hashable, Sendable, JSON.Coded {
-        public var id: String
-        public var status: Datadog.PatchDegradationTemplateRequestDataAttributesComponentsAffectedItems.Status
+    public struct PatchDegradationRequestDataAttributesComponentsAffectedItems: Hashable, Sendable, JSON.Coded {
+        public var id: Coder::Coder.Text<IETF.RFC.`9562`.UUID>
+        public var status: Datadog.PatchDegradationRequestDataAttributesComponentsAffectedItems.Status
         public var name: String?
 
-        public init(id: String, status: Datadog.PatchDegradationTemplateRequestDataAttributesComponentsAffectedItems.Status, name: String? = nil) {
+        public init(id: Coder::Coder.Text<IETF.RFC.`9562`.UUID>, status: Datadog.PatchDegradationRequestDataAttributesComponentsAffectedItems.Status, name: String? = nil) {
             self.id = id
             self.status = status
             self.name = name
@@ -17,7 +20,7 @@ extension Datadog {
     }
 }
 
-extension Datadog.PatchDegradationTemplateRequestDataAttributesComponentsAffectedItems.Status {
+extension Datadog.PatchDegradationRequestDataAttributesComponentsAffectedItems.Status {
     public init(rawValue: String) {
         self =
             switch rawValue {
@@ -25,6 +28,7 @@ extension Datadog.PatchDegradationTemplateRequestDataAttributesComponentsAffecte
             case "degraded": .degraded
             case "partial_outage": .partialOutage
             case "major_outage": .majorOutage
+            case "maintenance": .maintenance
             default: .other(rawValue)
             }
     }
@@ -37,17 +41,19 @@ extension Datadog.PatchDegradationTemplateRequestDataAttributesComponentsAffecte
         case .degraded: "degraded"
         case .partialOutage: "partial_outage"
         case .majorOutage: "major_outage"
+        case .maintenance: "maintenance"
         case .other(let value): value
         }
     }
 }
 
-extension Datadog.PatchDegradationTemplateRequestDataAttributesComponentsAffectedItems {
+extension Datadog.PatchDegradationRequestDataAttributesComponentsAffectedItems {
     public enum Status: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
         case operational
         case degraded
         case partialOutage
         case majorOutage
+        case maintenance
         case other(String)
     }
 }

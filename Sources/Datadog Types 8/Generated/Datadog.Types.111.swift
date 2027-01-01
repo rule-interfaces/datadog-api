@@ -1,133 +1,64 @@
+public import Coder
 public import Datadog_Types_1
+public import IETF_RFC_3339
 public import JSON
+import JSON_IETF_RFC_3339
 public import JSON_Macros
 
 extension Datadog {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct TeamPermissionSettingAttributes: Hashable, Sendable, JSON.Coded {
-        public var action: Datadog.TeamPermissionSettingAttributes.Action?
-        public var editable: Bool?
-        public var options: [Datadog.TeamPermissionSettingAttributes.Options]?
-        public var title: String?
-        public var value: Datadog.TeamPermissionSettingAttributes.Value?
+    public struct TeamAttributes: Hashable, Sendable, JSON.Coded {
+        public var handle: String
+        public var name: String
+        public var avatar: String?
+        public var banner: Int64?
+        public var createdAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
+        public var description: String?
+        public var handles: [String]?
+        public var hiddenModules: [String]?
+        public var isManaged: Bool?
+        public var isOpenMembership: Bool?
+        public var linkCount: Int32?
+        public var modifiedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
+        public var provisionedBy: String?
+        public var summary: String?
+        public var userCount: Int32?
+        public var visibleModules: [String]?
 
         public init(
-            action: Datadog.TeamPermissionSettingAttributes.Action? = nil,
-            editable: Bool? = nil,
-            options: [Datadog.TeamPermissionSettingAttributes.Options]? = nil,
-            title: String? = nil,
-            value: Datadog.TeamPermissionSettingAttributes.Value? = nil
+            handle: String,
+            name: String,
+            avatar: String? = nil,
+            banner: Int64? = nil,
+            createdAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
+            description: String? = nil,
+            handles: [String]? = nil,
+            hiddenModules: [String]? = nil,
+            isManaged: Bool? = nil,
+            isOpenMembership: Bool? = nil,
+            linkCount: Int32? = nil,
+            modifiedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
+            provisionedBy: String? = nil,
+            summary: String? = nil,
+            userCount: Int32? = nil,
+            visibleModules: [String]? = nil
         ) {
-            self.action = action
-            self.editable = editable
-            self.options = options
-            self.title = title
-            self.value = value
+            self.handle = handle
+            self.name = name
+            self.avatar = avatar
+            self.banner = banner
+            self.createdAt = createdAt
+            self.description = description
+            self.handles = handles
+            self.hiddenModules = hiddenModules
+            self.isManaged = isManaged
+            self.isOpenMembership = isOpenMembership
+            self.linkCount = linkCount
+            self.modifiedAt = modifiedAt
+            self.provisionedBy = provisionedBy
+            self.summary = summary
+            self.userCount = userCount
+            self.visibleModules = visibleModules
         }
-    }
-}
-
-extension Datadog.TeamPermissionSettingAttributes.Action {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "manage_membership": .manageMembership
-            case "edit": .edit
-            default: .other(rawValue)
-            }
-    }
-
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .manageMembership: "manage_membership"
-        case .edit: "edit"
-        case .other(let value): value
-        }
-    }
-}
-
-extension Datadog.TeamPermissionSettingAttributes.Options {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "admins": .admins
-            case "members": .members
-            case "organization": .organization
-            case "user_access_manage": .userAccessManage
-            case "teams_manage": .teamsManage
-            default: .other(rawValue)
-            }
-    }
-
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .admins: "admins"
-        case .members: "members"
-        case .organization: "organization"
-        case .userAccessManage: "user_access_manage"
-        case .teamsManage: "teams_manage"
-        case .other(let value): value
-        }
-    }
-}
-
-extension Datadog.TeamPermissionSettingAttributes.Value {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "admins": .admins
-            case "members": .members
-            case "organization": .organization
-            case "user_access_manage": .userAccessManage
-            case "teams_manage": .teamsManage
-            default: .other(rawValue)
-            }
-    }
-
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .admins: "admins"
-        case .members: "members"
-        case .organization: "organization"
-        case .userAccessManage: "user_access_manage"
-        case .teamsManage: "teams_manage"
-        case .other(let value): value
-        }
-    }
-}
-
-extension Datadog.TeamPermissionSettingAttributes {
-    public enum Action: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case manageMembership
-        case edit
-        case other(String)
-    }
-}
-
-extension Datadog.TeamPermissionSettingAttributes {
-    public enum Options: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case admins
-        case members
-        case organization
-        case userAccessManage
-        case teamsManage
-        case other(String)
-    }
-}
-
-extension Datadog.TeamPermissionSettingAttributes {
-    public enum Value: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case admins
-        case members
-        case organization
-        case userAccessManage
-        case teamsManage
-        case other(String)
     }
 }

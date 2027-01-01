@@ -1,21 +1,21 @@
-import Datadog_Contracts_8
-public import Datadog_Types
+public import Coder
+public import Datadog_Contracts_3
 public import Datadog_Types_24
+public import IETF_RFC_9562
 
-extension Datadog.Path.V2.Events.Config {
-    public struct Pipelines: Sendable {
+extension Datadog.Path.V2.Experiments.Holdout {
+    public struct Results: Sendable {
         package let contract: DatadogContracts.API
+        package let holdoutId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>
     }
 }
 
-extension Datadog.Path.V2.Events.Config {
-    public var pipelines: Datadog.Path.V2.Events.Config.Pipelines { .init(contract: contract) }
+extension Datadog.Path.V2.Experiments.Holdout {
+    public var results: Datadog.Path.V2.Experiments.Holdout.Results { .init(contract: contract, holdoutId: holdoutId) }
 }
 
-extension Datadog.Path.V2.Events.Config.Pipelines {
-    public func list() async throws(Datadog.Failure) -> Datadog.EventPipelinesListResponse { try await self.contract.v2.events.config.pipelines.list() }
-
-    public func create(data: Datadog.EventPipelineCreateData) async throws(Datadog.Failure) -> Datadog.EventPipelineResponse {
-        try await self.contract.v2.events.config.pipelines.create(DatadogContracts8.V2.Events.Config.Pipelines.Request.Create(data: data))
+extension Datadog.Path.V2.Experiments.Holdout.Results {
+    public func list(phase: DatadogContracts3.V2.Experiments.Holdouts.Results.Request.ListQuery.Phase) async throws(Datadog.Failure) -> Datadog.ExperimentsHoldoutVariantResultsV2DTOArray {
+        try await self.contract.v2.experiments.holdouts.results.list(holdoutId: self.holdoutId, DatadogContracts3.V2.Experiments.Holdouts.Results.Request.ListQuery(phase: phase))
     }
 }

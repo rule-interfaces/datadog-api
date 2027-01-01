@@ -1,22 +1,23 @@
-import Datadog_Contracts_5
+import Datadog_Contracts_1
 public import Datadog_Types
-public import Datadog_Types_10
-public import Datadog_Types_16
+public import Datadog_Types_20
+public import Datadog_Types_22
 
-extension Datadog.Path.V2.Cases {
-    public struct Types: Sendable {
+extension Datadog.Path.V2.Cases.Project {
+    public struct NotificationRules: Sendable {
         package let contract: DatadogContracts.API
+        package let projectId: String
     }
 }
 
-extension Datadog.Path.V2.Cases {
-    public var types: Datadog.Path.V2.Cases.Types { .init(contract: contract) }
+extension Datadog.Path.V2.Cases.Project {
+    public var notificationRules: Datadog.Path.V2.Cases.Project.NotificationRules { .init(contract: contract, projectId: projectId) }
 }
 
-extension Datadog.Path.V2.Cases.Types {
-    public func list() async throws(Datadog.Failure) -> Datadog.CaseTypesResponse { try await self.contract.v2.casesValue.types.list() }
+extension Datadog.Path.V2.Cases.Project.NotificationRules {
+    public func list() async throws(Datadog.Failure) -> Datadog.CaseNotificationRulesResponse { try await self.contract.v2.casesValue.projects.notificationRules.list(projectId: self.projectId) }
 
-    public func create(data: Datadog.CaseTypeCreate) async throws(Datadog.Failure) -> Datadog.CaseTypeResponse {
-        try await self.contract.v2.casesValue.types.create(DatadogContracts5.V2.CasesValue.Types.Request.Create(data: data))
+    public func create(data: Datadog.CaseNotificationRuleCreate) async throws(Datadog.Failure) -> Datadog.CaseNotificationRuleResponse {
+        try await self.contract.v2.casesValue.projects.notificationRules.create(projectId: self.projectId, DatadogContracts1.V2.CasesValue.Projects.NotificationRules.Request.Create(data: data))
     }
 }

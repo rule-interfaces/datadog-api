@@ -1,19 +1,11 @@
-public import Datadog_Contracts_5
-public import Datadog_Types_9
-public import JSON
+public import Datadog_Types
 
-extension Datadog.Path.V2 {
-    public struct Cilogs: Sendable {
+extension Datadog.Path.V2.CodeCoverage {
+    public struct Commit: Sendable {
         package let contract: DatadogContracts.API
     }
 }
 
-extension Datadog.Path.V2 {
-    public var cilogs: Datadog.Path.V2.Cilogs { .init(contract: contract) }
-}
-
-extension Datadog.Path.V2.Cilogs {
-    public func create(_ headers: DatadogContracts5.V2.Cilogs.Request.CreateHeaders, _ request: [Datadog.CILogItem]) async throws(Datadog.Failure) -> JSON {
-        try await self.contract.v2.cilogs.create(headers, request)
-    }
+extension Datadog.Path.V2.CodeCoverage {
+    public var commit: Datadog.Path.V2.CodeCoverage.Commit { .init(contract: contract) }
 }

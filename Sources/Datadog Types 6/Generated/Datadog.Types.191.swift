@@ -1,47 +1,40 @@
+public import Coder
 public import Datadog_Types_1
+public import IETF_RFC_3339
 public import JSON
+import JSON_IETF_RFC_3339
 public import JSON_Macros
 
 extension Datadog {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct RolloutOptions: Hashable, Sendable, JSON.Coded {
-        public var autostart: Bool
-        public var selectionIntervalMs: Int64
-        public var strategy: Datadog.RolloutOptions.Strategy
+    public struct OrganizationAttributes: Hashable, Sendable, JSON.Coded {
+        public var createdAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
+        public var description: String?
+        public var disabled: Bool?
+        public var modifiedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
+        public var name: String?
+        public var publicId: String?
+        public var sharing: String?
+        public var url: String?
 
-        public init(autostart: Bool, selectionIntervalMs: Int64, strategy: Datadog.RolloutOptions.Strategy) {
-            self.autostart = autostart
-            self.selectionIntervalMs = selectionIntervalMs
-            self.strategy = strategy
+        public init(
+            createdAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
+            description: String? = nil,
+            disabled: Bool? = nil,
+            modifiedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
+            name: String? = nil,
+            publicId: String? = nil,
+            sharing: String? = nil,
+            url: String? = nil
+        ) {
+            self.createdAt = createdAt
+            self.description = description
+            self.disabled = disabled
+            self.modifiedAt = modifiedAt
+            self.name = name
+            self.publicId = publicId
+            self.sharing = sharing
+            self.url = url
         }
-    }
-}
-
-extension Datadog.RolloutOptions.Strategy {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "UNIFORM_INTERVALS": .uniformIntervals
-            case "NO_ROLLOUT": .noRollout
-            default: .other(rawValue)
-            }
-    }
-
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .uniformIntervals: "UNIFORM_INTERVALS"
-        case .noRollout: "NO_ROLLOUT"
-        case .other(let value): value
-        }
-    }
-}
-
-extension Datadog.RolloutOptions {
-    public enum Strategy: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case uniformIntervals
-        case noRollout
-        case other(String)
     }
 }

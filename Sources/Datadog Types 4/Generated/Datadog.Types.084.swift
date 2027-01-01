@@ -4,15 +4,13 @@ public import JSON_Macros
 
 extension Datadog {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct LogsExclusionFilter: Hashable, Sendable, JSON.Coded {
-        public var sampleRate: Double
-        public var query: String?
-        public var sampleAttribute: String?
+    public struct IPPrefixesWebhooks: Hashable, Sendable, JSON.Coded {
+        public var prefixesIpv4: [String]?
+        public var prefixesIpv6: [String]?
 
-        public init(sampleRate: Double, query: String? = nil, sampleAttribute: String? = nil) {
-            self.sampleRate = sampleRate
-            self.query = query
-            self.sampleAttribute = sampleAttribute
+        public init(prefixesIpv4: [String]? = nil, prefixesIpv6: [String]? = nil) {
+            self.prefixesIpv4 = prefixesIpv4
+            self.prefixesIpv6 = prefixesIpv6
         }
     }
 }

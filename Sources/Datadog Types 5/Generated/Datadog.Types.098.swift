@@ -1,60 +1,40 @@
+public import Coder
 public import Datadog_Types_1
+public import IETF_RFC_3339
 public import JSON
+import JSON_IETF_RFC_3339
 public import JSON_Macros
 
 extension Datadog {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct OnCallPhoneNotificationRuleSettings: Hashable, Sendable, JSON.Coded {
-        public var method: Datadog.OnCallPhoneNotificationRuleSettings.Method
-        public let type: Datadog.OnCallPhoneNotificationRuleSettings.TypeValue
+    public struct OrgAttributes: Hashable, Sendable, JSON.Coded {
+        public var createdAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>
+        public var description: String
+        public var disabled: Bool
+        public var modifiedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>
+        public var name: String
+        public var publicId: String
+        public var sharing: String
+        public var url: String
 
-        public init(method: Datadog.OnCallPhoneNotificationRuleSettings.Method) {
-            self.method = method
-            self.type = .phone
+        public init(
+            createdAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>,
+            description: String,
+            disabled: Bool,
+            modifiedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>,
+            name: String,
+            publicId: String,
+            sharing: String,
+            url: String
+        ) {
+            self.createdAt = createdAt
+            self.description = description
+            self.disabled = disabled
+            self.modifiedAt = modifiedAt
+            self.name = name
+            self.publicId = publicId
+            self.sharing = sharing
+            self.url = url
         }
-
-        private init(method: Datadog.OnCallPhoneNotificationRuleSettings.Method, type: Datadog.OnCallPhoneNotificationRuleSettings.TypeValue) {
-            self.method = method
-            self.type = type
-        }
-    }
-}
-
-extension Datadog.OnCallPhoneNotificationRuleSettings.Method {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "sms": .sms
-            case "voice": .voice
-            default: .other(rawValue)
-            }
-    }
-
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .sms: "sms"
-        case .voice: "voice"
-        case .other(let value): value
-        }
-    }
-}
-
-extension Datadog.OnCallPhoneNotificationRuleSettings.TypeValue {
-    public var description: String { rawValue }
-}
-
-extension Datadog.OnCallPhoneNotificationRuleSettings {
-    public enum Method: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case sms
-        case voice
-        case other(String)
-    }
-}
-
-extension Datadog.OnCallPhoneNotificationRuleSettings {
-    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case phone
     }
 }

@@ -1,14 +1,27 @@
+public import Datadog_Types
+public import Datadog_Types_15
 public import HTTP
 public import HTTP_Router_Interface
+public import HTTP_Router_JSON
+import IETF_RFC_9110
 public import Interface
+import JSON
 
-extension DatadogContracts6.V2.CodeCoverage {
+extension DatadogContracts6.V2.Integration.Aws.IamPermissions {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Branch: Branch.Interface, Sendable {
+    public struct ResourceCollection: ResourceCollection.Interface, Sendable {
         public protocol Interface {
-            var summary: DatadogContracts6.V2.CodeCoverage.Branch.Summary { get }
+            func get() async throws(Datadog.Failure) -> Datadog.AWSIntegrationIamPermissionsResponse
         }
     }
 }
 
-extension DatadogContracts6.V2.CodeCoverage.Branch: HTTP.Interface {}
+extension DatadogContracts6.V2.Integration.Aws.IamPermissions.ResourceCollection: HTTP.Interface {}
+
+extension DatadogContracts6.V2.Integration.Aws.IamPermissions.ResourceCollection.Get: HTTP.Operation {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .get
+        "api/v2/integration/aws/iam_permissions/resource_collection"
+    }
+}

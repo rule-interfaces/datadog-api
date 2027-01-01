@@ -4,13 +4,13 @@ public import JSON_Macros
 
 extension Datadog {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ProductAnalyticsJourneyAudienceSegmentQuery: Hashable, Sendable, JSON.Coded {
+    public struct ProductAnalyticsJourneyAudienceAccountQuery: Hashable, Sendable, JSON.Coded {
         public var name: String
-        public var segmentId: String
+        public var query: String?
 
-        public init(name: String, segmentId: String) {
+        public init(name: String, query: String? = nil) {
             self.name = name
-            self.segmentId = segmentId
+            self.query = query
         }
     }
 }

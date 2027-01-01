@@ -1,37 +1,17 @@
-public import Datadog_Types
-public import Datadog_Types_20
 public import HTTP
 public import HTTP_Router_Interface
-public import HTTP_Router_JSON
-import IETF_RFC_9110
 public import Interface
-import JSON
 
-extension DatadogContracts9.V2.Fleet {
+extension DatadogContracts9.V2.ProductAnalytics {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Schedules: Schedules.Interface, Sendable {
+    public struct Retention: Retention.Interface, Sendable {
         public protocol Interface {
-            func list() async throws(Datadog.Failure) -> Datadog.FleetSchedulesV2Response
-            func get(id: String) async throws(Datadog.Failure) -> Datadog.FleetScheduleV2Response
+            var grid: DatadogContracts9.V2.ProductAnalytics.Retention.Grid { get }
+            var list: DatadogContracts9.V2.ProductAnalytics.Retention.List { get }
+            var scalar: DatadogContracts9.V2.ProductAnalytics.Retention.Scalar { get }
+            var timeseries: DatadogContracts9.V2.ProductAnalytics.Retention.Timeseries { get }
         }
     }
 }
 
-extension DatadogContracts9.V2.Fleet.Schedules: HTTP.Interface {}
-
-extension DatadogContracts9.V2.Fleet.Schedules.List: HTTP.Operation {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .get
-        "api/v2/fleet/schedules"
-    }
-}
-
-extension DatadogContracts9.V2.Fleet.Schedules.Get: HTTP.Operation {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .get
-        "api/v2/fleet/schedules"
-        \.id
-    }
-}
+extension DatadogContracts9.V2.ProductAnalytics.Retention: HTTP.Interface {}

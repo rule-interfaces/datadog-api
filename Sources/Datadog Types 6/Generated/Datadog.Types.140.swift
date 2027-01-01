@@ -4,13 +4,61 @@ public import JSON_Macros
 
 extension Datadog {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct RUMCrossProductSamplingUpdate: Hashable, Sendable, JSON.Coded {
-        public var traceEnabled: Bool?
-        public var traceSampleRate: Double?
+    public struct RUMExclusionFilterAttributes: Hashable, Sendable, JSON.Coded {
+        public var enabled: Bool?
+        public var eventType: Datadog.RUMExclusionFilterAttributes.EventType?
+        public var name: String?
+        public var query: String?
 
-        public init(traceEnabled: Bool? = nil, traceSampleRate: Double? = nil) {
-            self.traceEnabled = traceEnabled
-            self.traceSampleRate = traceSampleRate
+        public init(enabled: Bool? = nil, eventType: Datadog.RUMExclusionFilterAttributes.EventType? = nil, name: String? = nil, query: String? = nil) {
+            self.enabled = enabled
+            self.eventType = eventType
+            self.name = name
+            self.query = query
         }
+    }
+}
+
+extension Datadog.RUMExclusionFilterAttributes.EventType {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "session": .session
+            case "view": .view
+            case "action": .action
+            case "error": .error
+            case "resource": .resource
+            case "long_task": .longTask
+            case "vital": .vital
+            default: .other(rawValue)
+            }
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .session: "session"
+        case .view: "view"
+        case .action: "action"
+        case .error: "error"
+        case .resource: "resource"
+        case .longTask: "long_task"
+        case .vital: "vital"
+        case .other(let value): value
+        }
+    }
+}
+
+extension Datadog.RUMExclusionFilterAttributes {
+    public enum EventType: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case session
+        case view
+        case action
+        case error
+        case resource
+        case longTask
+        case vital
+        case other(String)
     }
 }

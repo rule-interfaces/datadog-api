@@ -4,15 +4,11 @@ public import JSON_Macros
 
 extension Datadog {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct IncidentResponseMetaPagination: Hashable, Sendable, JSON.Coded {
-        public var nextOffset: Int64?
-        public var offset: Int64?
-        public var size: Int64?
+    public struct IncidentUserDefinedRolePolicy: Hashable, Sendable, JSON.Coded {
+        public var isSingle: Bool
 
-        public init(nextOffset: Int64? = nil, offset: Int64? = nil, size: Int64? = nil) {
-            self.nextOffset = nextOffset
-            self.offset = offset
-            self.size = size
+        public init(isSingle: Bool) {
+            self.isSingle = isSingle
         }
     }
 }

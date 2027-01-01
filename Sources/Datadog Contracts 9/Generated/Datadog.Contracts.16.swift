@@ -1,79 +1,46 @@
 public import Datadog_Types
-public import Datadog_Types_17
-public import Datadog_Types_20
 public import Datadog_Types_23
-public import Form
-public import Form_Macros
 public import HTTP
-import HTTP_Router_Form
 public import HTTP_Router_Interface
 public import HTTP_Router_JSON
 import IETF_RFC_9110
 public import Interface
-import JSON
+public import JSON
+public import JSON_Macros
 
-extension DatadogContracts9.V2.Fleet {
+extension DatadogContracts9.V2.ProductAnalytics.Retention {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Deployments: Deployments.Interface, Sendable {
+    public struct Timeseries: Timeseries.Interface, Sendable {
         public protocol Interface {
-            var configure: DatadogContracts9.V2.Fleet.Deployments.Configure { get }
-            var upgrade: DatadogContracts9.V2.Fleet.Deployments.Upgrade { get }
-            func list(_ query: DatadogContracts9.V2.Fleet.Deployments.Request.ListQuery) async throws(Datadog.Failure) -> Datadog.FleetDeploymentsV2Response
-            func get(deploymentId: String) async throws(Datadog.Failure) -> Datadog.FleetDeploymentV2DetailResponse
-            func cancel(deploymentId: String) async throws(Datadog.Failure) -> Datadog.FleetDeploymentV2CancelResponse
+            func callAsFunction(
+                _ request: DatadogContracts9.V2.ProductAnalytics.Retention.Timeseries.RequestValues.CallAsFunction
+            ) async throws(Datadog.Failure) -> Datadog.ProductAnalyticsTimeseriesResponse
         }
     }
 }
 
-extension DatadogContracts9.V2.Fleet.Deployments: HTTP.Interface {}
+extension DatadogContracts9.V2.ProductAnalytics.Retention.Timeseries: HTTP.Interface {}
 
-extension DatadogContracts9.V2.Fleet.Deployments.List: HTTP.Operation {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .get
-        "api/v2/fleet/deployments"
-        HTTP.Query.form(DatadogContracts9.V2.Fleet.Deployments.Request.ListQuery.self)
-    }
-}
-
-extension DatadogContracts9.V2.Fleet.Deployments.Get: HTTP.Operation {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .get
-        "api/v2/fleet/deployments"
-        \.deploymentId
-    }
-}
-
-extension DatadogContracts9.V2.Fleet.Deployments.Cancel: HTTP.Operation {
+extension DatadogContracts9.V2.ProductAnalytics.Retention.Timeseries.Run: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .post
-        "api/v2/fleet/deployments"
-        \.deploymentId
-        "cancel"
+        "api/v2/product-analytics/retention/timeseries"
+        HTTP.Body.json(DatadogContracts9.V2.ProductAnalytics.Retention.Timeseries.RequestValues.CallAsFunction.self)
     }
 }
 
-extension DatadogContracts9.V2.Fleet.Deployments {
-    public enum Request {}
+extension DatadogContracts9.V2.ProductAnalytics.Retention.Timeseries {
+    public enum RequestValues {}
 }
 
-extension DatadogContracts9.V2.Fleet.Deployments.Request {
-    @Form_Macros::Form(keys: .snake, arrays: .repeated)
-    public struct ListQuery: Hashable, Sendable, Form::Form.Coded {
-        public var pageSize: Int64?
-        public var pageNumber: Int64?
-        public var sort: String?
-        public var ascending: Bool?
-        public var filter: String?
+extension DatadogContracts9.V2.ProductAnalytics.Retention.Timeseries.RequestValues {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct CallAsFunction: Hashable, Sendable, JSON.Coded {
+        public var data: Datadog.ProductAnalyticsFormulaRetentionRequestData
 
-        public init(pageSize: Int64? = nil, pageNumber: Int64? = nil, sort: String? = nil, ascending: Bool? = nil, filter: String? = nil) {
-            self.pageSize = pageSize
-            self.pageNumber = pageNumber
-            self.sort = sort
-            self.ascending = ascending
-            self.filter = filter
+        public init(data: Datadog.ProductAnalyticsFormulaRetentionRequestData) {
+            self.data = data
         }
     }
 }

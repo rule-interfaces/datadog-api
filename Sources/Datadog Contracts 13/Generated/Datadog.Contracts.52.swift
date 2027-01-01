@@ -1,49 +1,74 @@
 public import Datadog_Types
+public import Datadog_Types_17
 public import Datadog_Types_21
-public import Form
-public import Form_Macros
 public import HTTP
-import HTTP_Router_Form
 public import HTTP_Router_Interface
 public import HTTP_Router_JSON
 import IETF_RFC_9110
 public import Interface
-import JSON
+public import JSON
+public import JSON_Macros
 
-extension DatadogContracts13.V2.LlmObs.V1 {
+extension DatadogContracts13.V2.Wif.Github {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct TopicDiscoveryTopics: TopicDiscoveryTopics.Interface, Sendable {
+    public struct IntakeMapping: IntakeMapping.Interface, Sendable {
         public protocol Interface {
-            var withClusterPoints: DatadogContracts13.V2.LlmObs.V1.TopicDiscoveryTopics.WithClusterPoints { get }
-            func list(_ query: DatadogContracts13.V2.LlmObs.V1.TopicDiscoveryTopics.Request.ListQuery) async throws(Datadog.Failure) -> Datadog.LLMObsPatternsTopicsResponse
+            func list() async throws(Datadog.Failure) -> Datadog.GitHubCloudAuthIntakeMappingsResponse
+            func create(_ request: DatadogContracts13.V2.Wif.Github.IntakeMapping.Request.Create) async throws(Datadog.Failure) -> Datadog.GitHubCloudAuthIntakeMappingResponse
+            func get(intakeMappingId: String) async throws(Datadog.Failure) -> Datadog.GitHubCloudAuthIntakeMappingResponse
+            func delete(intakeMappingId: String) async throws(Datadog.Failure)
         }
     }
 }
 
-extension DatadogContracts13.V2.LlmObs.V1.TopicDiscoveryTopics: HTTP.Interface {}
+extension DatadogContracts13.V2.Wif.Github.IntakeMapping: HTTP.Interface {}
 
-extension DatadogContracts13.V2.LlmObs.V1.TopicDiscoveryTopics.List: HTTP.Operation {
+extension DatadogContracts13.V2.Wif.Github.IntakeMapping.List: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
-        "api/v2/llm-obs/v1/topic-discovery-topics"
-        HTTP.Query.form(DatadogContracts13.V2.LlmObs.V1.TopicDiscoveryTopics.Request.ListQuery.self)
+        "api/v2/wif/github/intake_mapping"
     }
 }
 
-extension DatadogContracts13.V2.LlmObs.V1.TopicDiscoveryTopics {
+extension DatadogContracts13.V2.Wif.Github.IntakeMapping.Create: HTTP.Operation {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .post
+        "api/v2/wif/github/intake_mapping"
+        HTTP.Body.json(DatadogContracts13.V2.Wif.Github.IntakeMapping.Request.Create.self)
+    }
+}
+
+extension DatadogContracts13.V2.Wif.Github.IntakeMapping.Get: HTTP.Operation {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .get
+        "api/v2/wif/github/intake_mapping"
+        \.intakeMappingId
+    }
+}
+
+extension DatadogContracts13.V2.Wif.Github.IntakeMapping.Delete: HTTP.Acknowledged {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .delete
+        "api/v2/wif/github/intake_mapping"
+        \.intakeMappingId
+    }
+}
+
+extension DatadogContracts13.V2.Wif.Github.IntakeMapping {
     public enum Request {}
 }
 
-extension DatadogContracts13.V2.LlmObs.V1.TopicDiscoveryTopics.Request {
-    @Form_Macros::Form(keys: .snake, arrays: .repeated)
-    public struct ListQuery: Hashable, Sendable, Form::Form.Coded {
-        public var configId: String
-        public var runId: String?
+extension DatadogContracts13.V2.Wif.Github.IntakeMapping.Request {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct Create: Hashable, Sendable, JSON.Coded {
+        public var data: Datadog.GitHubCloudAuthIntakeMappingCreateData
 
-        public init(configId: String, runId: String? = nil) {
-            self.configId = configId
-            self.runId = runId
+        public init(data: Datadog.GitHubCloudAuthIntakeMappingCreateData) {
+            self.data = data
         }
     }
 }

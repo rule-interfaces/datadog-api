@@ -1,25 +1,18 @@
 public import Datadog_Calls_1
-public import Datadog_Contracts_15
+import Datadog_Contracts_10
 public import Datadog_Types_21
 
-extension Datadog.Path.V2.ModelLabApi {
-    public struct FacetValues: Sendable {
+extension Datadog.Path.V2.Security {
+    public struct Resource: Sendable {
         package let contract: DatadogContracts.API
+        package let resourceId: String
     }
 }
 
-extension Datadog.Path.V2.ModelLabApi {
-    public var facetValues: Datadog.Path.V2.ModelLabApi.FacetValues { .init(contract: contract) }
+extension Datadog.Path.V2.Security {
+    public func resource(_ resourceId: String) -> Datadog.Path.V2.Security.Resource { .init(contract: contract, resourceId: resourceId) }
 }
 
-extension Datadog.Path.V2.ModelLabApi.FacetValues {
-    public func list(
-        filterProjectId: Int64,
-        facetType: DatadogContracts15.V2.ModelLabApi.FacetValues.Request.ListQuery.FacetType,
-        facetName: String
-    ) async throws(Datadog.Failure) -> Datadog.ModelLabFacetValuesResponse {
-        try await self.contract.v2.modelLabApi.facetValues.list(
-            DatadogContracts15.V2.ModelLabApi.FacetValues.Request.ListQuery(filterProjectId: filterProjectId, facetType: facetType, facetName: facetName)
-        )
-    }
+extension Datadog.Path.V2.Security.Resource {
+    public func get() async throws(Datadog.Failure) -> Datadog.OwnershipInferenceListResponse { try await self.contract.v2.security.ownership.get(resourceId: self.resourceId) }
 }

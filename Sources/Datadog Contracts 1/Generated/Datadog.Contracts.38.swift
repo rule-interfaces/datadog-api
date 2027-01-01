@@ -1,82 +1,51 @@
-import Coder_Macros
+public import Coder
 public import Datadog_Types
-public import Datadog_Types_22
-public import Form
-public import Form_Macros
+public import Datadog_Types_15
+import Form_IETF_RFC_4122
 public import HTTP
 import HTTP_Router_Form
 public import HTTP_Router_Interface
-public import HTTP_Router_JSON
+import HTTP_Router_JSON
 import IETF_RFC_9110
+public import IETF_RFC_9562
 public import Interface
-import JSON
+public import JSON
+import JSON_IETF_RFC_9562
+public import JSON_Macros
 
-extension DatadogContracts1.V2.Security {
+extension DatadogContracts1.V2.AppBuilder.Apps {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct ScannedAssetsMetadata: ScannedAssetsMetadata.Interface, Sendable {
+    public struct Favorite: Favorite.Interface, Sendable {
         public protocol Interface {
-            func list(_ query: DatadogContracts1.V2.Security.ScannedAssetsMetadata.Request.ListQuery) async throws(Datadog.Failure) -> Datadog.ScannedAssetsMetadata
+            func update(appId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>, _ request: DatadogContracts1.V2.AppBuilder.Apps.Favorite.Request.Update) async throws(Datadog.Failure)
         }
     }
 }
 
-extension DatadogContracts1.V2.Security.ScannedAssetsMetadata: HTTP.Interface {}
+extension DatadogContracts1.V2.AppBuilder.Apps.Favorite: HTTP.Interface {}
 
-extension DatadogContracts1.V2.Security.ScannedAssetsMetadata.List: HTTP.Operation {
+extension DatadogContracts1.V2.AppBuilder.Apps.Favorite.Update: HTTP.Acknowledged {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
-        .get
-        "api/v2/security/scanned-assets-metadata"
-        HTTP.Query.form(DatadogContracts1.V2.Security.ScannedAssetsMetadata.Request.ListQuery.self)
+        .patch
+        "api/v2/app-builder/apps"
+        HTTP.Segment.form(Coder::Coder.Text<IETF.RFC.`9562`.UUID>.self)
+        "favorite"
+        HTTP.Body.json(DatadogContracts1.V2.AppBuilder.Apps.Favorite.Request.Update.self)
     }
 }
 
-extension DatadogContracts1.V2.Security.ScannedAssetsMetadata {
+extension DatadogContracts1.V2.AppBuilder.Apps.Favorite {
     public enum Request {}
 }
 
-extension DatadogContracts1.V2.Security.ScannedAssetsMetadata.Request {
-    @Form_Macros::Form(keys: .snake, arrays: .repeated)
-    public struct ListQuery: Hashable, Sendable, Form::Form.Coded {
-        @Named("page[token]")
-        public var pageToken: String?
-        @Named("page[number]")
-        public var pageNumber: Int64?
-        @Named("filter[asset.type]")
-        public var filterAssetType: DatadogContracts1.V2.Security.ScannedAssetsMetadata.Request.ListQuery.FilterAssetType?
-        @Named("filter[asset.name]")
-        public var filterAssetName: String?
-        @Named("filter[last_success.origin]")
-        public var filterLastSuccessOrigin: String?
-        @Named("filter[last_success.env]")
-        public var filterLastSuccessEnv: String?
+extension DatadogContracts1.V2.AppBuilder.Apps.Favorite.Request {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct Update: Hashable, Sendable, JSON.Coded {
+        public var data: Datadog.UpdateAppFavoriteRequestData?
 
-        public init(
-            pageToken: String? = nil,
-            pageNumber: Int64? = nil,
-            filterAssetType: DatadogContracts1.V2.Security.ScannedAssetsMetadata.Request.ListQuery.FilterAssetType? = nil,
-            filterAssetName: String? = nil,
-            filterLastSuccessOrigin: String? = nil,
-            filterLastSuccessEnv: String? = nil
-        ) {
-            self.pageToken = pageToken
-            self.pageNumber = pageNumber
-            self.filterAssetType = filterAssetType
-            self.filterAssetName = filterAssetName
-            self.filterLastSuccessOrigin = filterLastSuccessOrigin
-            self.filterLastSuccessEnv = filterLastSuccessEnv
+        public init(data: Datadog.UpdateAppFavoriteRequestData? = nil) {
+            self.data = data
         }
-    }
-}
-
-extension DatadogContracts1.V2.Security.ScannedAssetsMetadata.Request.ListQuery.FilterAssetType {
-    public var description: String { rawValue }
-}
-
-extension DatadogContracts1.V2.Security.ScannedAssetsMetadata.Request.ListQuery {
-    public enum FilterAssetType: String, Hashable, Sendable, Form::Form.Coded, CustomStringConvertible {
-        case host = "Host"
-        case hostImage = "HostImage"
-        case image = "Image"
     }
 }

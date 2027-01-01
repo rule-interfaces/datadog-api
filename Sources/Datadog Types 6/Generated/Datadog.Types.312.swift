@@ -4,28 +4,28 @@ public import JSON_Macros
 
 extension Datadog {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct RelationshipToUserTeamPermissionData: Hashable, Sendable, JSON.Coded {
+    public struct RelationshipToServiceAccountData: Hashable, Sendable, JSON.Coded {
         public var id: String
-        public let type: Datadog.RelationshipToUserTeamPermissionData.TypeValue
+        public let type: Datadog.RelationshipToServiceAccountData.TypeValue
 
         public init(id: String) {
             self.id = id
-            self.type = .userTeamPermissions
+            self.type = .serviceAccount
         }
 
-        private init(id: String, type: Datadog.RelationshipToUserTeamPermissionData.TypeValue) {
+        private init(id: String, type: Datadog.RelationshipToServiceAccountData.TypeValue) {
             self.id = id
             self.type = type
         }
     }
 }
 
-extension Datadog.RelationshipToUserTeamPermissionData.TypeValue {
+extension Datadog.RelationshipToServiceAccountData.TypeValue {
     public var description: String { rawValue }
 }
 
-extension Datadog.RelationshipToUserTeamPermissionData {
+extension Datadog.RelationshipToServiceAccountData {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case userTeamPermissions = "user_team_permissions"
+        case serviceAccount = "service_account"
     }
 }

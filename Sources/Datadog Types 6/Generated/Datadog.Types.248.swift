@@ -4,13 +4,13 @@ public import JSON_Macros
 
 extension Datadog {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct RawErrorBudgetRemaining: Hashable, Sendable, JSON.Coded {
-        public var unit: String
-        public var value: Double
+    public struct RuleUser: Hashable, Sendable, JSON.Coded {
+        public var handle: String?
+        public var name: String?
 
-        public init(unit: String, value: Double) {
-            self.unit = unit
-            self.value = value
+        public init(handle: String? = nil, name: String? = nil) {
+            self.handle = handle
+            self.name = name
         }
     }
 }

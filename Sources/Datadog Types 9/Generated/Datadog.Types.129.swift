@@ -4,18 +4,18 @@ public import JSON_Macros
 
 extension Datadog {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct AiPromptResponseData: Hashable, Sendable, JSON.Coded {
-        public var attributes: Datadog.AiPromptResponseAttributes
+    public struct AiCustomRuleRevisionResponseData: Hashable, Sendable, JSON.Coded {
+        public var attributes: Datadog.AiCustomRuleRevisionResponseAttributes
         public var id: String
-        public let type: Datadog.AiPromptResponseData.TypeValue
+        public let type: Datadog.AiCustomRuleRevisionResponseData.TypeValue
 
-        public init(attributes: Datadog.AiPromptResponseAttributes, id: String) {
+        public init(attributes: Datadog.AiCustomRuleRevisionResponseAttributes, id: String) {
             self.attributes = attributes
             self.id = id
-            self.type = .aiPrompt
+            self.type = .aiRuleRevision
         }
 
-        private init(attributes: Datadog.AiPromptResponseAttributes, id: String, type: Datadog.AiPromptResponseData.TypeValue) {
+        private init(attributes: Datadog.AiCustomRuleRevisionResponseAttributes, id: String, type: Datadog.AiCustomRuleRevisionResponseData.TypeValue) {
             self.attributes = attributes
             self.id = id
             self.type = type
@@ -23,12 +23,12 @@ extension Datadog {
     }
 }
 
-extension Datadog.AiPromptResponseData.TypeValue {
+extension Datadog.AiCustomRuleRevisionResponseData.TypeValue {
     public var description: String { rawValue }
 }
 
-extension Datadog.AiPromptResponseData {
+extension Datadog.AiCustomRuleRevisionResponseData {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case aiPrompt = "ai_prompt"
+        case aiRuleRevision = "ai_rule_revision"
     }
 }

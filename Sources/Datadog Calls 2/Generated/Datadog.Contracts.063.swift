@@ -1,23 +1,34 @@
 public import Datadog_Calls_1
-import Datadog_Contracts_9
-public import Datadog_Types_11
-public import Datadog_Types_17
+import Datadog_Contracts_6
+public import Datadog_Types_20
 
-extension Datadog.Path.V2.Governance {
-    public struct Detection: Sendable {
+extension Datadog.Path.V2.Integration.Aws.AwsAccountConfig {
+    public struct CcmConfig: Sendable {
         package let contract: DatadogContracts.API
-        package let detectionId: String
+        package let awsAccountConfigId: String
     }
 }
 
-extension Datadog.Path.V2.Governance {
-    public func detection(_ detectionId: String) -> Datadog.Path.V2.Governance.Detection { .init(contract: contract, detectionId: detectionId) }
+extension Datadog.Path.V2.Integration.Aws.AwsAccountConfig {
+    public var ccmConfig: Datadog.Path.V2.Integration.Aws.AwsAccountConfig.CcmConfig { .init(contract: contract, awsAccountConfigId: awsAccountConfigId) }
 }
 
-extension Datadog.Path.V2.Governance.Detection {
-    public func get() async throws(Datadog.Failure) -> Datadog.GovernanceControlDetectionResponse { try await self.contract.v2.governance.detections.get(detectionId: self.detectionId) }
+extension Datadog.Path.V2.Integration.Aws.AwsAccountConfig.CcmConfig {
+    public func get() async throws(Datadog.Failure) -> Datadog.AWSCcmConfigResponse { try await self.contract.v2.integration.aws.accounts.ccmConfig.get(awsAccountConfigId: self.awsAccountConfigId) }
 
-    public func update(data: Datadog.GovernanceControlDetectionUpdateData) async throws(Datadog.Failure) -> Datadog.GovernanceControlDetectionResponse {
-        try await self.contract.v2.governance.detections.update(detectionId: self.detectionId, DatadogContracts9.V2.Governance.Detections.Request.Update(data: data))
+    public func create(data: Datadog.AWSCcmConfigRequestData) async throws(Datadog.Failure) -> Datadog.AWSCcmConfigResponse {
+        try await self.contract.v2.integration.aws.accounts.ccmConfig.create(
+            awsAccountConfigId: self.awsAccountConfigId,
+            DatadogContracts6.V2.Integration.Aws.Accounts.CcmConfig.Request.Create(data: data)
+        )
     }
+
+    public func update(data: Datadog.AWSCcmConfigRequestData) async throws(Datadog.Failure) -> Datadog.AWSCcmConfigResponse {
+        try await self.contract.v2.integration.aws.accounts.ccmConfig.update(
+            awsAccountConfigId: self.awsAccountConfigId,
+            DatadogContracts6.V2.Integration.Aws.Accounts.CcmConfig.Request.Update(data: data)
+        )
+    }
+
+    public func delete() async throws(Datadog.Failure) { try await self.contract.v2.integration.aws.accounts.ccmConfig.delete(awsAccountConfigId: self.awsAccountConfigId) }
 }

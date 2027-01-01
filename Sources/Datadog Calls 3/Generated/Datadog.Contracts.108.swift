@@ -1,23 +1,24 @@
 public import Datadog_Calls_1
-import Datadog_Contracts_14
-public import Datadog_Types_18
+import Datadog_Contracts_10
+public import Datadog_Types_20
+public import Datadog_Types_23
 
-extension Datadog.Path.V2.Metrics {
-    public struct AgentFilteringRules: Sendable {
+extension Datadog.Path.V2.Security.Findings {
+    public struct ServicenowTickets: Sendable {
         package let contract: DatadogContracts.API
     }
 }
 
-extension Datadog.Path.V2.Metrics {
-    public var agentFilteringRules: Datadog.Path.V2.Metrics.AgentFilteringRules { .init(contract: contract) }
+extension Datadog.Path.V2.Security.Findings {
+    public var servicenowTickets: Datadog.Path.V2.Security.Findings.ServicenowTickets { .init(contract: contract) }
 }
 
-extension Datadog.Path.V2.Metrics.AgentFilteringRules {
-    public func list(sort: String? = nil, pageOffset: Int64? = nil, pageLimit: Int64? = nil) async throws(Datadog.Failure) -> Datadog.MetricAgentFilteringRuleListResponse {
-        try await self.contract.v2.metrics.agentFilteringRules.list(DatadogContracts14.V2.Metrics.AgentFilteringRules.Request.ListQuery(sort: sort, pageOffset: pageOffset, pageLimit: pageLimit))
+extension Datadog.Path.V2.Security.Findings.ServicenowTickets {
+    public func create(data: [Datadog.CreateServiceNowTicketRequestData]) async throws(Datadog.Failure) -> Datadog.FindingCaseResponseArray {
+        try await self.contract.v2.security.findings.servicenowTickets.create(DatadogContracts10.V2.Security.Findings.ServicenowTickets.Request.Create(data: data))
     }
 
-    public func create(data: Datadog.MetricAgentFilteringRuleCreateData) async throws(Datadog.Failure) -> Datadog.MetricAgentFilteringRuleMutationResponse {
-        try await self.contract.v2.metrics.agentFilteringRules.create(DatadogContracts14.V2.Metrics.AgentFilteringRules.Request.Create(data: data))
+    public func update(data: Datadog.AttachServiceNowTicketRequestData) async throws(Datadog.Failure) -> Datadog.FindingCaseResponse {
+        try await self.contract.v2.security.findings.servicenowTickets.update(DatadogContracts10.V2.Security.Findings.ServicenowTickets.Request.Update(data: data))
     }
 }

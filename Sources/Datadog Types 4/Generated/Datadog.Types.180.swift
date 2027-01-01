@@ -4,11 +4,11 @@ public import JSON_Macros
 
 extension Datadog {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct InboxRuleAction: Hashable, Sendable, JSON.Coded {
-        public var description: String?
+    public struct ListRowsResponseMetaPage: Hashable, Sendable, JSON.Coded {
+        public var nextContinuationToken: String?
 
-        public init(description: String? = nil) {
-            self.description = description
+        public init(nextContinuationToken: String? = nil) {
+            self.nextContinuationToken = nextContinuationToken
         }
     }
 }

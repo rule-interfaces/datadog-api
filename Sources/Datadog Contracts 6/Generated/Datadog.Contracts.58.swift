@@ -1,82 +1,113 @@
-import Coder_Macros
 public import Datadog_Types
+public import Datadog_Types_10
 public import Datadog_Types_16
-public import Form
-public import Form_Macros
 public import HTTP
-import HTTP_Router_Form
 public import HTTP_Router_Interface
 public import HTTP_Router_JSON
 import IETF_RFC_9110
 public import Interface
-import JSON
+public import JSON
+public import JSON_Macros
 
-extension DatadogContracts6.V2.Cost {
+extension DatadogContracts6.V2.Integrations.ConfluentCloud.Accounts {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct TagMetadata: TagMetadata.Interface, Sendable {
+    public struct Resources: Resources.Interface, Sendable {
         public protocol Interface {
-            var currency: DatadogContracts6.V2.Cost.TagMetadata.Currency { get }
-            var metrics: DatadogContracts6.V2.Cost.TagMetadata.Metrics { get }
-            var months: DatadogContracts6.V2.Cost.TagMetadata.Months { get }
-            var orchestrators: DatadogContracts6.V2.Cost.TagMetadata.Orchestrators { get }
-            var tagSources: DatadogContracts6.V2.Cost.TagMetadata.TagSources { get }
-            func list(_ query: DatadogContracts6.V2.Cost.TagMetadata.Request.ListQuery) async throws(Datadog.Failure) -> Datadog.CostTagKeyMetadataResponse
+            func list(accountId: String) async throws(Datadog.Failure) -> Datadog.ConfluentResourcesResponse
+            func create(
+                accountId: String,
+                _ request: DatadogContracts6.V2.Integrations.ConfluentCloud.Accounts.Resources.Request.Create
+            ) async throws(Datadog.Failure) -> Datadog.ConfluentResourceResponse
+            func get(accountId: String, resourceId: String) async throws(Datadog.Failure) -> Datadog.ConfluentResourceResponse
+            func update(
+                accountId: String,
+                resourceId: String,
+                _ request: DatadogContracts6.V2.Integrations.ConfluentCloud.Accounts.Resources.Request.Update
+            ) async throws(Datadog.Failure) -> Datadog.ConfluentResourceResponse
+            func delete(accountId: String, resourceId: String) async throws(Datadog.Failure)
         }
     }
 }
 
-extension DatadogContracts6.V2.Cost.TagMetadata: HTTP.Interface {}
+extension DatadogContracts6.V2.Integrations.ConfluentCloud.Accounts.Resources: HTTP.Interface {}
 
-extension DatadogContracts6.V2.Cost.TagMetadata.List: HTTP.Operation {
+extension DatadogContracts6.V2.Integrations.ConfluentCloud.Accounts.Resources.List: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
-        "api/v2/cost/tag_metadata"
-        HTTP.Query.form(DatadogContracts6.V2.Cost.TagMetadata.Request.ListQuery.self)
+        "api/v2/integrations/confluent-cloud/accounts"
+        \.accountId
+        "resources"
     }
 }
 
-extension DatadogContracts6.V2.Cost.TagMetadata {
+extension DatadogContracts6.V2.Integrations.ConfluentCloud.Accounts.Resources.Create: HTTP.Operation {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .post
+        "api/v2/integrations/confluent-cloud/accounts"
+        \.accountId
+        "resources"
+        HTTP.Body.json(DatadogContracts6.V2.Integrations.ConfluentCloud.Accounts.Resources.Request.Create.self)
+    }
+}
+
+extension DatadogContracts6.V2.Integrations.ConfluentCloud.Accounts.Resources.Get: HTTP.Operation {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .get
+        "api/v2/integrations/confluent-cloud/accounts"
+        \.accountId
+        "resources"
+        \.resourceId
+    }
+}
+
+extension DatadogContracts6.V2.Integrations.ConfluentCloud.Accounts.Resources.Update: HTTP.Operation {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .patch
+        "api/v2/integrations/confluent-cloud/accounts"
+        \.accountId
+        "resources"
+        \.resourceId
+        HTTP.Body.json(DatadogContracts6.V2.Integrations.ConfluentCloud.Accounts.Resources.Request.Update.self)
+    }
+}
+
+extension DatadogContracts6.V2.Integrations.ConfluentCloud.Accounts.Resources.Delete: HTTP.Acknowledged {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .delete
+        "api/v2/integrations/confluent-cloud/accounts"
+        \.accountId
+        "resources"
+        \.resourceId
+    }
+}
+
+extension DatadogContracts6.V2.Integrations.ConfluentCloud.Accounts.Resources {
     public enum Request {}
 }
 
-extension DatadogContracts6.V2.Cost.TagMetadata.Request {
-    @Form_Macros::Form(keys: .snake, arrays: .repeated)
-    public struct ListQuery: Hashable, Sendable, Form::Form.Coded {
-        @Named("filter[month]")
-        public var filterMonth: String
-        @Named("filter[provider]")
-        public var filterProvider: String?
-        @Named("filter[metric]")
-        public var filterMetric: String?
-        @Named("filter[tag_key]")
-        public var filterTagKey: String?
-        @Named("filter[daily]")
-        public var filterDaily: DatadogContracts6.V2.Cost.TagMetadata.Request.ListQuery.FilterDaily?
+extension DatadogContracts6.V2.Integrations.ConfluentCloud.Accounts.Resources.Request {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct Create: Hashable, Sendable, JSON.Coded {
+        public var data: Datadog.ConfluentResourceRequestData
 
-        public init(
-            filterMonth: String,
-            filterProvider: String? = nil,
-            filterMetric: String? = nil,
-            filterTagKey: String? = nil,
-            filterDaily: DatadogContracts6.V2.Cost.TagMetadata.Request.ListQuery.FilterDaily? = nil
-        ) {
-            self.filterMonth = filterMonth
-            self.filterProvider = filterProvider
-            self.filterMetric = filterMetric
-            self.filterTagKey = filterTagKey
-            self.filterDaily = filterDaily
+        public init(data: Datadog.ConfluentResourceRequestData) {
+            self.data = data
         }
     }
 }
 
-extension DatadogContracts6.V2.Cost.TagMetadata.Request.ListQuery.FilterDaily {
-    public var description: String { rawValue }
-}
+extension DatadogContracts6.V2.Integrations.ConfluentCloud.Accounts.Resources.Request {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct Update: Hashable, Sendable, JSON.Coded {
+        public var data: Datadog.ConfluentResourceRequestData
 
-extension DatadogContracts6.V2.Cost.TagMetadata.Request.ListQuery {
-    public enum FilterDaily: String, Hashable, Sendable, Form::Form.Coded, CustomStringConvertible {
-        case `true`
-        case `false`
+        public init(data: Datadog.ConfluentResourceRequestData) {
+            self.data = data
+        }
     }
 }

@@ -1,74 +1,113 @@
+public import Coder
 public import Datadog_Types_1
 public import Datadog_Types_3
+public import IETF_RFC_3339
+public import IETF_RFC_9562
 public import JSON
+import JSON_IETF_RFC_3339
+import JSON_IETF_RFC_9562
 public import JSON_Macros
 
 extension Datadog {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct ExperimentsMetricV2DTODataAttributesNumeratorAggregation: Hashable, Sendable, JSON.Coded {
-        public var agingThresholdDays: Int64?
-        public var datadogMetricMeasure: Datadog.ExperimentsMetricV2DTODataAttributesPercentileAggregationDatadogMetricMeasure?
-        public var enableAgingSubjectFilter: Bool?
-        public var operation: String?
-        public var pipelineColumnSuffix: String?
-        public var propertyFilters: [[Datadog.ExperimentsMetricPropertyFilter]]?
-        public var thresholdAggregationType: String?
-        public var thresholdBreachValue: Double?
-        public var thresholdComparisonOperator: String?
-        public var thresholdTimeframeDimension: String?
-        public var thresholdTimeframeValue: Double?
-        public var timeframeEndValue: Double?
-        public var timeframeStartValue: Double?
-        public var timeframeUnit: String?
-        public var warehouseMetricMeasure: Datadog.ExperimentsMetricV2DTODataAttributesPercentileAggregationWarehouseMetricMeasure?
-        public var winsorLowerFixedValue: Double?
-        public var winsorLowerPercentile: Double?
-        public var winsorUpperFixedValue: Double?
-        public var winsorUpperPercentile: Double?
-        public var winsorizationStrategy: String?
+    @Coded(keys: .snake)
+    public struct ExperimentsBanditPolicyV2: Hashable, Sendable, JSON.Coded {
+        public var appliedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>
+        public var configVersion: Int64
+        public var id: Coder::Coder.Text<IETF.RFC.`9562`.UUID>
+        public var kind: Datadog.ExperimentsBanditPolicyV2.Kind
+        public var policyNumber: Int64
+        public var reason: Datadog.ExperimentsBanditPolicyV2.Reason
+        public var variants: [Datadog.ExperimentsBanditPolicyVariantV2]
+        public var refreshId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
 
         public init(
-            agingThresholdDays: Int64? = nil,
-            datadogMetricMeasure: Datadog.ExperimentsMetricV2DTODataAttributesPercentileAggregationDatadogMetricMeasure? = nil,
-            enableAgingSubjectFilter: Bool? = nil,
-            operation: String? = nil,
-            pipelineColumnSuffix: String? = nil,
-            propertyFilters: [[Datadog.ExperimentsMetricPropertyFilter]]? = nil,
-            thresholdAggregationType: String? = nil,
-            thresholdBreachValue: Double? = nil,
-            thresholdComparisonOperator: String? = nil,
-            thresholdTimeframeDimension: String? = nil,
-            thresholdTimeframeValue: Double? = nil,
-            timeframeEndValue: Double? = nil,
-            timeframeStartValue: Double? = nil,
-            timeframeUnit: String? = nil,
-            warehouseMetricMeasure: Datadog.ExperimentsMetricV2DTODataAttributesPercentileAggregationWarehouseMetricMeasure? = nil,
-            winsorLowerFixedValue: Double? = nil,
-            winsorLowerPercentile: Double? = nil,
-            winsorUpperFixedValue: Double? = nil,
-            winsorUpperPercentile: Double? = nil,
-            winsorizationStrategy: String? = nil
+            appliedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>,
+            configVersion: Int64,
+            id: Coder::Coder.Text<IETF.RFC.`9562`.UUID>,
+            kind: Datadog.ExperimentsBanditPolicyV2.Kind,
+            policyNumber: Int64,
+            reason: Datadog.ExperimentsBanditPolicyV2.Reason,
+            variants: [Datadog.ExperimentsBanditPolicyVariantV2],
+            refreshId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil
         ) {
-            self.agingThresholdDays = agingThresholdDays
-            self.datadogMetricMeasure = datadogMetricMeasure
-            self.enableAgingSubjectFilter = enableAgingSubjectFilter
-            self.operation = operation
-            self.pipelineColumnSuffix = pipelineColumnSuffix
-            self.propertyFilters = propertyFilters
-            self.thresholdAggregationType = thresholdAggregationType
-            self.thresholdBreachValue = thresholdBreachValue
-            self.thresholdComparisonOperator = thresholdComparisonOperator
-            self.thresholdTimeframeDimension = thresholdTimeframeDimension
-            self.thresholdTimeframeValue = thresholdTimeframeValue
-            self.timeframeEndValue = timeframeEndValue
-            self.timeframeStartValue = timeframeStartValue
-            self.timeframeUnit = timeframeUnit
-            self.warehouseMetricMeasure = warehouseMetricMeasure
-            self.winsorLowerFixedValue = winsorLowerFixedValue
-            self.winsorLowerPercentile = winsorLowerPercentile
-            self.winsorUpperFixedValue = winsorUpperFixedValue
-            self.winsorUpperPercentile = winsorUpperPercentile
-            self.winsorizationStrategy = winsorizationStrategy
+            self.appliedAt = appliedAt
+            self.configVersion = configVersion
+            self.id = id
+            self.kind = kind
+            self.policyNumber = policyNumber
+            self.reason = reason
+            self.variants = variants
+            self.refreshId = refreshId
         }
+    }
+}
+
+extension Datadog.ExperimentsBanditPolicyV2.Kind {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "WARMUP": .warmup
+            case "ADAPTIVE": .adaptive
+            case "FALLBACK": .fallback
+            default: .other(rawValue)
+            }
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .warmup: "WARMUP"
+        case .adaptive: "ADAPTIVE"
+        case .fallback: "FALLBACK"
+        case .other(let value): value
+        }
+    }
+}
+
+extension Datadog.ExperimentsBanditPolicyV2.Reason {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "ACTIVATION": .activation
+            case "REFRESH": .refresh
+            case "ARM_CHANGE": .armChange
+            case "SCHEDULED_END": .scheduledEnd
+            case "STOP": .stop
+            default: .other(rawValue)
+            }
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .activation: "ACTIVATION"
+        case .refresh: "REFRESH"
+        case .armChange: "ARM_CHANGE"
+        case .scheduledEnd: "SCHEDULED_END"
+        case .stop: "STOP"
+        case .other(let value): value
+        }
+    }
+}
+
+extension Datadog.ExperimentsBanditPolicyV2 {
+    public enum Kind: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case warmup
+        case adaptive
+        case fallback
+        case other(String)
+    }
+}
+
+extension Datadog.ExperimentsBanditPolicyV2 {
+    public enum Reason: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case activation
+        case refresh
+        case armChange
+        case scheduledEnd
+        case stop
+        case other(String)
     }
 }

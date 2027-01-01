@@ -4,11 +4,13 @@ public import JSON_Macros
 
 extension Datadog {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct SnowflakeCloudCostMetricsIntegrationDataflowSettingsResponse: Hashable, Sendable, JSON.Coded {
-        public var queryTags: String?
+    public struct SnowflakeDataObservabilityQualityMonitoringIntegrationDataflowSettingsResponse: Hashable, Sendable, JSON.Coded {
+        public var doTableCrawlerCron: String?
+        public var syncSnowflakeSystemDatabase: Bool?
 
-        public init(queryTags: String? = nil) {
-            self.queryTags = queryTags
+        public init(doTableCrawlerCron: String? = nil, syncSnowflakeSystemDatabase: Bool? = nil) {
+            self.doTableCrawlerCron = doTableCrawlerCron
+            self.syncSnowflakeSystemDatabase = syncSnowflakeSystemDatabase
         }
     }
 }

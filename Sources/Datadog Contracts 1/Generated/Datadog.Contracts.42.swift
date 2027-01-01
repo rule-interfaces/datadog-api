@@ -1,44 +1,68 @@
+public import Coder
 public import Datadog_Types
-public import Datadog_Types_12
-public import Datadog_Types_17
+public import Datadog_Types_15
+public import Form
+import Form_IETF_RFC_4122
+public import Form_Macros
 public import HTTP
+import HTTP_Router_Form
 public import HTTP_Router_Interface
-public import HTTP_Router_JSON
+import HTTP_Router_JSON
 import IETF_RFC_9110
+public import IETF_RFC_9562
 public import Interface
 public import JSON
+import JSON_IETF_RFC_9562
 public import JSON_Macros
 
-extension DatadogContracts1.V2.Security.Siem.IocExplorer {
+extension DatadogContracts1.V2.AppBuilder.Apps {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Triage: Triage.Interface, Sendable {
+    public struct VersionName: VersionName.Interface, Sendable {
         public protocol Interface {
-            func callAsFunction(_ request: DatadogContracts1.V2.Security.Siem.IocExplorer.Triage.RequestValues.CallAsFunction) async throws(Datadog.Failure) -> Datadog.IoCTriageWriteResponse
+            func update(
+                appId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>,
+                _ query: DatadogContracts1.V2.AppBuilder.Apps.VersionName.Request.UpdateQuery,
+                _ request: DatadogContracts1.V2.AppBuilder.Apps.VersionName.Request.Update
+            ) async throws(Datadog.Failure)
         }
     }
 }
 
-extension DatadogContracts1.V2.Security.Siem.IocExplorer.Triage: HTTP.Interface {}
+extension DatadogContracts1.V2.AppBuilder.Apps.VersionName: HTTP.Interface {}
 
-extension DatadogContracts1.V2.Security.Siem.IocExplorer.Triage.Run: HTTP.Operation {
+extension DatadogContracts1.V2.AppBuilder.Apps.VersionName.Update: HTTP.Acknowledged {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
-        .post
-        "api/v2/security/siem/ioc-explorer/triage"
-        HTTP.Body.json(DatadogContracts1.V2.Security.Siem.IocExplorer.Triage.RequestValues.CallAsFunction.self)
+        .patch
+        "api/v2/app-builder/apps"
+        HTTP.Segment.form(Coder::Coder.Text<IETF.RFC.`9562`.UUID>.self)
+        "version-name"
+        HTTP.Query.form(DatadogContracts1.V2.AppBuilder.Apps.VersionName.Request.UpdateQuery.self)
+        HTTP.Body.json(DatadogContracts1.V2.AppBuilder.Apps.VersionName.Request.Update.self)
     }
 }
 
-extension DatadogContracts1.V2.Security.Siem.IocExplorer.Triage {
-    public enum RequestValues {}
+extension DatadogContracts1.V2.AppBuilder.Apps.VersionName {
+    public enum Request {}
 }
 
-extension DatadogContracts1.V2.Security.Siem.IocExplorer.Triage.RequestValues {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct CallAsFunction: Hashable, Sendable, JSON.Coded {
-        public var data: Datadog.IoCTriageWriteRequestData
+extension DatadogContracts1.V2.AppBuilder.Apps.VersionName.Request {
+    @Form_Macros::Form(keys: .snake, arrays: .repeated)
+    public struct UpdateQuery: Hashable, Sendable, Form::Form.Coded {
+        public var version: String
 
-        public init(data: Datadog.IoCTriageWriteRequestData) {
+        public init(version: String) {
+            self.version = version
+        }
+    }
+}
+
+extension DatadogContracts1.V2.AppBuilder.Apps.VersionName.Request {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct Update: Hashable, Sendable, JSON.Coded {
+        public var data: Datadog.UpdateAppVersionNameRequestData?
+
+        public init(data: Datadog.UpdateAppVersionNameRequestData? = nil) {
             self.data = data
         }
     }

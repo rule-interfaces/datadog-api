@@ -1,17 +1,28 @@
-import Datadog_Contracts_5
+import Datadog_Contracts_2
 public import Datadog_Types
+public import Datadog_Types_1
+public import Datadog_Types_22
+public import Datadog_Types_9
 
-extension Datadog.Path.V2.Catalog {
-    public struct EntityStep: Sendable {
+extension Datadog.Path.V2.Ci.Pipelines.Analytics {
+    public struct Aggregate: Sendable {
         package let contract: DatadogContracts.API
-        package let entityId: String
     }
 }
 
-extension Datadog.Path.V2.Catalog {
-    public func entity(_ entityId: String) -> Datadog.Path.V2.Catalog.EntityStep { .init(contract: contract, entityId: entityId) }
+extension Datadog.Path.V2.Ci.Pipelines.Analytics {
+    public var aggregate: Datadog.Path.V2.Ci.Pipelines.Analytics.Aggregate { .init(contract: contract) }
 }
 
-extension Datadog.Path.V2.Catalog.EntityStep {
-    public func delete() async throws(Datadog.Failure) { try await self.contract.v2.catalog.entity.delete(entityId: self.entityId) }
+extension Datadog.Path.V2.Ci.Pipelines.Analytics.Aggregate {
+    public func callAsFunction(
+        compute: [Datadog.CIAppCompute]? = nil,
+        filter: Datadog.CIAppPipelinesQueryFilter? = nil,
+        groupBy: [Datadog.CIAppPipelinesGroupBy]? = nil,
+        options: Datadog.CIAppQueryOptions? = nil
+    ) async throws(Datadog.Failure) -> Datadog.CIAppPipelinesAnalyticsAggregateResponse {
+        try await self.contract.v2.ci.pipelines.analytics.aggregate(
+            DatadogContracts2.V2.Ci.Pipelines.Analytics.Aggregate.RequestValues.CallAsFunction(compute: compute, filter: filter, groupBy: groupBy, options: options)
+        )
+    }
 }

@@ -1,21 +1,31 @@
 public import Datadog_Calls_1
-import Datadog_Contracts_13
-public import Datadog_Types_12
-public import Datadog_Types_17
+public import Datadog_Calls_2
+import Datadog_Contracts_10
+public import Datadog_Types_18
+public import Datadog_Types_21
 
-extension Datadog.Path.V2.LlmObs.V1 {
-    public struct Project: Sendable {
+extension Datadog.Path.V2.Rum.Application.RetentionFilters {
+    public struct PermanentStep: Sendable {
         package let contract: DatadogContracts.API
-        package let projectId: String
+        package let id: String
+        package let permanentRfId: String
     }
 }
 
-extension Datadog.Path.V2.LlmObs.V1 {
-    public func project(_ projectId: String) -> Datadog.Path.V2.LlmObs.V1.Project { .init(contract: contract, projectId: projectId) }
+extension Datadog.Path.V2.Rum.Application.RetentionFilters {
+    public func permanent(_ permanentRfId: String) -> Datadog.Path.V2.Rum.Application.RetentionFilters.PermanentStep { .init(contract: contract, id: id, permanentRfId: permanentRfId) }
 }
 
-extension Datadog.Path.V2.LlmObs.V1.Project {
-    public func update(data: Datadog.LLMObsProjectUpdateDataRequest) async throws(Datadog.Failure) -> Datadog.LLMObsProjectResponse {
-        try await self.contract.v2.llmObs.v1.projects.update(projectId: self.projectId, DatadogContracts13.V2.LlmObs.V1.Projects.Request.Update(data: data))
+extension Datadog.Path.V2.Rum.Application.RetentionFilters.PermanentStep {
+    public func get() async throws(Datadog.Failure) -> Datadog.RUMPermanentRetentionFilterResponse {
+        try await self.contract.v2.rum.applications.retentionFilters.permanent.get(id: self.id, permanentRfId: self.permanentRfId)
+    }
+
+    public func update(data: Datadog.RUMPermanentRetentionFilterUpdateData) async throws(Datadog.Failure) -> Datadog.RUMPermanentRetentionFilterResponse {
+        try await self.contract.v2.rum.applications.retentionFilters.permanent.update(
+            id: self.id,
+            permanentRfId: self.permanentRfId,
+            DatadogContracts10.V2.Rum.Applications.RetentionFilters.Permanent.Request.Update(data: data)
+        )
     }
 }

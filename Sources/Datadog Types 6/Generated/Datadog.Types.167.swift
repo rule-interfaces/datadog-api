@@ -7,43 +7,57 @@ public import JSON_Macros
 
 extension Datadog {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct RuleAttributes: Hashable, Sendable, JSON.Coded {
-        public var category: String?
+    public struct OutcomesBatchResponseAttributes: Hashable, Sendable, JSON.Coded {
         public var createdAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
-        public var custom: Bool?
-        public var description: String?
-        public var enabled: Bool?
-        public var level: Int32?
         public var modifiedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
-        public var name: String?
-        public var owner: String?
-        public var scopeQuery: String?
-        public var scorecardName: String?
+        public var remarks: String?
+        public var serviceName: String?
+        public var state: Datadog.OutcomesBatchResponseAttributes.State?
 
         public init(
-            category: String? = nil,
             createdAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
-            custom: Bool? = nil,
-            description: String? = nil,
-            enabled: Bool? = nil,
-            level: Int32? = nil,
             modifiedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
-            name: String? = nil,
-            owner: String? = nil,
-            scopeQuery: String? = nil,
-            scorecardName: String? = nil
+            remarks: String? = nil,
+            serviceName: String? = nil,
+            state: Datadog.OutcomesBatchResponseAttributes.State? = nil
         ) {
-            self.category = category
             self.createdAt = createdAt
-            self.custom = custom
-            self.description = description
-            self.enabled = enabled
-            self.level = level
             self.modifiedAt = modifiedAt
-            self.name = name
-            self.owner = owner
-            self.scopeQuery = scopeQuery
-            self.scorecardName = scorecardName
+            self.remarks = remarks
+            self.serviceName = serviceName
+            self.state = state
         }
+    }
+}
+
+extension Datadog.OutcomesBatchResponseAttributes.State {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "pass": .pass
+            case "fail": .fail
+            case "skip": .skip
+            default: .other(rawValue)
+            }
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .pass: "pass"
+        case .fail: "fail"
+        case .skip: "skip"
+        case .other(let value): value
+        }
+    }
+}
+
+extension Datadog.OutcomesBatchResponseAttributes {
+    public enum State: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case pass
+        case fail
+        case skip
+        case other(String)
     }
 }

@@ -5,10 +5,10 @@ public import JSON_Macros
 
 extension Datadog {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct EntityResponseDataRelationshipsRawSchema: Hashable, Sendable, JSON.Coded {
-        public var data: Datadog.EntityResponseDataRelationshipsRawSchemaData
+    public struct EntityResponseDataRelationshipsOncalls: Hashable, Sendable, JSON.Coded {
+        public var data: [Datadog.EntityResponseDataRelationshipsOncallsDataItems]?
 
-        public init(data: Datadog.EntityResponseDataRelationshipsRawSchemaData) {
+        public init(data: [Datadog.EntityResponseDataRelationshipsOncallsDataItems]? = nil) {
             self.data = data
         }
     }

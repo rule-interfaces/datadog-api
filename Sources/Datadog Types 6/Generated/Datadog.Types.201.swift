@@ -4,23 +4,23 @@ public import JSON_Macros
 
 extension Datadog {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct RoutingRuleUppercaseTransformation: Hashable, Sendable, JSON.Coded {
-        public var field: Datadog.RoutingRuleUppercaseTransformation.Field
-        public let type: Datadog.RoutingRuleUppercaseTransformation.TypeValue
+    public struct RoutingRuleLowercaseTransformation: Hashable, Sendable, JSON.Coded {
+        public var field: Datadog.RoutingRuleLowercaseTransformation.Field
+        public let type: Datadog.RoutingRuleLowercaseTransformation.TypeValue
 
-        public init(field: Datadog.RoutingRuleUppercaseTransformation.Field) {
+        public init(field: Datadog.RoutingRuleLowercaseTransformation.Field) {
             self.field = field
-            self.type = .uppercase
+            self.type = .lowercase
         }
 
-        private init(field: Datadog.RoutingRuleUppercaseTransformation.Field, type: Datadog.RoutingRuleUppercaseTransformation.TypeValue) {
+        private init(field: Datadog.RoutingRuleLowercaseTransformation.Field, type: Datadog.RoutingRuleLowercaseTransformation.TypeValue) {
             self.field = field
             self.type = type
         }
     }
 }
 
-extension Datadog.RoutingRuleUppercaseTransformation.Field {
+extension Datadog.RoutingRuleLowercaseTransformation.Field {
     public init(rawValue: String) {
         self =
             switch rawValue {
@@ -41,11 +41,11 @@ extension Datadog.RoutingRuleUppercaseTransformation.Field {
     }
 }
 
-extension Datadog.RoutingRuleUppercaseTransformation.TypeValue {
+extension Datadog.RoutingRuleLowercaseTransformation.TypeValue {
     public var description: String { rawValue }
 }
 
-extension Datadog.RoutingRuleUppercaseTransformation {
+extension Datadog.RoutingRuleLowercaseTransformation {
     public enum Field: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
         case title
         case description
@@ -53,8 +53,8 @@ extension Datadog.RoutingRuleUppercaseTransformation {
     }
 }
 
-extension Datadog.RoutingRuleUppercaseTransformation {
+extension Datadog.RoutingRuleLowercaseTransformation {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case uppercase
+        case lowercase
     }
 }

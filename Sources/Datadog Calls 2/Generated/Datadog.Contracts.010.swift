@@ -1,25 +1,22 @@
-public import Coder
 public import Datadog_Calls_1
-import Datadog_Contracts_8
-public import Datadog_Types_17
-public import IETF_RFC_9562
+import Datadog_Contracts_5
+public import Datadog_Types_16
+public import Datadog_Types_24
 
-extension Datadog.Path.V2.Experiments.Holdout.Results {
-    public struct Refresh: Sendable {
+extension Datadog.Path.V2.IntegrationInterfaces.ClaudeCompliance {
+    public struct Accounts: Sendable {
         package let contract: DatadogContracts.API
-        package let holdoutId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>
     }
 }
 
-extension Datadog.Path.V2.Experiments.Holdout.Results {
-    public var refresh: Datadog.Path.V2.Experiments.Holdout.Results.Refresh { .init(contract: contract, holdoutId: holdoutId) }
+extension Datadog.Path.V2.IntegrationInterfaces.ClaudeCompliance {
+    public var accounts: Datadog.Path.V2.IntegrationInterfaces.ClaudeCompliance.Accounts { .init(contract: contract) }
 }
 
-extension Datadog.Path.V2.Experiments.Holdout.Results.Refresh {
-    public func callAsFunction(fullRefresh: Bool? = nil) async throws(Datadog.Failure) -> Datadog.ExperimentsHoldoutResultsRefreshV2DTO {
-        try await self.contract.v2.experiments.holdouts.results.refresh(
-            holdoutId: self.holdoutId,
-            DatadogContracts8.V2.Experiments.Holdouts.Results.Refresh.RequestValues.CallAsFunctionQuery(fullRefresh: fullRefresh)
-        )
+extension Datadog.Path.V2.IntegrationInterfaces.ClaudeCompliance.Accounts {
+    public func list() async throws(Datadog.Failure) -> Datadog.ClaudeComplianceIntegrationAccountsResponse { try await self.contract.v2.integrationInterfaces.claudeCompliance.accounts.list() }
+
+    public func create(data: Datadog.ClaudeComplianceIntegrationAccountCreateData) async throws(Datadog.Failure) -> Datadog.ClaudeComplianceIntegrationAccountResponse {
+        try await self.contract.v2.integrationInterfaces.claudeCompliance.accounts.create(DatadogContracts5.V2.IntegrationInterfaces.ClaudeCompliance.Accounts.Request.Create(data: data))
     }
 }

@@ -4,28 +4,26 @@ public import JSON_Macros
 
 extension Datadog {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct OpenAIUsageAndCostsIntegrationAccountBearerTokenAuthUpdate: Hashable, Sendable, JSON.Coded {
-        public let authType: Datadog.OpenAIUsageAndCostsIntegrationAccountBearerTokenAuthUpdate.AuthType
-        public var token: String?
+    public struct OpenAIUsageAndCostsIntegrationAccountSettingsUpdate: Hashable, Sendable, JSON.Coded {
+        public var customTags: String?
 
-        public init(token: String? = nil) {
-            self.token = token
-            self.authType = .bearerToken
-        }
-
-        private init(authType: Datadog.OpenAIUsageAndCostsIntegrationAccountBearerTokenAuthUpdate.AuthType, token: String?) {
-            self.authType = authType
-            self.token = token
+        public init(customTags: String? = nil) {
+            self.customTags = customTags
         }
     }
 }
 
-extension Datadog.OpenAIUsageAndCostsIntegrationAccountBearerTokenAuthUpdate.AuthType {
-    public var description: String { rawValue }
-}
+extension Datadog {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct MicrosoftTeamsChannelInfoResponseAttributes: Hashable, Sendable, JSON.Coded {
+        public var isPrimary: Bool?
+        public var teamId: String?
+        public var tenantId: String?
 
-extension Datadog.OpenAIUsageAndCostsIntegrationAccountBearerTokenAuthUpdate {
-    public enum AuthType: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case bearerToken = "bearer_token"
+        public init(isPrimary: Bool? = nil, teamId: String? = nil, tenantId: String? = nil) {
+            self.isPrimary = isPrimary
+            self.teamId = teamId
+            self.tenantId = tenantId
+        }
     }
 }

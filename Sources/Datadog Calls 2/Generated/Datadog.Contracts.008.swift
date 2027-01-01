@@ -1,25 +1,30 @@
-public import Coder
 public import Datadog_Calls_1
-import Datadog_Contracts_8
-public import Datadog_Types_16
-public import IETF_RFC_9562
+import Datadog_Contracts_5
+public import Datadog_Types_20
+public import Datadog_Types_24
 
-extension Datadog.Path.V2.Experiments.Holdout {
-    public struct Experiments: Sendable {
+extension Datadog.Path.V2.IntegrationInterfaces.ChatgptEnterprise {
+    public struct Account: Sendable {
         package let contract: DatadogContracts.API
-        package let holdoutId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>
+        package let accountId: String
     }
 }
 
-extension Datadog.Path.V2.Experiments.Holdout {
-    public var experiments: Datadog.Path.V2.Experiments.Holdout.Experiments { .init(contract: contract, holdoutId: holdoutId) }
+extension Datadog.Path.V2.IntegrationInterfaces.ChatgptEnterprise {
+    public func account(_ accountId: String) -> Datadog.Path.V2.IntegrationInterfaces.ChatgptEnterprise.Account { .init(contract: contract, accountId: accountId) }
 }
 
-extension Datadog.Path.V2.Experiments.Holdout.Experiments {
-    public func list(pageOffset: Int64? = nil, pageLimit: Int64? = nil) async throws(Datadog.Failure) -> Datadog.ExperimentsCoveredExperimentV2DTOArray {
-        try await self.contract.v2.experiments.holdouts.experiments.list(
-            holdoutId: self.holdoutId,
-            DatadogContracts8.V2.Experiments.Holdouts.Experiments.Request.ListQuery(pageOffset: pageOffset, pageLimit: pageLimit)
+extension Datadog.Path.V2.IntegrationInterfaces.ChatgptEnterprise.Account {
+    public func get() async throws(Datadog.Failure) -> Datadog.ChatGPTEnterpriseIntegrationAccountResponse {
+        try await self.contract.v2.integrationInterfaces.chatgptEnterprise.accounts.get(accountId: self.accountId)
+    }
+
+    public func update(data: Datadog.ChatGPTEnterpriseIntegrationAccountUpdateData) async throws(Datadog.Failure) -> Datadog.ChatGPTEnterpriseIntegrationAccountResponse {
+        try await self.contract.v2.integrationInterfaces.chatgptEnterprise.accounts.update(
+            accountId: self.accountId,
+            DatadogContracts5.V2.IntegrationInterfaces.ChatgptEnterprise.Accounts.Request.Update(data: data)
         )
     }
+
+    public func delete() async throws(Datadog.Failure) { try await self.contract.v2.integrationInterfaces.chatgptEnterprise.accounts.delete(accountId: self.accountId) }
 }

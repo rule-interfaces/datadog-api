@@ -1,41 +1,22 @@
-public import Coder
 public import Datadog_Calls_1
-import Datadog_Contracts_10
-public import Datadog_Types_21
-public import Datadog_Types_24
-public import IETF_RFC_9562
+import Datadog_Contracts_6
+public import Datadog_Types_14
+public import Datadog_Types_19
 
-extension Datadog.Path.V2.Incidents.Config {
-    public struct Statuses: Sendable {
+extension Datadog.Path.V2.Integration.Servicenow {
+    public struct Handles: Sendable {
         package let contract: DatadogContracts.API
     }
 }
 
-extension Datadog.Path.V2.Incidents.Config {
-    public var statuses: Datadog.Path.V2.Incidents.Config.Statuses { .init(contract: contract) }
+extension Datadog.Path.V2.Integration.Servicenow {
+    public var handles: Datadog.Path.V2.Integration.Servicenow.Handles { .init(contract: contract) }
 }
 
-extension Datadog.Path.V2.Incidents.Config.Statuses {
-    public func list(
-        filterIncidentType: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil,
-        filterEnabled: Bool? = nil,
-        filterWithArchived: Bool? = nil,
-        include: String? = nil
-    ) async throws(Datadog.Failure) -> Datadog.IncidentStatusesResponse {
-        try await self.contract.v2.incidents.config.statuses.list(
-            DatadogContracts10.V2.Incidents.Config.Statuses.Request.ListQuery(
-                filterIncidentType: filterIncidentType,
-                filterEnabled: filterEnabled,
-                filterWithArchived: filterWithArchived,
-                include: include
-            )
-        )
-    }
+extension Datadog.Path.V2.Integration.Servicenow.Handles {
+    public func list() async throws(Datadog.Failure) -> Datadog.ServiceNowTemplatesResponse { try await self.contract.v2.integration.servicenow.handles.list() }
 
-    public func create(data: Datadog.IncidentStatusDataRequest, include: String? = nil) async throws(Datadog.Failure) -> Datadog.IncidentStatusResponse {
-        try await self.contract.v2.incidents.config.statuses.create(
-            DatadogContracts10.V2.Incidents.Config.Statuses.Request.CreateQuery(include: include),
-            DatadogContracts10.V2.Incidents.Config.Statuses.Request.Create(data: data)
-        )
+    public func create(data: Datadog.ServiceNowTemplateCreateRequestData) async throws(Datadog.Failure) -> Datadog.ServiceNowTemplateResponse {
+        try await self.contract.v2.integration.servicenow.handles.create(DatadogContracts6.V2.Integration.Servicenow.Handles.Request.Create(data: data))
     }
 }

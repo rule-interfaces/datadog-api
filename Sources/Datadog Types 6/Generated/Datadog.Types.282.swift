@@ -4,42 +4,28 @@ public import JSON_Macros
 
 extension Datadog {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct RelationshipToAccessTokenOwnerData: Hashable, Sendable, JSON.Coded {
+    public struct RelationshipToLeakedKeyData: Hashable, Sendable, JSON.Coded {
         public var id: String
-        public var type: Datadog.RelationshipToAccessTokenOwnerData.TypeValue
+        public let type: Datadog.RelationshipToLeakedKeyData.TypeValue
 
-        public init(id: String, type: Datadog.RelationshipToAccessTokenOwnerData.TypeValue) {
+        public init(id: String) {
+            self.id = id
+            self.type = .leakedKeys
+        }
+
+        private init(id: String, type: Datadog.RelationshipToLeakedKeyData.TypeValue) {
             self.id = id
             self.type = type
         }
     }
 }
 
-extension Datadog.RelationshipToAccessTokenOwnerData.TypeValue {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "users": .users
-            case "service_account": .serviceAccount
-            default: .other(rawValue)
-            }
-    }
-
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .users: "users"
-        case .serviceAccount: "service_account"
-        case .other(let value): value
-        }
-    }
+extension Datadog.RelationshipToLeakedKeyData.TypeValue {
+    public var description: String { rawValue }
 }
 
-extension Datadog.RelationshipToAccessTokenOwnerData {
-    public enum TypeValue: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case users
-        case serviceAccount
-        case other(String)
+extension Datadog.RelationshipToLeakedKeyData {
+    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
+        case leakedKeys = "leaked_keys"
     }
 }

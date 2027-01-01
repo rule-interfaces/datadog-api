@@ -1,18 +1,22 @@
-import Datadog_Contracts_7
+import Datadog_Contracts_2
 public import Datadog_Types
-public import Datadog_Types_23
+public import Datadog_Types_16
+public import Datadog_Types_20
 
-extension Datadog.Path.V2.Dashboard.Item {
-    public struct Shared: Sendable {
+extension Datadog.Path.V2 {
+    public struct Datasets: Sendable {
         package let contract: DatadogContracts.API
-        package let dashboardId: String
     }
 }
 
-extension Datadog.Path.V2.Dashboard.Item {
-    public var shared: Datadog.Path.V2.Dashboard.Item.Shared { .init(contract: contract, dashboardId: dashboardId) }
+extension Datadog.Path.V2 {
+    public var datasets: Datadog.Path.V2.Datasets { .init(contract: contract) }
 }
 
-extension Datadog.Path.V2.Dashboard.Item.Shared {
-    public func list() async throws(Datadog.Failure) -> Datadog.ListSharedDashboardsResponse { try await self.contract.v2.dashboard.shared.list(dashboardId: self.dashboardId) }
+extension Datadog.Path.V2.Datasets {
+    public func list() async throws(Datadog.Failure) -> Datadog.DatasetResponseMulti { try await self.contract.v2.datasets.list() }
+
+    public func create(data: Datadog.DatasetRequest) async throws(Datadog.Failure) -> Datadog.DatasetResponseSingle {
+        try await self.contract.v2.datasets.create(DatadogContracts2.V2.Datasets.Request.Create(data: data))
+    }
 }

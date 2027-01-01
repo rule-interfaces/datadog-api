@@ -1,28 +1,23 @@
 public import Datadog_Calls_1
-import Datadog_Contracts_12
-public import Datadog_Types_15
-public import Datadog_Types_19
+import Datadog_Contracts_7
+public import Datadog_Types_18
 
-extension Datadog.Path.V2.Integration.Statuspage {
-    public struct StatuspageUrlSetting: Sendable {
+extension Datadog.Path.V2.Metrics {
+    public struct ServerFilteringRules: Sendable {
         package let contract: DatadogContracts.API
-        package let statuspageUrlSettingId: String
     }
 }
 
-extension Datadog.Path.V2.Integration.Statuspage {
-    public func statuspageUrlSetting(_ statuspageUrlSettingId: String) -> Datadog.Path.V2.Integration.Statuspage.StatuspageUrlSetting {
-        .init(contract: contract, statuspageUrlSettingId: statuspageUrlSettingId)
-    }
+extension Datadog.Path.V2.Metrics {
+    public var serverFilteringRules: Datadog.Path.V2.Metrics.ServerFilteringRules { .init(contract: contract) }
 }
 
-extension Datadog.Path.V2.Integration.Statuspage.StatuspageUrlSetting {
-    public func update(data: Datadog.StatuspageUrlSettingUpdateData) async throws(Datadog.Failure) -> Datadog.StatuspageUrlSettingResponse {
-        try await self.contract.v2.integration.statuspage.urlSettings.update(
-            statuspageUrlSettingId: self.statuspageUrlSettingId,
-            DatadogContracts12.V2.Integration.Statuspage.UrlSettings.Request.Update(data: data)
-        )
+extension Datadog.Path.V2.Metrics.ServerFilteringRules {
+    public func list(sort: String? = nil, pageOffset: Int64? = nil, pageLimit: Int64? = nil) async throws(Datadog.Failure) -> Datadog.MetricServerFilteringRuleListResponse {
+        try await self.contract.v2.metrics.serverFilteringRules.list(DatadogContracts7.V2.Metrics.ServerFilteringRules.Request.ListQuery(sort: sort, pageOffset: pageOffset, pageLimit: pageLimit))
     }
 
-    public func delete() async throws(Datadog.Failure) { try await self.contract.v2.integration.statuspage.urlSettings.delete(statuspageUrlSettingId: self.statuspageUrlSettingId) }
+    public func create(data: Datadog.MetricServerFilteringRuleCreateData) async throws(Datadog.Failure) -> Datadog.MetricServerFilteringRuleMutationResponse {
+        try await self.contract.v2.metrics.serverFilteringRules.create(DatadogContracts7.V2.Metrics.ServerFilteringRules.Request.Create(data: data))
+    }
 }

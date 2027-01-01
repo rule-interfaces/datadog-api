@@ -1,50 +1,23 @@
-import Datadog_Contracts_4
+import Datadog_Contracts_1
 public import Datadog_Types
-public import Datadog_Types_24
-public import Datadog_Types_9
+public import Datadog_Types_20
+public import HTTP
+public import HTTP_Router
+public import HTTP_Router_Multipart
 
-extension Datadog.Path.V2 {
-    public struct ApiKeys: Sendable {
+extension Datadog.Path.V2.Apicatalog {
+    public struct Openapi: Sendable {
         package let contract: DatadogContracts.API
     }
 }
 
-extension Datadog.Path.V2 {
-    public var apiKeys: Datadog.Path.V2.ApiKeys { .init(contract: contract) }
+extension Datadog.Path.V2.Apicatalog {
+    public var openapi: Datadog.Path.V2.Apicatalog.Openapi { .init(contract: contract) }
 }
 
-extension Datadog.Path.V2.ApiKeys {
-    public func list(
-        pageSize: Int64? = nil,
-        pageNumber: Int64? = nil,
-        sort: String? = nil,
-        filter: String? = nil,
-        filterCreatedAtStart: String? = nil,
-        filterCreatedAtEnd: String? = nil,
-        filterModifiedAtStart: String? = nil,
-        filterModifiedAtEnd: String? = nil,
-        include: String? = nil,
-        filterRemoteConfigReadEnabled: Bool? = nil,
-        filterCategory: String? = nil
-    ) async throws(Datadog.Failure) -> Datadog.APIKeysResponse {
-        try await self.contract.v2.apiKeys.list(
-            DatadogContracts4.V2.ApiKeys.Request.ListQuery(
-                pageSize: pageSize,
-                pageNumber: pageNumber,
-                sort: sort,
-                filter: filter,
-                filterCreatedAtStart: filterCreatedAtStart,
-                filterCreatedAtEnd: filterCreatedAtEnd,
-                filterModifiedAtStart: filterModifiedAtStart,
-                filterModifiedAtEnd: filterModifiedAtEnd,
-                include: include,
-                filterRemoteConfigReadEnabled: filterRemoteConfigReadEnabled,
-                filterCategory: filterCategory
-            )
-        )
-    }
-
-    public func create(data: Datadog.APIKeyCreateData) async throws(Datadog.Failure) -> Datadog.APIKeyResponse {
-        try await self.contract.v2.apiKeys.create(DatadogContracts4.V2.ApiKeys.Request.Create(data: data))
+extension Datadog.Path.V2.Apicatalog.Openapi {
+    @available(*, deprecated, message: "The description marks this call as deprecated.")
+    public func create(openapiSpecFile: HTTP.Body.Multipart.File? = nil) async throws(Datadog.Failure) -> Datadog.CreateOpenAPIResponse {
+        try await self.contract.v2.apicatalog.openapi.create(DatadogContracts1.V2.Apicatalog.Openapi.Request.Create(openapiSpecFile: openapiSpecFile))
     }
 }

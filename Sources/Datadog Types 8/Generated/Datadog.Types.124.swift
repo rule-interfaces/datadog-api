@@ -4,15 +4,11 @@ public import JSON_Macros
 
 extension Datadog {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct UsageSummaryAvailableFieldsAttributes: Hashable, Sendable, JSON.Coded {
-        public var dateFields: [String]?
-        public var dateOrgFields: [String]?
-        public var responseFields: [String]?
+    public struct UsageAttributionTypesAttributes: Hashable, Sendable, JSON.Coded {
+        public var values: [String]?
 
-        public init(dateFields: [String]? = nil, dateOrgFields: [String]? = nil, responseFields: [String]? = nil) {
-            self.dateFields = dateFields
-            self.dateOrgFields = dateOrgFields
-            self.responseFields = responseFields
+        public init(values: [String]? = nil) {
+            self.values = values
         }
     }
 }

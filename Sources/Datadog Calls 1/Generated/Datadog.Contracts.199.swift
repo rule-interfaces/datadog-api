@@ -1,19 +1,20 @@
-import Datadog_Contracts_6
+import Datadog_Contracts_2
 public import Datadog_Types
-public import Datadog_Types_10
+public import Datadog_Types_20
 
-extension Datadog.Path.V2.Cost.TagMetadata {
-    public struct Metrics: Sendable {
+extension Datadog.Path.V2.Cost {
+    public struct TagKey: Sendable {
         package let contract: DatadogContracts.API
+        package let tagKey: String
     }
 }
 
-extension Datadog.Path.V2.Cost.TagMetadata {
-    public var metrics: Datadog.Path.V2.Cost.TagMetadata.Metrics { .init(contract: contract) }
+extension Datadog.Path.V2.Cost {
+    public func tagKey(_ tagKey: String) -> Datadog.Path.V2.Cost.TagKey { .init(contract: contract, tagKey: tagKey) }
 }
 
-extension Datadog.Path.V2.Cost.TagMetadata.Metrics {
-    public func list(filterMonth: String, filterProvider: String? = nil) async throws(Datadog.Failure) -> Datadog.CostMetricsResponse {
-        try await self.contract.v2.cost.tagMetadata.metrics.list(DatadogContracts6.V2.Cost.TagMetadata.Metrics.Request.ListQuery(filterMonth: filterMonth, filterProvider: filterProvider))
+extension Datadog.Path.V2.Cost.TagKey {
+    public func get(filterMetric: String? = nil, pageSize: Int32? = nil) async throws(Datadog.Failure) -> Datadog.CostTagKeyResponse {
+        try await self.contract.v2.cost.tagKeys.get(tagKey: self.tagKey, DatadogContracts2.V2.Cost.TagKeys.Request.GetQuery(filterMetric: filterMetric, pageSize: pageSize))
     }
 }

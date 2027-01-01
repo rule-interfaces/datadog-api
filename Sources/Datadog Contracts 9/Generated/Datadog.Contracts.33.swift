@@ -1,6 +1,5 @@
 public import Datadog_Types
-public import Datadog_Types_11
-public import Datadog_Types_24
+public import Datadog_Types_16
 public import HTTP
 public import HTTP_Router_Interface
 public import HTTP_Router_JSON
@@ -9,58 +8,38 @@ public import Interface
 public import JSON
 public import JSON_Macros
 
-extension DatadogContracts9.V2.Governance {
+extension DatadogContracts9.V2.Providers.Models {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Control: Control.Interface, Sendable {
+    public struct Bulk: Bulk.Interface, Sendable {
         public protocol Interface {
-            var detections: DatadogContracts9.V2.Governance.Control.Detections { get }
-            var notificationSettings: DatadogContracts9.V2.Governance.Control.NotificationSettings { get }
-            func list() async throws(Datadog.Failure) -> Datadog.GovernanceControlsResponse
-            func get(detectionType: String) async throws(Datadog.Failure) -> Datadog.GovernanceControlResponse
-            func update(detectionType: String, _ request: DatadogContracts9.V2.Governance.Control.Request.Update) async throws(Datadog.Failure) -> Datadog.GovernanceControlResponse
+            func create(id: String, _ request: DatadogContracts9.V2.Providers.Models.Bulk.Request.Create) async throws(Datadog.Failure) -> Datadog.AiGatewayModelCatalogEntryListResponse
         }
     }
 }
 
-extension DatadogContracts9.V2.Governance.Control: HTTP.Interface {}
+extension DatadogContracts9.V2.Providers.Models.Bulk: HTTP.Interface {}
 
-extension DatadogContracts9.V2.Governance.Control.List: HTTP.Operation {
+extension DatadogContracts9.V2.Providers.Models.Bulk.Create: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
-        .get
-        "api/v2/governance/control"
+        .post
+        "api/v2/providers"
+        \.id
+        "models/bulk"
+        HTTP.Body.json(DatadogContracts9.V2.Providers.Models.Bulk.Request.Create.self)
     }
 }
 
-extension DatadogContracts9.V2.Governance.Control.Get: HTTP.Operation {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .get
-        "api/v2/governance/control"
-        \.detectionType
-    }
-}
-
-extension DatadogContracts9.V2.Governance.Control.Update: HTTP.Operation {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .patch
-        "api/v2/governance/control"
-        \.detectionType
-        HTTP.Body.json(DatadogContracts9.V2.Governance.Control.Request.Update.self)
-    }
-}
-
-extension DatadogContracts9.V2.Governance.Control {
+extension DatadogContracts9.V2.Providers.Models.Bulk {
     public enum Request {}
 }
 
-extension DatadogContracts9.V2.Governance.Control.Request {
+extension DatadogContracts9.V2.Providers.Models.Bulk.Request {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct Update: Hashable, Sendable, JSON.Coded {
-        public var data: Datadog.GovernanceControlUpdateData
+    public struct Create: Hashable, Sendable, JSON.Coded {
+        public var data: Datadog.AiGatewayModelsBulkCreateData
 
-        public init(data: Datadog.GovernanceControlUpdateData) {
+        public init(data: Datadog.AiGatewayModelsBulkCreateData) {
             self.data = data
         }
     }

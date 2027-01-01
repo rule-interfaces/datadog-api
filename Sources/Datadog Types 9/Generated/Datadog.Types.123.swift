@@ -4,18 +4,18 @@ public import JSON_Macros
 
 extension Datadog {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ApplicationSecurityServiceResource: Hashable, Sendable, JSON.Coded {
-        public var attributes: Datadog.ApplicationSecurityServiceAttributes
+    public struct AssigneeResponseData: Hashable, Sendable, JSON.Coded {
+        public var attributes: Datadog.AssigneeResponseDataAttributes
         public var id: String
-        public let type: Datadog.ApplicationSecurityServiceResource.TypeValue
+        public let type: Datadog.AssigneeResponseData.TypeValue
 
-        public init(attributes: Datadog.ApplicationSecurityServiceAttributes, id: String) {
+        public init(attributes: Datadog.AssigneeResponseDataAttributes, id: String) {
             self.attributes = attributes
             self.id = id
-            self.type = .serviceEnv
+            self.type = .assignee
         }
 
-        private init(attributes: Datadog.ApplicationSecurityServiceAttributes, id: String, type: Datadog.ApplicationSecurityServiceResource.TypeValue) {
+        private init(attributes: Datadog.AssigneeResponseDataAttributes, id: String, type: Datadog.AssigneeResponseData.TypeValue) {
             self.attributes = attributes
             self.id = id
             self.type = type
@@ -23,12 +23,12 @@ extension Datadog {
     }
 }
 
-extension Datadog.ApplicationSecurityServiceResource.TypeValue {
+extension Datadog.AssigneeResponseData.TypeValue {
     public var description: String { rawValue }
 }
 
-extension Datadog.ApplicationSecurityServiceResource {
+extension Datadog.AssigneeResponseData {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case serviceEnv = "service_env"
+        case assignee
     }
 }

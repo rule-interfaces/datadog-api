@@ -1,18 +1,37 @@
-import Datadog_Contracts_7
+public import Coder
+import Datadog_Contracts_3
 public import Datadog_Types
+public import Datadog_Types_16
 public import Datadog_Types_20
+public import IETF_RFC_9562
 
-extension Datadog.Path.V2.Eudm {
-    public struct Device: Sendable {
+extension Datadog.Path.V2.Experiments {
+    public struct ExposureSqlModel: Sendable {
         package let contract: DatadogContracts.API
-        package let deviceId: String
+        package let exposureSqlModelId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>
     }
 }
 
-extension Datadog.Path.V2.Eudm {
-    public func device(_ deviceId: String) -> Datadog.Path.V2.Eudm.Device { .init(contract: contract, deviceId: deviceId) }
+extension Datadog.Path.V2.Experiments {
+    public func exposureSqlModel(_ exposureSqlModelId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>) -> Datadog.Path.V2.Experiments.ExposureSqlModel {
+        .init(contract: contract, exposureSqlModelId: exposureSqlModelId)
+    }
 }
 
-extension Datadog.Path.V2.Eudm.Device {
-    public func get() async throws(Datadog.Failure) -> Datadog.DeviceDetails { try await self.contract.v2.eudm.devices.get(deviceId: self.deviceId) }
+extension Datadog.Path.V2.Experiments.ExposureSqlModel {
+    public func get(include: [String]? = nil) async throws(Datadog.Failure) -> Datadog.ExperimentsExposureSQLModelV2DTO {
+        try await self.contract.v2.experiments.exposureSqlModels.get(exposureSqlModelId: self.exposureSqlModelId, DatadogContracts3.V2.Experiments.ExposureSqlModels.Request.GetQuery(include: include))
+    }
+
+    public func replace(data: Datadog.ExperimentsCreateExposureSQLModelV2RequestData, include: [String]? = nil) async throws(Datadog.Failure) -> Datadog.ExperimentsUpdateExposureSQLModelV2Response {
+        try await self.contract.v2.experiments.exposureSqlModels.replace(
+            exposureSqlModelId: self.exposureSqlModelId,
+            DatadogContracts3.V2.Experiments.ExposureSqlModels.Request.ReplaceQuery(include: include),
+            DatadogContracts3.V2.Experiments.ExposureSqlModels.Request.Replace(data: data)
+        )
+    }
+
+    public func archive() async throws(Datadog.Failure) { try await self.contract.v2.experiments.exposureSqlModels.archive(exposureSqlModelId: self.exposureSqlModelId) }
+
+    public func unarchive() async throws(Datadog.Failure) { try await self.contract.v2.experiments.exposureSqlModels.unarchive(exposureSqlModelId: self.exposureSqlModelId) }
 }

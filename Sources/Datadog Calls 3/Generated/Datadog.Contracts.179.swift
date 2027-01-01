@@ -1,11 +1,20 @@
+public import Byte
 public import Datadog_Calls_1
+import Datadog_Contracts_11
+public import Datadog_Types_14
 
-extension Datadog.Path.V2 {
-    public struct OnCall: Sendable {
+extension Datadog.Path.V2.SecurityMonitoring.Rules.Convert {
+    public struct Bulk: Sendable {
         package let contract: DatadogContracts.API
     }
 }
 
-extension Datadog.Path.V2 {
-    public var onCall: Datadog.Path.V2.OnCall { .init(contract: contract) }
+extension Datadog.Path.V2.SecurityMonitoring.Rules.Convert {
+    public var bulk: Datadog.Path.V2.SecurityMonitoring.Rules.Convert.Bulk { .init(contract: contract) }
+}
+
+extension Datadog.Path.V2.SecurityMonitoring.Rules.Convert.Bulk {
+    public func create(data: Datadog.SecurityMonitoringRuleConvertBulkData) async throws(Datadog.Failure) -> [Byte] {
+        try await self.contract.v2.securityMonitoring.rules.convert.bulk.create(DatadogContracts11.V2.SecurityMonitoring.Rules.Convert.Bulk.Request.Create(data: data))
+    }
 }

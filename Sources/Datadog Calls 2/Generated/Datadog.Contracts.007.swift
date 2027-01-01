@@ -1,25 +1,22 @@
-public import Coder
 public import Datadog_Calls_1
-import Datadog_Contracts_8
-public import Datadog_Types_17
+import Datadog_Contracts_5
 public import Datadog_Types_20
-public import IETF_RFC_9562
+public import Datadog_Types_24
 
-extension Datadog.Path.V2.Experiments.Holdout {
-    public struct AnalysisPlan: Sendable {
+extension Datadog.Path.V2.IntegrationInterfaces.ChatgptEnterprise {
+    public struct Accounts: Sendable {
         package let contract: DatadogContracts.API
-        package let holdoutId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>
     }
 }
 
-extension Datadog.Path.V2.Experiments.Holdout {
-    public var analysisPlan: Datadog.Path.V2.Experiments.Holdout.AnalysisPlan { .init(contract: contract, holdoutId: holdoutId) }
+extension Datadog.Path.V2.IntegrationInterfaces.ChatgptEnterprise {
+    public var accounts: Datadog.Path.V2.IntegrationInterfaces.ChatgptEnterprise.Accounts { .init(contract: contract) }
 }
 
-extension Datadog.Path.V2.Experiments.Holdout.AnalysisPlan {
-    public func get() async throws(Datadog.Failure) -> Datadog.ExperimentsHoldoutAnalysisPlanV2Response { try await self.contract.v2.experiments.holdouts.analysisPlan.get(holdoutId: self.holdoutId) }
+extension Datadog.Path.V2.IntegrationInterfaces.ChatgptEnterprise.Accounts {
+    public func list() async throws(Datadog.Failure) -> Datadog.ChatGPTEnterpriseIntegrationAccountsResponse { try await self.contract.v2.integrationInterfaces.chatgptEnterprise.accounts.list() }
 
-    public func update(data: Datadog.ExperimentsHoldoutAnalysisPlanV2RequestData) async throws(Datadog.Failure) -> Datadog.ExperimentsHoldoutAnalysisPlanV2MutationResponse {
-        try await self.contract.v2.experiments.holdouts.analysisPlan.update(holdoutId: self.holdoutId, DatadogContracts8.V2.Experiments.Holdouts.AnalysisPlan.Request.Update(data: data))
+    public func create(data: Datadog.ChatGPTEnterpriseIntegrationAccountCreateData) async throws(Datadog.Failure) -> Datadog.ChatGPTEnterpriseIntegrationAccountResponse {
+        try await self.contract.v2.integrationInterfaces.chatgptEnterprise.accounts.create(DatadogContracts5.V2.IntegrationInterfaces.ChatgptEnterprise.Accounts.Request.Create(data: data))
     }
 }

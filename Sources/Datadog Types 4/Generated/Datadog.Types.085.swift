@@ -4,34 +4,15 @@ public import JSON_Macros
 
 extension Datadog {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct LogsDateRemapper: Hashable, Sendable, JSON.Coded {
-        public var sources: [String]
-        public let type: Datadog.LogsDateRemapper.TypeValue
-        public var isEnabled: Bool?
-        public var name: String?
+    public struct LogsExclusionFilter: Hashable, Sendable, JSON.Coded {
+        public var sampleRate: Double
+        public var query: String?
+        public var sampleAttribute: String?
 
-        public init(sources: [String], isEnabled: Bool? = nil, name: String? = nil) {
-            self.sources = sources
-            self.isEnabled = isEnabled
-            self.name = name
-            self.type = .dateRemapper
+        public init(sampleRate: Double, query: String? = nil, sampleAttribute: String? = nil) {
+            self.sampleRate = sampleRate
+            self.query = query
+            self.sampleAttribute = sampleAttribute
         }
-
-        private init(sources: [String], type: Datadog.LogsDateRemapper.TypeValue, isEnabled: Bool?, name: String?) {
-            self.sources = sources
-            self.type = type
-            self.isEnabled = isEnabled
-            self.name = name
-        }
-    }
-}
-
-extension Datadog.LogsDateRemapper.TypeValue {
-    public var description: String { rawValue }
-}
-
-extension Datadog.LogsDateRemapper {
-    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case dateRemapper = "date-remapper"
     }
 }

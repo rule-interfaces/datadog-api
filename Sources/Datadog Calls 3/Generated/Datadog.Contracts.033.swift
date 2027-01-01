@@ -1,17 +1,26 @@
 public import Datadog_Calls_1
-import Datadog_Contracts_13
+public import Datadog_Calls_2
+import Datadog_Contracts_10
+public import Datadog_Types_18
 public import Datadog_Types_21
 
-extension Datadog.Path.V2.LlmObs.V1 {
-    public struct TopicDiscoveryTemplates: Sendable {
+extension Datadog.Path.V2.Rum.Replay {
+    public struct Playlist: Sendable {
         package let contract: DatadogContracts.API
+        package let playlistId: Int64
     }
 }
 
-extension Datadog.Path.V2.LlmObs.V1 {
-    public var topicDiscoveryTemplates: Datadog.Path.V2.LlmObs.V1.TopicDiscoveryTemplates { .init(contract: contract) }
+extension Datadog.Path.V2.Rum.Replay {
+    public func playlist(_ playlistId: Int64) -> Datadog.Path.V2.Rum.Replay.Playlist { .init(contract: contract, playlistId: playlistId) }
 }
 
-extension Datadog.Path.V2.LlmObs.V1.TopicDiscoveryTemplates {
-    public func list() async throws(Datadog.Failure) -> Datadog.LLMObsPatternsTemplatesResponse { try await self.contract.v2.llmObs.v1.topicDiscoveryTemplates.list() }
+extension Datadog.Path.V2.Rum.Replay.Playlist {
+    public func get() async throws(Datadog.Failure) -> Datadog.Playlist { try await self.contract.v2.rum.replay.playlists.get(playlistId: self.playlistId) }
+
+    public func replace(data: Datadog.PlaylistData) async throws(Datadog.Failure) -> Datadog.Playlist {
+        try await self.contract.v2.rum.replay.playlists.replace(playlistId: self.playlistId, DatadogContracts10.V2.Rum.Replay.Playlists.Request.Replace(data: data))
+    }
+
+    public func delete() async throws(Datadog.Failure) { try await self.contract.v2.rum.replay.playlists.delete(playlistId: self.playlistId) }
 }

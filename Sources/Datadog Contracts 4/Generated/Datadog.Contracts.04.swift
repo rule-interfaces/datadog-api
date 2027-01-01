@@ -1,69 +1,73 @@
+public import Coder
 public import Datadog_Types
-public import Datadog_Types_20
 public import Form
+import Form_IETF_RFC_3339
+import Form_IETF_RFC_4122
 public import Form_Macros
 public import HTTP
-public import HTTP_Router
+import HTTP_Router_Form
 public import HTTP_Router_Interface
-public import HTTP_Router_JSON
-public import HTTP_Router_Multipart
+public import HTTP_Router_Reply
+public import IETF_RFC_3339
 import IETF_RFC_9110
+public import IETF_RFC_9562
 public import Interface
-import JSON
 
-extension DatadogContracts4.V2.Apicatalog {
+extension DatadogContracts4.V2.FeatureFlags.History {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Openapi: Openapi.Interface, Sendable {
+    public struct Export: Export.Interface, Sendable {
         public protocol Interface {
-            func create(_ request: DatadogContracts4.V2.Apicatalog.Openapi.Request.Create) async throws(Datadog.Failure) -> Datadog.CreateOpenAPIResponse
+            func callAsFunction(_ query: DatadogContracts4.V2.FeatureFlags.History.Export.RequestValues.CallAsFunctionQuery) async throws(Datadog.Failure) -> String
         }
     }
 }
 
-extension DatadogContracts4.V2.Apicatalog.Openapi: HTTP.Interface {}
+extension DatadogContracts4.V2.FeatureFlags.History.Export: HTTP.Interface {}
 
-extension DatadogContracts4.V2.Apicatalog.Openapi.Create: HTTP.Operation {
+extension DatadogContracts4.V2.FeatureFlags.History.Export.Run: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
-        .post
-        "api/v2/apicatalog/openapi"
-        HTTP.Body.multipart(DatadogContracts4.V2.Apicatalog.Openapi.Request.Create.self)
+        .get
+        "api/v2/feature-flags/history/export"
+        HTTP.Query.form(DatadogContracts4.V2.FeatureFlags.History.Export.RequestValues.CallAsFunctionQuery.self)
+    }
+
+    public static var reply: HTTP.Reply.Answer<HTTP.Reply.Text, Datadog.Failure.Refusal> {
+        .init(HTTP.Reply.Text(), or: Datadog.Failure.refusal)
     }
 }
 
-extension DatadogContracts4.V2.Apicatalog.Openapi {
-    public enum Request {}
+extension DatadogContracts4.V2.FeatureFlags.History.Export {
+    public enum RequestValues {}
 }
 
-extension DatadogContracts4.V2.Apicatalog.Openapi.Request {
-    public struct Create: Hashable, Sendable, HTTP.Body.Multipart.Upload {
-        public var openapiSpecFile: HTTP.Body.Multipart.File?
-
-        public init(openapiSpecFile: HTTP.Body.Multipart.File? = nil) {
-            self.openapiSpecFile = openapiSpecFile
-        }
-    }
-}
-
-extension DatadogContracts4.V2.Apicatalog.Openapi.Request.Create {
-    public init?(values: Values, files: [String: [HTTP.Body.Multipart.File]]) {
-        self.init(openapiSpecFile: files["openapi_spec_file"]?.first)
-    }
-
-    public var values: Values { .init() }
-
-    public var files: [String: [HTTP.Body.Multipart.File]] {
-        var parts: [String: [HTTP.Body.Multipart.File]] = [:]
-        parts["openapi_spec_file"] = openapiSpecFile.map { [$0] }
-        return parts
-    }
-}
-
-extension DatadogContracts4.V2.Apicatalog.Openapi.Request.Create {
+extension DatadogContracts4.V2.FeatureFlags.History.Export.RequestValues {
     @Form_Macros::Form(keys: .snake, arrays: .repeated)
-    public struct Values: Hashable, Sendable, Form::Form.Coded {
+    public struct CallAsFunctionQuery: Hashable, Sendable, Form::Form.Coded {
+        public var startDate: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
+        public var endDate: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
+        public var teams: [String]?
+        public var tags: [String]?
+        public var featureFlagId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
+        public var environmentId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
+        public var includeSuggestionEvents: Bool?
 
-        public init() {
+        public init(
+            startDate: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
+            endDate: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
+            teams: [String]? = nil,
+            tags: [String]? = nil,
+            featureFlagId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil,
+            environmentId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil,
+            includeSuggestionEvents: Bool? = nil
+        ) {
+            self.startDate = startDate
+            self.endDate = endDate
+            self.teams = teams
+            self.tags = tags
+            self.featureFlagId = featureFlagId
+            self.environmentId = environmentId
+            self.includeSuggestionEvents = includeSuggestionEvents
         }
     }
 }

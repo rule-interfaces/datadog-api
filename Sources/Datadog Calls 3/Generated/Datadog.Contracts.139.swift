@@ -1,19 +1,26 @@
 public import Datadog_Calls_1
-import Datadog_Contracts_15
+import Datadog_Contracts_11
+public import Datadog_Types_19
+public import Datadog_Types_22
 
-extension Datadog.Path.V2.ModelLabApi.Project {
-    public struct Star: Sendable {
+extension Datadog.Path.V2.SecurityMonitoring {
+    public struct BatchMigrations: Sendable {
         package let contract: DatadogContracts.API
-        package let projectId: Int64
     }
 }
 
-extension Datadog.Path.V2.ModelLabApi.Project {
-    public var star: Datadog.Path.V2.ModelLabApi.Project.Star { .init(contract: contract, projectId: projectId) }
+extension Datadog.Path.V2.SecurityMonitoring {
+    public var batchMigrations: Datadog.Path.V2.SecurityMonitoring.BatchMigrations { .init(contract: contract) }
 }
 
-extension Datadog.Path.V2.ModelLabApi.Project.Star {
-    public func callAsFunction() async throws(Datadog.Failure) { try await self.contract.v2.modelLabApi.projects.star(projectId: self.projectId) }
+extension Datadog.Path.V2.SecurityMonitoring.BatchMigrations {
+    public func list(pageSize: Int64? = nil, pageNumber: Int64? = nil, filterQuery: String? = nil) async throws(Datadog.Failure) -> Datadog.SecurityMonitoringBatchMigrationsListResponse {
+        try await self.contract.v2.securityMonitoring.batchMigrations.list(
+            DatadogContracts11.V2.SecurityMonitoring.BatchMigrations.Request.ListQuery(pageSize: pageSize, pageNumber: pageNumber, filterQuery: filterQuery)
+        )
+    }
 
-    public func delete() async throws(Datadog.Failure) { try await self.contract.v2.modelLabApi.projects.star.delete(projectId: self.projectId) }
+    public func create(data: Datadog.SecurityMonitoringBatchMigrationCreateData) async throws(Datadog.Failure) -> Datadog.SecurityMonitoringBatchMigrationResponse {
+        try await self.contract.v2.securityMonitoring.batchMigrations.create(DatadogContracts11.V2.SecurityMonitoring.BatchMigrations.Request.Create(data: data))
+    }
 }

@@ -4,17 +4,17 @@ public import JSON_Macros
 
 extension Datadog {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct OwnershipUntaggedFindingsAttributes: Hashable, Sendable, JSON.Coded {
-        public var highConfidence: Int64
-        public var lowConfidence: Int64
-        public var mediumConfidence: Int64
-        public var total: Int64
+    public struct RecommendationsPageMetaPage: Hashable, Sendable, JSON.Coded {
+        public var filter: String?
+        public var nextPageToken: String?
+        public var pageSize: Int32?
+        public var pageToken: String?
 
-        public init(highConfidence: Int64, lowConfidence: Int64, mediumConfidence: Int64, total: Int64) {
-            self.highConfidence = highConfidence
-            self.lowConfidence = lowConfidence
-            self.mediumConfidence = mediumConfidence
-            self.total = total
+        public init(filter: String? = nil, nextPageToken: String? = nil, pageSize: Int32? = nil, pageToken: String? = nil) {
+            self.filter = filter
+            self.nextPageToken = nextPageToken
+            self.pageSize = pageSize
+            self.pageToken = pageToken
         }
     }
 }

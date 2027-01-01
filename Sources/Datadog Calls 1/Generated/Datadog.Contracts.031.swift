@@ -1,19 +1,21 @@
-public import Datadog_Contracts_3
-public import Datadog_Types_20
+public import Datadog_Types
 
-extension Datadog.Path.V2.Agenthealth.Resource {
-    public struct Issues: Sendable {
+extension Datadog.Path.V2 {
+    public struct AgentlessScanning: Sendable {
         package let contract: DatadogContracts.API
-        package let resourceId: String
     }
 }
 
-extension Datadog.Path.V2.Agenthealth.Resource {
-    public var issues: Datadog.Path.V2.Agenthealth.Resource.Issues { .init(contract: contract, resourceId: resourceId) }
+extension Datadog.Path.V2 {
+    public var agentlessScanning: Datadog.Path.V2.AgentlessScanning { .init(contract: contract) }
 }
 
-extension Datadog.Path.V2.Agenthealth.Resource.Issues {
-    public func list(agentType: DatadogContracts3.V2.Agenthealth.Hosts.Issues.Request.ListQuery.AgentType? = nil) async throws(Datadog.Failure) -> Datadog.AgentHealthHostIssuesResponse {
-        try await self.contract.v2.agenthealth.hosts.issues.list(resourceId: self.resourceId, DatadogContracts3.V2.Agenthealth.Hosts.Issues.Request.ListQuery(agentType: agentType))
+extension Datadog.Path.V2.AgentlessScanning {
+    public struct Accounts: Sendable {
+        package let contract: DatadogContracts.API
     }
+}
+
+extension Datadog.Path.V2.AgentlessScanning {
+    public var accounts: Datadog.Path.V2.AgentlessScanning.Accounts { .init(contract: contract) }
 }

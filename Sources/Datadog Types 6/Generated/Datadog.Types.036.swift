@@ -4,20 +4,27 @@ public import JSON_Macros
 
 extension Datadog {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct OrgGroupPolicyUpdateAttributes: Hashable, Sendable, JSON.Coded {
-        public var content: JSON?
-        public var enforcementTier: Datadog.OrgGroupPolicyUpdateAttributes.EnforcementTier?
-        public var policyName: String?
+    public struct OrgGroupPolicyCreateAttributes: Hashable, Sendable, JSON.Coded {
+        public var content: JSON
+        public var policyName: String
+        public var enforcementTier: Datadog.OrgGroupPolicyCreateAttributes.EnforcementTier?
+        public var policyType: Datadog.OrgGroupPolicyCreateAttributes.PolicyType?
 
-        public init(content: JSON? = nil, enforcementTier: Datadog.OrgGroupPolicyUpdateAttributes.EnforcementTier? = nil, policyName: String? = nil) {
+        public init(
+            content: JSON,
+            policyName: String,
+            enforcementTier: Datadog.OrgGroupPolicyCreateAttributes.EnforcementTier? = nil,
+            policyType: Datadog.OrgGroupPolicyCreateAttributes.PolicyType? = nil
+        ) {
             self.content = content
-            self.enforcementTier = enforcementTier
             self.policyName = policyName
+            self.enforcementTier = enforcementTier
+            self.policyType = policyType
         }
     }
 }
 
-extension Datadog.OrgGroupPolicyUpdateAttributes.EnforcementTier {
+extension Datadog.OrgGroupPolicyCreateAttributes.EnforcementTier {
     public init(rawValue: String) {
         self =
             switch rawValue {
@@ -40,11 +47,40 @@ extension Datadog.OrgGroupPolicyUpdateAttributes.EnforcementTier {
     }
 }
 
-extension Datadog.OrgGroupPolicyUpdateAttributes {
+extension Datadog.OrgGroupPolicyCreateAttributes.PolicyType {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "org_config": .orgConfig
+            case "role": .role
+            default: .other(rawValue)
+            }
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .orgConfig: "org_config"
+        case .role: "role"
+        case .other(let value): value
+        }
+    }
+}
+
+extension Datadog.OrgGroupPolicyCreateAttributes {
     public enum EnforcementTier: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
         case overrideAllowed
         case groupManaged
         case delegate
+        case other(String)
+    }
+}
+
+extension Datadog.OrgGroupPolicyCreateAttributes {
+    public enum PolicyType: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case orgConfig
+        case role
         case other(String)
     }
 }

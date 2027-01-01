@@ -5,20 +5,15 @@ public import JSON_Macros
 
 extension Datadog {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ListAppsResponseDataItemsAttributes: Hashable, Sendable, JSON.Coded {
-        public var description: String?
-        public var favorite: Bool?
-        public var name: String?
-        @Named("selfService")
-        public var selfService: Bool?
-        public var tags: [String]?
+    public struct ListAppsResponseMetaPage: Hashable, Sendable, JSON.Coded {
+        @Named("totalCount")
+        public var totalCount: Int64?
+        @Named("totalFilteredCount")
+        public var totalFilteredCount: Int64?
 
-        public init(description: String? = nil, favorite: Bool? = nil, name: String? = nil, selfService: Bool? = nil, tags: [String]? = nil) {
-            self.description = description
-            self.favorite = favorite
-            self.name = name
-            self.selfService = selfService
-            self.tags = tags
+        public init(totalCount: Int64? = nil, totalFilteredCount: Int64? = nil) {
+            self.totalCount = totalCount
+            self.totalFilteredCount = totalFilteredCount
         }
     }
 }

@@ -4,28 +4,15 @@ public import JSON_Macros
 
 extension Datadog {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct RelationshipToSAMLAssertionAttributeData: Hashable, Sendable, JSON.Coded {
-        public var id: String
-        public let type: Datadog.RelationshipToSAMLAssertionAttributeData.TypeValue
+    public struct SLOCorrectionResponseAttributesModifier: Hashable, Sendable, JSON.Coded {
+        public var email: String?
+        public var handle: String?
+        public var name: String?
 
-        public init(id: String) {
-            self.id = id
-            self.type = .samlAssertionAttributes
+        public init(email: String? = nil, handle: String? = nil, name: String? = nil) {
+            self.email = email
+            self.handle = handle
+            self.name = name
         }
-
-        private init(id: String, type: Datadog.RelationshipToSAMLAssertionAttributeData.TypeValue) {
-            self.id = id
-            self.type = type
-        }
-    }
-}
-
-extension Datadog.RelationshipToSAMLAssertionAttributeData.TypeValue {
-    public var description: String { rawValue }
-}
-
-extension Datadog.RelationshipToSAMLAssertionAttributeData {
-    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case samlAssertionAttributes = "saml_assertion_attributes"
     }
 }

@@ -1,28 +1,27 @@
 public import Datadog_Types
+public import Datadog_Types_17
 public import HTTP
 public import HTTP_Router_Interface
+public import HTTP_Router_JSON
 import IETF_RFC_9110
 public import Interface
+import JSON
 
-extension DatadogContracts7.V2.Dem.Journeys {
+extension DatadogContracts7.V2.LlmObs.V1.TopicDiscoveryConfigs {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Inferred: Inferred.Interface, Sendable {
+    public struct Latest: Latest.Interface, Sendable {
         public protocol Interface {
-            var ignored: DatadogContracts7.V2.Dem.Journeys.Inferred.Ignored { get }
-            var search: DatadogContracts7.V2.Dem.Journeys.Inferred.Search { get }
-            func ignore(journeyId: String) async throws(Datadog.Failure)
+            func get() async throws(Datadog.Failure) -> Datadog.LLMObsPatternsConfigResponse
         }
     }
 }
 
-extension DatadogContracts7.V2.Dem.Journeys.Inferred: HTTP.Interface {}
+extension DatadogContracts7.V2.LlmObs.V1.TopicDiscoveryConfigs.Latest: HTTP.Interface {}
 
-extension DatadogContracts7.V2.Dem.Journeys.Inferred.Ignore: HTTP.Acknowledged {
+extension DatadogContracts7.V2.LlmObs.V1.TopicDiscoveryConfigs.Latest.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
-        .post
-        "api/v2/dem/journeys/inferred"
-        \.journeyId
-        "ignore"
+        .get
+        "api/v2/llm-obs/v1/topic-discovery-configs/latest"
     }
 }

@@ -1,26 +1,18 @@
-import Datadog_Contracts_7
+import Datadog_Contracts_3
 public import Datadog_Types
-public import Datadog_Types_10
-public import Datadog_Types_16
-public import HTTP
-public import HTTP_Router_Reply
+public import Datadog_Types_20
 
-extension Datadog.Path.V2.Dora {
-    public struct Failure: Sendable {
+extension Datadog.Path.V2.Eudm {
+    public struct Device: Sendable {
         package let contract: DatadogContracts.API
+        package let deviceId: String
     }
 }
 
-extension Datadog.Path.V2.Dora {
-    public var failure: Datadog.Path.V2.Dora.Failure { .init(contract: contract) }
+extension Datadog.Path.V2.Eudm {
+    public func device(_ deviceId: String) -> Datadog.Path.V2.Eudm.Device { .init(contract: contract, deviceId: deviceId) }
 }
 
-extension Datadog.Path.V2.Dora.Failure {
-    public func create(data: Datadog.DORAFailureRequestData) async throws(Datadog.Failure) -> Datadog.DORAFailureResponse {
-        try await self.contract.v2.dora.failure.create(DatadogContracts7.V2.Dora.Failure.Request.Create(data: data)).body
-    }
-
-    public func createReply(data: Datadog.DORAFailureRequestData) async throws(Datadog.Failure) -> HTTP.Reply.Message<HTTP.Reply.Nothing, Datadog.DORAFailureResponse> {
-        try await self.contract.v2.dora.failure.create(DatadogContracts7.V2.Dora.Failure.Request.Create(data: data))
-    }
+extension Datadog.Path.V2.Eudm.Device {
+    public func get() async throws(Datadog.Failure) -> Datadog.DeviceDetails { try await self.contract.v2.eudm.devices.get(deviceId: self.deviceId) }
 }

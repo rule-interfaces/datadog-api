@@ -1,19 +1,26 @@
+public import Byte
 public import Datadog_Calls_1
-import Datadog_Contracts_16
-public import Datadog_Types_18
+import Datadog_Contracts_11
+public import Datadog_Types_14
+public import Datadog_Types_19
 
-extension Datadog.Path.V2.ProductAnalytics.Users {
-    public struct Query: Sendable {
+extension Datadog.Path.V2.SecurityMonitoring {
+    public struct ResourceType: Sendable {
         package let contract: DatadogContracts.API
+        package let resourceType: String
     }
 }
 
-extension Datadog.Path.V2.ProductAnalytics.Users {
-    public var query: Datadog.Path.V2.ProductAnalytics.Users.Query { .init(contract: contract) }
+extension Datadog.Path.V2.SecurityMonitoring {
+    public func resourceType(_ resourceType: String) -> Datadog.Path.V2.SecurityMonitoring.ResourceType { .init(contract: contract, resourceType: resourceType) }
 }
 
-extension Datadog.Path.V2.ProductAnalytics.Users.Query {
-    public func callAsFunction(data: Datadog.QueryUsersRequestData? = nil) async throws(Datadog.Failure) -> Datadog.QueryResponse {
-        try await self.contract.v2.productAnalytics.users.query(DatadogContracts16.V2.ProductAnalytics.Users.Query.RequestValues.CallAsFunction(data: data))
+extension Datadog.Path.V2.SecurityMonitoring.ResourceType {
+    public func bulk(data: Datadog.SecurityMonitoringTerraformBulkExportData) async throws(Datadog.Failure) -> [Byte] {
+        try await self.contract.v2.securityMonitoring.terraform.bulk(resourceType: self.resourceType, DatadogContracts11.V2.SecurityMonitoring.Terraform.Request.Bulk(data: data))
+    }
+
+    public func convert(data: Datadog.SecurityMonitoringTerraformConvertData) async throws(Datadog.Failure) -> Datadog.SecurityMonitoringTerraformExportResponse {
+        try await self.contract.v2.securityMonitoring.terraform.convert(resourceType: self.resourceType, DatadogContracts11.V2.SecurityMonitoring.Terraform.Request.Convert(data: data))
     }
 }

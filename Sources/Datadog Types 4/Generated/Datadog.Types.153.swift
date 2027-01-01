@@ -4,13 +4,11 @@ public import JSON_Macros
 
 extension Datadog {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct LLMObsExperimentationCursorPage: Hashable, Sendable, JSON.Coded {
-        public var cursor: String?
-        public var limit: Int64?
+    public struct LLMObsExperimentationInclude: Hashable, Sendable, JSON.Coded {
+        public var userData: Bool?
 
-        public init(cursor: String? = nil, limit: Int64? = nil) {
-            self.cursor = cursor
-            self.limit = limit
+        public init(userData: Bool? = nil) {
+            self.userData = userData
         }
     }
 }

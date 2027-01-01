@@ -1,27 +1,30 @@
-public import Coder
 public import Datadog_Calls_1
-import Datadog_Contracts_9
-public import Datadog_Types_17
-public import Datadog_Types_20
-public import IETF_RFC_9562
+import Datadog_Contracts_5
+public import Datadog_Types_21
+public import Datadog_Types_24
 
-extension Datadog.Path.V2.Fleet {
-    public struct AccessScope: Sendable {
+extension Datadog.Path.V2.IntegrationInterfaces.OpenaiModelInference {
+    public struct Account: Sendable {
         package let contract: DatadogContracts.API
-        package let id: Coder::Coder.Text<IETF.RFC.`9562`.UUID>
+        package let accountId: String
     }
 }
 
-extension Datadog.Path.V2.Fleet {
-    public func accessScope(_ id: Coder::Coder.Text<IETF.RFC.`9562`.UUID>) -> Datadog.Path.V2.Fleet.AccessScope { .init(contract: contract, id: id) }
+extension Datadog.Path.V2.IntegrationInterfaces.OpenaiModelInference {
+    public func account(_ accountId: String) -> Datadog.Path.V2.IntegrationInterfaces.OpenaiModelInference.Account { .init(contract: contract, accountId: accountId) }
 }
 
-extension Datadog.Path.V2.Fleet.AccessScope {
-    public func get() async throws(Datadog.Failure) -> Datadog.FleetAccessScopeResponse { try await self.contract.v2.fleet.accessScopes.get(id: self.id) }
-
-    public func update(data: Datadog.FleetAccessScopeUpdateData) async throws(Datadog.Failure) -> Datadog.FleetAccessScopeResponse {
-        try await self.contract.v2.fleet.accessScopes.update(id: self.id, DatadogContracts9.V2.Fleet.AccessScopes.Request.Update(data: data))
+extension Datadog.Path.V2.IntegrationInterfaces.OpenaiModelInference.Account {
+    public func get() async throws(Datadog.Failure) -> Datadog.OpenAIModelInferenceIntegrationAccountResponse {
+        try await self.contract.v2.integrationInterfaces.openaiModelInference.accounts.get(accountId: self.accountId)
     }
 
-    public func delete() async throws(Datadog.Failure) { try await self.contract.v2.fleet.accessScopes.delete(id: self.id) }
+    public func update(data: Datadog.OpenAIModelInferenceIntegrationAccountUpdateData) async throws(Datadog.Failure) -> Datadog.OpenAIModelInferenceIntegrationAccountResponse {
+        try await self.contract.v2.integrationInterfaces.openaiModelInference.accounts.update(
+            accountId: self.accountId,
+            DatadogContracts5.V2.IntegrationInterfaces.OpenaiModelInference.Accounts.Request.Update(data: data)
+        )
+    }
+
+    public func delete() async throws(Datadog.Failure) { try await self.contract.v2.integrationInterfaces.openaiModelInference.accounts.delete(accountId: self.accountId) }
 }

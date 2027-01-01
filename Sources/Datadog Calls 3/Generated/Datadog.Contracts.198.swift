@@ -1,21 +1,22 @@
 public import Datadog_Calls_1
-import Datadog_Contracts_15
-public import Datadog_Types_23
+import Datadog_Contracts_11
+public import Datadog_Types_14
+public import Datadog_Types_22
 
-extension Datadog.Path.V2.OnCall.User {
-    public struct NotificationChannel: Sendable {
+extension Datadog.Path.V2.SecurityMonitoring.SecurityAgent.OutreachPolicy {
+    public struct AllowedDomains: Sendable {
         package let contract: DatadogContracts.API
-        package let userId: String
-        package let channelId: String
     }
 }
 
-extension Datadog.Path.V2.OnCall.User {
-    public func notificationChannel(_ channelId: String) -> Datadog.Path.V2.OnCall.User.NotificationChannel { .init(contract: contract, userId: userId, channelId: channelId) }
+extension Datadog.Path.V2.SecurityMonitoring.SecurityAgent.OutreachPolicy {
+    public var allowedDomains: Datadog.Path.V2.SecurityMonitoring.SecurityAgent.OutreachPolicy.AllowedDomains { .init(contract: contract) }
 }
 
-extension Datadog.Path.V2.OnCall.User.NotificationChannel {
-    public func get() async throws(Datadog.Failure) -> Datadog.NotificationChannel { try await self.contract.v2.onCall.users.notificationChannels.get(userId: self.userId, channelId: self.channelId) }
-
-    public func delete() async throws(Datadog.Failure) { try await self.contract.v2.onCall.users.notificationChannels.delete(userId: self.userId, channelId: self.channelId) }
+extension Datadog.Path.V2.SecurityMonitoring.SecurityAgent.OutreachPolicy.AllowedDomains {
+    public func create(data: Datadog.SecurityAgentOutreachDomainAddRequestData) async throws(Datadog.Failure) -> Datadog.SecurityAgentOutreachPolicyResponse {
+        try await self.contract.v2.securityMonitoring.securityAgent.outreachPolicy.allowedDomains.create(
+            DatadogContracts11.V2.SecurityMonitoring.SecurityAgent.OutreachPolicy.AllowedDomains.Request.Create(data: data)
+        )
+    }
 }

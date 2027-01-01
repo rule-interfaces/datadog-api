@@ -1,22 +1,24 @@
 public import Datadog_Calls_1
-import Datadog_Contracts_12
-public import Datadog_Types_13
-public import Datadog_Types_18
+import Datadog_Contracts_7
+public import Datadog_Types_24
 
-extension Datadog.Path.V2.Integration.Opsgenie {
-    public struct Accounts: Sendable {
+extension Datadog.Path.V2.Logs.Config {
+    public struct Archive: Sendable {
         package let contract: DatadogContracts.API
+        package let archiveId: String
     }
 }
 
-extension Datadog.Path.V2.Integration.Opsgenie {
-    public var accounts: Datadog.Path.V2.Integration.Opsgenie.Accounts { .init(contract: contract) }
+extension Datadog.Path.V2.Logs.Config {
+    public func archive(_ archiveId: String) -> Datadog.Path.V2.Logs.Config.Archive { .init(contract: contract, archiveId: archiveId) }
 }
 
-extension Datadog.Path.V2.Integration.Opsgenie.Accounts {
-    public func list() async throws(Datadog.Failure) -> Datadog.OpsgenieAccountsResponse { try await self.contract.v2.integration.opsgenie.accounts.list() }
+extension Datadog.Path.V2.Logs.Config.Archive {
+    public func get() async throws(Datadog.Failure) -> Datadog.LogsArchive { try await self.contract.v2.logs.config.archives.get(archiveId: self.archiveId) }
 
-    public func create(data: Datadog.OpsgenieAccountCreateData) async throws(Datadog.Failure) -> Datadog.OpsgenieAccountResponse {
-        try await self.contract.v2.integration.opsgenie.accounts.create(DatadogContracts12.V2.Integration.Opsgenie.Accounts.Request.Create(data: data))
+    public func replace(data: Datadog.LogsArchiveCreateRequestDefinition? = nil) async throws(Datadog.Failure) -> Datadog.LogsArchive {
+        try await self.contract.v2.logs.config.archives.replace(archiveId: self.archiveId, DatadogContracts7.V2.Logs.Config.Archives.Request.Replace(data: data))
     }
+
+    public func delete() async throws(Datadog.Failure) { try await self.contract.v2.logs.config.archives.delete(archiveId: self.archiveId) }
 }

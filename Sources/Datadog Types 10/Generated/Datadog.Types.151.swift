@@ -5,14 +5,16 @@ public import JSON_Macros
 
 extension Datadog {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct EntityResponseIncludedIncident: Hashable, Sendable, JSON.Coded {
-        public var attributes: Datadog.EntityResponseIncludedRelatedIncidentAttributes?
+    public struct EntityResponseIncludedRelatedEntity: Hashable, Sendable, JSON.Coded {
+        public var attributes: Datadog.EntityResponseIncludedRelatedEntityAttributes?
         public var id: String?
+        public var meta: Datadog.EntityResponseIncludedRelatedEntityMeta?
         public var type: String?
 
-        public init(attributes: Datadog.EntityResponseIncludedRelatedIncidentAttributes? = nil, id: String? = nil, type: String? = nil) {
+        public init(attributes: Datadog.EntityResponseIncludedRelatedEntityAttributes? = nil, id: String? = nil, meta: Datadog.EntityResponseIncludedRelatedEntityMeta? = nil, type: String? = nil) {
             self.attributes = attributes
             self.id = id
+            self.meta = meta
             self.type = type
         }
     }

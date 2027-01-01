@@ -1,28 +1,36 @@
-import Datadog_Contracts_5
+import Datadog_Contracts_2
 public import Datadog_Types
-public import Datadog_Types_15
+public import Datadog_Types_16
 public import Datadog_Types_19
+public import Datadog_Types_20
+public import Datadog_Types_23
 
-extension Datadog.Path.V2.Ci.TestOptimization.Settings {
-    public struct Service: Sendable {
+extension Datadog.Path.V2.CloudSecurityManagement {
+    public struct CustomFramework: Sendable {
         package let contract: DatadogContracts.API
+        package let handle: String
+        package let version: String
     }
 }
 
-extension Datadog.Path.V2.Ci.TestOptimization.Settings {
-    public var service: Datadog.Path.V2.Ci.TestOptimization.Settings.Service { .init(contract: contract) }
+extension Datadog.Path.V2.CloudSecurityManagement {
+    public func customFramework(_ handle: String, _ version: String) -> Datadog.Path.V2.CloudSecurityManagement.CustomFramework { .init(contract: contract, handle: handle, version: version) }
 }
 
-extension Datadog.Path.V2.Ci.TestOptimization.Settings.Service {
-    public func create(data: Datadog.TestOptimizationGetServiceSettingsRequestData) async throws(Datadog.Failure) -> Datadog.TestOptimizationServiceSettingsResponse {
-        try await self.contract.v2.ci.testOptimization.settings.service.create(DatadogContracts5.V2.Ci.TestOptimization.Settings.Service.Request.Create(data: data))
+extension Datadog.Path.V2.CloudSecurityManagement.CustomFramework {
+    public func get() async throws(Datadog.Failure) -> Datadog.GetCustomFrameworkResponse {
+        try await self.contract.v2.cloudSecurityManagement.customFrameworks.get(handle: self.handle, version: self.version)
     }
 
-    public func update(data: Datadog.TestOptimizationUpdateServiceSettingsRequestData) async throws(Datadog.Failure) -> Datadog.TestOptimizationServiceSettingsResponse {
-        try await self.contract.v2.ci.testOptimization.settings.service.update(DatadogContracts5.V2.Ci.TestOptimization.Settings.Service.Request.Update(data: data))
+    public func replace(data: Datadog.CustomFrameworkData) async throws(Datadog.Failure) -> Datadog.UpdateCustomFrameworkResponse {
+        try await self.contract.v2.cloudSecurityManagement.customFrameworks.replace(
+            handle: self.handle,
+            version: self.version,
+            DatadogContracts2.V2.CloudSecurityManagement.CustomFrameworks.Request.Replace(data: data)
+        )
     }
 
-    public func delete(data: Datadog.TestOptimizationDeleteServiceSettingsRequestData) async throws(Datadog.Failure) {
-        try await self.contract.v2.ci.testOptimization.settings.service.delete(DatadogContracts5.V2.Ci.TestOptimization.Settings.Service.Request.Delete(data: data))
+    public func delete() async throws(Datadog.Failure) -> Datadog.DeleteCustomFrameworkResponse {
+        try await self.contract.v2.cloudSecurityManagement.customFrameworks.delete(handle: self.handle, version: self.version)
     }
 }

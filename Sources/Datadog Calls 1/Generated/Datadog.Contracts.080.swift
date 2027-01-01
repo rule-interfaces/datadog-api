@@ -1,26 +1,25 @@
-public import Coder
-import Datadog_Contracts_4
+import Datadog_Contracts_1
 public import Datadog_Types
-public import Datadog_Types_15
-public import IETF_RFC_9562
+public import Datadog_Types_1
+public import Datadog_Types_16
 
-extension Datadog.Path.V2.AppBuilder.App {
-    public struct VersionName: Sendable {
+extension Datadog.Path.V2.Audit.Events {
+    public struct Search: Sendable {
         package let contract: DatadogContracts.API
-        package let appId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>
     }
 }
 
-extension Datadog.Path.V2.AppBuilder.App {
-    public var versionName: Datadog.Path.V2.AppBuilder.App.VersionName { .init(contract: contract, appId: appId) }
+extension Datadog.Path.V2.Audit.Events {
+    public var search: Datadog.Path.V2.Audit.Events.Search { .init(contract: contract) }
 }
 
-extension Datadog.Path.V2.AppBuilder.App.VersionName {
-    public func update(version: String, data: Datadog.UpdateAppVersionNameRequestData? = nil) async throws(Datadog.Failure) {
-        try await self.contract.v2.appBuilder.apps.versionName.update(
-            appId: self.appId,
-            DatadogContracts4.V2.AppBuilder.Apps.VersionName.Request.UpdateQuery(version: version),
-            DatadogContracts4.V2.AppBuilder.Apps.VersionName.Request.Update(data: data)
-        )
+extension Datadog.Path.V2.Audit.Events.Search {
+    public func callAsFunction(
+        filter: Datadog.AuditLogsQueryFilter? = nil,
+        options: Datadog.AuditLogsQueryOptions? = nil,
+        page: Datadog.AuditLogsQueryPageOptions? = nil,
+        sort: String? = nil
+    ) async throws(Datadog.Failure) -> Datadog.AuditLogsEventsResponse {
+        try await self.contract.v2.audit.events.search(DatadogContracts1.V2.Audit.Events.Search.RequestValues.CallAsFunction(filter: filter, options: options, page: page, sort: sort))
     }
 }

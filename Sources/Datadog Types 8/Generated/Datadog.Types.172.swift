@@ -4,16 +4,16 @@ public import JSON_Macros
 
 extension Datadog {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct TenancyConfigDataAttributesLogsConfig: Hashable, Sendable, JSON.Coded {
+    public struct TenancyConfigDataAttributesMetricsConfig: Hashable, Sendable, JSON.Coded {
         public var compartmentTagFilters: [String]?
         public var enabled: Bool?
-        public var enabledServices: [String]?
+        public var excludedServices: [String]?
         public var resourceTagFilters: [String: [String]]?
 
-        public init(compartmentTagFilters: [String]? = nil, enabled: Bool? = nil, enabledServices: [String]? = nil, resourceTagFilters: [String: [String]]? = nil) {
+        public init(compartmentTagFilters: [String]? = nil, enabled: Bool? = nil, excludedServices: [String]? = nil, resourceTagFilters: [String: [String]]? = nil) {
             self.compartmentTagFilters = compartmentTagFilters
             self.enabled = enabled
-            self.enabledServices = enabledServices
+            self.excludedServices = excludedServices
             self.resourceTagFilters = resourceTagFilters
         }
     }

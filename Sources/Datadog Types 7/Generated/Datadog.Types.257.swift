@@ -4,11 +4,13 @@ public import JSON_Macros
 
 extension Datadog {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ScaRequestDataAttributesVulnerabilitiesItemsAffectsItems: Hashable, Sendable, JSON.Coded {
-        public var ref: String?
+    public struct ScaRequestDataAttributesDependenciesItemsReachableSymbolPropertiesItems: Hashable, Sendable, JSON.Coded {
+        public var name: String?
+        public var value: String?
 
-        public init(ref: String? = nil) {
-            self.ref = ref
+        public init(name: String? = nil, value: String? = nil) {
+            self.name = name
+            self.value = value
         }
     }
 }

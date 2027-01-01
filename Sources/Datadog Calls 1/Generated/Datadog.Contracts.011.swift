@@ -17,3 +17,13 @@ extension Datadog.Path {
 extension Datadog.Path {
     public var unstable: Datadog.Path.Unstable { .init(contract: contract) }
 }
+
+extension Datadog.Path.Unstable {
+    public struct Fleet: Sendable {
+        package let contract: DatadogContracts.API
+    }
+}
+
+extension Datadog.Path.Unstable {
+    public var fleet: Datadog.Path.Unstable.Fleet { .init(contract: contract) }
+}

@@ -1,21 +1,38 @@
 public import Datadog_Calls_1
-import Datadog_Contracts_13
-public import Datadog_Types_23
+public import Datadog_Calls_2
+import Datadog_Contracts_10
+public import Datadog_Types_18
+public import HTTP
+public import HTTP_Router_Reply
 
-extension Datadog.Path.V2.LlmObs.V1.TopicDiscoveryTopics {
-    public struct WithClusterPoints: Sendable {
+extension Datadog.Path.V2.Rum.Replay.Playlist {
+    public struct Session: Sendable {
         package let contract: DatadogContracts.API
+        package let playlistId: Int64
+        package let sessionId: String
     }
 }
 
-extension Datadog.Path.V2.LlmObs.V1.TopicDiscoveryTopics {
-    public var withClusterPoints: Datadog.Path.V2.LlmObs.V1.TopicDiscoveryTopics.WithClusterPoints { .init(contract: contract) }
+extension Datadog.Path.V2.Rum.Replay.Playlist {
+    public func session(_ sessionId: String) -> Datadog.Path.V2.Rum.Replay.Playlist.Session { .init(contract: contract, playlistId: playlistId, sessionId: sessionId) }
 }
 
-extension Datadog.Path.V2.LlmObs.V1.TopicDiscoveryTopics.WithClusterPoints {
-    public func list(configId: String, runId: String? = nil, includeMetrics: Bool? = nil) async throws(Datadog.Failure) -> Datadog.LLMObsPatternsTopicsWithClusteredPointsResponse {
-        try await self.contract.v2.llmObs.v1.topicDiscoveryTopics.withClusterPoints.list(
-            DatadogContracts13.V2.LlmObs.V1.TopicDiscoveryTopics.WithClusterPoints.Request.ListQuery(configId: configId, runId: runId, includeMetrics: includeMetrics)
+extension Datadog.Path.V2.Rum.Replay.Playlist.Session {
+    public func replace(ts: Int64, dataSource: String? = nil) async throws(Datadog.Failure) -> Datadog.PlaylistsSession {
+        try await self.contract.v2.rum.replay.playlists.sessions.replace(
+            playlistId: self.playlistId,
+            sessionId: self.sessionId,
+            DatadogContracts10.V2.Rum.Replay.Playlists.Sessions.Request.ReplaceQuery(ts: ts, dataSource: dataSource)
+        ).body
+    }
+
+    public func delete() async throws(Datadog.Failure) { try await self.contract.v2.rum.replay.playlists.sessions.delete(playlistId: self.playlistId, sessionId: self.sessionId) }
+
+    public func replaceReply(ts: Int64, dataSource: String? = nil) async throws(Datadog.Failure) -> HTTP.Reply.Message<HTTP.Reply.Nothing, Datadog.PlaylistsSession> {
+        try await self.contract.v2.rum.replay.playlists.sessions.replace(
+            playlistId: self.playlistId,
+            sessionId: self.sessionId,
+            DatadogContracts10.V2.Rum.Replay.Playlists.Sessions.Request.ReplaceQuery(ts: ts, dataSource: dataSource)
         )
     }
 }

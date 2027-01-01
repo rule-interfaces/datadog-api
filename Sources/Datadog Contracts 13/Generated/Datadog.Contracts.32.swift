@@ -1,44 +1,25 @@
-public import Datadog_Types
-public import Datadog_Types_12
 public import HTTP
 public import HTTP_Router_Interface
-import HTTP_Router_JSON
-import IETF_RFC_9110
 public import Interface
-public import JSON
-public import JSON_Macros
 
-extension DatadogContracts13.V2.LlmObs.V1.Experiments {
+extension DatadogContracts13.V2 {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Delete: Delete.Interface, Sendable {
+    public struct Usage: Usage.Interface, Sendable {
         public protocol Interface {
-            func callAsFunction(_ request: DatadogContracts13.V2.LlmObs.V1.Experiments.Delete.RequestValues.CallAsFunction) async throws(Datadog.Failure)
+            var admin: DatadogContracts13.V2.Usage.Admin { get }
+            var billingDimensionMapping: DatadogContracts13.V2.Usage.BillingDimensionMapping { get }
+            var costByOrg: DatadogContracts13.V2.Usage.CostByOrg { get }
+            var estimatedCost: DatadogContracts13.V2.Usage.EstimatedCost { get }
+            var historicalCost: DatadogContracts13.V2.Usage.HistoricalCost { get }
+            var hourlyUsage: DatadogContracts13.V2.Usage.HourlyUsage { get }
+            var monthlyResources: DatadogContracts13.V2.Usage.MonthlyResources { get }
+            var projectedCost: DatadogContracts13.V2.Usage.ProjectedCost { get }
+            var quotas: DatadogContracts13.V2.Usage.Quotas { get }
+            var summary: DatadogContracts13.V2.Usage.Summary { get }
+            var temporaryGrantRequests: DatadogContracts13.V2.Usage.TemporaryGrantRequests { get }
+            var usageAttributionTypes: DatadogContracts13.V2.Usage.UsageAttributionTypes { get }
         }
     }
 }
 
-extension DatadogContracts13.V2.LlmObs.V1.Experiments.Delete: HTTP.Interface {}
-
-extension DatadogContracts13.V2.LlmObs.V1.Experiments.Delete.Run: HTTP.Acknowledged {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .post
-        "api/v2/llm-obs/v1/experiments/delete"
-        HTTP.Body.json(DatadogContracts13.V2.LlmObs.V1.Experiments.Delete.RequestValues.CallAsFunction.self)
-    }
-}
-
-extension DatadogContracts13.V2.LlmObs.V1.Experiments.Delete {
-    public enum RequestValues {}
-}
-
-extension DatadogContracts13.V2.LlmObs.V1.Experiments.Delete.RequestValues {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct CallAsFunction: Hashable, Sendable, JSON.Coded {
-        public var data: Datadog.LLMObsDeleteExperimentsDataRequest
-
-        public init(data: Datadog.LLMObsDeleteExperimentsDataRequest) {
-            self.data = data
-        }
-    }
-}
+extension DatadogContracts13.V2.Usage: HTTP.Interface {}

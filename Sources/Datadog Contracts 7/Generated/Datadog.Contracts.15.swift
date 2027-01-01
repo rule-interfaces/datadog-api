@@ -1,14 +1,44 @@
+public import Datadog_Types
+public import Datadog_Types_12
 public import HTTP
 public import HTTP_Router_Interface
+import HTTP_Router_JSON
+import IETF_RFC_9110
 public import Interface
+public import JSON
+public import JSON_Macros
 
-extension DatadogContracts7.V2.DataObservability.Monitors {
+extension DatadogContracts7.V2.LlmObs.V1.Experiments {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Runs: Runs.Interface, Sendable {
+    public struct Delete: Delete.Interface, Sendable {
         public protocol Interface {
-            var status: DatadogContracts7.V2.DataObservability.Monitors.Runs.Status { get }
+            func callAsFunction(_ request: DatadogContracts7.V2.LlmObs.V1.Experiments.Delete.RequestValues.CallAsFunction) async throws(Datadog.Failure)
         }
     }
 }
 
-extension DatadogContracts7.V2.DataObservability.Monitors.Runs: HTTP.Interface {}
+extension DatadogContracts7.V2.LlmObs.V1.Experiments.Delete: HTTP.Interface {}
+
+extension DatadogContracts7.V2.LlmObs.V1.Experiments.Delete.Run: HTTP.Acknowledged {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .post
+        "api/v2/llm-obs/v1/experiments/delete"
+        HTTP.Body.json(DatadogContracts7.V2.LlmObs.V1.Experiments.Delete.RequestValues.CallAsFunction.self)
+    }
+}
+
+extension DatadogContracts7.V2.LlmObs.V1.Experiments.Delete {
+    public enum RequestValues {}
+}
+
+extension DatadogContracts7.V2.LlmObs.V1.Experiments.Delete.RequestValues {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct CallAsFunction: Hashable, Sendable, JSON.Coded {
+        public var data: Datadog.LLMObsDeleteExperimentsDataRequest
+
+        public init(data: Datadog.LLMObsDeleteExperimentsDataRequest) {
+            self.data = data
+        }
+    }
+}

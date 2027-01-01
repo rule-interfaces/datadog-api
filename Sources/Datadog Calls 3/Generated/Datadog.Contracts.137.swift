@@ -1,18 +1,27 @@
 public import Datadog_Calls_1
-import Datadog_Contracts_15
-public import Datadog_Types_21
+public import Datadog_Contracts_10
+public import Datadog_Types_24
 
-extension Datadog.Path.V2.ModelLabApi.Project {
-    public struct Artifacts: Sendable {
+extension Datadog.Path.V2.Security {
+    public struct AssetType: Sendable {
         package let contract: DatadogContracts.API
-        package let projectId: Int64
+        package let assetType: String
     }
 }
 
-extension Datadog.Path.V2.ModelLabApi.Project {
-    public var artifacts: Datadog.Path.V2.ModelLabApi.Project.Artifacts { .init(contract: contract, projectId: projectId) }
+extension Datadog.Path.V2.Security {
+    public func assetType(_ assetType: String) -> Datadog.Path.V2.Security.AssetType { .init(contract: contract, assetType: assetType) }
 }
 
-extension Datadog.Path.V2.ModelLabApi.Project.Artifacts {
-    public func list() async throws(Datadog.Failure) -> Datadog.ModelLabProjectArtifactsResponse { try await self.contract.v2.modelLabApi.projects.artifacts.list(projectId: self.projectId) }
+extension Datadog.Path.V2.Security.AssetType {
+    public func get(
+        filterAssetName: String,
+        filterRepoDigest: String? = nil,
+        extFormat: DatadogContracts10.V2.Security.Sboms.Request.GetQuery.ExtFormat? = nil
+    ) async throws(Datadog.Failure) -> Datadog.GetSBOMResponse {
+        try await self.contract.v2.security.sboms.get(
+            assetType: self.assetType,
+            DatadogContracts10.V2.Security.Sboms.Request.GetQuery(filterAssetName: filterAssetName, filterRepoDigest: filterRepoDigest, extFormat: extFormat)
+        )
+    }
 }

@@ -1,6 +1,6 @@
 public import Datadog_Types
-public import Datadog_Types_10
-public import Datadog_Types_16
+public import Datadog_Types_20
+public import Datadog_Types_24
 public import HTTP
 public import HTTP_Router_Interface
 public import HTTP_Router_JSON
@@ -9,101 +9,90 @@ public import Interface
 public import JSON
 public import JSON_Macros
 
-extension DatadogContracts5.V2.CloudIntegration {
+extension DatadogContracts5.V2.IntegrationInterfaces.ElasticCloud {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
     public struct Accounts: Accounts.Interface, Sendable {
         public protocol Interface {
-            func list(integration: String) async throws(Datadog.Failure) -> Datadog.CloudIntegrationAccountsResponse
-            func create(integration: String, _ request: DatadogContracts5.V2.CloudIntegration.Accounts.Request.Create) async throws(Datadog.Failure) -> Datadog.CloudIntegrationAccountResponse
-            func get(integration: String, accountId: String) async throws(Datadog.Failure) -> Datadog.CloudIntegrationAccountResponse
+            func list() async throws(Datadog.Failure) -> Datadog.ElasticCloudIntegrationAccountsResponse
+            func create(_ request: DatadogContracts5.V2.IntegrationInterfaces.ElasticCloud.Accounts.Request.Create) async throws(Datadog.Failure) -> Datadog.ElasticCloudIntegrationAccountResponse
+            func get(accountId: String) async throws(Datadog.Failure) -> Datadog.ElasticCloudIntegrationAccountResponse
             func update(
-                integration: String,
                 accountId: String,
-                _ request: DatadogContracts5.V2.CloudIntegration.Accounts.Request.Update
-            ) async throws(Datadog.Failure) -> Datadog.CloudIntegrationAccountResponse
-            func delete(integration: String, accountId: String) async throws(Datadog.Failure)
+                _ request: DatadogContracts5.V2.IntegrationInterfaces.ElasticCloud.Accounts.Request.Update
+            ) async throws(Datadog.Failure) -> Datadog.ElasticCloudIntegrationAccountResponse
+            func delete(accountId: String) async throws(Datadog.Failure)
         }
     }
 }
 
-extension DatadogContracts5.V2.CloudIntegration.Accounts: HTTP.Interface {}
+extension DatadogContracts5.V2.IntegrationInterfaces.ElasticCloud.Accounts: HTTP.Interface {}
 
-extension DatadogContracts5.V2.CloudIntegration.Accounts.List: HTTP.Operation {
+extension DatadogContracts5.V2.IntegrationInterfaces.ElasticCloud.Accounts.List: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
-        "api/v2/cloud-integration"
-        \.integration
-        "accounts"
+        "api/v2/integration-interfaces/elastic-cloud/accounts"
     }
 }
 
-extension DatadogContracts5.V2.CloudIntegration.Accounts.Create: HTTP.Operation {
+extension DatadogContracts5.V2.IntegrationInterfaces.ElasticCloud.Accounts.Create: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .post
-        "api/v2/cloud-integration"
-        \.integration
-        "accounts"
-        HTTP.Body.json(DatadogContracts5.V2.CloudIntegration.Accounts.Request.Create.self)
+        "api/v2/integration-interfaces/elastic-cloud/accounts"
+        HTTP.Body.json(DatadogContracts5.V2.IntegrationInterfaces.ElasticCloud.Accounts.Request.Create.self)
     }
 }
 
-extension DatadogContracts5.V2.CloudIntegration.Accounts.Get: HTTP.Operation {
+extension DatadogContracts5.V2.IntegrationInterfaces.ElasticCloud.Accounts.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
-        "api/v2/cloud-integration"
-        \.integration
-        "accounts"
+        "api/v2/integration-interfaces/elastic-cloud/accounts"
         \.accountId
     }
 }
 
-extension DatadogContracts5.V2.CloudIntegration.Accounts.Update: HTTP.Operation {
+extension DatadogContracts5.V2.IntegrationInterfaces.ElasticCloud.Accounts.Update: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .patch
-        "api/v2/cloud-integration"
-        \.integration
-        "accounts"
+        "api/v2/integration-interfaces/elastic-cloud/accounts"
         \.accountId
-        HTTP.Body.json(DatadogContracts5.V2.CloudIntegration.Accounts.Request.Update.self)
+        HTTP.Body.json(DatadogContracts5.V2.IntegrationInterfaces.ElasticCloud.Accounts.Request.Update.self)
     }
 }
 
-extension DatadogContracts5.V2.CloudIntegration.Accounts.Delete: HTTP.Acknowledged {
+extension DatadogContracts5.V2.IntegrationInterfaces.ElasticCloud.Accounts.Delete: HTTP.Acknowledged {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .delete
-        "api/v2/cloud-integration"
-        \.integration
-        "accounts"
+        "api/v2/integration-interfaces/elastic-cloud/accounts"
         \.accountId
     }
 }
 
-extension DatadogContracts5.V2.CloudIntegration.Accounts {
+extension DatadogContracts5.V2.IntegrationInterfaces.ElasticCloud.Accounts {
     public enum Request {}
 }
 
-extension DatadogContracts5.V2.CloudIntegration.Accounts.Request {
+extension DatadogContracts5.V2.IntegrationInterfaces.ElasticCloud.Accounts.Request {
     @Coded(keys: .snake, nulls: .omitted)
     public struct Create: Hashable, Sendable, JSON.Coded {
-        public var data: Datadog.CloudIntegrationAccountCreateData
+        public var data: Datadog.ElasticCloudIntegrationAccountCreateData
 
-        public init(data: Datadog.CloudIntegrationAccountCreateData) {
+        public init(data: Datadog.ElasticCloudIntegrationAccountCreateData) {
             self.data = data
         }
     }
 }
 
-extension DatadogContracts5.V2.CloudIntegration.Accounts.Request {
+extension DatadogContracts5.V2.IntegrationInterfaces.ElasticCloud.Accounts.Request {
     @Coded(keys: .snake, nulls: .omitted)
     public struct Update: Hashable, Sendable, JSON.Coded {
-        public var data: Datadog.CloudIntegrationAccountUpdateData
+        public var data: Datadog.ElasticCloudIntegrationAccountUpdateData
 
-        public init(data: Datadog.CloudIntegrationAccountUpdateData) {
+        public init(data: Datadog.ElasticCloudIntegrationAccountUpdateData) {
             self.data = data
         }
     }

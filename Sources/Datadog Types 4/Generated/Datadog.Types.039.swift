@@ -1,24 +1,20 @@
-public import Coder
 public import Datadog_Types_1
-import Form_IETF_RFC_3339
-public import IETF_RFC_3339
 public import JSON
-import JSON_IETF_RFC_3339
 public import JSON_Macros
 
 extension Datadog {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct IncidentImpactCreateAttributes: Hashable, Sendable, JSON.Coded {
-        public var description: String
-        public var startAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>
-        public var endAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
-        public var fields: JSON?
+    public struct IncidentConfigurationPatchDataAttributesRequest: Hashable, Sendable, JSON.Coded {
+        public var executeIntegrations: Bool?
+        public var executeNotificationRules: Bool?
+        public var includeInAnalytics: Bool?
+        public var includeInSearch: Bool?
 
-        public init(description: String, startAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>, endAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil, fields: JSON? = nil) {
-            self.description = description
-            self.startAt = startAt
-            self.endAt = endAt
-            self.fields = fields
+        public init(executeIntegrations: Bool? = nil, executeNotificationRules: Bool? = nil, includeInAnalytics: Bool? = nil, includeInSearch: Bool? = nil) {
+            self.executeIntegrations = executeIntegrations
+            self.executeNotificationRules = executeNotificationRules
+            self.includeInAnalytics = includeInAnalytics
+            self.includeInSearch = includeInSearch
         }
     }
 }

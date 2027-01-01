@@ -5,25 +5,22 @@ public import JSON_Macros
 
 extension Datadog {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ExperimentsPublicProtocolResponseDataAttributesExposureSchedule: Hashable, Sendable, JSON.Coded {
-        public var autostart: Bool?
-        public var guardrailTriggeredAction: String?
-        public var rolloutSteps: [Datadog.ExperimentsPublicProtocolResponseDataAttributesExposureScheduleRolloutStepsItems]?
-        public var selectionIntervalMs: Int64?
-        public var strategy: String?
+    public struct ExperimentsDatadogPercentileAggregationInput: Hashable, Sendable, JSON.Coded {
+        public var datadogMetricMeasure: Datadog.ExperimentsDatadogPercentileMeasureInput
+        public var percentile: Double
+        public var propertyFilters: [[Datadog.ExperimentsPropertyFilterInput]]?
+        public var warehouseMetricMeasure: Datadog.ExperimentsNullableWarehouseMetricMeasureInput?
 
         public init(
-            autostart: Bool? = nil,
-            guardrailTriggeredAction: String? = nil,
-            rolloutSteps: [Datadog.ExperimentsPublicProtocolResponseDataAttributesExposureScheduleRolloutStepsItems]? = nil,
-            selectionIntervalMs: Int64? = nil,
-            strategy: String? = nil
+            datadogMetricMeasure: Datadog.ExperimentsDatadogPercentileMeasureInput,
+            percentile: Double,
+            propertyFilters: [[Datadog.ExperimentsPropertyFilterInput]]? = nil,
+            warehouseMetricMeasure: Datadog.ExperimentsNullableWarehouseMetricMeasureInput? = nil
         ) {
-            self.autostart = autostart
-            self.guardrailTriggeredAction = guardrailTriggeredAction
-            self.rolloutSteps = rolloutSteps
-            self.selectionIntervalMs = selectionIntervalMs
-            self.strategy = strategy
+            self.datadogMetricMeasure = datadogMetricMeasure
+            self.percentile = percentile
+            self.propertyFilters = propertyFilters
+            self.warehouseMetricMeasure = warehouseMetricMeasure
         }
     }
 }

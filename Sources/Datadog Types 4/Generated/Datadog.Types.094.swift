@@ -4,37 +4,40 @@ public import JSON_Macros
 
 extension Datadog {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct LogsGeoIPParser: Hashable, Sendable, JSON.Coded {
-        public var sources: [String]
+    public struct LogsStringBuilderProcessor: Hashable, Sendable, JSON.Coded {
         public var target: String
-        public let type: Datadog.LogsGeoIPParser.TypeValue
+        public var template: String
+        public let type: Datadog.LogsStringBuilderProcessor.TypeValue
         public var isEnabled: Bool?
+        public var isReplaceMissing: Bool?
         public var name: String?
 
-        public init(sources: [String], target: String, isEnabled: Bool? = nil, name: String? = nil) {
-            self.sources = sources
+        public init(target: String, template: String, isEnabled: Bool? = nil, isReplaceMissing: Bool? = nil, name: String? = nil) {
             self.target = target
+            self.template = template
             self.isEnabled = isEnabled
+            self.isReplaceMissing = isReplaceMissing
             self.name = name
-            self.type = .geoIpParser
+            self.type = .stringBuilderProcessor
         }
 
-        private init(sources: [String], target: String, type: Datadog.LogsGeoIPParser.TypeValue, isEnabled: Bool?, name: String?) {
-            self.sources = sources
+        private init(target: String, template: String, type: Datadog.LogsStringBuilderProcessor.TypeValue, isEnabled: Bool?, isReplaceMissing: Bool?, name: String?) {
             self.target = target
+            self.template = template
             self.type = type
             self.isEnabled = isEnabled
+            self.isReplaceMissing = isReplaceMissing
             self.name = name
         }
     }
 }
 
-extension Datadog.LogsGeoIPParser.TypeValue {
+extension Datadog.LogsStringBuilderProcessor.TypeValue {
     public var description: String { rawValue }
 }
 
-extension Datadog.LogsGeoIPParser {
+extension Datadog.LogsStringBuilderProcessor {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case geoIpParser = "geo-ip-parser"
+        case stringBuilderProcessor = "string-builder-processor"
     }
 }

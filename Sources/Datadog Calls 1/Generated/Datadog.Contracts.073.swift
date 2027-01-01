@@ -1,17 +1,22 @@
-import Datadog_Contracts_4
+public import Coder
+import Datadog_Contracts_1
 public import Datadog_Types
-public import Datadog_Types_9
+public import Datadog_Types_15
+public import IETF_RFC_9562
 
-extension Datadog.Path.V2.AppBuilder {
+extension Datadog.Path.V2.AppBuilder.App {
     public struct Tags: Sendable {
         package let contract: DatadogContracts.API
+        package let appId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>
     }
 }
 
-extension Datadog.Path.V2.AppBuilder {
-    public var tags: Datadog.Path.V2.AppBuilder.Tags { .init(contract: contract) }
+extension Datadog.Path.V2.AppBuilder.App {
+    public var tags: Datadog.Path.V2.AppBuilder.App.Tags { .init(contract: contract, appId: appId) }
 }
 
-extension Datadog.Path.V2.AppBuilder.Tags {
-    public func list() async throws(Datadog.Failure) -> Datadog.AppBuilderListTagsResponse { try await self.contract.v2.appBuilder.tags.list() }
+extension Datadog.Path.V2.AppBuilder.App.Tags {
+    public func update(data: Datadog.UpdateAppTagsRequestData? = nil) async throws(Datadog.Failure) {
+        try await self.contract.v2.appBuilder.apps.tags.update(appId: self.appId, DatadogContracts1.V2.AppBuilder.Apps.Tags.Request.Update(data: data))
+    }
 }

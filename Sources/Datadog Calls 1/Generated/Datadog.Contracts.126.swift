@@ -1,28 +1,30 @@
-import Datadog_Contracts_5
+public import Coder
+import Datadog_Contracts_2
 public import Datadog_Types
-public import Datadog_Types_1
-public import Datadog_Types_22
-public import Datadog_Types_9
+public import Datadog_Types_16
+public import IETF_RFC_3339
 
-extension Datadog.Path.V2.Ci.Pipelines.Analytics {
-    public struct Aggregate: Sendable {
+extension Datadog.Path.V2.Ci.Tests {
+    public struct Events: Sendable {
         package let contract: DatadogContracts.API
     }
 }
 
-extension Datadog.Path.V2.Ci.Pipelines.Analytics {
-    public var aggregate: Datadog.Path.V2.Ci.Pipelines.Analytics.Aggregate { .init(contract: contract) }
+extension Datadog.Path.V2.Ci.Tests {
+    public var events: Datadog.Path.V2.Ci.Tests.Events { .init(contract: contract) }
 }
 
-extension Datadog.Path.V2.Ci.Pipelines.Analytics.Aggregate {
-    public func callAsFunction(
-        compute: [Datadog.CIAppCompute]? = nil,
-        filter: Datadog.CIAppPipelinesQueryFilter? = nil,
-        groupBy: [Datadog.CIAppPipelinesGroupBy]? = nil,
-        options: Datadog.CIAppQueryOptions? = nil
-    ) async throws(Datadog.Failure) -> Datadog.CIAppPipelinesAnalyticsAggregateResponse {
-        try await self.contract.v2.ci.pipelines.analytics.aggregate(
-            DatadogContracts5.V2.Ci.Pipelines.Analytics.Aggregate.RequestValues.CallAsFunction(compute: compute, filter: filter, groupBy: groupBy, options: options)
+extension Datadog.Path.V2.Ci.Tests.Events {
+    public func list(
+        filterQuery: String? = nil,
+        filterFrom: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
+        filterTo: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
+        sort: String? = nil,
+        pageCursor: String? = nil,
+        pageLimit: Int32? = nil
+    ) async throws(Datadog.Failure) -> Datadog.CIAppTestEventsResponse {
+        try await self.contract.v2.ci.tests.events.list(
+            DatadogContracts2.V2.Ci.Tests.Events.Request.ListQuery(filterQuery: filterQuery, filterFrom: filterFrom, filterTo: filterTo, sort: sort, pageCursor: pageCursor, pageLimit: pageLimit)
         )
     }
 }

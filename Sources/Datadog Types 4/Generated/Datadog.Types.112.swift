@@ -4,11 +4,15 @@ public import JSON_Macros
 
 extension Datadog {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct IssueImpactedMetaPage: Hashable, Sendable, JSON.Coded {
-        public var totalFilteredCount: Int64
+    public struct IssuesSearchResultAttributes: Hashable, Sendable, JSON.Coded {
+        public var impactedSessions: Int64?
+        public var impactedUsers: Int64?
+        public var totalCount: Int64?
 
-        public init(totalFilteredCount: Int64) {
-            self.totalFilteredCount = totalFilteredCount
+        public init(impactedSessions: Int64? = nil, impactedUsers: Int64? = nil, totalCount: Int64? = nil) {
+            self.impactedSessions = impactedSessions
+            self.impactedUsers = impactedUsers
+            self.totalCount = totalCount
         }
     }
 }

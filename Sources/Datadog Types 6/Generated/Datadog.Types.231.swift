@@ -4,11 +4,17 @@ public import JSON_Macros
 
 extension Datadog {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct RUMPermanentRetentionFilterEditability: Hashable, Sendable, JSON.Coded {
-        public var traceEditable: Bool?
+    public struct RUMCrossProductSampling: Hashable, Sendable, JSON.Coded {
+        public var sessionReplayEnabled: Bool?
+        public var sessionReplaySampleRate: Double?
+        public var traceEnabled: Bool?
+        public var traceSampleRate: Double?
 
-        public init(traceEditable: Bool? = nil) {
-            self.traceEditable = traceEditable
+        public init(sessionReplayEnabled: Bool? = nil, sessionReplaySampleRate: Double? = nil, traceEnabled: Bool? = nil, traceSampleRate: Double? = nil) {
+            self.sessionReplayEnabled = sessionReplayEnabled
+            self.sessionReplaySampleRate = sessionReplaySampleRate
+            self.traceEnabled = traceEnabled
+            self.traceSampleRate = traceSampleRate
         }
     }
 }

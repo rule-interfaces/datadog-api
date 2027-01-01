@@ -1,29 +1,34 @@
 public import Datadog_Types_1
 public import JSON
+public import JSON_Macros
 
 extension Datadog {
-    public enum V1EventsAggregation: Hashable, Sendable, JSON.Coded {
-        indirect case choice(Datadog.V1EventsAggregation.Choice)
-        indirect case text(String)
-        case other(JSON)
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct WidgetGroupSort: Hashable, Sendable, JSON.Coded {
+        public var name: String
+        public var order: Datadog.WidgetGroupSort.Order
+        public let type: Datadog.WidgetGroupSort.TypeValue
+
+        public init(name: String, order: Datadog.WidgetGroupSort.Order) {
+            self.name = name
+            self.order = order
+            self.type = .group
+        }
+
+        private init(name: String, order: Datadog.WidgetGroupSort.Order, type: Datadog.WidgetGroupSort.TypeValue) {
+            self.name = name
+            self.order = order
+            self.type = type
+        }
     }
 }
 
-extension Datadog.V1EventsAggregation.Choice {
+extension Datadog.WidgetGroupSort.Order {
     public init(rawValue: String) {
         self =
             switch rawValue {
-            case "avg": .avg
-            case "cardinality": .cardinality
-            case "count": .count
-            case "delta": .delta
-            case "earliest": .earliest
-            case "latest": .latest
-            case "max": .max
-            case "median": .median
-            case "min": .min
-            case "most_frequent": .mostFrequent
-            case "sum": .sum
+            case "asc": .asc
+            case "desc": .desc
             default: .other(rawValue)
             }
     }
@@ -32,70 +37,27 @@ extension Datadog.V1EventsAggregation.Choice {
 
     public var description: String {
         switch self {
-        case .avg: "avg"
-        case .cardinality: "cardinality"
-        case .count: "count"
-        case .delta: "delta"
-        case .earliest: "earliest"
-        case .latest: "latest"
-        case .max: "max"
-        case .median: "median"
-        case .min: "min"
-        case .mostFrequent: "most_frequent"
-        case .sum: "sum"
+        case .asc: "asc"
+        case .desc: "desc"
         case .other(let value): value
         }
     }
 }
 
-extension Datadog.V1EventsAggregation {
-    public static var coder: Datadog.Alternatives<Self> {
-        .init(
-            read: { (json: JSON) throws(JSON.Error) in
-                if json.isString
-                    && [
-                        .string("avg"),
-                        .string("cardinality"),
-                        .string("count"),
-                        .string("delta"),
-                        .string("earliest"),
-                        .string("latest"),
-                        .string("max"),
-                        .string("median"),
-                        .string("min"),
-                        .string("most_frequent"),
-                        .string("sum"),
-                    ].contains(json)
-                {
-                    return .choice(try Datadog.V1EventsAggregation.Choice.coder.parse(json: json))
-                }
-                if json.isString { return .text(try String.coder.parse(json: json)) }
-                return .other(json)
-            },
-            write: { (value: Self) throws(JSON.Error) in
-                switch value {
-                case .choice(let value): try Datadog.V1EventsAggregation.Choice.coder.json(value)
-                case .text(let value): try String.coder.json(value)
-                case .other(let value): value
-                }
-            }
-        )
+extension Datadog.WidgetGroupSort.TypeValue {
+    public var description: String { rawValue }
+}
+
+extension Datadog.WidgetGroupSort {
+    public enum Order: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case asc
+        case desc
+        case other(String)
     }
 }
 
-extension Datadog.V1EventsAggregation {
-    public enum Choice: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case avg
-        case cardinality
-        case count
-        case delta
-        case earliest
-        case latest
-        case max
-        case median
-        case min
-        case mostFrequent
-        case sum
-        case other(String)
+extension Datadog.WidgetGroupSort {
+    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
+        case group
     }
 }

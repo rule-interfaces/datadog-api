@@ -1,31 +1,14 @@
 public import Datadog_Types_1
 public import JSON
+public import JSON_Macros
 
 extension Datadog {
-    public enum AnthropicAPIKeyApiToken: Hashable, Sendable, JSON.Coded {
-        indirect case text(String)
-        indirect case actionConnectionAwsSecretsManagerReference(Datadog.ActionConnectionAWSSecretsManagerReference)
-        case other(JSON)
-    }
-}
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct WidgetStyle: Hashable, Sendable, JSON.Coded {
+        public var palette: String?
 
-extension Datadog.AnthropicAPIKeyApiToken {
-    public static var coder: Datadog.Alternatives<Self> {
-        .init(
-            read: { (json: JSON) throws(JSON.Error) in
-                if json.isObject && json["type"] == .string("aws_secrets_manager") {
-                    return .actionConnectionAwsSecretsManagerReference(try Datadog.ActionConnectionAWSSecretsManagerReference.coder.parse(json: json))
-                }
-                if json.isString { return .text(try String.coder.parse(json: json)) }
-                return .other(json)
-            },
-            write: { (value: Self) throws(JSON.Error) in
-                switch value {
-                case .text(let value): try String.coder.json(value)
-                case .actionConnectionAwsSecretsManagerReference(let value): try Datadog.ActionConnectionAWSSecretsManagerReference.coder.json(value)
-                case .other(let value): value
-                }
-            }
-        )
+        public init(palette: String? = nil) {
+            self.palette = palette
+        }
     }
 }

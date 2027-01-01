@@ -1,106 +1,104 @@
-import Coder_Macros
+public import Coder
 public import Datadog_Types
-public import Datadog_Types_22
-public import Form
-public import Form_Macros
+public import Datadog_Types_14
+public import Datadog_Types_19
+import Form_IETF_RFC_4122
 public import HTTP
 import HTTP_Router_Form
 public import HTTP_Router_Interface
 public import HTTP_Router_JSON
 import IETF_RFC_9110
+public import IETF_RFC_9562
 public import Interface
-import JSON
+public import JSON
+import JSON_IETF_RFC_9562
+public import JSON_Macros
 
-extension DatadogContracts6.V2.Cost.Commitments.Utilization {
+extension DatadogContracts6.V2.Integration.Servicenow {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Timeseries: Timeseries.Interface, Sendable {
+    public struct Handles: Handles.Interface, Sendable {
         public protocol Interface {
-            func get(_ query: DatadogContracts6.V2.Cost.Commitments.Utilization.Timeseries.Request.GetQuery) async throws(Datadog.Failure) -> Datadog.CommitmentsUtilizationTimeseriesResponse
+            func list() async throws(Datadog.Failure) -> Datadog.ServiceNowTemplatesResponse
+            func create(_ request: DatadogContracts6.V2.Integration.Servicenow.Handles.Request.Create) async throws(Datadog.Failure) -> Datadog.ServiceNowTemplateResponse
+            func get(templateId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>) async throws(Datadog.Failure) -> Datadog.ServiceNowTemplateResponse
+            func replace(
+                templateId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>,
+                _ request: DatadogContracts6.V2.Integration.Servicenow.Handles.Request.Replace
+            ) async throws(Datadog.Failure) -> Datadog.ServiceNowTemplateResponse
+            func delete(templateId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>) async throws(Datadog.Failure)
         }
     }
 }
 
-extension DatadogContracts6.V2.Cost.Commitments.Utilization.Timeseries: HTTP.Interface {}
+extension DatadogContracts6.V2.Integration.Servicenow.Handles: HTTP.Interface {}
 
-extension DatadogContracts6.V2.Cost.Commitments.Utilization.Timeseries.Get: HTTP.Operation {
+extension DatadogContracts6.V2.Integration.Servicenow.Handles.List: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
-        "api/v2/cost/commitments/utilization/timeseries"
-        HTTP.Query.form(DatadogContracts6.V2.Cost.Commitments.Utilization.Timeseries.Request.GetQuery.self)
+        "api/v2/integration/servicenow/handles"
     }
 }
 
-extension DatadogContracts6.V2.Cost.Commitments.Utilization.Timeseries {
+extension DatadogContracts6.V2.Integration.Servicenow.Handles.Create: HTTP.Operation {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .post
+        "api/v2/integration/servicenow/handles"
+        HTTP.Body.json(DatadogContracts6.V2.Integration.Servicenow.Handles.Request.Create.self)
+    }
+}
+
+extension DatadogContracts6.V2.Integration.Servicenow.Handles.Get: HTTP.Operation {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .get
+        "api/v2/integration/servicenow/handles"
+        HTTP.Segment.form(Coder::Coder.Text<IETF.RFC.`9562`.UUID>.self)
+    }
+}
+
+extension DatadogContracts6.V2.Integration.Servicenow.Handles.Replace: HTTP.Operation {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .put
+        "api/v2/integration/servicenow/handles"
+        HTTP.Segment.form(Coder::Coder.Text<IETF.RFC.`9562`.UUID>.self)
+        HTTP.Body.json(DatadogContracts6.V2.Integration.Servicenow.Handles.Request.Replace.self)
+    }
+}
+
+extension DatadogContracts6.V2.Integration.Servicenow.Handles.Delete: HTTP.Acknowledged {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .delete
+        "api/v2/integration/servicenow/handles"
+        HTTP.Segment.form(Coder::Coder.Text<IETF.RFC.`9562`.UUID>.self)
+    }
+}
+
+extension DatadogContracts6.V2.Integration.Servicenow.Handles {
     public enum Request {}
 }
 
-extension DatadogContracts6.V2.Cost.Commitments.Utilization.Timeseries.Request {
-    @Form_Macros::Form(keys: .snake, arrays: .repeated)
-    public struct GetQuery: Hashable, Sendable, Form::Form.Coded {
-        public var provider: DatadogContracts6.V2.Cost.Commitments.Utilization.Timeseries.Request.GetQuery.Provider
-        public var start: Int64
-        public var end: Int64
-        public var product: String?
-        @Named("productScope")
-        public var productScope: DatadogContracts6.V2.Cost.Commitments.Utilization.Timeseries.Request.GetQuery.ProductScope?
-        @Named("filterBy")
-        public var filterBy: String?
-        @Named("commitmentType")
-        public var commitmentType: DatadogContracts6.V2.Cost.Commitments.Utilization.Timeseries.Request.GetQuery.CommitmentType?
+extension DatadogContracts6.V2.Integration.Servicenow.Handles.Request {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct Create: Hashable, Sendable, JSON.Coded {
+        public var data: Datadog.ServiceNowTemplateCreateRequestData
 
-        public init(
-            provider: DatadogContracts6.V2.Cost.Commitments.Utilization.Timeseries.Request.GetQuery.Provider,
-            start: Int64,
-            end: Int64,
-            product: String? = nil,
-            productScope: DatadogContracts6.V2.Cost.Commitments.Utilization.Timeseries.Request.GetQuery.ProductScope? = nil,
-            filterBy: String? = nil,
-            commitmentType: DatadogContracts6.V2.Cost.Commitments.Utilization.Timeseries.Request.GetQuery.CommitmentType? = nil
-        ) {
-            self.provider = provider
-            self.start = start
-            self.end = end
-            self.product = product
-            self.productScope = productScope
-            self.filterBy = filterBy
-            self.commitmentType = commitmentType
+        public init(data: Datadog.ServiceNowTemplateCreateRequestData) {
+            self.data = data
         }
     }
 }
 
-extension DatadogContracts6.V2.Cost.Commitments.Utilization.Timeseries.Request.GetQuery.Provider {
-    public var description: String { rawValue }
-}
+extension DatadogContracts6.V2.Integration.Servicenow.Handles.Request {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct Replace: Hashable, Sendable, JSON.Coded {
+        public var data: Datadog.ServiceNowTemplateUpdateRequestData
 
-extension DatadogContracts6.V2.Cost.Commitments.Utilization.Timeseries.Request.GetQuery.ProductScope {
-    public var description: String { rawValue }
-}
-
-extension DatadogContracts6.V2.Cost.Commitments.Utilization.Timeseries.Request.GetQuery.CommitmentType {
-    public var description: String { rawValue }
-}
-
-extension DatadogContracts6.V2.Cost.Commitments.Utilization.Timeseries.Request.GetQuery {
-    public enum Provider: String, Hashable, Sendable, Form::Form.Coded, CustomStringConvertible {
-        case aws
-        case azure
-        case gcp
-    }
-}
-
-extension DatadogContracts6.V2.Cost.Commitments.Utilization.Timeseries.Request.GetQuery {
-    public enum ProductScope: String, Hashable, Sendable, Form::Form.Coded, CustomStringConvertible {
-        case single
-        case all
-    }
-}
-
-extension DatadogContracts6.V2.Cost.Commitments.Utilization.Timeseries.Request.GetQuery {
-    public enum CommitmentType: String, Hashable, Sendable, Form::Form.Coded, CustomStringConvertible {
-        case ri
-        case sp
-        case ppp
-        case flexCud = "flex-cud"
+        public init(data: Datadog.ServiceNowTemplateUpdateRequestData) {
+            self.data = data
+        }
     }
 }

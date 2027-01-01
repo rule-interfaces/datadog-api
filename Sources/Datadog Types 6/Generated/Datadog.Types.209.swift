@@ -4,42 +4,17 @@ public import JSON_Macros
 
 extension Datadog {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ProductAnalyticsAnalyticsListSort: Hashable, Sendable, JSON.Coded {
-        public var facet: String?
-        public var order: Datadog.ProductAnalyticsAnalyticsListSort.Order?
+    public struct PowerpackGroupWidgetLayout: Hashable, Sendable, JSON.Coded {
+        public var height: Int64
+        public var width: Int64
+        public var x: Int64
+        public var y: Int64
 
-        public init(facet: String? = nil, order: Datadog.ProductAnalyticsAnalyticsListSort.Order? = nil) {
-            self.facet = facet
-            self.order = order
+        public init(height: Int64, width: Int64, x: Int64, y: Int64) {
+            self.height = height
+            self.width = width
+            self.x = x
+            self.y = y
         }
-    }
-}
-
-extension Datadog.ProductAnalyticsAnalyticsListSort.Order {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "asc": .asc
-            case "desc": .desc
-            default: .other(rawValue)
-            }
-    }
-
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .asc: "asc"
-        case .desc: "desc"
-        case .other(let value): value
-        }
-    }
-}
-
-extension Datadog.ProductAnalyticsAnalyticsListSort {
-    public enum Order: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case asc
-        case desc
-        case other(String)
     }
 }

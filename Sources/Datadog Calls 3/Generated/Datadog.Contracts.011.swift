@@ -1,24 +1,33 @@
+public import Coder
 public import Datadog_Calls_1
-import Datadog_Contracts_13
+public import Datadog_Calls_2
+import Datadog_Contracts_10
+public import Datadog_Types_18
 public import Datadog_Types_21
-public import Datadog_Types_23
+public import IETF_RFC_9562
 
-extension Datadog.Path.V2.LlmObs.V1 {
-    public struct AnnotationQueues: Sendable {
+extension Datadog.Path.V2.Rum.Config {
+    public struct RetentionQuotaStep: Sendable {
         package let contract: DatadogContracts.API
+        package let scopeType: String
+        package let scopeId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>
     }
 }
 
-extension Datadog.Path.V2.LlmObs.V1 {
-    public var annotationQueues: Datadog.Path.V2.LlmObs.V1.AnnotationQueues { .init(contract: contract) }
+extension Datadog.Path.V2.Rum.Config {
+    public func retentionQuota(_ scopeType: String, _ scopeId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>) -> Datadog.Path.V2.Rum.Config.RetentionQuotaStep {
+        .init(contract: contract, scopeType: scopeType, scopeId: scopeId)
+    }
 }
 
-extension Datadog.Path.V2.LlmObs.V1.AnnotationQueues {
-    public func list(projectId: String? = nil, queueIds: [String]? = nil) async throws(Datadog.Failure) -> Datadog.LLMObsAnnotationQueuesResponse {
-        try await self.contract.v2.llmObs.v1.annotationQueues.list(DatadogContracts13.V2.LlmObs.V1.AnnotationQueues.Request.ListQuery(projectId: projectId, queueIds: queueIds))
+extension Datadog.Path.V2.Rum.Config.RetentionQuotaStep {
+    public func get() async throws(Datadog.Failure) -> Datadog.RUMRetentionQuotaConfigResponse {
+        try await self.contract.v2.rum.config.retentionQuota.get(scopeType: self.scopeType, scopeId: self.scopeId)
     }
 
-    public func create(data: Datadog.LLMObsAnnotationQueueDataRequest) async throws(Datadog.Failure) -> Datadog.LLMObsAnnotationQueueResponse {
-        try await self.contract.v2.llmObs.v1.annotationQueues.create(DatadogContracts13.V2.LlmObs.V1.AnnotationQueues.Request.Create(data: data))
+    public func replace(data: Datadog.RUMRetentionQuotaConfigUpdateData) async throws(Datadog.Failure) -> Datadog.RUMRetentionQuotaConfigResponse {
+        try await self.contract.v2.rum.config.retentionQuota.replace(scopeType: self.scopeType, scopeId: self.scopeId, DatadogContracts10.V2.Rum.Config.RetentionQuota.Request.Replace(data: data))
     }
+
+    public func delete() async throws(Datadog.Failure) { try await self.contract.v2.rum.config.retentionQuota.delete(scopeType: self.scopeType, scopeId: self.scopeId) }
 }

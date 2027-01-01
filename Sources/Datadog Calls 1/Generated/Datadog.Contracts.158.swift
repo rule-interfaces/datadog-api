@@ -1,25 +1,20 @@
-import Datadog_Contracts_6
+import Datadog_Contracts_2
 public import Datadog_Types
-public import Datadog_Types_24
+public import Datadog_Types_20
+public import Datadog_Types_23
 
-extension Datadog.Path.V2 {
-    public struct Containers: Sendable {
+extension Datadog.Path.V2.Cost.Budget {
+    public struct CustomForecast: Sendable {
         package let contract: DatadogContracts.API
     }
 }
 
-extension Datadog.Path.V2 {
-    public var containers: Datadog.Path.V2.Containers { .init(contract: contract) }
+extension Datadog.Path.V2.Cost.Budget {
+    public var customForecast: Datadog.Path.V2.Cost.Budget.CustomForecast { .init(contract: contract) }
 }
 
-extension Datadog.Path.V2.Containers {
-    public func list(
-        filterTags: String? = nil,
-        groupBy: String? = nil,
-        sort: String? = nil,
-        pageSize: Int32? = nil,
-        pageCursor: String? = nil
-    ) async throws(Datadog.Failure) -> Datadog.ContainersResponse {
-        try await self.contract.v2.containers.list(DatadogContracts6.V2.Containers.Request.ListQuery(filterTags: filterTags, groupBy: groupBy, sort: sort, pageSize: pageSize, pageCursor: pageCursor))
+extension Datadog.Path.V2.Cost.Budget.CustomForecast {
+    public func replace(data: Datadog.CustomForecastUpsertRequestData) async throws(Datadog.Failure) -> Datadog.CustomForecastResponse {
+        try await self.contract.v2.cost.budget.customForecast.replace(DatadogContracts2.V2.Cost.Budget.CustomForecast.Request.Replace(data: data))
     }
 }

@@ -4,11 +4,11 @@ public import JSON_Macros
 
 extension Datadog {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct SBOMComponentLicenseLicense: Hashable, Sendable, JSON.Coded {
-        public var name: String
+    public struct RUMOperationJourneyPredicate: Hashable, Sendable, JSON.Coded {
+        public var query: String
 
-        public init(name: String) {
-            self.name = name
+        public init(query: String) {
+            self.query = query
         }
     }
 }

@@ -4,23 +4,23 @@ public import JSON_Macros
 
 extension Datadog {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct RUMSdkConfigMatchOption: Hashable, Sendable, JSON.Coded {
-        public var rcSerializedType: Datadog.RUMSdkConfigMatchOption.RcSerializedType
-        public var value: String
+    public struct PatchTableRequestDataAttributesSchemaFieldsItems: Hashable, Sendable, JSON.Coded {
+        public var name: String
+        public var type: Datadog.PatchTableRequestDataAttributesSchemaFieldsItems.TypeValue
 
-        public init(rcSerializedType: Datadog.RUMSdkConfigMatchOption.RcSerializedType, value: String) {
-            self.rcSerializedType = rcSerializedType
-            self.value = value
+        public init(name: String, type: Datadog.PatchTableRequestDataAttributesSchemaFieldsItems.TypeValue) {
+            self.name = name
+            self.type = type
         }
     }
 }
 
-extension Datadog.RUMSdkConfigMatchOption.RcSerializedType {
+extension Datadog.PatchTableRequestDataAttributesSchemaFieldsItems.TypeValue {
     public init(rawValue: String) {
         self =
             switch rawValue {
-            case "string": .string
-            case "regex": .regex
+            case "STRING": .string
+            case "INT32": .int32
             default: .other(rawValue)
             }
     }
@@ -29,17 +29,17 @@ extension Datadog.RUMSdkConfigMatchOption.RcSerializedType {
 
     public var description: String {
         switch self {
-        case .string: "string"
-        case .regex: "regex"
+        case .string: "STRING"
+        case .int32: "INT32"
         case .other(let value): value
         }
     }
 }
 
-extension Datadog.RUMSdkConfigMatchOption {
-    public enum RcSerializedType: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+extension Datadog.PatchTableRequestDataAttributesSchemaFieldsItems {
+    public enum TypeValue: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
         case string
-        case regex
+        case int32
         case other(String)
     }
 }

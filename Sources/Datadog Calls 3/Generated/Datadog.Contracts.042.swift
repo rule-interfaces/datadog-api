@@ -1,25 +1,24 @@
 public import Datadog_Calls_1
-import Datadog_Contracts_13
-public import Datadog_Types_21
-public import Datadog_Types_23
+public import Datadog_Calls_2
+import Datadog_Contracts_10
+public import Datadog_Types_13
+public import Datadog_Types_18
 
-extension Datadog.Path.V2.LlmObs.V1.AnnotationQueue {
-    public struct LabelSchema: Sendable {
+extension Datadog.Path.V2.Rum.Application {
+    public struct GeoipProcessing: Sendable {
         package let contract: DatadogContracts.API
-        package let queueId: String
+        package let id: String
     }
 }
 
-extension Datadog.Path.V2.LlmObs.V1.AnnotationQueue {
-    public var labelSchema: Datadog.Path.V2.LlmObs.V1.AnnotationQueue.LabelSchema { .init(contract: contract, queueId: queueId) }
+extension Datadog.Path.V2.Rum.Application {
+    public var geoipProcessing: Datadog.Path.V2.Rum.Application.GeoipProcessing { .init(contract: contract, id: id) }
 }
 
-extension Datadog.Path.V2.LlmObs.V1.AnnotationQueue.LabelSchema {
-    public func get() async throws(Datadog.Failure) -> Datadog.LLMObsAnnotationQueueLabelSchemaResponse {
-        try await self.contract.v2.llmObs.v1.annotationQueues.labelSchema.get(queueId: self.queueId)
-    }
+extension Datadog.Path.V2.Rum.Application.GeoipProcessing {
+    public func get() async throws(Datadog.Failure) -> Datadog.RUMGeoIPProcessingResponse { try await self.contract.v2.rum.applications.geoipProcessing.get(id: self.id) }
 
-    public func replace(data: Datadog.LLMObsAnnotationQueueLabelSchemaUpdateData) async throws(Datadog.Failure) -> Datadog.LLMObsAnnotationQueueLabelSchemaResponse {
-        try await self.contract.v2.llmObs.v1.annotationQueues.labelSchema.replace(queueId: self.queueId, DatadogContracts13.V2.LlmObs.V1.AnnotationQueues.LabelSchema.Request.Replace(data: data))
+    public func update(data: Datadog.RUMGeoIPProcessingUpdateData) async throws(Datadog.Failure) -> Datadog.RUMGeoIPProcessingResponse {
+        try await self.contract.v2.rum.applications.geoipProcessing.update(id: self.id, DatadogContracts10.V2.Rum.Applications.GeoipProcessing.Request.Update(data: data))
     }
 }

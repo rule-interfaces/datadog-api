@@ -1,35 +1,22 @@
-public import Coder
 public import Datadog_Calls_1
-import Datadog_Contracts_17
-public import Datadog_Types_23
-public import IETF_RFC_9562
+import Datadog_Contracts_12
+public import Datadog_Types_16
+public import Datadog_Types_9
 
-extension Datadog.Path.V2.Reporting.Schedule {
-    public struct List: Sendable {
+extension Datadog.Path.V2.StaticAnalysis.Ai {
+    public struct Memory: Sendable {
         package let contract: DatadogContracts.API
     }
 }
 
-extension Datadog.Path.V2.Reporting.Schedule {
-    public var list: Datadog.Path.V2.Reporting.Schedule.List { .init(contract: contract) }
+extension Datadog.Path.V2.StaticAnalysis.Ai {
+    public var memory: Datadog.Path.V2.StaticAnalysis.Ai.Memory { .init(contract: contract) }
 }
 
-extension Datadog.Path.V2.Reporting.Schedule.List {
-    public func callAsFunction(
-        pageLimit: Int64? = nil,
-        pageOffset: Int64? = nil,
-        filterTitle: String? = nil,
-        filterAuthorUuid: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil,
-        filterRecipients: String? = nil
-    ) async throws(Datadog.Failure) -> Datadog.ReportScheduleListResponse {
-        try await self.contract.v2.reporting.schedule.list(
-            DatadogContracts17.V2.Reporting.Schedule.List.RequestValues.CallAsFunctionQuery(
-                pageLimit: pageLimit,
-                pageOffset: pageOffset,
-                filterTitle: filterTitle,
-                filterAuthorUuid: filterAuthorUuid,
-                filterRecipients: filterRecipients
-            )
-        )
+extension Datadog.Path.V2.StaticAnalysis.Ai.Memory {
+    public func list() async throws(Datadog.Failure) -> Datadog.AiMemoryViolationResultsResponse { try await self.contract.v2.staticAnalysis.ai.memory.list() }
+
+    public func create(data: Datadog.AiMemoryViolationResultRequestData? = nil) async throws(Datadog.Failure) {
+        try await self.contract.v2.staticAnalysis.ai.memory.create(DatadogContracts12.V2.StaticAnalysis.Ai.Memory.Request.Create(data: data))
     }
 }

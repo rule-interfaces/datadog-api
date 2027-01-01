@@ -1,26 +1,39 @@
+public import Coder
 public import Datadog_Calls_1
-import Datadog_Contracts_13
-public import Datadog_Types_17
-public import Datadog_Types_24
-public import HTTP
-public import HTTP_Router_Reply
+public import Datadog_Calls_2
+import Datadog_Contracts_10
+public import IETF_RFC_9562
 
-extension Datadog.Path.V2.LlmObs.V1.Experimentation {
+extension Datadog.Path.V2.Rum.Operations {
     public struct Search: Sendable {
         package let contract: DatadogContracts.API
     }
 }
 
-extension Datadog.Path.V2.LlmObs.V1.Experimentation {
-    public var search: Datadog.Path.V2.LlmObs.V1.Experimentation.Search { .init(contract: contract) }
+extension Datadog.Path.V2.Rum.Operations {
+    public var search: Datadog.Path.V2.Rum.Operations.Search { .init(contract: contract) }
 }
 
-extension Datadog.Path.V2.LlmObs.V1.Experimentation.Search {
-    public func callAsFunction(data: Datadog.LLMObsExperimentationSearchDataRequest) async throws(Datadog.Failure) -> Datadog.LLMObsExperimentationSearchResponse {
-        try await self.contract.v2.llmObs.v1.experimentation.search(DatadogContracts13.V2.LlmObs.V1.Experimentation.Search.RequestValues.CallAsFunction(data: data)).body
-    }
-
-    public func reply(data: Datadog.LLMObsExperimentationSearchDataRequest) async throws(Datadog.Failure) -> HTTP.Reply.Message<HTTP.Reply.Nothing, Datadog.LLMObsExperimentationSearchResponse> {
-        try await self.contract.v2.llmObs.v1.experimentation.search(DatadogContracts13.V2.LlmObs.V1.Experimentation.Search.RequestValues.CallAsFunction(data: data))
+extension Datadog.Path.V2.Rum.Operations.Search {
+    public func callAsFunction(
+        query: String? = nil,
+        pageOffset: Int64? = nil,
+        pageLimit: Int64? = nil,
+        creator: String? = nil,
+        team: String? = nil,
+        featureId: String? = nil,
+        applicationId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil
+    ) async throws(Datadog.Failure) -> Datadog.RUMOperationsListResponse {
+        try await self.contract.v2.rum.operations.search(
+            DatadogContracts10.V2.Rum.Operations.Search.RequestValues.CallAsFunctionQuery(
+                query: query,
+                pageOffset: pageOffset,
+                pageLimit: pageLimit,
+                creator: creator,
+                team: team,
+                featureId: featureId,
+                applicationId: applicationId
+            )
+        )
     }
 }

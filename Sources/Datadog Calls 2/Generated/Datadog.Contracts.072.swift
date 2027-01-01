@@ -1,20 +1,23 @@
 public import Datadog_Calls_1
-import Datadog_Contracts_10
-public import Datadog_Types_21
-public import Datadog_Types_23
+import Datadog_Contracts_6
+public import Datadog_Types_17
 
-extension Datadog.Path.V2.Gpu.Benchmarks {
-    public struct TestConnection: Sendable {
+extension Datadog.Path.V2.Integration.GoogleChat.Organizations.App {
+    public struct NamedSpace: Sendable {
         package let contract: DatadogContracts.API
+        package let domainName: String
+        package let spaceDisplayName: String
     }
 }
 
-extension Datadog.Path.V2.Gpu.Benchmarks {
-    public var testConnection: Datadog.Path.V2.Gpu.Benchmarks.TestConnection { .init(contract: contract) }
+extension Datadog.Path.V2.Integration.GoogleChat.Organizations.App {
+    public func namedSpace(_ domainName: String, _ spaceDisplayName: String) -> Datadog.Path.V2.Integration.GoogleChat.Organizations.App.NamedSpace {
+        .init(contract: contract, domainName: domainName, spaceDisplayName: spaceDisplayName)
+    }
 }
 
-extension Datadog.Path.V2.Gpu.Benchmarks.TestConnection {
-    public func callAsFunction(data: Datadog.GpuBenchmarkConnectionTestCreateData) async throws(Datadog.Failure) -> Datadog.GpuBenchmarkConnectionTestResponse {
-        try await self.contract.v2.gpu.benchmarks.testConnection(DatadogContracts10.V2.Gpu.Benchmarks.TestConnection.RequestValues.CallAsFunction(data: data))
+extension Datadog.Path.V2.Integration.GoogleChat.Organizations.App.NamedSpace {
+    public func get() async throws(Datadog.Failure) -> Datadog.GoogleChatAppNamedSpaceResponse {
+        try await self.contract.v2.integration.googleChat.organizations.app.namedSpaces.get(domainName: self.domainName, spaceDisplayName: self.spaceDisplayName)
     }
 }

@@ -5,15 +5,17 @@ public import JSON_Macros
 
 extension Datadog {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GovernanceInsightEventQuery: Hashable, Sendable, JSON.Coded {
+    public struct GovernanceInsightAuditQuery: Hashable, Sendable, JSON.Coded {
+        public var compute: Datadog.GovernanceInsightAuditCompute
         public var indexes: [String]
         public var query: String
-        public var compute: Datadog.GovernanceInsightEventCompute?
+        public var source: String
 
-        public init(indexes: [String], query: String, compute: Datadog.GovernanceInsightEventCompute? = nil) {
+        public init(compute: Datadog.GovernanceInsightAuditCompute, indexes: [String], query: String, source: String) {
+            self.compute = compute
             self.indexes = indexes
             self.query = query
-            self.compute = compute
+            self.source = source
         }
     }
 }

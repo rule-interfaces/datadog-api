@@ -1,32 +1,39 @@
-import Datadog_Contracts_8
+public import Coder
+import Datadog_Contracts_4
 public import Datadog_Types
-public import Datadog_Types_11
-public import Datadog_Types_17
+public import IETF_RFC_3339
+public import IETF_RFC_9562
 
-extension Datadog.Path.V2.Experiments {
-    public struct SubjectTypes: Sendable {
+extension Datadog.Path.V2.FeatureFlags.History {
+    public struct Export: Sendable {
         package let contract: DatadogContracts.API
     }
 }
 
-extension Datadog.Path.V2.Experiments {
-    public var subjectTypes: Datadog.Path.V2.Experiments.SubjectTypes { .init(contract: contract) }
+extension Datadog.Path.V2.FeatureFlags.History {
+    public var export: Datadog.Path.V2.FeatureFlags.History.Export { .init(contract: contract) }
 }
 
-extension Datadog.Path.V2.Experiments.SubjectTypes {
-    public func list(
-        include: String? = nil,
-        pageLimit: Int64? = nil,
-        pageOffset: Int64? = nil,
-        search: String? = nil,
-        sort: String? = nil
-    ) async throws(Datadog.Failure) -> Datadog.ExperimentsSubjectTypeV2DTOArray {
-        try await self.contract.v2.experiments.subjectTypes.list(
-            DatadogContracts8.V2.Experiments.SubjectTypes.Request.ListQuery(include: include, pageLimit: pageLimit, pageOffset: pageOffset, search: search, sort: sort)
+extension Datadog.Path.V2.FeatureFlags.History.Export {
+    public func callAsFunction(
+        startDate: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
+        endDate: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
+        teams: [String]? = nil,
+        tags: [String]? = nil,
+        featureFlagId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil,
+        environmentId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil,
+        includeSuggestionEvents: Bool? = nil
+    ) async throws(Datadog.Failure) -> String {
+        try await self.contract.v2.featureFlags.history.export(
+            DatadogContracts4.V2.FeatureFlags.History.Export.RequestValues.CallAsFunctionQuery(
+                startDate: startDate,
+                endDate: endDate,
+                teams: teams,
+                tags: tags,
+                featureFlagId: featureFlagId,
+                environmentId: environmentId,
+                includeSuggestionEvents: includeSuggestionEvents
+            )
         )
-    }
-
-    public func create(data: Datadog.ExperimentsCreateSubjectTypeV2RequestData) async throws(Datadog.Failure) -> Datadog.ExperimentsSubjectTypeV2DTO {
-        try await self.contract.v2.experiments.subjectTypes.create(DatadogContracts8.V2.Experiments.SubjectTypes.Request.Create(data: data))
     }
 }

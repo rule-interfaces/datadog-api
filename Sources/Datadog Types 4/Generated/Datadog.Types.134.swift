@@ -1,48 +1,31 @@
-public import Coder
 public import Datadog_Types_1
-public import IETF_RFC_9562
 public import JSON
-import JSON_IETF_RFC_9562
 public import JSON_Macros
 
 extension Datadog {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct IncidentPageRoleReference: Hashable, Sendable, JSON.Coded {
-        public var id: Coder::Coder.Text<IETF.RFC.`9562`.UUID>
-        public var type: Datadog.IncidentPageRoleReference.TypeValue
+    public struct IncidentAIPostmortemDataAttributesResponse: Hashable, Sendable, JSON.Coded {
+        public var actionItems: String?
+        public var customerImpact: String?
+        public var executiveSummary: String?
+        public var keyTimeline: String?
+        public var lessonsLearned: String?
+        public var systemOverview: String?
 
-        public init(id: Coder::Coder.Text<IETF.RFC.`9562`.UUID>, type: Datadog.IncidentPageRoleReference.TypeValue) {
-            self.id = id
-            self.type = type
+        public init(
+            actionItems: String? = nil,
+            customerImpact: String? = nil,
+            executiveSummary: String? = nil,
+            keyTimeline: String? = nil,
+            lessonsLearned: String? = nil,
+            systemOverview: String? = nil
+        ) {
+            self.actionItems = actionItems
+            self.customerImpact = customerImpact
+            self.executiveSummary = executiveSummary
+            self.keyTimeline = keyTimeline
+            self.lessonsLearned = lessonsLearned
+            self.systemOverview = systemOverview
         }
-    }
-}
-
-extension Datadog.IncidentPageRoleReference.TypeValue {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "incident_user_defined_roles": .incidentUserDefinedRoles
-            case "incident_reserved_roles": .incidentReservedRoles
-            default: .other(rawValue)
-            }
-    }
-
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .incidentUserDefinedRoles: "incident_user_defined_roles"
-        case .incidentReservedRoles: "incident_reserved_roles"
-        case .other(let value): value
-        }
-    }
-}
-
-extension Datadog.IncidentPageRoleReference {
-    public enum TypeValue: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case incidentUserDefinedRoles
-        case incidentReservedRoles
-        case other(String)
     }
 }

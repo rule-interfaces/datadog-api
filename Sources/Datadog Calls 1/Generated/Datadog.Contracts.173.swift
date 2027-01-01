@@ -1,20 +1,36 @@
-import Datadog_Contracts_6
-public import Datadog_Types
-public import Datadog_Types_16
-public import Datadog_Types_20
+public import Datadog_Contracts_2
+public import Datadog_Types_24
 
-extension Datadog.Path.V2.Cost.Budget {
-    public struct Validate: Sendable {
+extension Datadog.Path.V2.Cost.Commitments.Utilization {
+    public struct Scalar: Sendable {
         package let contract: DatadogContracts.API
     }
 }
 
-extension Datadog.Path.V2.Cost.Budget {
-    public var validate: Datadog.Path.V2.Cost.Budget.Validate { .init(contract: contract) }
+extension Datadog.Path.V2.Cost.Commitments.Utilization {
+    public var scalar: Datadog.Path.V2.Cost.Commitments.Utilization.Scalar { .init(contract: contract) }
 }
 
-extension Datadog.Path.V2.Cost.Budget.Validate {
-    public func callAsFunction(data: Datadog.BudgetValidationRequestData? = nil) async throws(Datadog.Failure) -> Datadog.BudgetValidationResponse {
-        try await self.contract.v2.cost.budget.validate(DatadogContracts6.V2.Cost.Budget.Validate.RequestValues.CallAsFunction(data: data))
+extension Datadog.Path.V2.Cost.Commitments.Utilization.Scalar {
+    public func get(
+        provider: DatadogContracts2.V2.Cost.Commitments.Utilization.Scalar.Request.GetQuery.Provider,
+        start: Int64,
+        end: Int64,
+        product: String? = nil,
+        productScope: DatadogContracts2.V2.Cost.Commitments.Utilization.Scalar.Request.GetQuery.ProductScope? = nil,
+        filterBy: String? = nil,
+        commitmentType: DatadogContracts2.V2.Cost.Commitments.Utilization.Scalar.Request.GetQuery.CommitmentType? = nil
+    ) async throws(Datadog.Failure) -> Datadog.CommitmentsUtilizationScalarResponse {
+        try await self.contract.v2.cost.commitments.utilization.scalar.get(
+            DatadogContracts2.V2.Cost.Commitments.Utilization.Scalar.Request.GetQuery(
+                provider: provider,
+                start: start,
+                end: end,
+                product: product,
+                productScope: productScope,
+                filterBy: filterBy,
+                commitmentType: commitmentType
+            )
+        )
     }
 }

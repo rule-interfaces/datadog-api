@@ -4,17 +4,13 @@ public import JSON_Macros
 
 extension Datadog {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct RecommendationsPageMetaPage: Hashable, Sendable, JSON.Coded {
-        public var filter: String?
-        public var nextPageToken: String?
-        public var pageSize: Int32?
-        public var pageToken: String?
+    public struct RecommendationsFilterRequestSortItems: Hashable, Sendable, JSON.Coded {
+        public var order: String
+        public var expression: String?
 
-        public init(filter: String? = nil, nextPageToken: String? = nil, pageSize: Int32? = nil, pageToken: String? = nil) {
-            self.filter = filter
-            self.nextPageToken = nextPageToken
-            self.pageSize = pageSize
-            self.pageToken = pageToken
+        public init(order: String, expression: String? = nil) {
+            self.order = order
+            self.expression = expression
         }
     }
 }

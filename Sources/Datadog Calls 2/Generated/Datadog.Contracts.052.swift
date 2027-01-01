@@ -1,17 +1,23 @@
 public import Datadog_Calls_1
-import Datadog_Contracts_9
-public import Datadog_Types_17
+import Datadog_Contracts_6
+public import Datadog_Types_24
 
-extension Datadog.Path.V2.Governance {
-    public struct Config: Sendable {
+extension Datadog.Path.V2.Integration.Aws {
+    public struct Accounts: Sendable {
         package let contract: DatadogContracts.API
     }
 }
 
-extension Datadog.Path.V2.Governance {
-    public var config: Datadog.Path.V2.Governance.Config { .init(contract: contract) }
+extension Datadog.Path.V2.Integration.Aws {
+    public var accounts: Datadog.Path.V2.Integration.Aws.Accounts { .init(contract: contract) }
 }
 
-extension Datadog.Path.V2.Governance.Config {
-    public func get() async throws(Datadog.Failure) -> Datadog.GovernanceConfigResponse { try await self.contract.v2.governance.config.get() }
+extension Datadog.Path.V2.Integration.Aws.Accounts {
+    public func list(awsAccountId: String? = nil) async throws(Datadog.Failure) -> Datadog.AWSAccountsResponse {
+        try await self.contract.v2.integration.aws.accounts.list(DatadogContracts6.V2.Integration.Aws.Accounts.Request.ListQuery(awsAccountId: awsAccountId))
+    }
+
+    public func create(data: Datadog.AWSAccountCreateRequestData) async throws(Datadog.Failure) -> Datadog.AWSAccountResponse {
+        try await self.contract.v2.integration.aws.accounts.create(DatadogContracts6.V2.Integration.Aws.Accounts.Request.Create(data: data))
+    }
 }

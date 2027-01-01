@@ -5,11 +5,13 @@ public import JSON_Macros
 
 extension Datadog {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct FindingServiceNowTicket: Hashable, Sendable, JSON.Coded {
-        public var result: Datadog.FindingServiceNowTicketResult?
+    public struct FindingLinearIssue: Hashable, Sendable, JSON.Coded {
+        public var errorMessage: String?
+        public var result: Datadog.FindingLinearIssueResult?
         public var status: String?
 
-        public init(result: Datadog.FindingServiceNowTicketResult? = nil, status: String? = nil) {
+        public init(errorMessage: String? = nil, result: Datadog.FindingLinearIssueResult? = nil, status: String? = nil) {
+            self.errorMessage = errorMessage
             self.result = result
             self.status = status
         }

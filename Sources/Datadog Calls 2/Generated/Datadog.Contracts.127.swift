@@ -1,30 +1,28 @@
 public import Datadog_Calls_1
-import Datadog_Contracts_11
-public import Datadog_Types_20
-public import Datadog_Types_24
+import Datadog_Contracts_6
+public import Datadog_Types_10
+public import Datadog_Types_16
 
-extension Datadog.Path.V2.IntegrationInterfaces.AnthropicUsageAndCosts {
-    public struct Account: Sendable {
+extension Datadog.Path.V2.Integrations.ConfluentCloud.Account {
+    public struct Resources: Sendable {
         package let contract: DatadogContracts.API
         package let accountId: String
     }
 }
 
-extension Datadog.Path.V2.IntegrationInterfaces.AnthropicUsageAndCosts {
-    public func account(_ accountId: String) -> Datadog.Path.V2.IntegrationInterfaces.AnthropicUsageAndCosts.Account { .init(contract: contract, accountId: accountId) }
+extension Datadog.Path.V2.Integrations.ConfluentCloud.Account {
+    public var resources: Datadog.Path.V2.Integrations.ConfluentCloud.Account.Resources { .init(contract: contract, accountId: accountId) }
 }
 
-extension Datadog.Path.V2.IntegrationInterfaces.AnthropicUsageAndCosts.Account {
-    public func get() async throws(Datadog.Failure) -> Datadog.AnthropicUsageAndCostsIntegrationAccountResponse {
-        try await self.contract.v2.integrationInterfaces.anthropicUsageAndCosts.accounts.get(accountId: self.accountId)
+extension Datadog.Path.V2.Integrations.ConfluentCloud.Account.Resources {
+    public func list() async throws(Datadog.Failure) -> Datadog.ConfluentResourcesResponse {
+        try await self.contract.v2.integrations.confluentCloud.accounts.resources.list(accountId: self.accountId)
     }
 
-    public func update(data: Datadog.AnthropicUsageAndCostsIntegrationAccountUpdateData) async throws(Datadog.Failure) -> Datadog.AnthropicUsageAndCostsIntegrationAccountResponse {
-        try await self.contract.v2.integrationInterfaces.anthropicUsageAndCosts.accounts.update(
+    public func create(data: Datadog.ConfluentResourceRequestData) async throws(Datadog.Failure) -> Datadog.ConfluentResourceResponse {
+        try await self.contract.v2.integrations.confluentCloud.accounts.resources.create(
             accountId: self.accountId,
-            DatadogContracts11.V2.IntegrationInterfaces.AnthropicUsageAndCosts.Accounts.Request.Update(data: data)
+            DatadogContracts6.V2.Integrations.ConfluentCloud.Accounts.Resources.Request.Create(data: data)
         )
     }
-
-    public func delete() async throws(Datadog.Failure) { try await self.contract.v2.integrationInterfaces.anthropicUsageAndCosts.accounts.delete(accountId: self.accountId) }
 }

@@ -8,17 +8,17 @@ public import JSON_Macros
 
 extension Datadog {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct IncidentImpactPatchAttributes: Hashable, Sendable, JSON.Coded {
-        public var description: String?
+    public struct IncidentImpactCreateAttributes: Hashable, Sendable, JSON.Coded {
+        public var description: String
+        public var startAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>
         public var endAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
         public var fields: JSON?
-        public var startAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
 
-        public init(description: String? = nil, endAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil, fields: JSON? = nil, startAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil) {
+        public init(description: String, startAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>, endAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil, fields: JSON? = nil) {
             self.description = description
+            self.startAt = startAt
             self.endAt = endAt
             self.fields = fields
-            self.startAt = startAt
         }
     }
 }

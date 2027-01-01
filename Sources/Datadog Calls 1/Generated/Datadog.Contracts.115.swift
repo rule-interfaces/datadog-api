@@ -1,17 +1,22 @@
-import Datadog_Contracts_5
+import Datadog_Contracts_2
 public import Datadog_Types
-public import Datadog_Types_23
+public import Datadog_Types_16
+public import Datadog_Types_20
 
-extension Datadog.Path.V2.Catalog.Entity {
-    public struct Preview: Sendable {
+extension Datadog.Path.V2.Ci.Github {
+    public struct Accounts: Sendable {
         package let contract: DatadogContracts.API
     }
 }
 
-extension Datadog.Path.V2.Catalog.Entity {
-    public var preview: Datadog.Path.V2.Catalog.Entity.Preview { .init(contract: contract) }
+extension Datadog.Path.V2.Ci.Github {
+    public var accounts: Datadog.Path.V2.Ci.Github.Accounts { .init(contract: contract) }
 }
 
-extension Datadog.Path.V2.Catalog.Entity.Preview {
-    public func callAsFunction() async throws(Datadog.Failure) -> Datadog.EntityResponseArray { try await self.contract.v2.catalog.entity.preview() }
+extension Datadog.Path.V2.Ci.Github.Accounts {
+    public func list() async throws(Datadog.Failure) -> Datadog.CIAppGitHubAccountsResponse { try await self.contract.v2.ci.github.accounts.list() }
+
+    public func update(data: Datadog.CIAppGitHubAccountUpdateRequestData) async throws(Datadog.Failure) -> Datadog.CIAppGitHubAccountResponse {
+        try await self.contract.v2.ci.github.accounts.update(DatadogContracts2.V2.Ci.Github.Accounts.Request.Update(data: data))
+    }
 }

@@ -1,44 +1,40 @@
 public import Datadog_Types
-public import Datadog_Types_6
+public import Datadog_Types_17
 public import HTTP
 public import HTTP_Router_Interface
-import HTTP_Router_JSON
+public import HTTP_Router_JSON
 import IETF_RFC_9110
 public import Interface
-public import JSON
-public import JSON_Macros
+import JSON
 
-extension DatadogContracts6.V2.Cost.ArbitraryRule {
+extension DatadogContracts6.V2.Integration.GoogleChat.Organizations {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Reorder: Reorder.Interface, Sendable {
+    public struct DelegatedUser: DelegatedUser.Interface, Sendable {
         public protocol Interface {
-            func callAsFunction(_ request: DatadogContracts6.V2.Cost.ArbitraryRule.Reorder.RequestValues.CallAsFunction) async throws(Datadog.Failure)
+            func get(organizationBindingId: String) async throws(Datadog.Failure) -> Datadog.GoogleChatDelegatedUserResponse
+            func delete(organizationBindingId: String) async throws(Datadog.Failure)
         }
     }
 }
 
-extension DatadogContracts6.V2.Cost.ArbitraryRule.Reorder: HTTP.Interface {}
+extension DatadogContracts6.V2.Integration.GoogleChat.Organizations.DelegatedUser: HTTP.Interface {}
 
-extension DatadogContracts6.V2.Cost.ArbitraryRule.Reorder.Run: HTTP.Acknowledged {
+extension DatadogContracts6.V2.Integration.GoogleChat.Organizations.DelegatedUser.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
-        .post
-        "api/v2/cost/arbitrary_rule/reorder"
-        HTTP.Body.json(DatadogContracts6.V2.Cost.ArbitraryRule.Reorder.RequestValues.CallAsFunction.self)
+        .get
+        "api/v2/integration/google-chat/organizations"
+        \.organizationBindingId
+        "delegated-user"
     }
 }
 
-extension DatadogContracts6.V2.Cost.ArbitraryRule.Reorder {
-    public enum RequestValues {}
-}
-
-extension DatadogContracts6.V2.Cost.ArbitraryRule.Reorder.RequestValues {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct CallAsFunction: Hashable, Sendable, JSON.Coded {
-        public var data: [Datadog.ReorderRuleResourceData]
-
-        public init(data: [Datadog.ReorderRuleResourceData]) {
-            self.data = data
-        }
+extension DatadogContracts6.V2.Integration.GoogleChat.Organizations.DelegatedUser.Delete: HTTP.Acknowledged {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .delete
+        "api/v2/integration/google-chat/organizations"
+        \.organizationBindingId
+        "delegated-user"
     }
 }

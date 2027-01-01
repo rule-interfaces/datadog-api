@@ -2,14 +2,13 @@ public import HTTP
 public import HTTP_Router_Interface
 public import Interface
 
-extension DatadogContracts7.V2.ErrorTracking {
+extension DatadogContracts7.V2.LlmObs {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Ingestion: Ingestion.Interface, Sendable {
+    public struct V3: V3.Interface, Sendable {
         public protocol Interface {
-            var skipReasons: DatadogContracts7.V2.ErrorTracking.Ingestion.SkipReasons { get }
-            var summary: DatadogContracts7.V2.ErrorTracking.Ingestion.Summary { get }
+            var experiments: DatadogContracts7.V2.LlmObs.V3.Experiments { get }
         }
     }
 }
 
-extension DatadogContracts7.V2.ErrorTracking.Ingestion: HTTP.Interface {}
+extension DatadogContracts7.V2.LlmObs.V3: HTTP.Interface {}

@@ -1,46 +1,23 @@
 public import Datadog_Calls_1
-public import Datadog_Contracts_10
-public import Datadog_Types_21
-public import Datadog_Types_23
+import Datadog_Contracts_6
+public import Datadog_Types_17
+public import Datadog_Types_20
 
-extension Datadog.Path.V2.Gpu {
-    public struct Benchmarks: Sendable {
+extension Datadog.Path.V2.Integration.Gcp {
+    public struct Account: Sendable {
         package let contract: DatadogContracts.API
+        package let accountId: String
     }
 }
 
-extension Datadog.Path.V2.Gpu {
-    public var benchmarks: Datadog.Path.V2.Gpu.Benchmarks { .init(contract: contract) }
+extension Datadog.Path.V2.Integration.Gcp {
+    public func account(_ accountId: String) -> Datadog.Path.V2.Integration.Gcp.Account { .init(contract: contract, accountId: accountId) }
 }
 
-extension Datadog.Path.V2.Gpu.Benchmarks {
-    public func list(
-        filterName: String? = nil,
-        filterDeploymentSource: DatadogContracts10.V2.Gpu.Benchmarks.Request.ListQuery.FilterDeploymentSource? = nil,
-        filterDeploymentTagKey: DatadogContracts10.V2.Gpu.Benchmarks.Request.ListQuery.FilterDeploymentTagKey? = nil,
-        filterDeploymentName: String? = nil,
-        filterDeploymentEnv: String? = nil,
-        filterDeploymentNamespace: String? = nil,
-        filterDeploymentDatacenter: String? = nil,
-        pageLimit: Int64? = nil,
-        pageOffset: Int64? = nil
-    ) async throws(Datadog.Failure) -> Datadog.GpuBenchmarksResponse {
-        try await self.contract.v2.gpu.benchmarks.list(
-            DatadogContracts10.V2.Gpu.Benchmarks.Request.ListQuery(
-                filterName: filterName,
-                filterDeploymentSource: filterDeploymentSource,
-                filterDeploymentTagKey: filterDeploymentTagKey,
-                filterDeploymentName: filterDeploymentName,
-                filterDeploymentEnv: filterDeploymentEnv,
-                filterDeploymentNamespace: filterDeploymentNamespace,
-                filterDeploymentDatacenter: filterDeploymentDatacenter,
-                pageLimit: pageLimit,
-                pageOffset: pageOffset
-            )
-        )
+extension Datadog.Path.V2.Integration.Gcp.Account {
+    public func update(data: Datadog.GCPSTSServiceAccountUpdateRequestData? = nil) async throws(Datadog.Failure) -> Datadog.GCPSTSServiceAccountResponse {
+        try await self.contract.v2.integration.gcp.accounts.update(accountId: self.accountId, DatadogContracts6.V2.Integration.Gcp.Accounts.Request.Update(data: data))
     }
 
-    public func create(data: Datadog.GpuBenchmarkCreateData) async throws(Datadog.Failure) -> Datadog.GpuBenchmarkResponse {
-        try await self.contract.v2.gpu.benchmarks.create(DatadogContracts10.V2.Gpu.Benchmarks.Request.Create(data: data))
-    }
+    public func delete() async throws(Datadog.Failure) { try await self.contract.v2.integration.gcp.accounts.delete(accountId: self.accountId) }
 }

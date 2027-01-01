@@ -1,33 +1,52 @@
-public import Coder
 public import Datadog_Types_1
-public import IETF_RFC_3339
-public import IETF_RFC_9562
 public import JSON
-import JSON_IETF_RFC_3339
-import JSON_IETF_RFC_9562
 public import JSON_Macros
 
 extension Datadog {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct OrgGroupAttributes: Hashable, Sendable, JSON.Coded {
-        public var createdAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>
-        public var modifiedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>
-        public var name: String
-        public var ownerOrgSite: String
-        public var ownerOrgUuid: Coder::Coder.Text<IETF.RFC.`9562`.UUID>
+    public struct OrgGroupPolicySuggestionAttributes: Hashable, Sendable, JSON.Coded {
+        public var consensusRatio: Double
+        public var policyName: String
+        public var recommendedValue: JSON
+        public var status: Datadog.OrgGroupPolicySuggestionAttributes.Status
 
-        public init(
-            createdAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>,
-            modifiedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>,
-            name: String,
-            ownerOrgSite: String,
-            ownerOrgUuid: Coder::Coder.Text<IETF.RFC.`9562`.UUID>
-        ) {
-            self.createdAt = createdAt
-            self.modifiedAt = modifiedAt
-            self.name = name
-            self.ownerOrgSite = ownerOrgSite
-            self.ownerOrgUuid = ownerOrgUuid
+        public init(consensusRatio: Double, policyName: String, recommendedValue: JSON, status: Datadog.OrgGroupPolicySuggestionAttributes.Status) {
+            self.consensusRatio = consensusRatio
+            self.policyName = policyName
+            self.recommendedValue = recommendedValue
+            self.status = status
         }
+    }
+}
+
+extension Datadog.OrgGroupPolicySuggestionAttributes.Status {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "pending": .pending
+            case "accepted": .accepted
+            case "dismissed": .dismissed
+            default: .other(rawValue)
+            }
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .pending: "pending"
+        case .accepted: "accepted"
+        case .dismissed: "dismissed"
+        case .other(let value): value
+        }
+    }
+}
+
+extension Datadog.OrgGroupPolicySuggestionAttributes {
+    public enum Status: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case pending
+        case accepted
+        case dismissed
+        case other(String)
     }
 }

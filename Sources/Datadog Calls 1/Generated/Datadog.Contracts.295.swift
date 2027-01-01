@@ -1,22 +1,40 @@
-import Datadog_Contracts_7
+import Datadog_Contracts_3
 public import Datadog_Types
-public import Datadog_Types_10
-public import Datadog_Types_16
+public import Datadog_Types_21
+public import Form
 
-extension Datadog.Path.V2 {
-    public struct DomainAllowlist: Sendable {
+extension Datadog.Path.V2.ErrorTracking.Issue.Impact {
+    public struct Users: Sendable {
         package let contract: DatadogContracts.API
+        package let issueId: String
     }
 }
 
-extension Datadog.Path.V2 {
-    public var domainAllowlist: Datadog.Path.V2.DomainAllowlist { .init(contract: contract) }
+extension Datadog.Path.V2.ErrorTracking.Issue.Impact {
+    public var users: Datadog.Path.V2.ErrorTracking.Issue.Impact.Users { .init(contract: contract, issueId: issueId) }
 }
 
-extension Datadog.Path.V2.DomainAllowlist {
-    public func get() async throws(Datadog.Failure) -> Datadog.DomainAllowlistResponse { try await self.contract.v2.domainAllowlist.get() }
-
-    public func update(data: Datadog.DomainAllowlist) async throws(Datadog.Failure) -> Datadog.DomainAllowlistResponse {
-        try await self.contract.v2.domainAllowlist.update(DatadogContracts7.V2.DomainAllowlist.Request.Update(data: data))
+extension Datadog.Path.V2.ErrorTracking.Issue.Impact.Users {
+    public func get(
+        filterFrom: Int64,
+        filterTo: Int64,
+        filterQuery: String? = nil,
+        filterSegmentIds: Datadog.Joined<String>? = nil,
+        filterSegmentNames: Datadog.Joined<String>? = nil,
+        filterSegmentOnly: Bool? = nil,
+        pageSize: Int64? = nil
+    ) async throws(Datadog.Failure) -> Datadog.IssueImpactedUsersResponse {
+        try await self.contract.v2.errorTracking.issues.impact.users.get(
+            issueId: self.issueId,
+            DatadogContracts3.V2.ErrorTracking.Issues.Impact.Users.Request.GetQuery(
+                filterFrom: filterFrom,
+                filterTo: filterTo,
+                filterQuery: filterQuery,
+                filterSegmentIds: filterSegmentIds,
+                filterSegmentNames: filterSegmentNames,
+                filterSegmentOnly: filterSegmentOnly,
+                pageSize: pageSize
+            )
+        )
     }
 }

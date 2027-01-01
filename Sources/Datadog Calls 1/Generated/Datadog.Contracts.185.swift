@@ -1,27 +1,19 @@
-public import Datadog_Contracts_6
-public import Datadog_Types_22
+import Datadog_Contracts_2
+public import Datadog_Types
+public import Datadog_Types_10
 
-extension Datadog.Path.V2.Cost.Commitments.Savings {
-    public struct Timeseries: Sendable {
+extension Datadog.Path.V2.Cost.TagMetadata {
+    public struct Metrics: Sendable {
         package let contract: DatadogContracts.API
     }
 }
 
-extension Datadog.Path.V2.Cost.Commitments.Savings {
-    public var timeseries: Datadog.Path.V2.Cost.Commitments.Savings.Timeseries { .init(contract: contract) }
+extension Datadog.Path.V2.Cost.TagMetadata {
+    public var metrics: Datadog.Path.V2.Cost.TagMetadata.Metrics { .init(contract: contract) }
 }
 
-extension Datadog.Path.V2.Cost.Commitments.Savings.Timeseries {
-    public func get(
-        provider: DatadogContracts6.V2.Cost.Commitments.Savings.Timeseries.Request.GetQuery.Provider,
-        start: Int64,
-        end: Int64,
-        product: String? = nil,
-        productScope: DatadogContracts6.V2.Cost.Commitments.Savings.Timeseries.Request.GetQuery.ProductScope? = nil,
-        filterBy: String? = nil
-    ) async throws(Datadog.Failure) -> Datadog.CommitmentsSavingsTimeseriesResponse {
-        try await self.contract.v2.cost.commitments.savings.timeseries.get(
-            DatadogContracts6.V2.Cost.Commitments.Savings.Timeseries.Request.GetQuery(provider: provider, start: start, end: end, product: product, productScope: productScope, filterBy: filterBy)
-        )
+extension Datadog.Path.V2.Cost.TagMetadata.Metrics {
+    public func list(filterMonth: String, filterProvider: String? = nil) async throws(Datadog.Failure) -> Datadog.CostMetricsResponse {
+        try await self.contract.v2.cost.tagMetadata.metrics.list(DatadogContracts2.V2.Cost.TagMetadata.Metrics.Request.ListQuery(filterMonth: filterMonth, filterProvider: filterProvider))
     }
 }

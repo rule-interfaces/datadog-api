@@ -1,32 +1,30 @@
 public import Coder
 public import Datadog_Types_1
-public import IETF_RFC_3339
+public import IETF_RFC_9562
 public import JSON
-import JSON_IETF_RFC_3339
+import JSON_IETF_RFC_9562
 public import JSON_Macros
 
 extension Datadog {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct OrgGroupUpdateAttributes: Hashable, Sendable, JSON.Coded {
-        public var name: String
+    public struct OrgGroupPolicyOverrideUpdateAttributes: Hashable, Sendable, JSON.Coded {
+        public var orgSite: String
+        public var orgUuid: Coder::Coder.Text<IETF.RFC.`9562`.UUID>
 
-        public init(name: String) {
-            self.name = name
+        public init(orgSite: String, orgUuid: Coder::Coder.Text<IETF.RFC.`9562`.UUID>) {
+            self.orgSite = orgSite
+            self.orgUuid = orgUuid
         }
     }
 }
 
 extension Datadog {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct PersonalAccessTokenCreateAttributes: Hashable, Sendable, JSON.Coded {
-        public var expiresAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>
+    public struct OrgGroupCreateAttributes: Hashable, Sendable, JSON.Coded {
         public var name: String
-        public var scopes: [String]
 
-        public init(expiresAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>, name: String, scopes: [String]) {
-            self.expiresAt = expiresAt
+        public init(name: String) {
             self.name = name
-            self.scopes = scopes
         }
     }
 }

@@ -2,13 +2,13 @@ public import HTTP
 public import HTTP_Router_Interface
 public import Interface
 
-extension DatadogContracts6.V2.Csm.Onboarding {
+extension DatadogContracts6.V2.Kubernetes {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Serverless: Serverless.Interface, Sendable {
+    public struct Autoscaling: Autoscaling.Interface, Sendable {
         public protocol Interface {
-            var agents: DatadogContracts6.V2.Csm.Onboarding.Serverless.Agents { get }
+            var clusters: DatadogContracts6.V2.Kubernetes.Autoscaling.Clusters { get }
         }
     }
 }
 
-extension DatadogContracts6.V2.Csm.Onboarding.Serverless: HTTP.Interface {}
+extension DatadogContracts6.V2.Kubernetes.Autoscaling: HTTP.Interface {}

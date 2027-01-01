@@ -1,22 +1,25 @@
 public import Datadog_Calls_1
-import Datadog_Contracts_13
-public import Datadog_Types_21
+public import Datadog_Calls_2
+import Datadog_Contracts_10
+public import Datadog_Types_24
 
-extension Datadog.Path.V2.LlmObs.V1.Prompt {
-    public struct Versions: Sendable {
+extension Datadog.Path.V2.Rum {
+    public struct RumOperation: Sendable {
         package let contract: DatadogContracts.API
-        package let promptId: String
+        package let rumOperationId: String
     }
 }
 
-extension Datadog.Path.V2.LlmObs.V1.Prompt {
-    public var versions: Datadog.Path.V2.LlmObs.V1.Prompt.Versions { .init(contract: contract, promptId: promptId) }
+extension Datadog.Path.V2.Rum {
+    public func rumOperation(_ rumOperationId: String) -> Datadog.Path.V2.Rum.RumOperation { .init(contract: contract, rumOperationId: rumOperationId) }
 }
 
-extension Datadog.Path.V2.LlmObs.V1.Prompt.Versions {
-    public func list() async throws(Datadog.Failure) -> Datadog.LLMObsPromptVersionsResponse { try await self.contract.v2.llmObs.v1.prompts.versions.list(promptId: self.promptId) }
+extension Datadog.Path.V2.Rum.RumOperation {
+    public func get() async throws(Datadog.Failure) -> Datadog.RUMOperationResponse { try await self.contract.v2.rum.operations.get(rumOperationId: self.rumOperationId) }
 
-    public func create(data: Datadog.LLMObsCreatePromptVersionData) async throws(Datadog.Failure) -> Datadog.LLMObsPromptVersionResponse {
-        try await self.contract.v2.llmObs.v1.prompts.versions.create(promptId: self.promptId, DatadogContracts13.V2.LlmObs.V1.Prompts.Versions.Request.Create(data: data))
+    public func replace(data: Datadog.RUMOperationUpdateRequestData) async throws(Datadog.Failure) -> Datadog.RUMOperationResponse {
+        try await self.contract.v2.rum.operations.replace(rumOperationId: self.rumOperationId, DatadogContracts10.V2.Rum.Operations.Request.Replace(data: data))
     }
+
+    public func delete() async throws(Datadog.Failure) { try await self.contract.v2.rum.operations.delete(rumOperationId: self.rumOperationId) }
 }

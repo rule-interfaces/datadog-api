@@ -1,24 +1,24 @@
-import Datadog_Contracts_7
+import Datadog_Contracts_3
 public import Datadog_Types
-public import Datadog_Types_23
 public import Datadog_Types_24
 
-extension Datadog.Path.V2 {
-    public struct Downtime: Sendable {
+extension Datadog.Path.V2.Events.Config {
+    public struct Pipeline: Sendable {
         package let contract: DatadogContracts.API
+        package let pipelineId: String
     }
 }
 
-extension Datadog.Path.V2 {
-    public var downtime: Datadog.Path.V2.Downtime { .init(contract: contract) }
+extension Datadog.Path.V2.Events.Config {
+    public func pipeline(_ pipelineId: String) -> Datadog.Path.V2.Events.Config.Pipeline { .init(contract: contract, pipelineId: pipelineId) }
 }
 
-extension Datadog.Path.V2.Downtime {
-    public func list(currentOnly: Bool? = nil, include: String? = nil, pageOffset: Int64? = nil, pageLimit: Int64? = nil) async throws(Datadog.Failure) -> Datadog.ListDowntimesResponse {
-        try await self.contract.v2.downtime.list(DatadogContracts7.V2.Downtime.Request.ListQuery(currentOnly: currentOnly, include: include, pageOffset: pageOffset, pageLimit: pageLimit))
+extension Datadog.Path.V2.Events.Config.Pipeline {
+    public func get() async throws(Datadog.Failure) -> Datadog.EventPipelineResponse { try await self.contract.v2.events.config.pipelines.get(pipelineId: self.pipelineId) }
+
+    public func replace(data: Datadog.EventPipelineUpdateData) async throws(Datadog.Failure) -> Datadog.EventPipelineResponse {
+        try await self.contract.v2.events.config.pipelines.replace(pipelineId: self.pipelineId, DatadogContracts3.V2.Events.Config.Pipelines.Request.Replace(data: data))
     }
 
-    public func create(data: Datadog.DowntimeCreateRequestData) async throws(Datadog.Failure) -> Datadog.DowntimeResponse {
-        try await self.contract.v2.downtime.create(DatadogContracts7.V2.Downtime.Request.Create(data: data))
-    }
+    public func delete() async throws(Datadog.Failure) { try await self.contract.v2.events.config.pipelines.delete(pipelineId: self.pipelineId) }
 }

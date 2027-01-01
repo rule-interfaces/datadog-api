@@ -1,22 +1,20 @@
 public import Coder
-import Datadog_Contracts_4
+import Datadog_Contracts_1
 public import Datadog_Types
-public import Datadog_Types_15
+public import Datadog_Types_17
 public import IETF_RFC_9562
 
-extension Datadog.Path.V2.AppBuilder.App {
-    public struct Favorite: Sendable {
+extension Datadog.Path.V2.AppBuilder {
+    public struct BlueprintStep: Sendable {
         package let contract: DatadogContracts.API
-        package let appId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>
+        package let blueprintId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>
     }
 }
 
-extension Datadog.Path.V2.AppBuilder.App {
-    public var favorite: Datadog.Path.V2.AppBuilder.App.Favorite { .init(contract: contract, appId: appId) }
+extension Datadog.Path.V2.AppBuilder {
+    public func blueprint(_ blueprintId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>) -> Datadog.Path.V2.AppBuilder.BlueprintStep { .init(contract: contract, blueprintId: blueprintId) }
 }
 
-extension Datadog.Path.V2.AppBuilder.App.Favorite {
-    public func update(data: Datadog.UpdateAppFavoriteRequestData? = nil) async throws(Datadog.Failure) {
-        try await self.contract.v2.appBuilder.apps.favorite.update(appId: self.appId, DatadogContracts4.V2.AppBuilder.Apps.Favorite.Request.Update(data: data))
-    }
+extension Datadog.Path.V2.AppBuilder.BlueprintStep {
+    public func get() async throws(Datadog.Failure) -> Datadog.GetBlueprintResponse { try await self.contract.v2.appBuilder.blueprint.get(blueprintId: self.blueprintId) }
 }

@@ -4,28 +4,28 @@ public import JSON_Macros
 
 extension Datadog {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct RelationshipToIncidentPostmortemData: Hashable, Sendable, JSON.Coded {
+    public struct RelationshipToIncidentIntegrationMetadataData: Hashable, Sendable, JSON.Coded {
         public var id: String
-        public let type: Datadog.RelationshipToIncidentPostmortemData.TypeValue
+        public let type: Datadog.RelationshipToIncidentIntegrationMetadataData.TypeValue
 
         public init(id: String) {
             self.id = id
-            self.type = .incidentPostmortems
+            self.type = .incidentIntegrations
         }
 
-        private init(id: String, type: Datadog.RelationshipToIncidentPostmortemData.TypeValue) {
+        private init(id: String, type: Datadog.RelationshipToIncidentIntegrationMetadataData.TypeValue) {
             self.id = id
             self.type = type
         }
     }
 }
 
-extension Datadog.RelationshipToIncidentPostmortemData.TypeValue {
+extension Datadog.RelationshipToIncidentIntegrationMetadataData.TypeValue {
     public var description: String { rawValue }
 }
 
-extension Datadog.RelationshipToIncidentPostmortemData {
+extension Datadog.RelationshipToIncidentIntegrationMetadataData {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case incidentPostmortems = "incident_postmortems"
+        case incidentIntegrations = "incident_integrations"
     }
 }

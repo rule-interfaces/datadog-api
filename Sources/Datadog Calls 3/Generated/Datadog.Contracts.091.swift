@@ -1,24 +1,26 @@
 public import Datadog_Calls_1
-import Datadog_Contracts_14
-public import Datadog_Types_14
-public import Datadog_Types_19
+import Datadog_Contracts_10
+public import Datadog_Types_22
+public import Datadog_Types_23
 
-extension Datadog.Path.V2.Logs.Config {
-    public struct RestrictionQueries: Sendable {
+extension Datadog.Path.V2.Security.Findings.Automation {
+    public struct SeverityModifierRules: Sendable {
         package let contract: DatadogContracts.API
     }
 }
 
-extension Datadog.Path.V2.Logs.Config {
-    public var restrictionQueries: Datadog.Path.V2.Logs.Config.RestrictionQueries { .init(contract: contract) }
+extension Datadog.Path.V2.Security.Findings.Automation {
+    public var severityModifierRules: Datadog.Path.V2.Security.Findings.Automation.SeverityModifierRules { .init(contract: contract) }
 }
 
-extension Datadog.Path.V2.Logs.Config.RestrictionQueries {
-    public func list(pageSize: Int64? = nil, pageNumber: Int64? = nil) async throws(Datadog.Failure) -> Datadog.RestrictionQueryListResponse {
-        try await self.contract.v2.logs.config.restrictionQueries.list(DatadogContracts14.V2.Logs.Config.RestrictionQueries.Request.ListQuery(pageSize: pageSize, pageNumber: pageNumber))
+extension Datadog.Path.V2.Security.Findings.Automation.SeverityModifierRules {
+    public func list(pageSize: Int64? = nil, pageNumber: Int64? = nil) async throws(Datadog.Failure) -> Datadog.SeverityModifierRulesResponse {
+        try await self.contract.v2.security.findings.automation.severityModifierRules.list(
+            DatadogContracts10.V2.Security.Findings.Automation.SeverityModifierRules.Request.ListQuery(pageSize: pageSize, pageNumber: pageNumber)
+        )
     }
 
-    public func create(data: Datadog.RestrictionQueryCreateData? = nil) async throws(Datadog.Failure) -> Datadog.RestrictionQueryWithoutRelationshipsResponse {
-        try await self.contract.v2.logs.config.restrictionQueries.create(DatadogContracts14.V2.Logs.Config.RestrictionQueries.Request.Create(data: data))
+    public func create(data: Datadog.SeverityModifierRuleDataCreate) async throws(Datadog.Failure) -> Datadog.SeverityModifierRuleResponse {
+        try await self.contract.v2.security.findings.automation.severityModifierRules.create(DatadogContracts10.V2.Security.Findings.Automation.SeverityModifierRules.Request.Create(data: data))
     }
 }

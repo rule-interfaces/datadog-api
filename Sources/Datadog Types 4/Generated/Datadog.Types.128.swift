@@ -1,21 +1,47 @@
-public import Coder
 public import Datadog_Types_1
-public import IETF_RFC_3339
 public import JSON
-import JSON_IETF_RFC_3339
 public import JSON_Macros
 
 extension Datadog {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct IncidentOrgSettingsDataAttributesResponse: Hashable, Sendable, JSON.Coded {
-        public var created: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>
-        public var modified: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>
-        public var settings: JSON
+    public struct IncidentTransitionFormElement: Hashable, Sendable, JSON.Coded {
+        public var elementType: Datadog.IncidentTransitionFormElement.ElementType
+        public var objectId: String
+        public var required: Bool
 
-        public init(created: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>, modified: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>, settings: JSON) {
-            self.created = created
-            self.modified = modified
-            self.settings = settings
+        public init(elementType: Datadog.IncidentTransitionFormElement.ElementType, objectId: String, required: Bool) {
+            self.elementType = elementType
+            self.objectId = objectId
+            self.required = required
         }
+    }
+}
+
+extension Datadog.IncidentTransitionFormElement.ElementType {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "user_defined_field": .userDefinedField
+            case "responder_role": .responderRole
+            default: .other(rawValue)
+            }
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .userDefinedField: "user_defined_field"
+        case .responderRole: "responder_role"
+        case .other(let value): value
+        }
+    }
+}
+
+extension Datadog.IncidentTransitionFormElement {
+    public enum ElementType: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case userDefinedField
+        case responderRole
+        case other(String)
     }
 }

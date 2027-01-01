@@ -1,21 +1,26 @@
 public import Datadog_Calls_1
-import Datadog_Contracts_14
-public import Datadog_Types_24
+import Datadog_Contracts_10
+public import Datadog_Types_18
+public import Datadog_Types_21
 
-extension Datadog.Path.V2.Logs.Config {
-    public struct CustomDestinations: Sendable {
+extension Datadog.Path.V2.Security.Findings.Automation {
+    public struct MuteRules: Sendable {
         package let contract: DatadogContracts.API
     }
 }
 
-extension Datadog.Path.V2.Logs.Config {
-    public var customDestinations: Datadog.Path.V2.Logs.Config.CustomDestinations { .init(contract: contract) }
+extension Datadog.Path.V2.Security.Findings.Automation {
+    public var muteRules: Datadog.Path.V2.Security.Findings.Automation.MuteRules { .init(contract: contract) }
 }
 
-extension Datadog.Path.V2.Logs.Config.CustomDestinations {
-    public func list() async throws(Datadog.Failure) -> Datadog.CustomDestinationsResponse { try await self.contract.v2.logs.config.customDestinations.list() }
+extension Datadog.Path.V2.Security.Findings.Automation.MuteRules {
+    public func list(pageSize: Int64? = nil, pageNumber: Int64? = nil) async throws(Datadog.Failure) -> Datadog.MuteRulesResponse {
+        try await self.contract.v2.security.findings.automation.muteRules.list(
+            DatadogContracts10.V2.Security.Findings.Automation.MuteRules.Request.ListQuery(pageSize: pageSize, pageNumber: pageNumber)
+        )
+    }
 
-    public func create(data: Datadog.CustomDestinationCreateRequestDefinition? = nil) async throws(Datadog.Failure) -> Datadog.CustomDestinationResponse {
-        try await self.contract.v2.logs.config.customDestinations.create(DatadogContracts14.V2.Logs.Config.CustomDestinations.Request.Create(data: data))
+    public func create(data: Datadog.MuteRuleDataCreate) async throws(Datadog.Failure) -> Datadog.MuteRuleResponse {
+        try await self.contract.v2.security.findings.automation.muteRules.create(DatadogContracts10.V2.Security.Findings.Automation.MuteRules.Request.Create(data: data))
     }
 }

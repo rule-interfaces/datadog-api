@@ -1,54 +1,87 @@
-public import Coder
 public import Datadog_Types
-public import Datadog_Types_15
-import Form_IETF_RFC_4122
+public import Datadog_Types_17
+public import Datadog_Types_20
 public import HTTP
-import HTTP_Router_Form
+import HTTP_Router
 public import HTTP_Router_Interface
-public import HTTP_Router_JSON
+import HTTP_Router_JSON
+public import HTTP_Router_Reply
 import IETF_RFC_9110
-public import IETF_RFC_9562
 public import Interface
 public import JSON
-import JSON_IETF_RFC_9562
 public import JSON_Macros
 
-extension DatadogContracts4.V2.AppBuilder.Apps {
+extension DatadogContracts4.V2.Fleet.Deployments {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct ProtectionLevel: ProtectionLevel.Interface, Sendable {
+    public struct Configure: Configure.Interface, Sendable {
         public protocol Interface {
-            func update(
-                appId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>,
-                _ request: DatadogContracts4.V2.AppBuilder.Apps.ProtectionLevel.Request.Update
-            ) async throws(Datadog.Failure) -> Datadog.UpdateAppResponse
+            func callAsFunction(
+                _ request: DatadogContracts4.V2.Fleet.Deployments.Configure.RequestValues.CallAsFunction
+            ) async throws(Datadog.Failure) -> HTTP.Reply.Message<HTTP.Reply.Nothing, DatadogContracts4.V2.Fleet.Deployments.Configure.Reply.CallAsFunctionReply>
         }
     }
 }
 
-extension DatadogContracts4.V2.AppBuilder.Apps.ProtectionLevel: HTTP.Interface {}
+extension DatadogContracts4.V2.Fleet.Deployments.Configure: HTTP.Interface {}
 
-extension DatadogContracts4.V2.AppBuilder.Apps.ProtectionLevel.Update: HTTP.Operation {
+extension DatadogContracts4.V2.Fleet.Deployments.Configure.Run: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
-        .patch
-        "api/v2/app-builder/apps"
-        HTTP.Segment.form(Coder::Coder.Text<IETF.RFC.`9562`.UUID>.self)
-        "protection-level"
-        HTTP.Body.json(DatadogContracts4.V2.AppBuilder.Apps.ProtectionLevel.Request.Update.self)
+        .post
+        "api/v2/fleet/deployments/configure"
+        HTTP.Body.json(DatadogContracts4.V2.Fleet.Deployments.Configure.RequestValues.CallAsFunction.self)
+    }
+
+    public static var reply:
+        HTTP.Reply.Answer<HTTP.Reply.Parts<HTTP.Reply.Nothing, HTTP.Reply.Cases<DatadogContracts4.V2.Fleet.Deployments.Configure.Reply.CallAsFunctionReply>>, Datadog.Failure.Refusal>
+    {
+        .init(HTTP.Reply.Parts(HTTP.Reply.Nothing(), DatadogContracts4.V2.Fleet.Deployments.Configure.Reply.CallAsFunctionReply.coder), or: Datadog.Failure.refusal)
     }
 }
 
-extension DatadogContracts4.V2.AppBuilder.Apps.ProtectionLevel {
-    public enum Request {}
+extension DatadogContracts4.V2.Fleet.Deployments.Configure {
+    public enum RequestValues {}
 }
 
-extension DatadogContracts4.V2.AppBuilder.Apps.ProtectionLevel.Request {
+extension DatadogContracts4.V2.Fleet.Deployments.Configure.RequestValues {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct Update: Hashable, Sendable, JSON.Coded {
-        public var data: Datadog.UpdateAppProtectionLevelRequestData?
+    public struct CallAsFunction: Hashable, Sendable, JSON.Coded {
+        public var data: Datadog.FleetDeploymentConfigureV2Create
 
-        public init(data: Datadog.UpdateAppProtectionLevelRequestData? = nil) {
+        public init(data: Datadog.FleetDeploymentConfigureV2Create) {
             self.data = data
         }
+    }
+}
+
+extension DatadogContracts4.V2.Fleet.Deployments.Configure {
+    public enum Reply {}
+}
+
+extension DatadogContracts4.V2.Fleet.Deployments.Configure.Reply {
+    public enum CallAsFunctionReply: Hashable, Sendable {
+        case ok(Datadog.FleetDeploymentConfigureV2DryRunResponse)
+        case created(Datadog.FleetDeploymentV2CreateResponse)
+    }
+}
+
+extension DatadogContracts4.V2.Fleet.Deployments.Configure.Reply.CallAsFunctionReply {
+    static var coder: HTTP.Reply.Cases<DatadogContracts4.V2.Fleet.Deployments.Configure.Reply.CallAsFunctionReply> {
+        .init(
+            reading: { (status: HTTP.Status, reply: inout HTTP.Router.Response) throws(HTTP.Router.Error) in
+                switch status.code {
+                case 200: .ok(try HTTP.Reply.JSON(Datadog.FleetDeploymentConfigureV2DryRunResponse.coder).parse(&reply))
+                case 201: .created(try HTTP.Reply.JSON(Datadog.FleetDeploymentV2CreateResponse.coder).parse(&reply))
+                default: throw .malformed
+                }
+            },
+            writing: { (value: DatadogContracts4.V2.Fleet.Deployments.Configure.Reply.CallAsFunctionReply, status: HTTP.Status, reply: inout HTTP.Router.Response) throws(HTTP.Router.Error) in
+                switch (value, status.code) {
+                case (.ok(let value), 200): try HTTP.Reply.JSON(Datadog.FleetDeploymentConfigureV2DryRunResponse.coder).serialize(value, into: &reply)
+                case (.created(let value), 201): try HTTP.Reply.JSON(Datadog.FleetDeploymentV2CreateResponse.coder).serialize(value, into: &reply)
+                default: throw .unprintable
+                }
+            }
+        )
     }
 }

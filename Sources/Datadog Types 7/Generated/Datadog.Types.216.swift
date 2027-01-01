@@ -4,13 +4,11 @@ public import JSON_Macros
 
 extension Datadog {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct SecurityMonitoringIntegrationConfigCrowdStrikeSecrets: Hashable, Sendable, JSON.Coded {
-        public var clientId: String
-        public var clientSecret: String
+    public struct SecurityMonitoringIntegrationConfigOktaSecrets: Hashable, Sendable, JSON.Coded {
+        public var apiToken: String
 
-        public init(clientId: String, clientSecret: String) {
-            self.clientId = clientId
-            self.clientSecret = clientSecret
+        public init(apiToken: String) {
+            self.apiToken = apiToken
         }
     }
 }

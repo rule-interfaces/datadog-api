@@ -1,30 +1,23 @@
 public import Datadog_Calls_1
-import Datadog_Contracts_11
+import Datadog_Contracts_7
+public import Datadog_Types_12
+public import Datadog_Types_17
 public import Datadog_Types_21
-public import Datadog_Types_24
 
-extension Datadog.Path.V2.IntegrationInterfaces.OpenaiModelInference {
-    public struct Account: Sendable {
+extension Datadog.Path.V2.LlmObs.V1 {
+    public struct TopicDiscoveryConfigs: Sendable {
         package let contract: DatadogContracts.API
-        package let accountId: String
     }
 }
 
-extension Datadog.Path.V2.IntegrationInterfaces.OpenaiModelInference {
-    public func account(_ accountId: String) -> Datadog.Path.V2.IntegrationInterfaces.OpenaiModelInference.Account { .init(contract: contract, accountId: accountId) }
+extension Datadog.Path.V2.LlmObs.V1 {
+    public var topicDiscoveryConfigs: Datadog.Path.V2.LlmObs.V1.TopicDiscoveryConfigs { .init(contract: contract) }
 }
 
-extension Datadog.Path.V2.IntegrationInterfaces.OpenaiModelInference.Account {
-    public func get() async throws(Datadog.Failure) -> Datadog.OpenAIModelInferenceIntegrationAccountResponse {
-        try await self.contract.v2.integrationInterfaces.openaiModelInference.accounts.get(accountId: self.accountId)
-    }
+extension Datadog.Path.V2.LlmObs.V1.TopicDiscoveryConfigs {
+    public func list() async throws(Datadog.Failure) -> Datadog.LLMObsPatternsConfigsResponse { try await self.contract.v2.llmObs.v1.topicDiscoveryConfigs.list() }
 
-    public func update(data: Datadog.OpenAIModelInferenceIntegrationAccountUpdateData) async throws(Datadog.Failure) -> Datadog.OpenAIModelInferenceIntegrationAccountResponse {
-        try await self.contract.v2.integrationInterfaces.openaiModelInference.accounts.update(
-            accountId: self.accountId,
-            DatadogContracts11.V2.IntegrationInterfaces.OpenaiModelInference.Accounts.Request.Update(data: data)
-        )
+    public func replace(data: Datadog.LLMObsPatternsConfigUpsertRequestData) async throws(Datadog.Failure) -> Datadog.LLMObsPatternsConfigResponse {
+        try await self.contract.v2.llmObs.v1.topicDiscoveryConfigs.replace(DatadogContracts7.V2.LlmObs.V1.TopicDiscoveryConfigs.Request.Replace(data: data))
     }
-
-    public func delete() async throws(Datadog.Failure) { try await self.contract.v2.integrationInterfaces.openaiModelInference.accounts.delete(accountId: self.accountId) }
 }

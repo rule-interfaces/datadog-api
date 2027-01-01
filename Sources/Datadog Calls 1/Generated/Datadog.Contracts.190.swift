@@ -1,22 +1,29 @@
-import Datadog_Contracts_6
-public import Datadog_Types
-public import Datadog_Types_17
-public import Datadog_Types_20
+public import Datadog_Contracts_2
+public import Datadog_Types_19
+public import Datadog_Types_22
+public import HTTP
+public import HTTP_Router_Reply
 
 extension Datadog.Path.V2.Cost {
-    public struct GcpUcConfig: Sendable {
+    public struct UnitCosts: Sendable {
         package let contract: DatadogContracts.API
     }
 }
 
 extension Datadog.Path.V2.Cost {
-    public var gcpUcConfig: Datadog.Path.V2.Cost.GcpUcConfig { .init(contract: contract) }
+    public var unitCosts: Datadog.Path.V2.Cost.UnitCosts { .init(contract: contract) }
 }
 
-extension Datadog.Path.V2.Cost.GcpUcConfig {
-    public func list() async throws(Datadog.Failure) -> Datadog.GCPUsageCostConfigsResponse { try await self.contract.v2.cost.gcpUcConfig.list() }
+extension Datadog.Path.V2.Cost.UnitCosts {
+    public func list() async throws(Datadog.Failure) -> Datadog.UnitCostsResponse { try await self.contract.v2.cost.unitCosts.list() }
 
-    public func create(data: Datadog.GCPUsageCostConfigPostData) async throws(Datadog.Failure) -> Datadog.GCPUsageCostConfigResponse {
-        try await self.contract.v2.cost.gcpUcConfig.create(DatadogContracts6.V2.Cost.GcpUcConfig.Request.Create(data: data))
+    public func create(data: Datadog.UnitCostCreateRequestData) async throws(Datadog.Failure) -> Datadog.UnitCostResponse {
+        try await self.contract.v2.cost.unitCosts.create(DatadogContracts2.V2.Cost.UnitCosts.Request.Create(data: data)).body
+    }
+
+    public func createReply(
+        data: Datadog.UnitCostCreateRequestData
+    ) async throws(Datadog.Failure) -> HTTP.Reply.Message<DatadogContracts2.V2.Cost.UnitCosts.Reply.CreateHeaders, Datadog.UnitCostResponse> {
+        try await self.contract.v2.cost.unitCosts.create(DatadogContracts2.V2.Cost.UnitCosts.Request.Create(data: data))
     }
 }

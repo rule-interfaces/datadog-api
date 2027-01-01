@@ -1,132 +1,158 @@
+public import Coder
 public import Datadog_Types
-public import Datadog_Types_20
-public import Datadog_Types_22
+public import Datadog_Types_21
+public import Datadog_Types_24
+public import Form
+import Form_IETF_RFC_4122
+public import Form_Macros
 public import HTTP
+import HTTP_Router_Form
 public import HTTP_Router_Interface
 public import HTTP_Router_JSON
 import IETF_RFC_9110
+public import IETF_RFC_9562
 public import Interface
 public import JSON
+import JSON_IETF_RFC_9562
 public import JSON_Macros
 
-extension DatadogContracts5.V2.CasesValue.Projects {
+extension DatadogContracts5.V2.Incidents.Config {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Rules: Rules.Interface, Sendable {
+    public struct NotificationRules: NotificationRules.Interface, Sendable {
         public protocol Interface {
-            func list(projectId: String) async throws(Datadog.Failure) -> Datadog.AutomationRulesResponse
-            func create(projectId: String, _ request: DatadogContracts5.V2.CasesValue.Projects.Rules.Request.Create) async throws(Datadog.Failure) -> Datadog.AutomationRuleResponse
-            func get(projectId: String, ruleId: String) async throws(Datadog.Failure) -> Datadog.AutomationRuleResponse
-            func replace(projectId: String, ruleId: String, _ request: DatadogContracts5.V2.CasesValue.Projects.Rules.Request.Replace) async throws(Datadog.Failure) -> Datadog.AutomationRuleResponse
-            func delete(projectId: String, ruleId: String) async throws(Datadog.Failure)
-            func disable(projectId: String, ruleId: String) async throws(Datadog.Failure) -> Datadog.AutomationRuleResponse
-            func enable(projectId: String, ruleId: String) async throws(Datadog.Failure) -> Datadog.AutomationRuleResponse
+            func list(_ query: DatadogContracts5.V2.Incidents.Config.NotificationRules.Request.ListQuery) async throws(Datadog.Failure) -> Datadog.IncidentNotificationRuleArray
+            func create(_ request: DatadogContracts5.V2.Incidents.Config.NotificationRules.Request.Create) async throws(Datadog.Failure) -> Datadog.IncidentNotificationRule
+            func get(
+                id: Coder::Coder.Text<IETF.RFC.`9562`.UUID>,
+                _ query: DatadogContracts5.V2.Incidents.Config.NotificationRules.Request.GetQuery
+            ) async throws(Datadog.Failure) -> Datadog.IncidentNotificationRule
+            func replace(
+                id: Coder::Coder.Text<IETF.RFC.`9562`.UUID>,
+                _ query: DatadogContracts5.V2.Incidents.Config.NotificationRules.Request.ReplaceQuery,
+                _ request: DatadogContracts5.V2.Incidents.Config.NotificationRules.Request.Replace
+            ) async throws(Datadog.Failure) -> Datadog.IncidentNotificationRule
+            func delete(id: Coder::Coder.Text<IETF.RFC.`9562`.UUID>, _ query: DatadogContracts5.V2.Incidents.Config.NotificationRules.Request.DeleteQuery) async throws(Datadog.Failure)
         }
     }
 }
 
-extension DatadogContracts5.V2.CasesValue.Projects.Rules: HTTP.Interface {}
+extension DatadogContracts5.V2.Incidents.Config.NotificationRules: HTTP.Interface {}
 
-extension DatadogContracts5.V2.CasesValue.Projects.Rules.List: HTTP.Operation {
+extension DatadogContracts5.V2.Incidents.Config.NotificationRules.List: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
-        "api/v2/cases/projects"
-        \.projectId
-        "rules"
+        "api/v2/incidents/config/notification-rules"
+        HTTP.Query.form(DatadogContracts5.V2.Incidents.Config.NotificationRules.Request.ListQuery.self)
     }
 }
 
-extension DatadogContracts5.V2.CasesValue.Projects.Rules.Create: HTTP.Operation {
+extension DatadogContracts5.V2.Incidents.Config.NotificationRules.Create: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .post
-        "api/v2/cases/projects"
-        \.projectId
-        "rules"
-        HTTP.Body.json(DatadogContracts5.V2.CasesValue.Projects.Rules.Request.Create.self)
+        "api/v2/incidents/config/notification-rules"
+        HTTP.Body.json(DatadogContracts5.V2.Incidents.Config.NotificationRules.Request.Create.self)
     }
 }
 
-extension DatadogContracts5.V2.CasesValue.Projects.Rules.Get: HTTP.Operation {
+extension DatadogContracts5.V2.Incidents.Config.NotificationRules.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
-        "api/v2/cases/projects"
-        \.projectId
-        "rules"
-        \.ruleId
+        "api/v2/incidents/config/notification-rules"
+        HTTP.Segment.form(Coder::Coder.Text<IETF.RFC.`9562`.UUID>.self)
+        HTTP.Query.form(DatadogContracts5.V2.Incidents.Config.NotificationRules.Request.GetQuery.self)
     }
 }
 
-extension DatadogContracts5.V2.CasesValue.Projects.Rules.Replace: HTTP.Operation {
+extension DatadogContracts5.V2.Incidents.Config.NotificationRules.Replace: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .put
-        "api/v2/cases/projects"
-        \.projectId
-        "rules"
-        \.ruleId
-        HTTP.Body.json(DatadogContracts5.V2.CasesValue.Projects.Rules.Request.Replace.self)
+        "api/v2/incidents/config/notification-rules"
+        HTTP.Segment.form(Coder::Coder.Text<IETF.RFC.`9562`.UUID>.self)
+        HTTP.Query.form(DatadogContracts5.V2.Incidents.Config.NotificationRules.Request.ReplaceQuery.self)
+        HTTP.Body.json(DatadogContracts5.V2.Incidents.Config.NotificationRules.Request.Replace.self)
     }
 }
 
-extension DatadogContracts5.V2.CasesValue.Projects.Rules.Delete: HTTP.Acknowledged {
+extension DatadogContracts5.V2.Incidents.Config.NotificationRules.Delete: HTTP.Acknowledged {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .delete
-        "api/v2/cases/projects"
-        \.projectId
-        "rules"
-        \.ruleId
+        "api/v2/incidents/config/notification-rules"
+        HTTP.Segment.form(Coder::Coder.Text<IETF.RFC.`9562`.UUID>.self)
+        HTTP.Query.form(DatadogContracts5.V2.Incidents.Config.NotificationRules.Request.DeleteQuery.self)
     }
 }
 
-extension DatadogContracts5.V2.CasesValue.Projects.Rules.Disable: HTTP.Operation {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .post
-        "api/v2/cases/projects"
-        \.projectId
-        "rules"
-        \.ruleId
-        "disable"
-    }
-}
-
-extension DatadogContracts5.V2.CasesValue.Projects.Rules.Enable: HTTP.Operation {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .post
-        "api/v2/cases/projects"
-        \.projectId
-        "rules"
-        \.ruleId
-        "enable"
-    }
-}
-
-extension DatadogContracts5.V2.CasesValue.Projects.Rules {
+extension DatadogContracts5.V2.Incidents.Config.NotificationRules {
     public enum Request {}
 }
 
-extension DatadogContracts5.V2.CasesValue.Projects.Rules.Request {
+extension DatadogContracts5.V2.Incidents.Config.NotificationRules.Request {
+    @Form_Macros::Form(keys: .snake, arrays: .repeated)
+    public struct ListQuery: Hashable, Sendable, Form::Form.Coded {
+        public var include: String?
+
+        public init(include: String? = nil) {
+            self.include = include
+        }
+    }
+}
+
+extension DatadogContracts5.V2.Incidents.Config.NotificationRules.Request {
     @Coded(keys: .snake, nulls: .omitted)
     public struct Create: Hashable, Sendable, JSON.Coded {
-        public var data: Datadog.AutomationRuleCreate
+        public var data: Datadog.IncidentNotificationRuleCreateData
 
-        public init(data: Datadog.AutomationRuleCreate) {
+        public init(data: Datadog.IncidentNotificationRuleCreateData) {
             self.data = data
         }
     }
 }
 
-extension DatadogContracts5.V2.CasesValue.Projects.Rules.Request {
+extension DatadogContracts5.V2.Incidents.Config.NotificationRules.Request {
+    @Form_Macros::Form(keys: .snake, arrays: .repeated)
+    public struct GetQuery: Hashable, Sendable, Form::Form.Coded {
+        public var include: String?
+
+        public init(include: String? = nil) {
+            self.include = include
+        }
+    }
+}
+
+extension DatadogContracts5.V2.Incidents.Config.NotificationRules.Request {
+    @Form_Macros::Form(keys: .snake, arrays: .repeated)
+    public struct ReplaceQuery: Hashable, Sendable, Form::Form.Coded {
+        public var include: String?
+
+        public init(include: String? = nil) {
+            self.include = include
+        }
+    }
+}
+
+extension DatadogContracts5.V2.Incidents.Config.NotificationRules.Request {
     @Coded(keys: .snake, nulls: .omitted)
     public struct Replace: Hashable, Sendable, JSON.Coded {
-        public var data: Datadog.AutomationRuleUpdate
+        public var data: Datadog.IncidentNotificationRuleUpdateData
 
-        public init(data: Datadog.AutomationRuleUpdate) {
+        public init(data: Datadog.IncidentNotificationRuleUpdateData) {
             self.data = data
+        }
+    }
+}
+
+extension DatadogContracts5.V2.Incidents.Config.NotificationRules.Request {
+    @Form_Macros::Form(keys: .snake, arrays: .repeated)
+    public struct DeleteQuery: Hashable, Sendable, Form::Form.Coded {
+        public var include: String?
+
+        public init(include: String? = nil) {
+            self.include = include
         }
     }
 }

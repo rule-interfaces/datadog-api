@@ -1,19 +1,20 @@
-import Datadog_Contracts_3
+import Datadog_Contracts_1
 public import Datadog_Types
-public import Datadog_Types_24
+public import Datadog_Types_21
 
-extension Datadog.Path.V2.AiGuard {
-    public struct Evaluate: Sendable {
+extension Datadog.Path.V2.Annotation {
+    public struct PageStep: Sendable {
         package let contract: DatadogContracts.API
+        package let pageId: String
     }
 }
 
-extension Datadog.Path.V2.AiGuard {
-    public var evaluate: Datadog.Path.V2.AiGuard.Evaluate { .init(contract: contract) }
+extension Datadog.Path.V2.Annotation {
+    public func page(_ pageId: String) -> Datadog.Path.V2.Annotation.PageStep { .init(contract: contract, pageId: pageId) }
 }
 
-extension Datadog.Path.V2.AiGuard.Evaluate {
-    public func callAsFunction(data: Datadog.AIGuardEvaluateRequestData) async throws(Datadog.Failure) -> Datadog.AIGuardEvaluateResponse {
-        try await self.contract.v2.aiGuard.evaluate(DatadogContracts3.V2.AiGuard.Evaluate.RequestValues.CallAsFunction(data: data))
+extension Datadog.Path.V2.Annotation.PageStep {
+    public func get(startTime: Int64, endTime: Int64) async throws(Datadog.Failure) -> Datadog.PageAnnotationsResponse {
+        try await self.contract.v2.annotation.page.get(pageId: self.pageId, DatadogContracts1.V2.Annotation.Page.Request.GetQuery(startTime: startTime, endTime: endTime))
     }
 }

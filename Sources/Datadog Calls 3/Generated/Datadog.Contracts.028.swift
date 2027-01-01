@@ -1,21 +1,27 @@
+public import Coder
 public import Datadog_Calls_1
-import Datadog_Contracts_13
+public import Datadog_Calls_2
+import Datadog_Contracts_10
+public import Datadog_Types_13
+public import Datadog_Types_18
 public import Datadog_Types_21
+public import IETF_RFC_9562
 
-extension Datadog.Path.V2.LlmObs.V1 {
-    public struct TopicDiscoveryClusteredPoints: Sendable {
+extension Datadog.Path.V2.Rum.Recover {
+    public struct Request: Sendable {
         package let contract: DatadogContracts.API
+        package let requestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>
     }
 }
 
-extension Datadog.Path.V2.LlmObs.V1 {
-    public var topicDiscoveryClusteredPoints: Datadog.Path.V2.LlmObs.V1.TopicDiscoveryClusteredPoints { .init(contract: contract) }
+extension Datadog.Path.V2.Rum.Recover {
+    public func request(_ requestId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>) -> Datadog.Path.V2.Rum.Recover.Request { .init(contract: contract, requestId: requestId) }
 }
 
-extension Datadog.Path.V2.LlmObs.V1.TopicDiscoveryClusteredPoints {
-    public func list(topicId: String, pageSize: Int64? = nil, pageToken: String? = nil) async throws(Datadog.Failure) -> Datadog.LLMObsPatternsClusteredPointsResponse {
-        try await self.contract.v2.llmObs.v1.topicDiscoveryClusteredPoints.list(
-            DatadogContracts13.V2.LlmObs.V1.TopicDiscoveryClusteredPoints.Request.ListQuery(topicId: topicId, pageSize: pageSize, pageToken: pageToken)
-        )
+extension Datadog.Path.V2.Rum.Recover.Request {
+    public func get() async throws(Datadog.Failure) -> Datadog.RUMRecoveryRequestResponse { try await self.contract.v2.rum.recover.requests.get(requestId: self.requestId) }
+
+    public func update(data: Datadog.RUMRecoveryCancelData) async throws(Datadog.Failure) -> Datadog.RUMRecoveryCancelResponse {
+        try await self.contract.v2.rum.recover.requests.update(requestId: self.requestId, DatadogContracts10.V2.Rum.Recover.Requests.Request.Update(data: data))
     }
 }

@@ -1,27 +1,24 @@
-public import Coder
 public import Datadog_Calls_1
-import Datadog_Contracts_17
-public import Datadog_Types_19
-public import Datadog_Types_23
-public import IETF_RFC_9562
+import Datadog_Contracts_12
+public import Datadog_Types_22
+public import Datadog_Types_9
 
-extension Datadog.Path.V2.Reporting {
-    public struct ScheduleStep: Sendable {
+extension Datadog.Path.V2.StaticAnalysis.Ai {
+    public struct Rulesets: Sendable {
         package let contract: DatadogContracts.API
-        package let scheduleUuid: Coder::Coder.Text<IETF.RFC.`9562`.UUID>
     }
 }
 
-extension Datadog.Path.V2.Reporting {
-    public func schedule(_ scheduleUuid: Coder::Coder.Text<IETF.RFC.`9562`.UUID>) -> Datadog.Path.V2.Reporting.ScheduleStep { .init(contract: contract, scheduleUuid: scheduleUuid) }
+extension Datadog.Path.V2.StaticAnalysis.Ai {
+    public var rulesets: Datadog.Path.V2.StaticAnalysis.Ai.Rulesets { .init(contract: contract) }
 }
 
-extension Datadog.Path.V2.Reporting.ScheduleStep {
-    public func get() async throws(Datadog.Failure) -> Datadog.ReportScheduleResponse { try await self.contract.v2.reporting.schedule.get(scheduleUuid: self.scheduleUuid) }
-
-    public func update(data: Datadog.ReportSchedulePatchRequestData) async throws(Datadog.Failure) -> Datadog.ReportScheduleResponse {
-        try await self.contract.v2.reporting.schedule.update(scheduleUuid: self.scheduleUuid, DatadogContracts17.V2.Reporting.Schedule.Request.Update(data: data))
+extension Datadog.Path.V2.StaticAnalysis.Ai.Rulesets {
+    public func list(pageOffset: Int64? = nil, pageLimit: Int64? = nil) async throws(Datadog.Failure) -> Datadog.AiCustomRulesetsResponse {
+        try await self.contract.v2.staticAnalysis.ai.rulesets.list(DatadogContracts12.V2.StaticAnalysis.Ai.Rulesets.Request.ListQuery(pageOffset: pageOffset, pageLimit: pageLimit))
     }
 
-    public func delete() async throws(Datadog.Failure) -> Datadog.ReportScheduleResponse { try await self.contract.v2.reporting.schedule.delete(scheduleUuid: self.scheduleUuid) }
+    public func create(data: Datadog.AiCustomRulesetRequestData? = nil) async throws(Datadog.Failure) -> Datadog.AiCustomRulesetResponse {
+        try await self.contract.v2.staticAnalysis.ai.rulesets.create(DatadogContracts12.V2.StaticAnalysis.Ai.Rulesets.Request.Create(data: data))
+    }
 }

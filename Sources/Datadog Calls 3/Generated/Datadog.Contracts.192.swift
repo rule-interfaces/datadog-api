@@ -1,18 +1,20 @@
 public import Datadog_Calls_1
-import Datadog_Contracts_15
-public import Datadog_Types_18
+import Datadog_Contracts_11
+public import Datadog_Types_19
 
-extension Datadog.Path.V2.OnCall {
-    public struct Team: Sendable {
+extension Datadog.Path.V2.SecurityMonitoring.SampleLogGeneration {
+    public struct ContentPack: Sendable {
         package let contract: DatadogContracts.API
-        package let teamId: String
+        package let contentPackId: String
     }
 }
 
-extension Datadog.Path.V2.OnCall {
-    public func team(_ teamId: String) -> Datadog.Path.V2.OnCall.Team { .init(contract: contract, teamId: teamId) }
+extension Datadog.Path.V2.SecurityMonitoring.SampleLogGeneration {
+    public func contentPack(_ contentPackId: String) -> Datadog.Path.V2.SecurityMonitoring.SampleLogGeneration.ContentPack { .init(contract: contract, contentPackId: contentPackId) }
 }
 
-extension Datadog.Path.V2.OnCall.Team {
-    public func get() async throws(Datadog.Failure) -> Datadog.OnCallTeamResponse { try await self.contract.v2.onCall.teams.get(teamId: self.teamId) }
+extension Datadog.Path.V2.SecurityMonitoring.SampleLogGeneration.ContentPack {
+    public func delete() async throws(Datadog.Failure) -> Datadog.SampleLogGenerationSubscriptionResponse {
+        try await self.contract.v2.securityMonitoring.sampleLogGeneration.subscriptions.delete(contentPackId: self.contentPackId)
+    }
 }

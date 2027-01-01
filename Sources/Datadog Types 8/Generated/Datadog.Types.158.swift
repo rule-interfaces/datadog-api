@@ -4,13 +4,17 @@ public import JSON_Macros
 
 extension Datadog {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct TestOptimizationFlakyTestsManagementPoliciesAutoQuarantineRule: Hashable, Sendable, JSON.Coded {
+    public struct TestOptimizationFlakyTestsManagementPoliciesQuarantinedFailureRateRule: Hashable, Sendable, JSON.Coded {
+        public var branches: [String]?
         public var enabled: Bool?
-        public var windowSeconds: Int64?
+        public var minRuns: Int64?
+        public var threshold: Double?
 
-        public init(enabled: Bool? = nil, windowSeconds: Int64? = nil) {
+        public init(branches: [String]? = nil, enabled: Bool? = nil, minRuns: Int64? = nil, threshold: Double? = nil) {
+            self.branches = branches
             self.enabled = enabled
-            self.windowSeconds = windowSeconds
+            self.minRuns = minRuns
+            self.threshold = threshold
         }
     }
 }

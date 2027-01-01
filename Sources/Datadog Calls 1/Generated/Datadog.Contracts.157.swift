@@ -1,27 +1,27 @@
-import Datadog_Contracts_6
+import Datadog_Contracts_2
 public import Datadog_Types
-public import Datadog_Types_24
+public import Datadog_Types_19
 
-extension Datadog.Path.V2 {
-    public struct ContainerImages: Sendable {
+extension Datadog.Path.V2.Cost.Budget {
+    public struct Csv: Sendable {
         package let contract: DatadogContracts.API
     }
 }
 
-extension Datadog.Path.V2 {
-    public var containerImages: Datadog.Path.V2.ContainerImages { .init(contract: contract) }
+extension Datadog.Path.V2.Cost.Budget {
+    public var csv: Datadog.Path.V2.Cost.Budget.Csv { .init(contract: contract) }
 }
 
-extension Datadog.Path.V2.ContainerImages {
-    public func list(
-        filterTags: String? = nil,
-        groupBy: String? = nil,
-        sort: String? = nil,
-        pageSize: Int32? = nil,
-        pageCursor: String? = nil
-    ) async throws(Datadog.Failure) -> Datadog.ContainerImagesResponse {
-        try await self.contract.v2.containerImages.list(
-            DatadogContracts6.V2.ContainerImages.Request.ListQuery(filterTags: filterTags, groupBy: groupBy, sort: sort, pageSize: pageSize, pageCursor: pageCursor)
-        )
+extension Datadog.Path.V2.Cost.Budget.Csv {
+    public struct Validate: Sendable {
+        package let contract: DatadogContracts.API
     }
+}
+
+extension Datadog.Path.V2.Cost.Budget.Csv {
+    public var validate: Datadog.Path.V2.Cost.Budget.Csv.Validate { .init(contract: contract) }
+}
+
+extension Datadog.Path.V2.Cost.Budget.Csv.Validate {
+    public func callAsFunction() async throws(Datadog.Failure) -> Datadog.ValidationResponse { try await self.contract.v2.cost.budget.csv.validate() }
 }

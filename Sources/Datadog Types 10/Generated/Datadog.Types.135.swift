@@ -5,57 +5,31 @@ public import JSON_Macros
 
 extension Datadog {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct CreateDegradationRequestDataAttributes: Hashable, Sendable, JSON.Coded {
-        public var componentsAffected: [Datadog.CreateDegradationRequestDataAttributesComponentsAffectedItems]
-        public var status: Datadog.CreateDegradationRequestDataAttributes.Status
-        public var title: String
-        public var description: String?
+    public struct DefaultRulesetsPerLanguageData: Hashable, Sendable, JSON.Coded {
+        public var attributes: Datadog.DefaultRulesetsPerLanguageDataAttributes
+        public var id: String
+        public let type: Datadog.DefaultRulesetsPerLanguageData.TypeValue
 
-        public init(
-            componentsAffected: [Datadog.CreateDegradationRequestDataAttributesComponentsAffectedItems],
-            status: Datadog.CreateDegradationRequestDataAttributes.Status,
-            title: String,
-            description: String? = nil
-        ) {
-            self.componentsAffected = componentsAffected
-            self.status = status
-            self.title = title
-            self.description = description
+        public init(attributes: Datadog.DefaultRulesetsPerLanguageDataAttributes, id: String) {
+            self.attributes = attributes
+            self.id = id
+            self.type = .defaultRulesetsPerLanguage
+        }
+
+        private init(attributes: Datadog.DefaultRulesetsPerLanguageDataAttributes, id: String, type: Datadog.DefaultRulesetsPerLanguageData.TypeValue) {
+            self.attributes = attributes
+            self.id = id
+            self.type = type
         }
     }
 }
 
-extension Datadog.CreateDegradationRequestDataAttributes.Status {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "investigating": .investigating
-            case "identified": .identified
-            case "monitoring": .monitoring
-            case "resolved": .resolved
-            default: .other(rawValue)
-            }
-    }
-
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .investigating: "investigating"
-        case .identified: "identified"
-        case .monitoring: "monitoring"
-        case .resolved: "resolved"
-        case .other(let value): value
-        }
-    }
+extension Datadog.DefaultRulesetsPerLanguageData.TypeValue {
+    public var description: String { rawValue }
 }
 
-extension Datadog.CreateDegradationRequestDataAttributes {
-    public enum Status: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case investigating
-        case identified
-        case monitoring
-        case resolved
-        case other(String)
+extension Datadog.DefaultRulesetsPerLanguageData {
+    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
+        case defaultRulesetsPerLanguage
     }
 }

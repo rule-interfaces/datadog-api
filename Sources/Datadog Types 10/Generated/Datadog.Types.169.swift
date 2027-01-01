@@ -1,41 +1,49 @@
-public import Coder
 public import Datadog_Types_1
 public import Datadog_Types_2
-public import IETF_RFC_3339
 public import JSON
-import JSON_IETF_RFC_3339
 public import JSON_Macros
 
 extension Datadog {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct DeploymentGateResponseDataAttributes: Hashable, Sendable, JSON.Coded {
-        public var createdAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>
-        public var createdBy: Datadog.DeploymentGateResponseDataAttributesCreatedBy
-        public var dryRun: Bool
-        public var env: String
-        public var identifier: String
-        public var service: String
-        public var updatedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
-        public var updatedBy: Datadog.DeploymentGateResponseDataAttributesUpdatedBy?
+    public struct DemRumStep: Hashable, Sendable, JSON.Coded {
+        public var nodes: [Datadog.DemRumNode]
+        public var type: Datadog.DemRumStep.TypeValue
 
-        public init(
-            createdAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>,
-            createdBy: Datadog.DeploymentGateResponseDataAttributesCreatedBy,
-            dryRun: Bool,
-            env: String,
-            identifier: String,
-            service: String,
-            updatedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
-            updatedBy: Datadog.DeploymentGateResponseDataAttributesUpdatedBy? = nil
-        ) {
-            self.createdAt = createdAt
-            self.createdBy = createdBy
-            self.dryRun = dryRun
-            self.env = env
-            self.identifier = identifier
-            self.service = service
-            self.updatedAt = updatedAt
-            self.updatedBy = updatedBy
+        public init(nodes: [Datadog.DemRumNode], type: Datadog.DemRumStep.TypeValue) {
+            self.nodes = nodes
+            self.type = type
         }
+    }
+}
+
+extension Datadog.DemRumStep.TypeValue {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "start": .start
+            case "stop": .stop
+            case "step": .step
+            default: .other(rawValue)
+            }
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .start: "start"
+        case .stop: "stop"
+        case .step: "step"
+        case .other(let value): value
+        }
+    }
+}
+
+extension Datadog.DemRumStep {
+    public enum TypeValue: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case start
+        case stop
+        case step
+        case other(String)
     }
 }

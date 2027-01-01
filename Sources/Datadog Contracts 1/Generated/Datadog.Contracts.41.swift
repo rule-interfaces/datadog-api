@@ -1,54 +1,51 @@
+public import Coder
 public import Datadog_Types
-public import Datadog_Types_23
-public import Form
-public import Form_Macros
+public import Datadog_Types_15
+import Form_IETF_RFC_4122
 public import HTTP
 import HTTP_Router_Form
 public import HTTP_Router_Interface
-public import HTTP_Router_JSON
+import HTTP_Router_JSON
 import IETF_RFC_9110
+public import IETF_RFC_9562
 public import Interface
-import JSON
+public import JSON
+import JSON_IETF_RFC_9562
+public import JSON_Macros
 
-extension DatadogContracts1.V2.Security.Siem.IocExplorer {
+extension DatadogContracts1.V2.AppBuilder.Apps {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Indicator: Indicator.Interface, Sendable {
+    public struct Tags: Tags.Interface, Sendable {
         public protocol Interface {
-            func get(_ query: DatadogContracts1.V2.Security.Siem.IocExplorer.Indicator.Request.GetQuery) async throws(Datadog.Failure) -> Datadog.GetIoCIndicatorResponse
+            func update(appId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>, _ request: DatadogContracts1.V2.AppBuilder.Apps.Tags.Request.Update) async throws(Datadog.Failure)
         }
     }
 }
 
-extension DatadogContracts1.V2.Security.Siem.IocExplorer.Indicator: HTTP.Interface {}
+extension DatadogContracts1.V2.AppBuilder.Apps.Tags: HTTP.Interface {}
 
-extension DatadogContracts1.V2.Security.Siem.IocExplorer.Indicator.Get: HTTP.Operation {
+extension DatadogContracts1.V2.AppBuilder.Apps.Tags.Update: HTTP.Acknowledged {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
-        .get
-        "api/v2/security/siem/ioc-explorer/indicator"
-        HTTP.Query.form(DatadogContracts1.V2.Security.Siem.IocExplorer.Indicator.Request.GetQuery.self)
+        .patch
+        "api/v2/app-builder/apps"
+        HTTP.Segment.form(Coder::Coder.Text<IETF.RFC.`9562`.UUID>.self)
+        "tags"
+        HTTP.Body.json(DatadogContracts1.V2.AppBuilder.Apps.Tags.Request.Update.self)
     }
 }
 
-extension DatadogContracts1.V2.Security.Siem.IocExplorer.Indicator {
+extension DatadogContracts1.V2.AppBuilder.Apps.Tags {
     public enum Request {}
 }
 
-extension DatadogContracts1.V2.Security.Siem.IocExplorer.Indicator.Request {
-    @Form_Macros::Form(keys: .snake, arrays: .repeated)
-    public struct GetQuery: Hashable, Sendable, Form::Form.Coded {
-        public var indicator: String
-        public var ocsf: Bool?
-        public var includeTriageHistory: Bool?
-        public var triageHistoryLimit: Int32?
-        public var triageHistoryOffset: Int32?
+extension DatadogContracts1.V2.AppBuilder.Apps.Tags.Request {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct Update: Hashable, Sendable, JSON.Coded {
+        public var data: Datadog.UpdateAppTagsRequestData?
 
-        public init(indicator: String, ocsf: Bool? = nil, includeTriageHistory: Bool? = nil, triageHistoryLimit: Int32? = nil, triageHistoryOffset: Int32? = nil) {
-            self.indicator = indicator
-            self.ocsf = ocsf
-            self.includeTriageHistory = includeTriageHistory
-            self.triageHistoryLimit = triageHistoryLimit
-            self.triageHistoryOffset = triageHistoryOffset
+        public init(data: Datadog.UpdateAppTagsRequestData? = nil) {
+            self.data = data
         }
     }
 }

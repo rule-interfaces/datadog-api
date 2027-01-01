@@ -4,42 +4,25 @@ public import JSON_Macros
 
 extension Datadog {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ProductAnalyticsJourneyListSort: Hashable, Sendable, JSON.Coded {
-        public var facet: String?
-        public var order: Datadog.ProductAnalyticsJourneyListSort.Order?
+    public struct ProductAnalyticsJourneyComputedColumn: Hashable, Sendable, JSON.Coded {
+        public let name: Datadog.ProductAnalyticsJourneyComputedColumn.Name
 
-        public init(facet: String? = nil, order: Datadog.ProductAnalyticsJourneyListSort.Order? = nil) {
-            self.facet = facet
-            self.order = order
+        public init() {
+            self.name = .firstConversionTimestamps
+        }
+
+        private init(name: Datadog.ProductAnalyticsJourneyComputedColumn.Name) {
+            self.name = name
         }
     }
 }
 
-extension Datadog.ProductAnalyticsJourneyListSort.Order {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "asc": .asc
-            case "desc": .desc
-            default: .other(rawValue)
-            }
-    }
-
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .asc: "asc"
-        case .desc: "desc"
-        case .other(let value): value
-        }
-    }
+extension Datadog.ProductAnalyticsJourneyComputedColumn.Name {
+    public var description: String { rawValue }
 }
 
-extension Datadog.ProductAnalyticsJourneyListSort {
-    public enum Order: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case asc
-        case desc
-        case other(String)
+extension Datadog.ProductAnalyticsJourneyComputedColumn {
+    public enum Name: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
+        case firstConversionTimestamps = "first_conversion_timestamps"
     }
 }

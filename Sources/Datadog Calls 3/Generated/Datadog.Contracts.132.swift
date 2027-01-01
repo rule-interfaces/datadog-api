@@ -1,17 +1,23 @@
 public import Datadog_Calls_1
-import Datadog_Contracts_15
-public import Datadog_Types_18
+import Datadog_Contracts_10
+public import Datadog_Types_21
 
-extension Datadog.Path.V2.ModelLabApi {
-    public struct ProjectFacetKeys: Sendable {
+extension Datadog.Path.V2.Security.Resource {
+    public struct History: Sendable {
         package let contract: DatadogContracts.API
+        package let resourceId: String
     }
 }
 
-extension Datadog.Path.V2.ModelLabApi {
-    public var projectFacetKeys: Datadog.Path.V2.ModelLabApi.ProjectFacetKeys { .init(contract: contract) }
+extension Datadog.Path.V2.Security.Resource {
+    public var history: Datadog.Path.V2.Security.Resource.History { .init(contract: contract, resourceId: resourceId) }
 }
 
-extension Datadog.Path.V2.ModelLabApi.ProjectFacetKeys {
-    public func list() async throws(Datadog.Failure) -> Datadog.ModelLabFacetKeysResponse { try await self.contract.v2.modelLabApi.projectFacetKeys.list() }
+extension Datadog.Path.V2.Security.Resource.History {
+    public func list(cursor: String? = nil, limit: Int32? = nil) async throws(Datadog.Failure) -> Datadog.OwnershipHistoryResponse {
+        try await self.contract.v2.security.ownership.history.list(
+            resourceId: self.resourceId,
+            DatadogContracts10.V2.Security.Ownership.History.Request.ListResourceIdQuery(cursor: cursor, limit: limit)
+        )
+    }
 }

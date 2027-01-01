@@ -1,23 +1,45 @@
 public import Datadog_Calls_1
-import Datadog_Contracts_15
-public import Datadog_Types_20
-public import Datadog_Types_23
+public import Datadog_Contracts_11
+public import Datadog_Types_22
 
-extension Datadog.Path.V2.OnCall.User {
-    public struct NotificationChannels: Sendable {
+extension Datadog.Path.V2.SecurityMonitoring.SecurityAgent.Investigations {
+    public struct Count: Sendable {
         package let contract: DatadogContracts.API
-        package let userId: String
     }
 }
 
-extension Datadog.Path.V2.OnCall.User {
-    public var notificationChannels: Datadog.Path.V2.OnCall.User.NotificationChannels { .init(contract: contract, userId: userId) }
+extension Datadog.Path.V2.SecurityMonitoring.SecurityAgent.Investigations {
+    public var count: Datadog.Path.V2.SecurityMonitoring.SecurityAgent.Investigations.Count { .init(contract: contract) }
 }
 
-extension Datadog.Path.V2.OnCall.User.NotificationChannels {
-    public func list() async throws(Datadog.Failure) -> Datadog.ListNotificationChannelsResponse { try await self.contract.v2.onCall.users.notificationChannels.list(userId: self.userId) }
-
-    public func create(data: Datadog.CreateNotificationChannelData) async throws(Datadog.Failure) -> Datadog.NotificationChannel {
-        try await self.contract.v2.onCall.users.notificationChannels.create(userId: self.userId, DatadogContracts15.V2.OnCall.Users.NotificationChannels.Request.Create(data: data))
+extension Datadog.Path.V2.SecurityMonitoring.SecurityAgent.Investigations.Count {
+    public func get(
+        field: DatadogContracts11.V2.SecurityMonitoring.SecurityAgent.Investigations.Count.Request.GetQuery.Field,
+        filterTitle: String? = nil,
+        filterFrom: String? = nil,
+        filterTo: String? = nil,
+        filterVerdict: String? = nil,
+        filterRuleId: String? = nil,
+        filterRuleType: String? = nil,
+        filterSignalSeverity: String? = nil,
+        filterSignalSource: String? = nil,
+        filterTags: String? = nil,
+        filterEntity: String? = nil
+    ) async throws(Datadog.Failure) -> Datadog.SecurityAgentInvestigationCountsResponse {
+        try await self.contract.v2.securityMonitoring.securityAgent.investigations.count.get(
+            DatadogContracts11.V2.SecurityMonitoring.SecurityAgent.Investigations.Count.Request.GetQuery(
+                field: field,
+                filterTitle: filterTitle,
+                filterFrom: filterFrom,
+                filterTo: filterTo,
+                filterVerdict: filterVerdict,
+                filterRuleId: filterRuleId,
+                filterRuleType: filterRuleType,
+                filterSignalSeverity: filterSignalSeverity,
+                filterSignalSource: filterSignalSource,
+                filterTags: filterTags,
+                filterEntity: filterEntity
+            )
+        )
     }
 }

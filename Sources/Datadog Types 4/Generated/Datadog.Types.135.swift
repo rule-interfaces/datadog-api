@@ -1,27 +1,29 @@
+public import Coder
 public import Datadog_Types_1
+public import IETF_RFC_9562
 public import JSON
+import JSON_IETF_RFC_9562
 public import JSON_Macros
 
 extension Datadog {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct IncidentPageTarget: Hashable, Sendable, JSON.Coded {
-        public var identifier: String
-        public var type: Datadog.IncidentPageTarget.TypeValue
+    public struct IncidentPageRoleReference: Hashable, Sendable, JSON.Coded {
+        public var id: Coder::Coder.Text<IETF.RFC.`9562`.UUID>
+        public var type: Datadog.IncidentPageRoleReference.TypeValue
 
-        public init(identifier: String, type: Datadog.IncidentPageTarget.TypeValue) {
-            self.identifier = identifier
+        public init(id: Coder::Coder.Text<IETF.RFC.`9562`.UUID>, type: Datadog.IncidentPageRoleReference.TypeValue) {
+            self.id = id
             self.type = type
         }
     }
 }
 
-extension Datadog.IncidentPageTarget.TypeValue {
+extension Datadog.IncidentPageRoleReference.TypeValue {
     public init(rawValue: String) {
         self =
             switch rawValue {
-            case "team_handle": .teamHandle
-            case "team_uuid": .teamUuid
-            case "user_uuid": .userUuid
+            case "incident_user_defined_roles": .incidentUserDefinedRoles
+            case "incident_reserved_roles": .incidentReservedRoles
             default: .other(rawValue)
             }
     }
@@ -30,19 +32,17 @@ extension Datadog.IncidentPageTarget.TypeValue {
 
     public var description: String {
         switch self {
-        case .teamHandle: "team_handle"
-        case .teamUuid: "team_uuid"
-        case .userUuid: "user_uuid"
+        case .incidentUserDefinedRoles: "incident_user_defined_roles"
+        case .incidentReservedRoles: "incident_reserved_roles"
         case .other(let value): value
         }
     }
 }
 
-extension Datadog.IncidentPageTarget {
+extension Datadog.IncidentPageRoleReference {
     public enum TypeValue: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case teamHandle
-        case teamUuid
-        case userUuid
+        case incidentUserDefinedRoles
+        case incidentReservedRoles
         case other(String)
     }
 }

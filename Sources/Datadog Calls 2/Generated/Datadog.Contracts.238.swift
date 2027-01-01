@@ -1,22 +1,27 @@
-public import Coder
 public import Datadog_Calls_1
-import Datadog_Contracts_12
-public import Datadog_Types_19
-public import IETF_RFC_9562
+public import Datadog_Contracts_7
+public import Datadog_Types_18
 
-extension Datadog.Path.V2.Integration.Servicenow {
-    public struct BusinessService: Sendable {
+extension Datadog.Path.V2.Metrics {
+    public struct AgentFilteringEntries: Sendable {
         package let contract: DatadogContracts.API
-        package let instanceId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>
     }
 }
 
-extension Datadog.Path.V2.Integration.Servicenow {
-    public func businessService(_ instanceId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>) -> Datadog.Path.V2.Integration.Servicenow.BusinessService { .init(contract: contract, instanceId: instanceId) }
+extension Datadog.Path.V2.Metrics {
+    public var agentFilteringEntries: Datadog.Path.V2.Metrics.AgentFilteringEntries { .init(contract: contract) }
 }
 
-extension Datadog.Path.V2.Integration.Servicenow.BusinessService {
-    public func get() async throws(Datadog.Failure) -> Datadog.ServiceNowBusinessServicesResponse {
-        try await self.contract.v2.integration.servicenow.businessServices.get(instanceId: self.instanceId)
+extension Datadog.Path.V2.Metrics.AgentFilteringEntries {
+    public func list(
+        pageOffset: Int64? = nil,
+        pageLimit: Int64? = nil,
+        filterSearch: String? = nil,
+        filterType: DatadogContracts7.V2.Metrics.AgentFilteringEntries.Request.ListQuery.FilterType? = nil,
+        sort: String? = nil
+    ) async throws(Datadog.Failure) -> Datadog.MetricAgentFilteringEntryListResponse {
+        try await self.contract.v2.metrics.agentFilteringEntries.list(
+            DatadogContracts7.V2.Metrics.AgentFilteringEntries.Request.ListQuery(pageOffset: pageOffset, pageLimit: pageLimit, filterSearch: filterSearch, filterType: filterType, sort: sort)
+        )
     }
 }

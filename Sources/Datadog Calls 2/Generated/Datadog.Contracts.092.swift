@@ -1,11 +1,11 @@
 public import Datadog_Calls_1
 
-extension Datadog.Path.V2.Incidents.Config {
-    public struct Global: Sendable {
+extension Datadog.Path.V2.Integration {
+    public struct Oci: Sendable {
         package let contract: DatadogContracts.API
     }
 }
 
-extension Datadog.Path.V2.Incidents.Config {
-    public var global: Datadog.Path.V2.Incidents.Config.Global { .init(contract: contract) }
+extension Datadog.Path.V2.Integration {
+    public var oci: Datadog.Path.V2.Integration.Oci { .init(contract: contract) }
 }

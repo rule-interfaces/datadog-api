@@ -1,46 +1,79 @@
-public import Coder
 public import Datadog_Types
-public import Datadog_Types_18
-public import Datadog_Types_19
-import Form_IETF_RFC_4122
+public import Datadog_Types_20
+public import Datadog_Types_23
+public import Form
+public import Form_Macros
 public import HTTP
 import HTTP_Router_Form
 public import HTTP_Router_Interface
 public import HTTP_Router_JSON
 import IETF_RFC_9110
-public import IETF_RFC_9562
 public import Interface
 import JSON
-import JSON_IETF_RFC_9562
 
-extension DatadogContracts4.V2.AppBuilder.Apps {
+extension DatadogContracts4.V2.Fleet {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Deployment: Deployment.Interface, Sendable {
+    public struct Agents: Agents.Interface, Sendable {
         public protocol Interface {
-            func create(appId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>) async throws(Datadog.Failure) -> Datadog.PublishAppResponse
-            func delete(appId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>) async throws(Datadog.Failure) -> Datadog.UnpublishAppResponse
+            func list(_ query: DatadogContracts4.V2.Fleet.Agents.Request.ListQuery) async throws(Datadog.Failure) -> Datadog.FleetAgentsV2Response
+            func get(agentKey: String, _ query: DatadogContracts4.V2.Fleet.Agents.Request.GetQuery) async throws(Datadog.Failure) -> Datadog.FleetAgentDetailV2Response
         }
     }
 }
 
-extension DatadogContracts4.V2.AppBuilder.Apps.Deployment: HTTP.Interface {}
+extension DatadogContracts4.V2.Fleet.Agents: HTTP.Interface {}
 
-extension DatadogContracts4.V2.AppBuilder.Apps.Deployment.Create: HTTP.Operation {
+extension DatadogContracts4.V2.Fleet.Agents.List: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
-        .post
-        "api/v2/app-builder/apps"
-        HTTP.Segment.form(Coder::Coder.Text<IETF.RFC.`9562`.UUID>.self)
-        "deployment"
+        .get
+        "api/v2/fleet/agents"
+        HTTP.Query.form(DatadogContracts4.V2.Fleet.Agents.Request.ListQuery.self)
     }
 }
 
-extension DatadogContracts4.V2.AppBuilder.Apps.Deployment.Delete: HTTP.Operation {
+extension DatadogContracts4.V2.Fleet.Agents.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
-        .delete
-        "api/v2/app-builder/apps"
-        HTTP.Segment.form(Coder::Coder.Text<IETF.RFC.`9562`.UUID>.self)
-        "deployment"
+        .get
+        "api/v2/fleet/agents"
+        \.agentKey
+        HTTP.Query.form(DatadogContracts4.V2.Fleet.Agents.Request.GetQuery.self)
+    }
+}
+
+extension DatadogContracts4.V2.Fleet.Agents {
+    public enum Request {}
+}
+
+extension DatadogContracts4.V2.Fleet.Agents.Request {
+    @Form_Macros::Form(keys: .snake, arrays: .repeated)
+    public struct ListQuery: Hashable, Sendable, Form::Form.Coded {
+        public var pageNumber: Int64?
+        public var pageSize: Int64?
+        public var filter: String?
+        public var tags: String?
+        public var sortAttribute: String?
+        public var sortDescending: Bool?
+
+        public init(pageNumber: Int64? = nil, pageSize: Int64? = nil, filter: String? = nil, tags: String? = nil, sortAttribute: String? = nil, sortDescending: Bool? = nil) {
+            self.pageNumber = pageNumber
+            self.pageSize = pageSize
+            self.filter = filter
+            self.tags = tags
+            self.sortAttribute = sortAttribute
+            self.sortDescending = sortDescending
+        }
+    }
+}
+
+extension DatadogContracts4.V2.Fleet.Agents.Request {
+    @Form_Macros::Form(keys: .snake, arrays: .repeated)
+    public struct GetQuery: Hashable, Sendable, Form::Form.Coded {
+        public var include: String?
+
+        public init(include: String? = nil) {
+            self.include = include
+        }
     }
 }

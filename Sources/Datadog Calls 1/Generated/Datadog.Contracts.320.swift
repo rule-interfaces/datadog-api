@@ -1,18 +1,32 @@
-import Datadog_Contracts_7
+public import Coder
+import Datadog_Contracts_3
 public import Datadog_Types
+public import Datadog_Types_20
+public import IETF_RFC_3339
+public import IETF_RFC_9562
 
-extension Datadog.Path.V2.ErrorTracking.Issue {
-    public struct Team: Sendable {
+extension Datadog.Path.V2.Experiments.Bandit {
+    public struct Policies: Sendable {
         package let contract: DatadogContracts.API
-        package let issueId: String
-        package let teamId: String
+        package let banditId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>
     }
 }
 
-extension Datadog.Path.V2.ErrorTracking.Issue {
-    public func team(_ teamId: String) -> Datadog.Path.V2.ErrorTracking.Issue.Team { .init(contract: contract, issueId: issueId, teamId: teamId) }
+extension Datadog.Path.V2.Experiments.Bandit {
+    public var policies: Datadog.Path.V2.Experiments.Bandit.Policies { .init(contract: contract, banditId: banditId) }
 }
 
-extension Datadog.Path.V2.ErrorTracking.Issue.Team {
-    public func delete() async throws(Datadog.Failure) { try await self.contract.v2.errorTracking.issues.teamOwners.delete(issueId: self.issueId, teamId: self.teamId) }
+extension Datadog.Path.V2.Experiments.Bandit.Policies {
+    public func list(
+        filterFrom: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
+        filterTo: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
+        pageOffset: Int64? = nil,
+        pageLimit: Int64? = nil,
+        sort: String? = nil
+    ) async throws(Datadog.Failure) -> Datadog.ExperimentsBanditPolicyHistoryV2DTOArray {
+        try await self.contract.v2.experiments.bandits.policies.list(
+            banditId: self.banditId,
+            DatadogContracts3.V2.Experiments.Bandits.Policies.Request.ListQuery(filterFrom: filterFrom, filterTo: filterTo, pageOffset: pageOffset, pageLimit: pageLimit, sort: sort)
+        )
+    }
 }
