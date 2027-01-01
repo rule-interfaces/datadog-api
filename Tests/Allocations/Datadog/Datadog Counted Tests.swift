@@ -1,9 +1,8 @@
 #if (os(macOS) || os(Linux)) && !DEBUG
     import Benchmark
     import Byte
-    import Datadog_Calls_1
-    import Datadog_Calls_6
-    import Datadog_Contracts_23
+    import Datadog
+    import Datadog_Contracts_14
     import Datadog_Types_1
     import HTTP
     import HTTP_Router
@@ -22,12 +21,13 @@
                 "Datadog.Path.V1.Monitor.CanDelete.get(monitorIds:)",
                 within: {
                     do {
-                        Benchmark.consume(try await api.v1.monitor.canDelete.get(DatadogContracts23.V1.Monitor.CanDelete.Request.GetQuery(monitorIds: monitors)))
+                        Benchmark.consume(try await api.v1.monitor.canDelete.get(DatadogContracts14.V1.Monitor.CanDelete.Request.GetQuery(monitorIds: monitors)))
                     } catch {}
+                },
+                {
+                    do { Benchmark.consume(try await path.v1.monitor.canDelete.get(monitorIds: monitors)) } catch {}
                 }
-            ) {
-                do { Benchmark.consume(try await path.v1.monitor.canDelete.get(monitorIds: monitors)) } catch {}
-            }
+            )
         }
     }
 #endif
