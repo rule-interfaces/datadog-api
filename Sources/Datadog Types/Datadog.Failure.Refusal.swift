@@ -39,13 +39,13 @@ extension Datadog.Failure.Refusal: Coding {
             buffer.content = nil
             return
         }
-        var text: [UInt8] = []
+        let text: [Byte]
         do throws(JSON.Error) {
-            try Written.coder.serialize(Written(errors: explanations), into: &text)
+            text = try Written.coder.serialize(Written(errors: explanations))
         } catch {
             throw .unprintable
         }
-        buffer.content = text.map(Byte.init(bitPattern:))
+        buffer.content = text
     }
 }
 

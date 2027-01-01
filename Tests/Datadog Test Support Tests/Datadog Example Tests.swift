@@ -17,9 +17,8 @@ extension `Datadog Example Tests` {
     }
 
     static func written(_ value: some JSON.Coded) throws -> String {
-        var bytes: [UInt8] = []
-        try type(of: value).coder.serialize(value, into: &bytes)
-        return String(decoding: bytes, as: UTF8.self)
+        let bytes: [Byte] = try type(of: value).coder.serialize(value)
+        return String(decoding: bytes.map(\.bitPattern), as: UTF8.self)
     }
 
     @Test
