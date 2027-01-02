@@ -31,6 +31,8 @@ let logs = try await datadog.v2.logs.events.search(filter: .init(query: "service
 
 An access token of OAuth 2 takes the place of both keys: `try Datadog.client(access: token, over: http)`.
 
+`swift run --traits Generator "Datadog Generator" generate --description Tests/Fixtures/v2.yaml` writes the files again, and `coverage` in the place of `generate` lists what is missing.
+
 ## Products
 
 - `Datadog` (library)
@@ -5237,5 +5239,3 @@ An access token of OAuth 2 takes the place of both keys: `try Datadog.client(acc
 This package is independent of Datadog: it is not made, checked or endorsed by the company.
 
 The files in the `Generated` folders are written by [rule-codes/openapi](https://github.com/rule-codes/openapi) from Datadog's own descriptions of its API, `Tests/Fixtures/v1.yaml` and `Tests/Fixtures/v2.yaml`, which are [those of DataDog/datadog-api-client-python](https://github.com/DataDog/datadog-api-client-python/tree/ecf7493ffb30269cb699f794e539300ae9d4619d/.generator/schemas), unchanged. They keep their own licence, Apache 2.0 (`Tests/Fixtures/LICENSE`, with Datadog's `NOTICE` beside it); the AGPL and the commercial licence cover only what we add. `Tests/Fixtures/NOTICE.md` names what is corrected in them, and from which source.
-
-`swift run --traits Generator "Datadog Generator" generate --description Tests/Fixtures/v2.yaml` writes the files again, and `coverage` in the place of `generate` lists what is missing.
